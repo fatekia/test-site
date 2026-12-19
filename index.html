@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="کاوش — ۱۸ تست آنلاین روانشناسی، شخصیت، شغلی، روابط، کودک، سلامت و هوش با گزارش تحلیلی اختصاصی">
+<title>کاوش | تست‌های آنلاین با گزارش تحلیلی</title>
+<style>
+  :root{
+    --primary:#5b5bd6; --primary-dark:#4343b8; --bg:#f4f5fb; --card:#ffffff;
+    --text:#1f2233; --muted:#6b7086; --border:#e6e8f2; --green:#28a745; --red:#e5484d; --amber:#f59e0b;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  body{
+    font-family:Vazirmatn,"Segoe UI",Tahoma,sans-serif; background:var(--bg);
+    color:var(--text); line-height:1.9; -webkit-font-smoothing:antialiased;
+  }
+  .screen{display:none}
+  .screen.active{display:block; animation:fade .35s ease}
+  @keyframes fade{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
+  header{
+    position:sticky; top:0; z-index:50; background:rgba(255,255,255,.92);
+    backdrop-filter:blur(8px); border-bottom:1px solid var(--border);
+  }
+  .nav{max-width:1120px; margin:auto; padding:14px 20px; display:flex; align-items:center; justify-content:space-between}
+  .logo{font-weight:900; font-size:1.3rem; color:var(--primary); cursor:pointer}
+  .logo span{color:var(--text)}
+  .nav .price-tag{font-size:.83rem; color:var(--muted); background:#eef0ff; padding:4px 12px; border-radius:99px}
+  .hero{
+    background:linear-gradient(135deg,#5b5bd6 0%,#7c4ddb 55%,#9b5de5 100%);
+    color:#fff; padding:60px 20px 66px; text-align:center;
+  }
+  .hero h1{font-size:2.2rem; font-weight:900; margin-bottom:12px}
+  .hero p{max-width:640px; margin:0 auto 24px; opacity:.93; font-size:1.05rem}
+  .hero .cta{
+    display:inline-block; background:#fff; color:var(--primary-dark); font-weight:800;
+    padding:13px 34px; border-radius:12px; cursor:pointer; text-decoration:none; transition:.2s;
+  }
+  .hero .cta:hover{transform:translateY(-2px); box-shadow:0 10px 24px rgba(0,0,0,.2)}
+  .notice{
+    max-width:1120px; margin:24px auto 0; padding:11px 18px; border-radius:12px;
+    background:#fff7e6; border:1px solid #f5d98b; color:#8a6116; font-size:.88rem; text-align:center;
+    width:calc(100% - 40px);
+  }
+  .wrap{max-width:1120px; margin:auto; padding:34px 20px 60px}
+  h2.section{font-size:1.4rem; font-weight:900; margin:34px 0 18px}
+  h2.section:first-child{margin-top:0}
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(255px,1fr)); gap:18px}
+  .card{
+    background:var(--card); border:1px solid var(--border); border-radius:18px;
+    padding:22px; display:flex; flex-direction:column; gap:9px; transition:.2s; cursor:pointer;
+  }
+  .card:hover{transform:translateY(-4px); box-shadow:0 14px 34px rgba(60,60,120,.12); border-color:#c9ccf3}
+  .card .icon{font-size:2rem}
+  .card h3{font-size:1.08rem; font-weight:800}
+  .card p{color:var(--muted); font-size:.9rem; flex:1}
+  .card .meta{display:flex; justify-content:space-between; align-items:center; font-size:.8rem; color:var(--muted); gap:8px; flex-wrap:wrap}
+  .badge{background:#eef0ff; color:var(--primary-dark); padding:3px 11px; border-radius:99px; font-weight:700; white-space:nowrap}
+  .badge.green{background:#e9f9ef; color:#1c7a3c}
+  .badge.soon{background:#f1f2f6; color:#8a8fa6}
+  .cat-card{align-items:flex-start}
+  .cat-card .cnt{font-size:.82rem; color:var(--primary); font-weight:800}
+  .steps{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px}
+  .step{background:var(--card); border:1px solid var(--border); border-radius:16px; padding:22px; text-align:center}
+  .step .n{width:38px; height:38px; border-radius:50%; background:var(--primary); color:#fff; font-weight:900;
+    display:flex; align-items:center; justify-content:center; margin:0 auto 10px}
+  .step h4{font-size:1rem; font-weight:800; margin-bottom:6px}
+  .step p{font-size:.87rem; color:var(--muted)}
+  .back-link{display:inline-flex; align-items:center; gap:6px; color:var(--primary); font-weight:700;
+    font-size:.9rem; cursor:pointer; margin-bottom:6px; background:none; border:none; font-family:inherit}
+  .back-link:hover{text-decoration:underline}
+  .cat-head{margin-bottom:20px}
+  .cat-head h2{font-size:1.6rem; font-weight:900}
+  .cat-head p{color:var(--muted); font-size:.95rem}
+  .empty{
+    background:var(--card); border:1px dashed #c9ccf3; border-radius:18px; padding:50px 20px;
+    text-align:center; color:var(--muted);
+  }
+  .empty .big{font-size:2.6rem; margin-bottom:8px}
+  /* test screen */
+  .test-box{max-width:720px; margin:auto}
+  .progress-head{display:flex; justify-content:space-between; font-size:.88rem; color:var(--muted); margin-bottom:8px}
+  .progress{height:9px; background:#e6e8f2; border-radius:99px; overflow:hidden; margin-bottom:26px}
+  .progress > div{height:100%; background:linear-gradient(90deg,var(--primary),#9b5de5); border-radius:99px; transition:width .3s}
+  .q-card{background:var(--card); border:1px solid var(--border); border-radius:18px; padding:30px 26px}
+  .q-card h3{font-size:1.13rem; font-weight:800; margin-bottom:22px}
+  .opt{
+    display:flex; align-items:center; gap:12px; width:100%; text-align:right; font-family:inherit;
+    background:#f7f8fd; border:2px solid var(--border); border-radius:12px; padding:13px 16px;
+    margin-bottom:12px; cursor:pointer; font-size:.96rem; color:var(--text); transition:.15s;
+  }
+  .opt:hover{border-color:#b9bcf3; background:#eef0ff}
+  .opt.sel{border-color:var(--primary); background:#eef0ff; font-weight:700}
+  .opt .k{
+    min-width:28px; height:28px; border-radius:50%; background:#fff; border:1px solid var(--border);
+    display:flex; align-items:center; justify-content:center; font-size:.8rem; font-weight:800; color:var(--muted); flex-shrink:0;
+  }
+  .opt.sel .k{background:var(--primary); color:#fff; border-color:var(--primary)}
+  .test-nav{display:flex; gap:12px; margin-top:20px}
+  .test-nav .btn{flex:1}
+  .btn{
+    display:block; width:100%; text-align:center; border:none; cursor:pointer;
+    font-family:inherit; font-weight:800; font-size:1rem; padding:14px; border-radius:12px; transition:.2s;
+    text-decoration:none;
+  }
+  .btn-primary{background:var(--primary); color:#fff}
+  .btn-primary:hover{background:var(--primary-dark)}
+  .btn-ghost{background:#eef0ff; color:var(--primary-dark)}
+  .btn-ghost:hover{background:#e0e3ff}
+  .btn-green{background:var(--green); color:#fff}
+  .btn-green:hover{filter:brightness(.93)}
+  .btn-line{background:#fff; border:1px solid var(--border); color:var(--muted)}
+  .btn-line:hover{background:#f6f7fb}
+  /* locked */
+  .lock-box{max-width:640px; margin:auto; text-align:center}
+  .lock-preview{
+    position:relative; background:var(--card); border:1px solid var(--border);
+    border-radius:18px; padding:34px 26px; margin-bottom:24px; overflow:hidden;
+  }
+  .lock-preview .blurred{filter:blur(7px); user-select:none; pointer-events:none; text-align:right}
+  .lock-preview .blurred h4{font-size:1.2rem; margin-bottom:8px}
+  .lock-preview .blurred p{color:var(--muted); font-size:.93rem}
+  .lock-overlay{
+    position:absolute; inset:0; display:flex; flex-direction:column; align-items:center;
+    justify-content:center; gap:8px; background:rgba(255,255,255,.35); padding:10px;
+  }
+  .lock-overlay .lock-emoji{font-size:2.4rem}
+  .lock-overlay .lt{font-weight:800}
+  .lock-overlay .ls{font-size:.88rem; color:var(--muted)}
+  .price-card{
+    background:linear-gradient(135deg,#5b5bd6,#9b5de5); color:#fff; border-radius:18px;
+    padding:28px 26px; text-align:center; margin-bottom:18px;
+  }
+  .price-card .amount{font-size:2rem; font-weight:900; margin:6px 0}
+  .price-card small{opacity:.85}
+  .price-card .btn{margin-top:16px; background:#fff; color:var(--primary-dark)}
+  .assure{font-size:.85rem; color:var(--muted); display:flex; gap:16px; justify-content:center; flex-wrap:wrap}
+  /* gateway */
+  .pay-wrap{max-width:460px; margin:36px auto; padding:0 16px}
+  .demo-banner{
+    background:#fff3f3; border:1px solid #f3b9b9; color:#b03434; font-size:.85rem;
+    padding:10px 14px; border-radius:10px; text-align:center; margin-bottom:14px;
+  }
+  .gateway{background:#fff; border-radius:16px; overflow:hidden; box-shadow:0 18px 50px rgba(30,30,70,.15)}
+  .gw-head{background:#28a745; color:#fff; padding:18px 22px; display:flex; align-items:center; justify-content:space-between}
+  .gw-head .gw-logo{font-weight:900; font-size:1.1rem}
+  .gw-head .gw-logo small{display:block; font-weight:400; font-size:.72rem; opacity:.9}
+  .gw-body{padding:24px 22px}
+  .gw-row{display:flex; justify-content:space-between; padding:11px 0; border-bottom:1px dashed var(--border); font-size:.93rem; gap:10px}
+  .gw-row b{font-weight:800}
+  .gw-amount{font-size:1.5rem; font-weight:900; color:#28a745; text-align:center; padding:18px 0 6px}
+  .gw-actions{display:flex; gap:10px; margin-top:20px}
+  .gw-actions .btn{flex:1}
+  .gw-status{text-align:center; padding:30px 10px; display:none}
+  .gw-status .spin{
+    width:44px; height:44px; border:4px solid #e0e0e0; border-top-color:var(--green);
+    border-radius:50%; margin:0 auto 14px; animation:spin .8s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .gw-status .ok-emoji{font-size:3rem}
+  .gw-foot{text-align:center; font-size:.75rem; color:var(--muted); padding:12px}
+  /* result */
+  .result-box{max-width:680px; margin:auto}
+  .result-card{background:var(--card); border:1px solid var(--border); border-radius:20px; padding:32px 28px; margin-bottom:18px}
+  .score-ring{display:flex; align-items:center; gap:22px; margin-bottom:20px; flex-wrap:wrap}
+  .ring{
+    min-width:118px; height:118px; border-radius:50%; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; color:#fff; font-weight:900; flex-shrink:0; padding:6px;
+  }
+  .ring .num{font-size:1.9rem; line-height:1.15; text-align:center}
+  .ring .num.code{font-size:1.35rem; letter-spacing:1px}
+  .ring .lbl{font-size:.72rem; font-weight:600; opacity:.9}
+  .score-ring h3{font-size:1.3rem; font-weight:900; margin-bottom:6px}
+  .score-ring p{color:var(--muted); font-size:.93rem}
+  .bar{height:12px; background:#eceef8; border-radius:99px; overflow:hidden; margin-bottom:6px}
+  .bar > div{height:100%; border-radius:99px; transition:width 1s ease}
+  .bar-wrap{margin-bottom:14px}
+  .bar-title{display:flex; justify-content:space-between; font-size:.85rem; font-weight:700; margin-bottom:5px}
+  .bar-labels{display:flex; justify-content:space-between; font-size:.75rem; color:var(--muted); margin-bottom:6px}
+  .result-card h4{font-size:1.02rem; font-weight:800; margin:18px 0 8px; color:var(--primary-dark)}
+  .result-card h4:first-child{margin-top:0}
+  .result-card p{font-size:.95rem; color:#3a3e55}
+  .tips{list-style:none; display:flex; flex-direction:column; gap:9px}
+  .tips li{background:#f7f8fd; border-radius:10px; padding:11px 14px; font-size:.92rem; display:flex; gap:9px; align-items:flex-start}
+  .qlist{list-style:none; display:flex; flex-direction:column; gap:8px}
+  .qlist li{background:#f7f8fd; border-radius:10px; padding:10px 14px; font-size:.88rem; display:flex; gap:9px; align-items:flex-start}
+  .qlist .ok{color:var(--green); font-weight:900}
+  .qlist .no{color:var(--red); font-weight:900}
+  .result-actions{display:flex; gap:12px; margin-top:6px}
+  .result-actions .btn{flex:1}
+  .paid-note{background:#e9f9ef; border:1px solid #b7e6c8; color:#1c7a3c; font-size:.85rem; padding:10px 14px; border-radius:10px; text-align:center; margin-bottom:18px}
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:8px}
+  .chip{background:#eef0ff; color:var(--primary-dark); font-size:.83rem; font-weight:700; padding:5px 13px; border-radius:99px}
+  footer{background:#1f2233; color:#9aa0bd; text-align:center; padding:30px 20px; font-size:.85rem}
+  footer b{color:#fff}
+  @media(max-width:560px){
+    .hero h1{font-size:1.55rem}
+    .q-card{padding:22px 16px}
+    .score-ring{gap:14px}
+    .ring{min-width:100px; height:100px}
+    .ring .num{font-size:1.5rem}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo" onclick="go('home')">کاوش</div>
+    <div class="price-tag">تست رایگان · گزارش تحلیلی از ۳۰۰,۰۰۰ تومان</div>
+  </div>
+</header>
+
+<!-- ═══════════ صفحه اصلی ═══════════ -->
+<section id="screen-home" class="screen active">
+  <div class="hero">
+    <h1>خودت رو کشف کن 🪞</h1>
+    <p>کاوش؛ خانه تست‌های آنلاین از روانشناسی و شخصیت گرفته تا شغلی، روابط، سلامت و هوش. سؤالات رایگان است؛ گزارش تحلیلی کامل بعد از پرداخت باز می‌شود.</p>
+    <a class="cta" href="#cats" onclick="scrollToCats(event)">دسته‌بندی تست‌ها ↓</a>
+  </div>
+  <div class="notice">🔔 حالت نمایشی: درگاه پرداخت شبیه‌سازی شده و مبلغی کسر نمی‌شود (آماده اتصال به زرین‌پال)</div>
+  <div class="wrap">
+    <h2 class="section" id="cats">🗂️ دسته‌بندی‌ها</h2>
+    <div class="grid" id="cat-grid"></div>
+    <h2 class="section">🔥 پرطرفدارترین تست‌ها</h2>
+    <div class="grid" id="test-grid"></div>
+    <h2 class="section">چطور کار می‌کند؟</h2>
+    <div class="steps">
+      <div class="step"><div class="n">۱</div><h4>تست رو انتخاب کن</h4><p>از هر دسته‌بندی که دوست داری شروع کن — همه سؤالات رایگان است.</p></div>
+      <div class="step"><div class="n">۲</div><h4>به سؤال‌ها جواب بده</h4><p>چند دقیقه بیشتر طول نمی‌کشه؛ جواب صادقانه بهترین نتیجه رو می‌ده.</p></div>
+      <div class="step"><div class="n">۳</div><h4>گزارشت رو باز کن</h4><p>نتیجه اول قفل است؛ با پرداخت، تحلیل کامل و پیشنهادها فوراً باز می‌شه.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ صفحه دسته ═══════════ -->
+<section id="screen-category" class="screen">
+  <div class="wrap">
+    <button class="back-link" onclick="go('home')">→ بازگشت به صفحه اصلی</button>
+    <div class="cat-head">
+      <h2 id="c-title"></h2>
+      <p id="c-desc"></p>
+    </div>
+    <div class="grid" id="c-grid"></div>
+    <div class="empty" id="c-empty" style="display:none">
+      <div class="big">🚧</div>
+      <div style="font-weight:800; color:var(--text)">این دسته هنوز تستی ندارد</div>
+      <div>به‌زودی تست‌های این دسته اضافه می‌شوند</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ صفحه سؤالات ═══════════ -->
+<section id="screen-test" class="screen">
+  <div class="wrap">
+    <div class="test-box">
+      <div class="progress-head">
+        <span id="t-name"></span>
+        <span id="t-count"></span>
+      </div>
+      <div class="progress"><div id="t-bar" style="width:0%"></div></div>
+      <div class="q-card">
+        <h3 id="q-text"></h3>
+        <div id="q-opts"></div>
+      </div>
+      <div class="test-nav">
+        <button class="btn btn-line" id="btn-prev" onclick="prevQ()">قبلی</button>
+        <button class="btn btn-primary" id="btn-next" onclick="nextQ()">بعدی</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ صفحه قفل نتیجه ═══════════ -->
+<section id="screen-locked" class="screen">
+  <div class="wrap">
+    <div class="lock-box">
+      <div class="lock-preview">
+        <div class="blurred">
+          <h4 id="lk-title"></h4>
+          <p id="lk-text"></p>
+        </div>
+        <div class="lock-overlay">
+          <div class="lock-emoji">🔒</div>
+          <div class="lt">گزارش شما آماده است، اما قفل است</div>
+          <div class="ls">برای دیدن تحلیل کامل و پیشنهادها</div>
+        </div>
+      </div>
+      <div class="price-card">
+        <small>قیمت گزارش تحلیلی «<span id="lk-test-name"></span>»</small>
+        <div class="amount" id="lk-price"></div>
+        <small>پرداخت امن · دسترسی فوری و دائمی به نتیجه</small>
+        <button class="btn" onclick="go('pay')">پرداخت و دیدن نتیجه</button>
+      </div>
+      <div class="assure">
+        <span>✅ پرداخت امن درگاه</span>
+        <span>⚡ باز شدن فوری جواب</span>
+        <span>♾️ دسترسی دائمی</span>
+      </div>
+      <div style="margin-top:18px">
+        <button class="btn btn-line" onclick="go('home')">بازگشت به صفحه اصلی</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ درگاه پرداخت (نمایشی) ═══════════ -->
+<section id="screen-pay" class="screen">
+  <div class="pay-wrap">
+    <div class="demo-banner">⛔ این صفحه «نمایشی» است — هیچ پرداخت واقعی انجام نمی‌شود</div>
+    <div class="gateway">
+      <div class="gw-head">
+        <div class="gw-logo">درگاه پرداخت آنلاین<small>Payment Gateway (Demo)</small></div>
+        <div>🔐</div>
+      </div>
+      <div class="gw-body" id="gw-form">
+        <div class="gw-row"><span>پذیرنده</span><b>کاوش | خرید گزارش تست</b></div>
+        <div class="gw-row"><span>شناسه تراکنش</span><b id="gw-ref"></b></div>
+        <div class="gw-row"><span>موضوع پرداخت</span><b id="gw-item"></b></div>
+        <div class="gw-amount" id="gw-amount"></div>
+        <div class="gw-actions">
+          <button class="btn btn-green" onclick="doPay()">پرداخت</button>
+          <button class="btn btn-line" onclick="go('locked')">انصراف</button>
+        </div>
+      </div>
+      <div class="gw-status" id="gw-loading">
+        <div class="spin"></div>
+        <div>در حال اتصال به درگاه بانکی…</div>
+      </div>
+      <div class="gw-status" id="gw-ok">
+        <div class="ok-emoji">✅</div>
+        <div style="font-weight:800; font-size:1.1rem">پرداخت با موفقیت انجام شد</div>
+        <div style="color:var(--muted); font-size:.9rem; margin-top:6px">در حال انتقال به گزارش شما…</div>
+      </div>
+      <div class="gw-foot">نسخه نمایشی · نسخه واقعی با درگاه زرین‌پال جایگزین می‌شود</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ نتیجه ═══════════ -->
+<section id="screen-result" class="screen">
+  <div class="wrap">
+    <div class="result-box">
+      <div class="paid-note">✅ پرداخت انجام شد — گزارش شما باز شد</div>
+      <div class="result-card" id="r-card"></div>
+      <div class="result-actions">
+        <button class="btn btn-ghost" onclick="retake()">تست دوباره</button>
+        <button class="btn btn-primary" onclick="go('home')">آزمون‌های دیگر</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <b>کاوش</b> — خانه تست‌های آنلاین<br>
+  نتایج جنبه خودارزیابی دارند و جایگزین تشخیص یا درمان حرفه‌ای نیستند · نسخه نمایشی پرداخت
+</footer>
+
+<script>
+/* ═══════════ دسته‌بندی‌ها ═══════════ */
+const CATS = [
+  {id:'psych',   icon:'🧠', name:'روان‌شناسی و سلامت روان', desc:'غربالگری استرس، افسردگی، اضطراب و سلامت روان — ابزارهای کمکی برای شناخت وضعیت درونی.'},
+  {id:'self',    icon:'🪞', name:'خودشناسی و شخصیت',       desc:'تیپ شخصیتی، ارزش‌ها و عزت نفس — بیشتر از همه بدان کیستی و چه چیزی برایت مهم است.'},
+  {id:'rel',     icon:'💞', name:'روابط و خانواده',         desc:'زناشویی، آمادگی ازدواج، فرزندپروری و کیفیت ارتباط با عزیزان.'},
+  {id:'career',  icon:'🎯', name:'شغلی و تحصیلی',           desc:'مسیر شغلی، سبک یادگیری، سازگاری شغلی و مسیریابی تحصیلی.'},
+  {id:'kids',    icon:'👶', name:'کودک و نوجوان',           desc:'رشد، اضطراب مدرسه، عزت نفس و استعدادهای کودکان و نوجوانان (والدین).' },
+  {id:'body',    icon:'💪', name:'سلامت جسم و عادات',       desc:'خواب، تغذیه، آمادگی جسمانی و عادات سالم زندگی.'},
+  {id:'digital', icon:'📱', name:'دیجیتال و سبک زندگی',     desc:'اعتیاد به گوشی، سواد مالی، مدیریت زمان و تعادل کار و زندگی.'},
+  {id:'mind',    icon:'🧩', name:'هوش و مهارت ذهنی',        desc:'منطق، استدلال و مهارت‌های ذهنی — سرگرمی و تمرین هم‌زمان.'}
+];
+
+/* محورهای تست تیپ شخصیتی */
+const AXES = {
+  EI:{p0:'I', p1:'E', n0:'درون‌گرا',   n1:'برون‌گرا'},
+  SN:{p0:'S', p1:'N', n0:'جزئی‌نگر',   n1:'کل‌نگر'},
+  TF:{p0:'T', p1:'F', n0:'منطق‌محور',  n1:'احساس‌محور'},
+  JP:{p0:'J', p1:'P', n0:'منظم',       n1:'منعطاف'}
+};
+
+/* ═══════════ تست‌ها ═══════════ */
+const TESTS = {
+
+/* ---------- ۱. استرس و اضطراب ---------- */
+stress:{cat:'psych', name:'استرس و اضطراب', icon:'🌊', engine:'score', betterHigh:false, price:300000, duration:'۵ دقیقه',
+  desc:'میزان دلهره، نگرانی و فشار روانی شما در روزهای اخیر را می‌سنجد.',
+  questions:[
+    {q:"در روزهای اخیر چقدر دچار دلهره و نگرانی بوده‌اید؟", o:[["تقریباً هرگز",0],["گاهی",1],["اغلب",2],["تقریباً همیشه",3]]},
+    {q:"چقدر زود از کوره در می‌روید یا عصبانی می‌شوید؟", o:[["تقریباً هرگز",0],["گاهی",1],["اغلب",2],["تقریباً همیشه",3]]},
+    {q:"هنگام شروع یک کار مهم، چقدر بی‌قرار می‌شوید؟", o:[["تقریباً هرگز",0],["گاهی",1],["اغلب",2],["تقریباً همیشه",3]]},
+    {q:"چقدر در تمرکز روی کارهای روزمره مشکل دارید؟", o:[["تقریباً هرگز",0],["گاهی",1],["اغلب",2],["تقریباً همیشه",3]]},
+    {q:"چقدر حتی پس از استراحت احساس خستگی می‌کنید؟", o:[["تقریباً هرگز",0],["گاهی",1],["اغلب",2],["تقریباً همیشه",3]]},
+    {q:"چقدر دچار سردرد، دل‌درد یا تنش عضلانی می‌شوید؟", o:[["تقریباً هرگز",0],["گاهی",1],["اغلب",2],["تقریباً همیشه",3]]},
+    {q:"چقدر نسبت به آینده نگران هستید؟", o:[["تقریباً هرگز",0],["گاهی",1],["اغلب",2],["تقریباً همیشه",3]]},
+    {q:"چقدر احساس می‌کنید امور از کنترل شما خارج شده است؟", o:[["تقریباً هرگز",0],["گاهی",1],["اغلب",2],["تقریباً همیشه",3]]},
+    {q:"چقدر در آرام کردن خود (نفس عمیق، پیاده‌روی) مشکل دارید؟", o:[["تقریباً هرگز",0],["گاهی",1],["اغلب",2],["تقریباً همیشه",3]]},
+    {q:"چقدر پیش از خواب ذهنتگیر مسائل روز هستید؟", o:[["تقریباً هرگز",0],["گاهی",1],["اغلب",2],["تقریباً همیشه",3]]}
+  ],
+  tiers:[
+    {max:33, title:"سطح استرس شما پایین و سالم است ✅",
+     text:"شما در مدیریت فشارهای روزمره عملکرد خوبی دارید و نشانه‌های قابل توجهی از اضطراب در شما دیده نمی‌شود. ذخیره انرژی روانی شما در وضعیت مطلوبی است.",
+     tips:["همین روال حفظ‌شده با ورزش منظم را ادامه دهید.","هر چند هفته یک‌بار دوباره تست را تکرار کنید تا روند را ببینید.","از آرامش فعلی برای برنامه‌ریزی اهداف بلندمدت استفاده کنید."]},
+    {max:66, title:"سطح استرس شما متوسط است — به مراقبت نیاز دارید ⚠️",
+     text:"نشانه‌هایی از فشار روانی در شما دیده می‌شود که اگر نادیده گرفته شود، می‌تواند به مرور شدیدتر شود. بخشی از روزهای شما احتمالاً با دلهره، خستگی یا بی‌تمرکزی همراه است.",
+     tips:["روزانه ۲۰ دقیقه پیاده‌روی یا ورزش سبک انجام دهید.","قبل از خواب ۳۰ دقیقه صفحه‌نمایش را کنار بگذارید.","یک منبع اصلی استرس خود را شناسایی کنید و برای آن مرزبندی بگذارید.","اگر بیش از دو هفته ادامه داشت، با یک مشاور صحبت کنید."]},
+    {max:100, title:"سطح استرس شما بالا است — رسیدگی جدی لازم دارد 🔴",
+     text:"امتیاز شما نشان می‌دهد فشار روانی قابل توجهی را تجربه می‌کنید. استرس مزمن می‌تواند روی خواب، تمرکز، روابط و سلامت جسمی اثر بگذارد؛ این وضعیت قابل درمان و بهبود است.",
+     tips:["در اسرع وقت با روان‌شناس یا روان‌پزشک مشورت کنید.","از مصرف خودسرانه داروهای آرام‌بخش بپرهیزید.","تکنیک تنفس ۴-۷-۸ را روزی دو بار تمرین کنید.","کارهای غیرضروری را حذف و «نه» گفتن را تمرین کنید.","خواب و تغذیه منظم را در اولویت بگذارید."]}
+  ]},
+
+/* ---------- ۲. سلامت روان عمومی ---------- */
+mental:{cat:'psych', name:'سلامت روان عمومی', icon:'🧠', engine:'score', betterHigh:false, price:300000, duration:'۵ دقیقه',
+  desc:'وضعیت عمومی سلامت روان شما شامل خواب، انگیزه، اعتماد به نفس و حال‌وحال درونی.',
+  questions:[
+    {q:"در دو هفته اخیر چقدر از زندگی روزمره خود لذت برده‌اید؟", o:[["خیلی کم",3],["کم",2],["زیاد",1],["خیلی زیاد",0]]},
+    {q:"چقدر احساس می‌کنید بی‌انگیزه و بی‌حال هستید؟", o:[["تقریباً هرگز",0],["گاهی",1],["اغلب",2],["تقریباً همیشه",3]]},
+    {q:"چقدر از خودتان راضی هستید و به توانایی‌هایتان ایمان دارید؟", o:[["خیلی کم",3],["کم",2],["زیاد",1],["خیلی زیاد",0]]},
+    {q:"خواب شبانه شما چطور بوده است؟", o:[["خیلی بد / بی‌خوابی",3],["متغیر",2],["خوب",1],["عالی",0]]},
+    {q:"چقدر احساس تنهایی یا جدایی از دیگران می‌کنید؟", o:[["تقریباً هرگز",0],["گاهی",1],["اغلب",2],["تقریباً همیشه",3]]},
+    {q:"چقدر روی امور کاری یا درسی تمرکز و عملکرد خوبی دارید؟", o:[["خیلی کم",3],["کم",2],["زیاد",1],["خیلی زیاد",0]]},
+    {q:"چقدر احساس می‌کنید زندگی‌تان معنا و هدف دارد؟", o:[["خیلی کم",3],["کم",2],["زیاد",1],["خیلی زیاد",0]]},
+    {q:"چقدر دچار بی‌حوصلگی، غم یا پوچی می‌شوید؟", o:[["تقریباً هرگز",0],["گاهی",1],["اغلب",2],["تقریباً همیشه",3]]},
+    {q:"در مواجهه با مشکلات، چقدر احساس می‌کنید توانایی مقابله دارید؟", o:[["خیلی کم",3],["کم",2],["زیاد",1],["خیلی زیاد",0]]},
+    {q:"چقدر با دیگران ارتباط صمیمانه و حمایت‌کننده دارید؟", o:[["خیلی کم",3],["کم",2],["زیاد",1],["خیلی زیاد",0]]}
+  ],
+  tiers:[
+    {max:33, title:"سلامت روان شما در وضعیت مطلوبی است ✅",
+     text:"شما از نظر انگیزه، ارتباط، خواب و نگرش به زندگی در شرایط خوبی هستید. منابع روانی شما قوی است و با مشکلات روزمره بهتر کنار می‌آیید.",
+     tips:["از روابط حمایتی فعلی خود مراقبت کنید.","عادت‌های مثبت (خواب منظم، ورزش، ارتباط) را حفظ کنید.","ماهی یک‌بار وضعیت خود را دوباره بسنجید."]},
+    {max:66, title:"سلامت روان شما نیازمند توجه است ⚠️",
+     text:"بخشی از شاخص‌های سلامت روان شما در محدوده متوسط است؛ احتمالاً گاهی بی‌انگیزگی، خواب نامنظم یا تنهایی را تجربه می‌کنید. با اصلاحات کوچک، وضعیت به‌سرعت بهتر می‌شود.",
+     tips:["سه رابطه مهم زندگی‌تان را فعال‌تر کنید (تماس، ملاقات، وقت‌گذرانی).","یک فعالیت لذت‌بخش هفتگی در برنامه بگذارید.","خواب و بیداری را در ساعت ثابت تنظیم کنید.","اگر بی‌حالی بیش از دو هفته ادامه داشت، مشاوره بگیرید."]},
+    {max:100, title:"وضعیت سلامت روان شما حساس است — کمک بگیرید 🔴",
+     text:"نتیجه شما نشان می‌دهد در چند حوزه مهم (انگیزه، خواب، ارتباط یا نگرش به زندگی) فشار قابل توجهی را تجربه می‌کنید. این وضعیت معمولاً با حمایت حرفه‌ای بهبود می‌یابد.",
+     tips:["با روان‌شناس بالینی یا روان‌پزشک مشورت کنید.","حال خود را با یک نفر مورد اعتماد در میان بگذارید.","از انزوا و مقایسه خود با دیگران بپرهیزید.","در صورت افکار آسیب‌رسان به خود، فوراً با اورژانس اجتماعی (۱۲۳) تماس بگیرید."]}
+  ]},
+
+/* ---------- ۳. علائم افسردگی ---------- */
+depression:{cat:'psych', name:'غربالگری علائم افسردگی', icon:'🌧️', engine:'score', betterHigh:false, price:500000, duration:'۵ دقیقه',
+  desc:'بر اساس پرسش‌های غربالگری استاندارد (PHQ) — برای آگاهی از نیاز به مراجعه حرفه‌ای.',
+  questions:[
+    {q:"در دو هفته اخیر، چقدر از کارهایی که قبلاً لذت می‌بردید لذت بردید؟ (بی‌حوصلگی)", o:[["اصلاً",3],["چند روز",2],["بیشتر از نصف روزها",1],["تقریباً هر روز",0]]},
+    {q:"چقدر احساس غم، ناامیدی یا پوچی کردید؟", o:[["اصلاً",0],["چند روز",1],["بیشتر از نصف روزها",2],["تقریباً هر روز",3]]},
+    {q:"چقدر مشکل در خواب (بی‌خوابی یا زیاد‌خوابی) داشتید؟", o:[["اصلاً",0],["چند روز",1],["بیشتر از نصف روزها",2],["تقریباً هر روز",3]]},
+    {q:"چقدر احساس خستگی یا کمبود انرژی کردید؟", o:[["اصلاً",0],["چند روز",1],["بیشتر از نصف روزها",2],["تقریباً هر روز",3]]},
+    {q:"چقدر تغییر اشتها یا وزن (کاهش یا افزایش) داشتید؟", o:[["اصلاً",0],["چند روز",1],["بیشتر از نصف روزها",2],["تقریباً هر روز",3]]},
+    {q:"چقدر احساس بی‌ارزشی یا احساس گناه بیش از حد کردید؟", o:[["اصلاً",0],["چند روز",1],["بیشتر از نصف روزها",2],["تقریباً هر روز",3]]},
+    {q:"چقدر مشکل در تمرکز یا تصمیم‌گیری داشتید؟", o:[["اصلاً",0],["چند روز",1],["بیشتر از نصف روزها",2],["تقریباً هر روز",3]]},
+    {q:"چقدر احساس کندی یا بی‌قراری در حرکات و صحبت کردن داشتید؟", o:[["اصلاً",0],["چند روز",1],["بیشتر از نصف روزها",2],["تقریباً هر روز",3]]},
+    {q:"چقدر به آسیب رساندن به خودتان یا اینکه «بهتر بود نبودم» فکر کردید؟", o:[["اصلاً",0],["چند روز",1],["بیشتر از نصف روزها",2],["تقریباً هر روز",3]]},
+    {q:"چقدر اضطراب، تنش یا بی‌قراری شدید داشتید؟", o:[["اصلاً",0],["چند روز",1],["بیشتر از نصف روزها",2],["تقریباً هر روز",3]]}
+  ],
+  tiers:[
+    {max:33, title:"علائم افسردگی در شما ناچیز است ✅",
+     text:"بر اساس پاسخ‌های شما، نشانه‌های افسردگی در سطح پایینی قرار دارد. با این حال حال‌وحال درونی خود را در روزهای آینده هم زیر نظر داشته باشید.",
+     tips:["خواب، ورزش و ارتباط اجتماعی را حفظ کنید.","در دوره‌های پر استرس، مراقبت از خود را جدی‌تر بگیرید.","هر چند هفته یک‌بار وضعیت خود را بسنجید."]},
+    {max:66, title:"علائم افسردگی خفیف تا متوسط دارید ⚠️",
+     text:"چند نشانه رایج افسردگی در شما دیده می‌شود که اگر ادامه یابد، می‌تواند بر زندگی روزمره اثر بگذارد. خبر خوب: افسردگی خفیف معمولاً به خوبی به مشاوره و تغییر سبک زندگی پاسخ می‌دهد.",
+     tips:["با یک روان‌شناس مشورت کنید — انتظار نداشته باشید تنها حلش کنید.","ورزش هوازی ۳ بار در هفته (اثر اثبات‌شده روی خلق)","خواب و بیداری منظم، کافئین را بعدازظهر محدود کنید.","حال خود را با یک نزدیک در میان بگذارید."]},
+    {max:100, title:"علائم افسردگی شدید دارید — لطفاً فوری پیگیری کنید 🔴",
+     text:"پاسخ‌های شما نشانه‌های قابل توجه افسردگی را نشان می‌دهد. افسردگی یک بیماری قابل درمان است و ماندگاری آن انتخاب نیست؛ دریافت کمک حرفه‌ای مهم‌ترین قدمی است که الان می‌توانید بردارید.",
+     tips:["هرچه سریع‌تر نوبت روان‌پزشک یا روان‌شناس بالینی بگیرید.","تنها نمانید؛ وضعیت‌تان را با یک نفر قابل اعتماد در میان بگذارید.","اگر افکار آسیب به خود دارید، همین حالا با اورژانس اجتماعی (۱۲۳) یا نزدیک‌ترین اورژانس تماس بگیرید.","مصرف دارو را فقط با تجویز پزشک شروع و ادامه دهید."]}
+  ]},
+
+/* ---------- ۴. هوش هیجانی ---------- */
+eq:{cat:'psych', name:'هوش هیجانی', icon:'💓', engine:'score', betterHigh:true, price:300000, duration:'۵ دقیقه',
+  desc:'توانایی شما در شناخت احساسات، مدیریت هیجان و همدلی با دیگران را می‌سنجد.',
+  questions:[
+    {q:"هنگام عصبانیت، می‌توانید واکنش خود را کنترل کنید؟", o:[["تقریباً هرگز",0],["گاهی",1],["اغلب",2],["تقریباً همیشه",3]]},
+    {q:"چقدر احساسات خود را به‌درستی نام‌گذاری می‌کنید (مثلاً بین غم و ناامیدی تفاوت بگذارید)؟", o:[["خیلی کم",0],["کم",1],["زیاد",2],["خیلی زیاد",3]]},
+    {q:"پیش از تصمیم مهم، تأثیر احساساتتان روی تصمیم را می‌سنجید؟", o:[["تقریباً هرگز",0],["گاهی",1],["اغلب",2],["تقریباً همیشه",3]]},
+    {q:"چقدر متوجه حال و احساس دیگران می‌شوید بدون اینکه چیزی بگویند؟", o:[["خیلی کم",0],["کم",1],["زیاد",2],["خیلی زیاد",3]]},
+    {q:"بعد از شکست یا انتقاد، چقدر سریع به تعادل برمی‌گردید؟", o:[["خیلی کند",0],["کند",1],["سریع",2],["خیلی سریع",3]]},
+    {q:"در بحث و اختلاف، به دنبال درک طرف مقابل هستید؟", o:[["تقریباً هرگز",0],["گاهی",1],["اغلب",2],["تقریباً همیشه",3]]},
+    {q:"چقدر می‌توانید دیگران را برای کاری مشتاق کنید؟", o:[["خیلی کم",0],["کم",1],["زیاد",2],["خیلی زیاد",3]]},
+    {q:"چقدر با خودتان مهربانید و اشتباهات‌تان را می‌بخشید؟", o:[["خیلی کم",0],["کم",1],["زیاد",2],["خیلی زیاد",3]]},
+    {q:"هنگام استرس، از راهکارهای سالم (ورزش، گفت‌وگو، استراحت) استفاده می‌کنید؟", o:[["تقریباً هرگز",0],["گاهی",1],["اغلب",2],["تقریباً همیشه",3]]},
+    {q:"چقدر احساسات شدید را بدون آسیب زدن به دیگران بیان می‌کنید؟", o:[["خیلی کم",0],["کم",1],["زیاد",2],["خیلی زیاد",3]]}
+  ],
+  tiers:[
+    {max:33, title:"هوش هیجانی شما در مسیر رشد است 🌱",
+     text:"شما با شناخت و مدیریت احساسات خود هنوز فرصت یادگیری زیادی دارید. واکنش‌های هیجانی گاهی بر شما مسلط می‌شوند و در درک احساسات دیگران یا بازیابی بعد از شکست کندتر عمل می‌کنید. این مهارت‌ها قابل تمرین هستند.",
+     tips:["هر شب یک جمله بنویسید: «امروز چه احساسی داشتم و چرا؟»","پیش از پاسخ دادن در بحث، سه نفس عمیق بکشید.","کتاب «هوش هیجانی» دنیل گلمن را بخوانید.","هنگام عصبانیت، ۲۰ دقیقه فاصله بیندازید."]},
+    {max:66, title:"هوش هیجانی شما در سطح خوبی است 👍",
+     text:"شما بخش قابل توجهی از مهارت‌های هیجانی را دارید: در بسیاری از موقعیت‌ها خودتان را کنترل می‌کنید و همدلی نشان می‌دهید، اما در موقعیت‌های پراسترس این مهارت‌ها کاهش می‌یابند.",
+     tips:["در لحظات پرتنش، «مکث» را تمرین کنید: ۱۰ ثانیه قبل از واکنش.","بازخورد صادقانه از نزدیکانتان بگیرید.","با افراد همدل و آرام بیشتر وقت بگذرانید.","مدیتیشن روزانه حتی ۵ دقیقه را امتحان کنید."]},
+    {max:100, title:"هوش هیجانی شما عالی است 🌟",
+     text:"شما در شناخت احساسات، مدیریت هیجان، همدلی و ارتباط مؤثر عملکرد بسیار خوبی دارید. این مهارت پایه روابط سالم، رهبری و مقاومت روانی شماست.",
+     tips:["از این مهارت برای هدایت و حمایت دیگران استفاده کنید.","به عنوان مربی یا منتور فعالیت کنید.","مراقب باشید همراهی احساسات دیگران انرژی خودتان را تخلیه نکند.","در تعارض‌ها پل ارتباطی شما باشید."]}
+  ]},
+
+/* ---------- ۵. تیپ شخصیتی ۱۶گانه ---------- */
+mbti:{cat:'self', name:'تیپ شخصیتی ۱۶گانه', icon:'🎭', engine:'dims', price:300000, duration:'۷ دقیقه',
+  desc:'در ۱۲ پرسش، جهت‌گیری شما در چهار محور شخصیتی سنجیده می‌شود و یکی از ۱۶ تیپ برایتان مشخص می‌شود.',
+  questions:[
+    {q:"در یک جمع شلوغ معمولاً:", d:'EI', o:[["انرژی می‌گیرم از حرف زدن با خیلی‌ها",1],["خیلی زود خسته می‌شوم و دنبال سکوت می‌گردم",0],["با چند نفر آشنا صحبت می‌کنم و بقیه را تماشا می‌کنم",1],["بیشتر گوش می‌دهم تا حرف بزنم",0]]},
+    {q:"برای بازیابی انرژی بعد از یک هفته پرمشغله:", d:'EI', o:[["مهمانی و بیرون رفتن با دوستان",1],["خلوت و تنهایی با کتاب یا فیلم",0],["دورهمی کوچک خانوادگی",1],["پیاده‌روی تنها",0]]},
+    {q:"هنگام فکر کردن به یک موضوع مهم:", d:'EI', o:[["با حرف زدن فکر می‌کنم",1],["قبل از گفتن، تو ذهنم مرور می‌کنم",0],["دوست دارم بحث کنم تا به جواب برسم",1],["ترجیح می‌دهم بعداً جواب بدهم",0]]},
+    {q:"به کدام بیشتر اعتماد دارید؟", d:'SN', o:[["تجربه‌ها و جزئیاتی که دیده‌ام",0],["شهود و حدس‌هایم",1],["اعداد و واقعیت‌های عینی",0],["ایده‌ها و احتمالات آینده",1]]},
+    {q:"بعد از دیدن یک فیلم یا خواندن کتاب:", d:'SN', o:[["جزئیات و ترتیب وقایع یادم می‌ماند",0],["حس کلی، نمادها و پیامش یادم می‌ماند",1],["توضیح دقیق و مرحله‌بهمرحله‌اش را دوست دارم",0],["ذهنم می‌رود سراغ «اگر... چی می‌شد؟»",1]]},
+    {q:"نوع کاری که بیشتر دوست دارید:", d:'SN', o:[["کار عملی و مشخص با نتیجه ملموس",0],["کار خلاقانه با چالش‌های نو",1],["رعایت دستورالعمل و استاندارد",0],["طراحی مفاهیم و استراتژی",1]]},
+    {q:"دوستتان ناراحت است؛ اول:", d:'TF', o:[["راه‌حل عملی پیدا می‌کنم",0],["اول همدردی و شنیدن احساسش",1],["می‌گویم مهم نیست، درست می‌شود",0],["با او همدلی و همذات‌پنداری می‌کنم",1]]},
+    {q:"برای یک تصمیم مهم شغلی:", d:'TF', o:[["با تحلیل سود و زیان",0],["با توجه به اینکه چه حسی بهم می‌ده",1],["با یک معیار منطقی و بی‌طرفانه",0],["با توجه به تأثیرش روی عزیزانم",1]]},
+    {q:"در یک بحث و اختلاف نظر:", d:'TF', o:[["روشن می‌کنم حق با کیست",0],["تلاش می‌کنم حال هر دو طرف خوب باشد",1],["استدلال‌هایم را با مدرک می‌گویم",0],["نگرانم رابطه خراب شود",1]]},
+    {q:"برای یک سفر:", d:'JP', o:[["از قبل همه‌چیز را ریزبهریز برنامه‌ریزی می‌کنم",0],["کلیت را مشخص می‌کنم، بقیه‌اش روی لحظه",1],["رزرو هتل و بلیت را زودتر انجام می‌دهم",0],["تا آخرین لحظه تصمیم می‌گیرم",1]]},
+    {q:"میز کار یا اتاق شما معمولاً:", d:'JP', o:[["مرتب و منظم است",0],["به‌هم‌ریخته ولی همه‌چیز دست خودمه",1],["لیست کارها را تیک می‌زنم",0],["با انگیزه روز کار می‌کنم نه با لیست",1]]},
+    {q:"وقتی کاری مانده و ددلاین نزدیک است:", d:'JP', o:[["عذاب‌وجدان می‌گیرم تا تمامش کنم",0],["شب امتحانی عملکردم بهتره",1],["ددلاین را جلو می‌کشم",0],["تا فشار نیاید شروع نمی‌کنم",1]]}
+  ],
+  types:{
+    INTJ:{name:"معمار 🏛️", color:"#5b5bd6", text:"استراتژیست بلندمدت، مستقل و کمال‌گرا؛ دوست دارد همه‌چیز را از پایه طراحی کند و به استانداردهای بالایش برسد.", jobs:["مدیر استراتژی","مهندس","تحلیلگر","پژوهشگر"]},
+    INTP:{name:"منطقدان 🔬", color:"#0ea5e9", text:"ذهن تحلیلی و کنجکاو؛ عاشق نظریه، معمای ذهنی و کشف چرایی اشیا. جزئیات ریز را خوب می‌بیند.", jobs:["برنامه‌نویس","دانشمند","ریاضیدان","پژوهشگر"]},
+    ENTJ:{name:"فرمانده 👑", color:"#e5484d", text:"رهبر طبیعی، سازمان‌دهنده و قاطع؛ اهداف بلندپروازانه را به نتیجه می‌رساند و تیم را هم‌راستا می‌کند.", jobs:["مدیرعامل","وکیل","کارآفرین","مشاور"]},
+    ENTP:{name:"مبتکر 💡", color:"#f59e0b", text:"سریع‌الذهن و بحث‌برانگیز؛ عاشق ایده‌های نو، چالش با قواعد و پیدا کردن راه‌های متفاوت.", jobs:["کارآفرین","بازاریاب","روزنامه‌نگار","مشاور"]},
+    INFJ:{name:"راهنما 🕊️", color:"#8b5cf6", text:"عمیق، ایده‌آل‌گرا و دلسوز؛ دنبال معنا و کمک به رشد دیگران است و الگوهای پنهان آدم‌ها را می‌بیند.", jobs:["مشاور","نویسنده","روان‌شناس","معلم"]},
+    INFP:{name:"آرمان‌گرا 🌈", color:"#ec4899", text:"درون‌گرا، خلاق و وفادار به ارزش‌هایش؛ حساس، خیال‌پرداز و صادق در روابط عمیق.", jobs:["نویسنده","هنرمند","مشاور","مترجم"]},
+    ENFJ:{name:"مربی 🌟", color:"#10b981", text:"مردم‌محور و الهام‌بخش؛ رشد دیگران را جلو می‌برد و در گروه‌ها صدا و هماهنگی ایجاد می‌کند.", jobs:["معلم","مشاور","منابع انسانی","سخنران"]},
+    ENFP:{name:"الهام‌بخش 🔥", color:"#f97316", text:"پرانرژی، خلاق و کنجکاو؛ عاشق ایده‌ها و آدم‌ها، به‌دنبال تجربه‌های تازه و ارتباط با انگیزه.", jobs:["تولید محتوا","بازاریاب","هنرمند","مربی"]},
+    ISTJ:{name:"سازمان‌دهنده 📋", color:"#3b82f6", text:"مسئولیت‌پذیر، منظم و دقیق؛ به تعهداتش پایبند است و کارها را سر وقت و درست تحویل می‌دهد.", jobs:["حسابدار","مدیر عملیات","مهندس","کارشناس مالی"]},
+    ISFJ:{name:"محافظ 🛡️", color:"#14b8a6", text:"مهربان، عملی و قابل اعتماد؛ مراقب اطرافیان است و جزئیات مهم زندگی آن‌ها را فراموش نمی‌کند.", jobs:["پرستار","معلم","منابع انسانی","مدیر اداری"]},
+    ESTJ:{name:"مدیر اجرایی 📌", color:"#ef4444", text:"منظم، قاطع و عمل‌گرا؛ همه‌چیز را به‌خوبی اداره می‌کند و از قانون و نظم استقبال می‌کند.", jobs:["مدیر پروژه","فروش","حسابدار","مدیر عملیات"]},
+    ESFJ:{name:"میزبان 🤲", color:"#84cc16", text:"اجتماعی و توجه‌کننده به روابط؛ فضای دورهمی‌ها را گرم نگه می‌دارد و به نیاز دیگران حساس است.", jobs:["روابط عمومی","پرستاری","آموزش","فروش"]},
+    ISTP:{name:"تعمیرکار 🔧", color:"#64748b", text:"عملی، آرام و مهارتی؛ مشکلات فنی را سریع و بدون هیاهو حل می‌کند و ابزار دستش جان می‌گیرد.", jobs:["مهندس فنی","مکانیک","آتش‌نشان","تکنسین"]},
+    ISFP:{name:"هنرمند 🎨", color:"#f43f5e", text:"حساس، منعطف و زیبایی‌پسند؛ در لحظه زندگی می‌کند و حس و حالش را با کارهای خلاقانه بیان می‌کند.", jobs:["طراح","عکاس","آشپز","هنرمند"]},
+    ESTP:{name:"کارآفرین 🚀", color:"#dc2626", text:"جسور، عمل‌گرا و سریع؛ عاشق ریسک محاسبه‌شده، مذاکره و نتیجه گرفتن در شرایط پرچالش.", jobs:["فروش","کارآفرینی","بازاریابی","مشاور"]},
+    ESFP:{name:"سرگرم‌کننده 🎈", color:"#d946ef", text:"شاد، اجتماعی و صمیمی؛ لحظه‌ها را قشنگ می‌کند و در جمع انرژی مثبت پخش می‌کند.", jobs:["هنر و بازیگری","تبلیغات","رویدادسازی","آموزش"]}
+  }},
+
+/* ---------- ۶. عزت نفس ---------- */
+esteem:{cat:'self', name:'عزت نفس و خودپذیرش', icon:'🌱', engine:'score', betterHigh:true, price:300000, duration:'۴ دقیقه',
+  desc:'میزان ارزشی که برای خود قائل هستید و نحوه برخوردتان با اشتباهات و انتقادها.',
+  questions:[
+    {q:"به‌طور کلی چقدر از خودتان و توانایی‌هایتان راضی هستید؟", o:[["خیلی کم",0],["کم",1],["زیاد",2],["خیلی زیاد",3]]},
+    {q:"وقتی اشتباه می‌کنید، چقدر خودتان را می‌بخشید؟", o:[["تقریباً هرگز",0],["گاهی",1],["اغلب",2],["تقریباً همیشه",3]]},
+    {q:"چقدر انتقاد دیگران را تحمل می‌کنید بدون اینکه حال‌وحال‌تان خراب شود؟", o:[["خیلی کم",0],["کم",1],["زیاد",2],["خیلی زیاد",3]]},
+    {q:"چقدر احساس می‌کنید لایق عشق و توجه دیگران هستید؟", o:[["خیلی کم",0],["کم",1],["زیاد",2],["خیلی زیاد",3]]},
+    {q:"چقدر راحت در برابر خواسته‌های ناحق «نه» می‌گویید؟", o:[["خیلی کم",0],["کم",1],["زیاد",2],["خیلی زیاد",3]]},
+    {q:"چقدر به قضاوت و تصمیم‌های خودتان اعتماد دارید؟", o:[["خیلی کم",0],["کم",1],["زیاد",2],["خیلی زیاد",3]]},
+    {q:"چقدر احساس می‌کنید در خانواده یا گروه‌تان مهم هستید؟", o:[["خیلی کم",0],["کم",1],["زیاد",2],["خیلی زیاد",3]]},
+    {q:"وقتی از شما تعریف می‌کنند، چقدر راحت قبول می‌کنید؟", o:[["تقریباً هرگز",0],["گاهی",1],["اغلب",2],["تقریباً همیشه",3]]},
+    {q:"چقدر برای اهدافی که برای خودتان می‌گذارید پیگیر هستید؟", o:[["خیلی کم",0],["کم",1],["زیاد",2],["خیلی زیاد",3]]},
+    {q:"بعد از شکست، چقدر سریع دوباره بلند می‌شوید؟", o:[["خیلی کند",0],["کند",1],["سریع",2],["خیلی سریع",3]]}
+  ],
+  tiers:[
+    {max:33, title:"عزت نفس شما پایین است 🌧️",
+     text:"شما احتمالاً خودتان را کمتر از آنچه هستید می‌بینید، از انتقاد سنگین‌تر آسیب می‌بینید یا مدام خودتان را مقایسه می‌کنید. عزت نفس پایین باوری آموخته‌شده است و قابل تغییر.",
+     tips:["هر شب سه ویژگی مثبت خودتان را بنویسید.","زبان با خودتان را عوض کنید: به جای «من احمقم» بگویید «این کار را درست انجام ندادم».","کار کوچکی را انتخاب و تا ته انجام دهید — موفقیت کوچک بهترین سازنده اعتمادبه‌نفس است.","اگر ریشه در حرف‌های کودکی دارد، با مشاور کار کنید."]},
+    {max:66, title:"عزت نفس شما در سطح متوسط است ⚖️",
+     text:"گاهی از خودتان راضی‌اید و گاهی خودتان را زیر سؤال می‌برید؛ عزت‌نفس شما بیشتر به شرایط و بازخوردهای اطراف وابسته است تا یک تکیه‌گاه ثابت درونی.",
+     tips:["خودارزیابی را از «نتیجه» جدا کنید: ارزش شما به یک شکست یا موفقیت گره نمی‌خورد.","فهرست توانایی‌ها و دستاوردهایتان را نگه دارید و مرور کنید.","از مقایسه با دیگران دست بردارید؛ تنها مقیاس، نسخه دیروز خودتان است.","در برابر انتقاد، «سهم واقعی» خود را منصفانه بررسی کنید نه همه‌چیز را."]},
+    {max:100, title:"عزت نفس شما سالم و قوی است 💎",
+     text:"شما خودتان را می‌شناسید، اشتباهات‌تان را می‌پذیرید و در برابر انتقاد و شکست مقاوم هستید. این پایه روانی، بهترین سرمایه برای روابط و پیشرفت شغلی‌تان است.",
+     tips:["همین نگاه منصفانه به خود را حفظ کنید.","از اعتمادبه‌نفس‌تان برای حمایت از دیگران هم استفاده کنید.","مراقب غرور ناسالم باشید: قبول خطا نشانه قدرت است.","ماهی یک‌بار خودارزیابی را تکرار کنید."]}
+  ]},
+
+/* ---------- ۷. سلامت روابط ---------- */
+relation:{cat:'rel', name:'سلامت ارتباطات', icon:'💞', engine:'score', betterHigh:true, price:300000, duration:'۵ دقیقه',
+  desc:'کیفیت روابط نزدیک و الگوهای ارتباطی شما با دیگران را می‌سنجد.',
+  questions:[
+    {q:"در رابطه نزدیکتان، چقدر احساس امنیت و اعتماد دارید؟", o:[["خیلی کم",0],["کم",1],["زیاد",2],["خیلی زیاد",3]]},
+    {q:"چقدر راحت نیازها و احساسات‌تان را بیان می‌کنید؟", o:[["خیلی کم",0],["کم",1],["زیاد",2],["خیلی زیاد",3]]},
+    {q:"هنگام اختلاف، چقدر به دنبال حل مشکل هستید نه برنده شدن؟", o:[["تقریباً هرگز",0],["گاهی",1],["اغلب",2],["تقریباً همیشه",3]]},
+    {q:"چقدر به حرف‌ها و احساسات طرف مقابل گوش می‌دهید؟", o:[["خیلی کم",0],["کم",1],["زیاد",2],["خیلی زیاد",3]]},
+    {q:"چقدر در رابطه به یکدیگر وقت و توجه ویژه می‌دهید؟", o:[["خیلی کم",0],["کم",1],["زیاد",2],["خیلی زیاد",3]]},
+    {q:"پس از دعوا، چقدر آشتی و جبران می‌کنید؟", o:[["تقریباً هرگز",0],["گاهی",1],["اغلب",2],["تقریباً همیشه",3]]},
+    {q:"چقدر مرزهای سالم (نه گفتن، حریم خصوصی) را رعایت می‌کنید؟", o:[["خیلی کم",0],["کم",1],["زیاد",2],["خیلی زیاد",3]]},
+    {q:"چقدر از بودن با نزدیکانتان انرژی می‌گیرید؟", o:[["خیلی کم",0],["کم",1],["زیاد",2],["خیلی زیاد",3]]},
+    {q:"چقدر از قضاوت و سرزنش در ارتباطات پرهیز می‌کنید؟", o:[["تقریباً هرگز",0],["گاهی",1],["اغلب",2],["تقریباً همیشه",3]]},
+    {q:"در رابطه احساس می‌کنید «دیده» و «شنیده» می‌شوید؟", o:[["خیلی کم",0],["کم",1],["زیاد",2],["خیلی زیاد",3]]}
+  ],
+  tiers:[
+    {max:33, title:"الگوهای ارتباطی شما نیاز به بازنگری دارد 🔧",
+     text:"نتیجه نشان می‌دهد در روابط نزدیکتان با چالش‌هایی مثل بی‌اعتمادی، کمبود گفت‌وگو یا الگوهای تکراری ناسازگار روبه‌رو هستید. این الگوها قابل تغییرند، اما معمولاً به آگاهی و تمرین آگاهانه نیاز دارند.",
+     tips:["به جای «تو همیشه...»، از «من وقتی... احساس... می‌کنم» استفاده کنید.","مرزهای سالم را بشناسید و محترمانه اعلام کنید.","اختلاف‌ها را در زمان آرام و بدون توهین مطرح کنید.","اگر الگو تکراری است، چند جلسه مشاوره زوج/خانواده کمک‌کننده است."]},
+    {max:66, title:"روابط شما در وضعیت قابل قبول است 👍",
+     text:"شما پایه‌های سالمی در روابط دارید و بسیاری از مهارت‌های ارتباطی را تجربه کرده‌اید؛ با این حال در فشارها ممکن است برخی الگوهای ناسالم (کناره‌گیری، سرزنش یا سکوت) ظاهر شوند.",
+     tips:["هفته‌ای یک «گفت‌وگوی بدون قضاوت» با نزدیکانتان داشته باشید.","قدردانی کلامی را فراموش نکنید: روزی یک تشکر صادقانه.","اختلاف‌های کوچک را همان‌روز حل کنید تا انباشته نشود.","کیفیت وقت مشترک را بالا ببرید، نه فقط کمیتش را."]},
+    {max:100, title:"شما مهارت ارتباطی بسیار خوبی دارید 🌟",
+     text:"شما در گفت‌وگو، همدلی، مرزگذاری و بازیابی بعد از اختلاف عملکرد خوبی دارید و اطرافیانتان از رابطه با شما احساس امنیت می‌گیرند. این مهم‌ترین سرمایه عاطفی زندگی شماست.",
+     tips:["از این مهارت در محیط کار و دوستی‌ها هم استفاده کنید.","مراقب باشید همیشه «طرف مقابله» نباشید؛ گاهی اجازه دهید دیگران حمایت کنند.","الگوی ارتباطی‌تان را به فرزندان یا تیمتان منتقل کنید.","روابط سالم را با وقت گذاشتن مرتب نگه دارید."]}
+  ]},
+
+/* ---------- ۸. آمادگی ازدواج ---------- */
+marriage:{cat:'rel', name:'آمادگی ازدواج', icon:'💍', engine:'score', betterHigh:true, price:500000, duration:'۵ دقیقه',
+  desc:'شناخت از خود و مهارت‌هایی که پایه یک زندگی مشترک پایدار را می‌سازند.',
+  questions:[
+    {q:"چقدر انتظارات واقع‌بینانه‌ای از ازدواج دارید (نه تصویرهای سینمایی)؟", o:[["خیلی کم",0],["کم",1],["زیاد",2],["خیلی زیاد",3]]},
+    {q:"چقدر می‌توانید مسئولیت‌های مالی و اداری زندگی مشترک را بپذیرید؟", o:[["خیلی کم",0],["کم",1],["زیاد",2],["خیلی زیاد",3]]},
+    {q:"هنگام اختلاف، چقدر به گفت‌وگو متوسل می‌شوید نه قهر و کناره‌گیری؟", o:[["تقریباً هرگز",0],["گاهی",1],["اغلب",2],["تقریباً همیشه",3]]},
+    {q:"چقدر آماده‌اید عادت‌ها و تفاوت‌های طرف مقابل را بپذیرید و با آن کنار بیایید؟", o:[["خیلی کم",0],["کم",1],["زیاد",2],["خیلی زیاد",3]]},
+    {q:"چقدر در برابر فشارهای مالی و روزمره آرامش خود را حفظ می‌کنید؟", o:[["خیلی کم",0],["کم",1],["زیاد",2],["خیلی زیاد",3]]},
+    {q:"چقدر راحت درباره مسائل مهم آینده (فرزند، مسکن، کار) صحبت می‌کنید؟", o:[["خیلی کم",0],["کم",1],["زیاد",2],["خیلی زیاد",3]]},
+    {q:"الگوی ازدواج در خانواده خودتان را چقدر شناخته‌اید و از تکرارش آگاهید؟", o:[["اصلاً",0],["کم",1],["خوب",2],["کاملاً",3]]},
+    {q:"چقدر می‌توانید به طرف مقابل اعتماد کنید و به او فرصت بدهید؟", o:[["خیلی کم",0],["کم",1],["زیاد",2],["خیلی زیاد",3]]},
+    {q:"چقدر پذیرش کمک گرفتن از مشاور برای حل مشکلات زندگی مشترک را دارید؟", o:[["تقریباً هرگز",0],["گاهی",1],["اغلب",2],["تقریباً همیشه",3]]},
+    {q:"چقدر آماده‌اید اولویت‌های فردی‌تان را با زندگی مشترک هماهنگ کنید؟", o:[["خیلی کم",0],["کم",1],["زیاد",2],["خیلی زیاد",3]]}
+  ],
+  tiers:[
+    {max:33, title:"هنوز پایه‌های لازم را نساخته‌اید ⏳",
+     text:"شما چند مهارت کلیدی ازدواج (گفت‌وگو، پذیرش تفاوت، مسئولیت‌پذیری) را هنوز تجربه نکرده‌اید یا انتظارات‌تان نیاز به بازنگری دارد. این به معنای نامناسب بودن شما نیست؛ یعنی هنوز زمان رشد فرا رسیده است.",
+     tips:["پیش از هر تصمیم جدی، چند جلسه مشاوره پیش از ازدواج بگذارید.","الگوی ازدواج خانواده‌تان را با کمک مشاور بررسی کنید.","در یک رابطه جدی، مهارت گفت‌وگوی سالم را تمرین کنید.","عجله نکنید؛ آمادگی زمان می‌خواهد."]},
+    {max:66, title:"آمادگی شما نسبتاً خوب است — با چند ایراد 👍",
+     text:"پایه‌های خوبی دارید: بخشی از مهارت‌های لازم را کسب کرده‌اید، اما چند حوزه (مثلاً گفت‌وگو درباره مسائل مالی یا پذیرش تفاوت‌ها) هنوز نیاز به تقویت دارد.",
+     tips:["موضوعات حساس (پول، فرزندآوری، خانواده‌ها) را قبل از ازدواج شفاف مطرح کنید.","اختلاف‌های کوچک را همان‌زمان حل کنید تا به الگو تبدیل نشود.","با خانواده‌هایی که ازدواج موفقی دارند گفت‌وگو کنید.","چند جلسه مشاوره پیش از ازدواج، سرمایه‌گذاری ارزانی برای یک عمر است."]},
+    {max:100, title:"شما برای یک زندگی مشترک سالم آماده‌اید 🌟",
+     text:"شما درک واقع‌بینانه‌ای از ازدواج دارید، مسئولیت می‌پذیرید و مهارت‌های گفت‌وگو و حل اختلاف را تمرین کرده‌اید. این‌ها مهم‌ترین پیش‌بینی‌کننده‌های یک زندگی پایدار هستند.",
+     tips:["همین گفت‌وگوی شفاف را بعد از ازدواج هم حفظ کنید.","پس از ازدواج، مشاوره را فقط برای بحران نگذارید؛ برای پیشگیری هم مراجعه کنید.","مرز سالم با خانواده‌های دو طرف را از همان ابتدا بگذارید.","انتظار نداشته باشید همه‌چیز عالی باشد؛ مدیریت تفاوت‌ها هنر زندگی است."]}
+  ]},
+
+/* ---------- ۹. خودشناسی مسیر شغلی ---------- */
+career:{cat:'career', name:'خودشناسی مسیر شغلی', icon:'🎯', engine:'type', price:300000, duration:'۶ دقیقه',
+  desc:'الگوی رغبت‌ها و استعدادهای شغلی شما بر اساس چهار خوشه اصلی مشخص می‌شود.',
+  questions:[
+    {q:"در یک پروژه تیمی، معمولاً کدام نقش را به‌عهده می‌گیرید؟", o:[["طراحی ایده‌ها و چهره‌های نو","A"],["همه را دور هم جمع و هماهنگ می‌کنم","B"],["تحلیل و بررسی جزئیات را بر عهده می‌گیرم","C"],["کار را پیگیری و به نتیجه می‌رسانم","D"]]},
+    {q:"کدام فعالیت بیشتر از همه برایتان لذت‌بخش است؟", o:[["نقاشی، نوشتن یا ساختن چیزی نو","A"],["کمک و راهنمایی به دیگران","B"],["کشف پاسخ یک سؤال یا معمای علمی","C"],["راه‌اندازی یک کار یا فروش یک ایده","D"]]},
+    {q:"در اوقات فراغت ترجیح می‌دهید:", o:[["دست به قلم شوید یا موسیقی کار کنید","A"],["با دوستان و خانواده وقت بگذرانید","B"],["کتاب یا پادکست آموزشی بخوانید","C"],["روی پروژه شخصی‌تان کار کنید","D"]]},
+    {q:"کدام تعریف بیشتر به شما می‌خورد؟", o:[["ذهن خلاق و متفاوتی دارم","A"],["دل‌های دیگران را خوب می‌فهمم","B"],["منطقی و دقیق تصمیم می‌گیرم","C"],["اهل ریسک و عمل کردنم","D"]]},
+    {q:"هنگام انتخاب شغل، مهم‌ترین معیار شما:", o:[["آزادی خلاقیت و بیان","A"],["کمک به مردم و ارتباط صمیمی","B"],["ثبات، منطق و یادگیری مداوم","C"],["درآمد، پیشرفت و استقلال","D"]]},
+    {q:"در یک مهمانی معمولاً:", o:[["با هنر، موسیقی یا دکوراسیون سرگرم می‌شوید","A"],["گفت‌وگوی عمیق با چند نفر را ترجیح می‌دهید","B"],["دنبال موضوع جالب و جدیدی می‌گردید","C"],["با افراد تأثیرگذار شبکه‌سازی می‌کنید","D"]]},
+    {q:"کدام جمله درباره شما صادق‌تر است؟", o:[["همیشه دنبال زیبایی و سلیقه‌ام","A"],["صبورم و به حرف دیگران گوش می‌دهم","B"],["در حل مسئله پشتکار زیادی دارم","C"],["در سازمان‌دهی و رهبری ماهرم","D"]]},
+    {q:"اگر یک روز کامل وقت آزاد داشتید:", o:[["می‌ساختید، طراحی می‌کردید یا فیلم می‌دیدید","A"],["به دیدار عزیزان یا داوطلبی می‌رفتید","B"],["مستند یا علمی تماشا می‌کردید","C"],["برای کسب‌وکارتان برنامه می‌ریختید","D"]]},
+    {q:"کدام بازخورد بیشتر به دل‌تان می‌نشیند؟", o:[["«چه ایده خلاقانه‌ای داشتی!»","A"],["«کنارت احساس آرامش می‌کنم»","B"],["«چه تحلیل دقیقی بود»","C"],["«چه سریع به نتیجه رسیدی!»","D"]]},
+    {q:"در حل مشکلات:", o:[["راه‌های غیرمعمول و نو را امتحان می‌کنم","A"],["اول به احساس طرف مقابل توجه می‌کنم","B"],["همه جوانب را می‌سنجم و بعد تصمیم می‌گیرم","C"],["سریع تصمیم می‌گیرم و اجرا می‌کنم","D"]]}
+  ],
+  types:{
+    A:{name:"خوشه هنری 🎨", color:"#e5484d", text:"شما ذهن خلاق، احساسی و مستقلی دارید و در فضاهایی بهترین عملکرد را دارید که آزادی بیان و خلاقیت وجود داشته باشد. روتین‌های سخت‌گیرانه شما را خسته می‌کند.", jobs:["طراحی گرافیک و UI","نویسندگی و تولید محتوا","موسیقی و هنرهای نمایشی","عکاسی و فیلمسازی","دکوراسیون و مد"]},
+    B:{name:"خوشه اجتماعی 🤝", color:"#5b5bd6", text:"شما همدل، صبور و مردم‌مدار هستید و از کمک کردن و ارتباط صمیمی انرژی می‌گیرید. مشاغلی که تأثیر مستقیم روی زندگی دیگران دارند، برایتان معنادار هستند.", jobs:["روان‌شناسی و مشاوره","آموزش و تدریس","پرستاری و سلامت","منابع انسانی","کارهای اجتماعی و داوطلبانه"]},
+    C:{name:"خوشه پژوهشی 🔬", color:"#0ea5e9", text:"شما تحلیلگر، منطقی و کنجکاو هستید و از غرق شدن در مسائل پیچیده لذت می‌برید. محیط‌هایی با استقلال فکری و چالش ذهنی برای شما ایده‌آل است.", jobs:["برنامه‌نویسی و فناوری اطلاعات","تحقیق و توسعه","تحلیل داده و مالی","مهندسی","علوم پایه و پزشکی"]},
+    D:{name:"خوشه مدیریتی 🚀", color:"#f59e0b", text:"شما هدفمند، پرانرژی و نتیجه‌گرا هستید و در رهبری، متقاعد کردن و به نتیجه رساندن کارها می‌درخشید. استقلال و رشد سریع برایتان اهمیت زیادی دارد.", jobs:["مدیریت پروژه","فروش و بازاریابی","کارآفرینی","مدیریت بازرگانی","رهبری تیم"]}
+  }},
+
+/* ---------- ۱۰. سبک یادگیری ---------- */
+learning:{cat:'career', name:'سبک یادگیری', icon:'📚', engine:'type', price:300000, duration:'۵ دقیقه',
+  desc:'بیشتر با چشم، گوش یا دست‌هات یاد می‌گیری؟ سبک غالب یادگیری‌ات را پیدا کن.',
+  questions:[
+    {q:"وقتی می‌خواهید چیز جدیدی یاد بگیرید، ترجیح می‌دهید:", o:[["ببینم: نمودار، ویدیو یا نوشته","V"],["بشنوم: توضیح یا بحث","A"],["امتحان کنم و دست به کار شوم","K"],["جزوام را رنگی کنم و نقشه ذهنی بکشم","V"]]},
+    {q:"در کلاس درس بیشتر از چه چیزی یاد می‌گیرید؟", o:[["از تخته و تصاویر","V"],["از حرف‌های استاد","A"],["از فعالیت گروهی و آزمایش","K"],["موقع درس راه می‌روم و با خودم فکر می‌کنم","K"]]},
+    {q:"برای حفظ کردن مطالب:", o:[["کلمات را روی کاغذ می‌بینم","V"],["بلند بلند می‌خوانم","A"],["چند بار می‌نویسم","K"],["صفحه کتاب را در ذهنم تصور می‌کنم","V"]]},
+    {q:"مسیرها و نقشه‌ها را چطور یاد می‌گیرید؟", o:[["نقشه بصری می‌کشم","V"],["مسیر را به کسی می‌گویم و می‌شنوم","A"],["خودم یک‌بار طی می‌کنم","K"],["با رنگ و علامت مشخص می‌کنم","V"]]},
+    {q:"بهترین راه توضیح یک موضوع به دیگران:", o:[["کشیدن شکل و نمودار","V"],["حرف زدن و مثال شفاهی","A"],["نشان دادن با دست و اجرا","K"],["نوشتن مرحله‌بهمرحله","V"]]},
+    {q:"بعد از دیدن یک ویدیوی آموزشی، چه چیزی بیشتر یادتان می‌ماند؟", o:[["تصاویر و صحنه‌هایش","V"],["حرف‌ها و نکات گفته‌شده","A"],["سعی می‌کنم خودم اجرا کنم","K"],["یادداشت‌برداری‌ام","V"]]},
+    {q:"هنگام مرتب کردن اتاق یا میز:", o:[["با چیدمان بصری و زیبایی","V"],["با یک آهنگ یا فهرست صوتی","A"],["با جابه‌جایی و چیدن عملی","K"],["با رنگ‌بندی و برچسب","V"]]},
+    {q:"هنگام حل مسئله ریاضی:", o:[["شکل و نمودار می‌کشم","V"],["با خودم بلند حرف می‌زنم","A"],["با وسایل واقعی امتحان می‌کنم","K"],["مراحل را رنگی می‌نویسم","V"]]},
+    {q:"برای یادگیری زبان جدید:", o:[["فیلم با زیرنویس","V"],["گوش دادن و تکرار","A"],["مکالمه واقعی","K"],["نوشتن کلمات","V"]]},
+    {q:"اگر وسیله‌ای خراب شد:", o:[["دستور تصویری‌اش را نگاه می‌کنم","V"],["از کسی می‌پرسم و گوش می‌دهم","A"],["خودم دستکاری می‌کنم","K"],["ویدیوی آموزشی با صدا می‌بینم","V"]]},
+    {q:"بهترین حس یادگیری برای شما:", o:[["دیدن پیشرفت بصری خودم","V"],["شنیدن بازخورد مثبت","A"],["انجام دادن واقعی و عملی","K"],["دیدن جزوه رنگی و مرتب‌ام","V"]]},
+    {q:"در جلسات و سمینارها:", o:[["اسلایدها را نگاه می‌کنم","V"],["به صدا و لحن گوش می‌دهم","A"],["یادداشت سریع و عملی برمی‌دارم","K"],["نقشه ذهنی می‌کشم","V"]]}
+  ],
+  types:{
+    V:{name:"یادگیرنده بینایی 👁️", color:"#5b5bd6", text:"شما با دیدن یاد می‌گیرید: نمودار، رنگ، فیلم و نوشته بهتر از همه در ذهن‌تان می‌نشیند. جزوه‌های بصری و مرور تصویری، سلاح‌های اصلی شما هستند.", tips:["از نمودار و نقشه ذهنی استفاده کنید","مطالب را با رنگ‌بندی و هایلایت مرور کنید","ویدیوهای آموزشی را جدی بگیرید","موقع یادگیری، تصویر ذهنی بسازید"]},
+    A:{name:"یادگیرنده شنیداری 👂", color:"#0ea5e9", text:"شما با شنیدن یاد می‌گیرید: توضیح شفاهی، بحث، پادکست و حتی حرف زدن با خودتان. گوش دادن فعال، قوی‌ترین ابزار شماست.", tips:["مطالب را بلند بخوانید و ضبط کنید","در بحث و گفت‌وگو شرکت کنید","از پادکست و فایل صوتی استفاده کنید","به دیگران توضیح دهید — بهترین راه یادگیری شماست"]},
+    K:{name:"یادگیرنده جنبشی 🖐️", color:"#f59e0b", text:"شما با انجام دادن یاد می‌گیرید: دست به کار شدن، آزمایش کردن و حرکت. نشستن طولانی پشت میز، دشمن یادگیری شماست.", tips:["حین یادگیری راه بروید یا وسایل را دستی امتحان کنید","با پروژه عملی یاد بگیرید","یادداشت‌برداری حین شنیدن کمک می‌کند","مطالب را به کارهای واقعی گره بزنید"]}
+  }},
+
+/* ---------- ۱۱. رشد هیجانی کودک ---------- */
+growth:{cat:'kids', name:'رشد هیجانی کودک', icon:'🧸', engine:'score', betterHigh:true, price:500000, duration:'۵ دقیقه',
+  desc:'برای والدین — بیان احساسات، صبر، همدلی و تنظیم هیجانی کودک ۴ تا ۱۲ سال.',
+  questions:[
+    {q:"فرزندتان چقدر احساساتش را با کلمات بیان می‌کند؟", o:[["خیلی کم",0],["کم",1],["زیاد",2],["خیلی زیاد",3]]},
+    {q:"بعد از ناراحتی یا شکست، چقدر سریع به آرامش برمی‌گردد؟", o:[["خیلی کند",0],["کند",1],["سریع",2],["خیلی سریع",3]]},
+    {q:"با هم‌سن‌هایش چقدر همبازی خوبی است (نوبت دادن، شریک شدن)؟", o:[["خیلی کم",0],["کم",1],["زیاد",2],["خیلی زیاد",3]]},
+    {q:"چقدر می‌تواند صبر کند و قاعده بازی یا نوبت را رعایت کند؟", o:[["خیلی کم",0],["کم",1],["زیاد",2],["خیلی زیاد",3]]},
+    {q:"وقتی کسی ناراحت است، چقدر متوجه احساس او می‌شود؟", o:[["خیلی کم",0],["کم",1],["زیاد",2],["خیلی زیاد",3]]},
+    {q:"دستورهای چندمرحله‌ای («اول... بعد...») را چقدر دنبال می‌کند؟", o:[["خیلی کم",0],["کم",1],["زیاد",2],["خیلی زیاد",3]]},
+    {q:"در جمع تازه چقدر راحت و با اعتماد به نفس رفتار می‌کند؟", o:[["خیلی کم",0],["کم",1],["زیاد",2],["خیلی زیاد",3]]},
+    {q:"چقدر خودش را در برابر خستگی یا گرسنگی تنظیم می‌کند (کمتر بهانه می‌گیرد)؟", o:[["خیلی کم",0],["کم",1],["زیاد",2],["خیلی زیاد",3]]},
+    {q:"چقدر راحت نظر یا خواسته‌اش را در جمع بیان می‌کند؟", o:[["خیلی کم",0],["کم",1],["زیاد",2],["خیلی زیاد",3]]},
+    {q:"چقدر کنجکاو است و از پرسیدن «چرا؟» استقبال می‌کند؟", o:[["خیلی کم",0],["کم",1],["زیاد",2],["خیلی زیاد",3]]}
+  ],
+  tiers:[
+    {max:33, title:"رشد هیجانی فرزندتان نیاز به توجه دارد ⚠️",
+     text:"به نظر می‌رسد فرزندتان در بیان احساسات، صبر یا همبازی با همسالان چالش دارد. این می‌تواند به سن، محیط خانه یا یک چالش تکاملی مرتبط باشد؛ ارزیابی زودهنگام معمولاً نتیجه خوبی می‌دهد.",
+     tips:["هر روز یک «بازی احساسات» کنید: هر کدام یک حس را با چهره نشان دهید","کتاب‌های تصویری درباره احساسات را با هم بخوانید و بپرسید «او الان چه حسی دارد؟»","خودتان الگو باشید: احساس خودتان را با کلمه نشان دهید («من الان نگران شدم»)","اگر بیش از ۶ ماه ادامه داشت یا شدید است، با کارشناس رشد کودک مشورت کنید"]},
+    {max:66, title:"رشد هیجانی فرزندتان در سطح متوسط است 👍",
+     text:"بسیاری از مهارت‌های هیجانی در فرزندتان شکل گرفته، اما در شرایط پرتنش (خستگی، جمع جدید، رقابت) ممکن است کاهش یابد. با تمرین‌های روزانه به سرعت بهتر می‌شود.",
+     tips:["بعد از هر اتفاق، با کودک مرور کنید: «چه احساسی داشتی؟ چی کمکت کرد؟»","بازی‌های گروهی با هم‌سن‌ها بیشتر ترتیب دهید — بهترین تمرین صبر و نوبت","قبل از عصبانی شدنش، خستگی و گرسنگی‌اش را مدیریت کنید","به جای «آروم باش» بگویید: «بیا با هم نفس بکشیم»"]},
+    {max:100, title:"رشد هیجانی فرزندتان عالی است 🌟",
+     text:"فرزندتان احساساتش را می‌شناسد و بیان می‌کند، با همسالانش خوب تعامل دارد و در برابر ناکامی مقاوم است. این پایه عاطفی، بهترین هدیه‌ای است که یک خانواده می‌تواند بدهد.",
+     tips:["همین الگوی محبت + قاعده را حفظ کنید","استقلالش را با انتخاب‌های کوچک تقویت کنید","پیوند خواهر/برادری و دوستی‌هایش را پرورش دهید","هر چند ماه یک‌بار این تست را تکرار کنید و روند را ببینید"]}
+  ]},
+
+/* ---------- ۱۲. عزت نفس نوجوان ---------- */
+teensteem:{cat:'kids', name:'عزت نفس نوجوان', icon:'🌱', engine:'score', betterHigh:true, price:500000, duration:'۴ دقیقه',
+  desc:'خودپذیرش، اعتماد به نفس و نگرش نوجوان (۱۳ تا ۱۸ سال) به خودش — مناسب خود نوجوان یا والدین.',
+  questions:[
+    {q:"چقدر از خودت و توانایی‌هایت راضی هستی؟", o:[["خیلی کم",0],["کم",1],["زیاد",2],["خیلی زیاد",3]]},
+    {q:"وقتی اشتباه می‌کنی، چقدر خودت را می‌بخشی؟", o:[["تقریباً هرگز",0],["گاهی",1],["اغلب",2],["تقریباً همیشه",3]]},
+    {q:"وقتی ازت تعریف می‌کنند، چقدر راحت قبول می‌کنی؟", o:[["تقریباً هرگز",0],["گاهی",1],["اغلب",2],["تقریباً همیشه",3]]},
+    {q:"در جمع راحت نظر یا خواسته‌ات را بیان می‌کنی؟", o:[["خیلی کم",0],["کم",1],["زیاد",2],["خیلی زیاد",3]]},
+    {q:"وقتی کاری را خوب انجام می‌دهی، به خودت افتخار می‌کنی؟", o:[["تقریباً هرگز",0],["گاهی",1],["اغلب",2],["تقریباً همیشه",3]]},
+    {q:"چقدر احساس می‌کنی لایق دوستی و توجه دیگران هستی؟", o:[["خیلی کم",0],["کم",1],["زیاد",2],["خیلی زیاد",3]]},
+    {q:"وقتی کاری را شروع می‌کنی، چقدر احساس می‌کنی از پسش برمی‌آیی؟", o:[["خیلی کم",0],["کم",1],["زیاد",2],["خیلی زیاد",3]]},
+    {q:"بیشتر احساس می‌کنی «آدم خوبی هستم» یا «مشکل دارم»؟", o:[["همیشه مشکل دارم",0],["بیشتر مشکل",1],["بیشتر خوبم",2],["همیشه خوبم",3]]},
+    {q:"وقتی ازت انتقاد می‌کنند، چقدر سریع حالت خوب می‌شود؟", o:[["خیلی کند",0],["کند",1],["سریع",2],["خیلی سریع",3]]},
+    {q:"به آینده‌ات چقدر امیدوار هستی؟", o:[["خیلی کم",0],["کم",1],["زیاد",2],["خیلی زیاد",3]]}
+  ],
+  tiers:[
+    {max:33, title:"عزت نفس نوجوان پایین است — کمک لازم دارد 🌧️",
+     text:"شما احتمالاً خودتان را کمتر از آنچه هستید می‌بینید، از انتقاد سنگین آسیب می‌خورید یا خودتان را زیاد مقایسه می‌کنید. در دوران نوجوانی این حالت رایج است — و قابل تغییر.",
+     tips:["هر شب سه ویژگی مثبت خودت را بنویسید (حتی کوچک)","زبان با خودت را عوض کن: به جای «من احمقم» بگو «این کار را درست نکردم»","از مقایسه در شبکه‌های اجتماعی دست بکش — آن‌ها بهترین لحظه‌هایشان را می‌گذارند","با یک نفر مورد اعتماد (والد، مشاور مدرسه) درباره‌اش حرف بزن"]},
+    {max:66, title:"عزت نفس نوجوان در سطح متوسط است ⚖️",
+     text:"گاهی از خودت راضی‌ای و گاهی زیر سؤال می‌بری؛ عزت‌نفست بیشتر به شرایط و بازخوردها وابسته است تا یک تکیه‌گاه ثابت. با چند تمرین می‌تواند پایدارتر شود.",
+     tips:["خودارزیابی را از نتیجه جدا کن: ارزش تو به یک نمره یا شکست گره نمی‌خورد","دفترچه دستاوردها داشته باش و مرورش کن","مقایسه را با نسخه دیروز خودت انجام بده، نه بقیه","یک مهارت (زبان، ورزش، هنر) را جدی یاد بگیر — موفقیت کوچک، اعتمادبه‌نفس می‌سازد"]},
+    {max:100, title:"عزت نفس نوجوان سالم و قوی است 💎",
+     text:"شما خودتان را می‌شناسید، اشتباهات‌تان را می‌پذیرید و در برابر انتقاد مقاوم هستید. این پایه روانی در نوجوانی، بهترین سرمایه برای آینده شماست.",
+     tips:["همین نگاه منصفانه به خود را حفظ کن","مراقب مقایسه ناسالم باش: قبول خطا نشانه قدرت است","از اعتمادبه‌نفست برای حمایت از دوستانت هم استفاده کن","نقاط رشدت را هم بشناس و رها نکن — کمال‌گرایی سالم، تعادل را حفظ می‌کند"]}
+  ]},
+
+/* ---------- ۱۳. اضطراب مدرسه و امتحان ---------- */
+schoolanx:{cat:'kids', name:'اضطراب مدرسه و امتحان', icon:'🏫', engine:'score', betterHigh:false, price:500000, duration:'۴ دقیقه',
+  desc:'برای دانش‌آموزان — دلهره مدرسه، امتحان، اجرا در جمع و نگرانی نمره را می‌سنجد.',
+  questions:[
+    {q:"صبح‌ها قبل از رفتن به مدرسه دل‌درد یا دلهره داری؟", o:[["تقریباً هرگز",0],["گاهی",1],["اغلب",2],["تقریباً همیشه",3]]},
+    {q:"قبل از امتحان چقدر استرس می‌گیری (بی‌خوابی، فراموشی، دلهره)؟", o:[["تقریباً هرگز",0],["گاهی",1],["اغلب",2],["تقریباً همیشه",3]]},
+    {q:"موقع امتحان ذهنت خالی می‌شود یا مطالب را فراموش می‌کنی؟", o:[["تقریباً هرگز",0],["گاهی",1],["اغلب",2],["تقریباً همیشه",3]]},
+    {q:"نمره کم یا انتقاد معلم چقدر حال‌وحال‌ت را خراب می‌کند؟", o:[["تقریباً هرگز",0],["گاهی",1],["اغلب",2],["تقریباً همیشه",3]]},
+    {q:"در کلاس بلند حرف زدن یا جواب دادن می‌ترسی؟", o:[["تقریباً هرگز",0],["گاهی",1],["اغلب",2],["تقریباً همیشه",3]]},
+    {q:"شب امتحان چقدر بی‌خوابی می‌کشی؟", o:[["تقریباً هرگز",0],["گاهی",1],["اغلب",2],["تقریباً همیشه",3]]},
+    {q:"به مدرسه رفتن چقدر دلهره دارد؟", o:[["تقریباً هرگز",0],["گاهی",1],["اغلب",2],["تقریباً همیشه",3]]},
+    {q:"فکر «از پسش برنمیام» یا «ناتوانم» چقدر سراغت می‌آید؟", o:[["تقریباً هرگز",0],["گاهی",1],["اغلب",2],["تقریباً همیشه",3]]},
+    {q:"بعد از امتحان تا چه حد به نتیجه فکر می‌کنی و نگرانی؟", o:[["تقریباً هرگز",0],["گاهی",1],["اغلب",2],["تقریباً همیشه",3]]},
+    {q:"چقدر نگرانی که از بقیه هم‌کلاسی‌هایت عقب بیفتی؟", o:[["تقریباً هرگز",0],["گاهی",1],["اغلب",2],["تقریباً همیشه",3]]}
+  ],
+  tiers:[
+    {max:33, title:"اضطراب مدرسه شما پایین و سالم است ✅",
+     text:"شما با مدرسه و امتحان به‌طور کلی راحت کنار می‌آیید و کمی استرس طبیعی دارید که حتی به تمرکز کمک می‌کند. این نشانه خوبی از اعتمادبه‌نفس یادگیری شماست.",
+     tips:["همین آرامش را با برنامه‌ریزی ساده حفظ کن","قبل از امتحان، مرور کوتاه و مطمئن بهتر از شب‌زنده‌داری است","اگر گاهی استرس گرفتی، نفس عمیق ۴-۷-۸ بکش","نتیجه یک امتحان، اندازه ارزش تو نیست"]},
+    {max:66, title:"اضطراب مدرسه شما متوسط است — مدیتش کن ⚠️",
+     text:"بخشی از روزهای مدرسه‌ات با دلهره، نگرانی نمره یا بی‌خوابی شب امتحان همراه است. این سطح از استرس رایج است، اما اگر رها شود زیاد می‌شود.",
+     tips:["برنامه مرور داشته باش؛ اضطراب از «نرسیدن» می‌آید نه از «سخت بودن»","شب امتحان فقط مرور سبک — خواب، بهترین درس است","به جای «باید عالی بشم» بگو «باید تلاش کنم»","از یک نفر بخواه قبل امتحان باهات حرف بزند و آرامت کند"]},
+    {max:100, title:"اضطراب مدرسه شما شدید است — کمک بگیر 🔴",
+     text:"پاسخ‌های شما نشان می‌دهد مدرسه یا امتحان برایت تبدیل به منبع استرس جدی شده؛ ممکن است دل‌درد، بی‌خوابی یا افکار «نمی‌توانم» همراهش باشد. اضطراب درمان‌نشده روی یادگیری و اعتمادبه‌نفس اثر می‌گذارد — و قابل درمان است.",
+     tips:["با مشاور مدرسه یا روان‌شناس کودک/نوجوان صحبت کن","والدینت را در جریان بگذار — تنها تحملش نکن","تکنیک تنفس و آرام‌سازی عضلانی را روزی تمرین کن","اگر دل‌درد یا سردرد شدید قبل امتحان داری، حتماً پزشک هم معاینه‌ات کند"]}
+  ]},
+
+/* ---------- ۱۴. استعدادهای چندگانه کودک ---------- */
+gifted:{cat:'kids', name:'استعدادهای چندگانه کودک', icon:'🧩', engine:'type', price:500000, duration:'۵ دقیقه',
+  desc:'برای والدین — شش هوش اصلی گاردنر: کدام قوت در فرزندتان بیشتر می‌درخشد؟',
+  questions:[
+    {q:"کودک شما بیشتر از همه با کدام فعالیت سرگرم می‌شود؟", o:[["قصه گفتن و کتاب خواندن","L"],["پازل و معما حل کردن","Lo"],["نقاشی و ساختن با مکعب","Sp"],["آواز خواندن و ضرب گرفتن","Mu"]]},
+    {q:"در یک جمع خانوادگی معمولاً:", o:[["با بزرگ‌ترها حرف می‌زند و قصه تعریف می‌کند","L"],["کنجکاوی می‌کند و «چرا؟» می‌پرسد","Lo"],["دور همه می‌دود و بازی می‌کند","B"],["بچه‌ها را جمع می‌کند و بازی گروهی راه می‌اندازد","S"]]},
+    {q:"هنگام یادگیری یک مهارت جدید:", o:[["با توضیح شفاهی یاد می‌گیرد","L"],["با دیدن نمودار و شکل","Sp"],["با تکرار آهنگ و ریتم","Mu"],["با کمک و تقلید از دوستان","S"]]},
+    {q:"کدام کار بیشتر جذبش می‌کند؟", o:[["حل تمرین ریاضی و الگویابی","Lo"],["نقشه کشیدن و ساختن ماکت","Sp"],["ورزش، دویدن و بالا رفتن","B"],["نواختن ساز یا گوش دادن به موسیقی","Mu"]]},
+    {q:"هنگام بازی با دوستان:", o:[["داستان بازی را تعریف و رهبری می‌کند","L"],["نقشه میدان بازی را می‌کشد","Sp"],["حرکات نمایشی و ژیمناستیک نشان می‌دهد","B"],["بین بچه‌ها صلح‌سازی می‌کند","S"]]},
+    {q:"بهترین راه توضیح یک موضوع به فرزندتان:", o:[["با مثال و استدلال منطقی","Lo"],["با آهنگ و شعر","Mu"],["با حرکت و اجرا","B"],["با بحث گروهی و پرسش و پاسخ","S"]]},
+    {q:"درباره کتاب یا فیلم مورد علاقه‌اش چطور تعریف می‌کند؟", o:[["شخصیت‌ها و دیالوگ‌ها را کامل نقل می‌کند","L"],["تحلیل می‌کند چرا آن اتفاق افتاد","Lo"],["صحنه‌ها را با نقاشی نشان می‌دهد","Sp"],["آهنگ فیلم را برایتان می‌خواند","Mu"]]},
+    {q:"وقتی چیزی خراب می‌شود:", o:[["از بزرگ‌ترها می‌پرسد و جواب را نقل می‌کند","L"],["خودش فکر می‌کند چطور درستش کند","Lo"],["دست به کار می‌شود و امتحان می‌کند","B"],["از دوستانش کمک می‌خواهد","S"]]},
+    {q:"در جشن مدرسه معمولاً:", o:[["شعرخوانی یا اجرا دارد","L"],["دکور و تزیین سالن را می‌سازد","Sp"],["آواز یا ساز می‌نوازد","Mu"],["هماهنگ‌کننده بچه‌هاست","S"]]},
+    {q:"کدام بازی را بیشتر دوست دارد؟", o:[["شطرنج و بازی فکری","Lo"],["لگو و پازل سه‌بعدی","Sp"],["فوتبال و بازی‌های پرتحرک","B"],["ضرب گرفتن و ریتم‌بازی","Mu"]]},
+    {q:"در سفر بیشتر از همه:", o:[["از مقصدها و تاریخشان تعریف می‌کند","L"],["با دوربین عکس می‌گیرد و دسته‌بندی می‌کند","Sp"],["مسیر را کاوش و می‌دود","B"],["با همراهان بازی و گفت‌وگو می‌کند","S"]]},
+    {q:"وقتی از دست کاری ناراحت می‌شود:", o:[["با استدلال منطقی توضیح می‌دهد («چون...»)","Lo"],["موسیقی گوش می‌دهد و آرام می‌شود","Mu"],["می‌دود و تخلیه می‌شود","B"],["پیش دوستش می‌رود و درددل می‌کند","S"]]}
+  ],
+  types:{
+    L:{name:"هوش کلامی 📖", color:"#5b5bd6", text:"فرزندتان عاشق کلمه، قصه و حرف زدن است؛ حفظیات و بیانش قوی است و با زبان یاد می‌گیرد. گفت‌وگو، کتاب و نوشتن بهترین ابزارهای اویند.",
+      tips:["کتاب‌خوانی روزانه با گفت‌وگو درباره داستان","بازی «قاصدک قصه»: هر شب یک داستان کوتاه بسازد","شعر و ترانه، تقویت حافظه کلامی","ثبت خاطرات روزانه با جملات ساده"]},
+    Lo:{name:"هوش منطقی-ریاضی 🔢", color:"#0ea5e9", text:"ذهن او دنبال الگو، عدد و چرایی می‌گردد؛ از حل معما و تحلیل لذت می‌برد. مسائل باز و پرسش‌های «چطور ممکنه؟» بهترین تمرین برای اوست.",
+      tips:["پازل، شطرنج و بازی‌های فکری","مسابقه «الگو پیدا کن» با اشیای روزمره","آشپزی با اندازه‌گیری — ریاضی عملی","به جای جواب دادن، بپرسید «به نظرت چطور حلش کنیم؟»"]},
+    Sp:{name:"هوش فضایی 🧱", color:"#f59e0b", text:"او با تصویر، نقشه و ساختن می‌اندیشد؛ تخیل بصری قوی دارد و جزئیات شکل‌ها را خوب می‌بیند. نقاشی، لگو و نقشه ذهنی زبان اوست.",
+      tips:["لگو، ماکت و کاردستی سه‌بعدی","نقشه ذهنی درس‌ها به جای خط‌خطی ساده","سفر و کاوش با نقشه","عکاسی و طبقه‌بندی تصاویر"]},
+    Mu:{name:"هوش موسیقایی 🎵", color:"#ec4899", text:"ریتم و صدا در ذهن او جا افتاده؛ آهنگ‌ها را سریع حفظ می‌شود و از موسیقی انرژی می‌گیرد. یادگیری با آهنگ برایش معجزه می‌کند.",
+      tips:["یادگیری درس‌ها با ترانه و ریتم","آموزش ساز در صورت علاقه","گوش دادن فعال به موسیقی و ساختن آهنگ کودکانه","رقص و حرکت هم‌زمان با موسیقی"]},
+    B:{name:"هوش بدنی-جنبشی 🤸", color:"#10b981", text:"با بدنش می‌آموزد؛ هماهنگی دست و چشم و انرژی حرکتی بالایی دارد. نشستن طولانی پشت میز برایش سخت است — بهتر است بایستد، بسازد و بدوید.",
+      tips:["ورزش روزانه (دو، شنا، ژیمناستیک)","یادگیری با کاردستی و آزمایش عملی","کارهای باغبانی و تعمیراتی ساده","درس را با حرکت ترکیب کنید: حین راه رفتن مرور"]},
+    S:{name:"هوش اجتماعی 🤝", color:"#8b5cf6", text:"فرزندتان آدم‌ها را خوب می‌فهمد؛ در گروه هماهنگ‌کننده و همدل است و از کار تیمی لذت می‌برد. روابط، سوخت اصلی یادگیری اوست.",
+      tips:["بازی‌ها و کارهای گروهی","نقش «میزبان» در دورهمی‌های خانوادگی","کمک به دوست در درس — آموزش به دیگران","گفت‌وگو درباره احساسات و انگیزه آدم‌ها"]}
+  }},
+
+/* ---------- ۱۵. سبک فرزندپروری ---------- */
+parenting:{cat:'kids', name:'سبک فرزندپروری', icon:'👪', engine:'type', price:500000, duration:'۵ دقیقه',
+  desc:'برای والدین — سبک تربیتی خودتان را بشناسید: مقتدرانه، مستبدانه، سهل‌گیرانه یا رهاکننده.',
+  questions:[
+    {q:"وقتی فرزندتان قانونی را زیر پا می‌گذارد:", o:[["قانون را توضیح می‌دهم و با هم اجرا می‌کنیم","A"],["بدون بحث جریمه می‌کنم چون من گفته‌ام","Au"],["می‌گذارم خودش یاد بگیرد، سخت نمی‌گیرم","P"],["اگر خسته باشم اهمیت نمی‌دهم","N"]]},
+    {q:"تصمیم‌های مهم زندگی فرزندتان (مثلاً انتخاب کلاس):", o:[["با او مشورت می‌کنم و با هم تصمیم می‌گیریم","A"],["خودم تصمیم می‌گیرم، بچه حرف نزند","Au"],["هرچی بخواهد همان می‌شود","P"],["اصلاً درگیر نمی‌شوم، خودش یا والد دیگر","N"]]},
+    {q:"بعد از یک موفقیت کوچک فرزندتان:", o:[["تعریف می‌کنم و تلاشش را می‌بینم","A"],["می‌گویم «این که چیزی نیست، بهترش را بیاور»","Au"],["هرچه بگوید تأیید می‌کنم، بی‌نقص است","P"],["اصلاً متوجه نمی‌شوم","N"]]},
+    {q:"ساعات استفاده از گوشی و تلویزیون:", o:[["قاعده مشخص، با توضیح و انعطاف","A"],["قاعده من، بدون استثنا","Au"],["هرچقدر بخواهد، نمی‌خواهم ناراحت باشد","P"],["اصلاً کاری ندارم","N"]]},
+    {q:"وقتی فرزندتان گریه یا لجبازی می‌کند:", o:[["آرامش می‌کنم، بعد درباره‌اش حرف می‌زنیم","A"],["ساکتش می‌کنم، «گریه کردن ننگ است»","Au"],["هرکاری بخواهد می‌کنم تا آرام شود","P"],["بهش کاری ندارم، خودش آروم می‌شود","N"]]},
+    {q:"در جمع فامیل درباره فرزندتان:", o:[["نقاط قوت و ضعفش را واقعی می‌گویم","A"],["فقط ایرادهایش را می‌گویم تا اصلاح شود","Au"],["همه‌چیز عالی است، هیچ ایرادی ندارد","P"],["اصلاً وارد صحبت نمی‌شوم","N"]]},
+    {q:"برای انجام تکالیف:", o:[["کنارش می‌نشینم و یاد می‌دهم خودش انجام دهد","A"],["پایش می‌نشینم تا تمام کند وگرنه تنبیه","Au"],["می‌گویم اگر نخواهد ننویسد","P"],["اصلاً نمی‌پرسم","N"]]},
+    {q:"وقتی از دست فرزندتان ناراحت می‌شوید:", o:[["احساسم را می‌گویم و مردم را مشخص می‌کنم","A"],["داد می‌زنم تا بفهم جدی است","Au"],["ناراحتی‌ام را بروز نمی‌دهم، بچه است","P"],["می‌روم اتاقم و دیگر اهمیت نمی‌دهم","N"]]},
+    {q:"درباره آینده فرزندتان:", o:[["کمکش می‌کنم هدف واقع‌بینانه بگذارد","A"],["خودم هدف را تعیین می‌کنم، آینده را من می‌سازم","Au"],["هرچه شد شد، عجله نکنیم","P"],["اصلاً بهش فکر نمی‌کنم","N"]]},
+    {q:"وقتی فرزندتان اشتباه می‌کند:", o:[["اشتباه را توضیح می‌دهم و راه درست را یاد می‌دهم","A"],["جریمه سخت تا دیگر تکرار نکنه","Au"],["بچه‌ست، مهم نیست","P"],["اهمیت نمی‌دهم","N"]]},
+    {q:"مرز ارتباط فرزندتان با دوستان:", o:[["می‌شناسم و با او حرف می‌زنم، اما اعتماد دارم","A"],["خودم تعیین می‌کنم با کی رفتوآمد کند","Au"],["هرکی خواست، محدودیتی نیست","P"],["اصلاً نمی‌دانم با کی است","N"]]},
+    {q:"خانواده برای فرزندتان:", o:[["جای امن و محبت‌خیز با قاعده مشخص","A"],["جای قانون و انضباط، محبت پشت قاعده","Au"],["جای بازی و آزادی، بدون قاعده","P"],["جایی که هرکس به کار خودش مشغول است","N"]]}
+  ],
+  types:{
+    A:{name:"سبک مقتدرانه ⭐", color:"#28a745", text:"بهترین سبک: هم محبت دارید هم قاعده. قوانین را با توضیح اجرا می‌کنید، احساسات کودک را جدی می‌گیرید و استقلالش را تشویق می‌کنید. فرزندان این خانواده‌ها معمولاً اعتمادبه‌نفس و تنظیم هیجانی بهتری دارند.",
+      tips:["همین ترکیب «گرم + قاطع» را حفظ کنید","بعد از تخلف، همیشه دلیل قانون را توضیح دهید","استقلالش را با انتخاب‌های کوچک تقویت کنید","مواظب باشید قاعده‌ها تبدیل به کنترل افراطی نشود"]},
+    Au:{name:"سبک مستبدانه ⚖️", color:"#e5484d", text:"شما قاعده و انتظار بالایی دارید، اما کمتر توضیح می‌دهید و کمتر احساسات کودک را می‌پذیرید. فرزند معمولاً منظم و حرف‌گوش است، اما ممکن است اضطراب، کم‌اعتمادی یا پرخاشگری پنهان نشان دهد.",
+      tips:["به جای «چون من گفتم»، یک دلیل ساده بگویید","بعد از تنبیه، آشتی و بازآشتی لازم است","«نه» گفتن را با «بله» به احساسش همراه کنید","گاهی از او بپرسید «نظر تو چیه؟» و واقعاً گوش کنید"]},
+    P:{name:"سبک سهل‌گیرانه 🌈", color:"#f59e0b", text:"شما مهربانید و نمی‌خواهید کودک ناراحت شود، اما مرز و قاعده کمی می‌گذارید. فرزندتان دوست‌داشتنی و صمیمی است، اما ممکن است در انضباط، نوبت‌دهی و تحمل ناکامی مشکل پیدا کند.",
+      tips:["یک قاعده ثابت و کوتاه در خانه بگذارید و پایش بایستید","«نه» گفتن به معنای بی‌محبتی نیست","کودک به مرز نیاز دارد تا امنیت احساس کند","پیامدهای طبیعی را حس کند: اگر تکالیف ننویسد، خودش جواب می‌دهد"]},
+    N:{name:"سبک رهاکننده 🍂", color:"#64748b", text:"شما درگیری کمی با تربیت و روزمرگی کودک دارید؛ شاید به دلیل کار زیاد، خستگی یا مشکلات زندگی. فرزند احساس می‌کند کسی مواظبش نیست و ممکن است پرخاشگری، افت تحصیلی یا احساس طردشدگی نشان دهد.",
+      tips:["کوچک‌ترین قدم را بردارید: ۱۰ دقیقه وقت اختصاصی روزانه فقط با او","با والد دیگر یا فامیل مسئولیت‌ها را تقسیم کنید","قوانین پایه (خواب، مدرسه، غذا) را غیرقابل مذاکره کنید","اگر شرایط زندگی اجازه نمی‌دهد، از مشاور خانواده کمک بگیرید — بدون سرزنش خودتان"]}
+  }},
+
+/* ---------- ۱۶. کیفیت خواب ---------- */
+sleep:{cat:'body', name:'کیفیت و بهداشت خواب', icon:'🌙', engine:'score', betterHigh:false, price:300000, duration:'۴ دقیقه',
+  desc:'کیفیت، مدت و منظم بودن خواب شما در یک ماه اخیر را می‌سنجد.',
+  questions:[
+    {q:"معمولاً چقدر طول می‌کشد بخواب بروید؟", o:[["کمتر از ۱۵ دقیقه",0],["۱۵ تا ۳۰ دقیقه",1],["۳۰ تا ۶۰ دقیقه",2],["بیش از یک ساعت",3]]},
+    {q:"چند بار در هفته بیدار می‌شوید و دیگر نمی‌خوابید؟", o:[["تقریباً هرگز",0],["۱ تا ۲ بار",1],["۳ تا ۴ بار",2],["تقریباً هر شب",3]]},
+    {q:"صبح‌ها چقدر بی‌خوابی یا خستگی دارید؟", o:[["اصلاً",0],["گاهی",1],["اغلب",2],["تقریباً همیشه",3]]},
+    {q:"در طول روز، خواب‌آلودگی چقدر در کار یا درس‌تان اشکال ایجاد می‌کند؟", o:[["اصلاً",0],["گاهی",1],["اغلب",2],["تقریباً همیشه",3]]},
+    {q:"خروپف شدید یا وقفه تنفسی در خواب دارید؟", o:[["هرگز",0],["گاهی",1],["اغلب",2],["تقریباً هر شب",3]]},
+    {q:"چقدر از کیفیت خوابتان ناراضی هستید؟", o:[["اصلاً",0],["گاهی",1],["اغلب",2],["تقریباً همیشه",3]]},
+    {q:"چقدر به خاطر نگرانی یا فکر زیاد خوابتان نمی‌آید؟", o:[["تقریباً هرگز",0],["گاهی",1],["اغلب",2],["تقریباً همیشه",3]]},
+    {q:"چقدر برای خوابیدن به دارو یا مکمل نیاز دارید؟", o:[["هرگز",0],["گاهی",1],["اغلب",2],["هر شب",3]]},
+    {q:"در روزهای تعطیل برنامه خوابتان چقدر به هم می‌ریزد؟", o:[["اصلاً",0],["کم",1],["زیاد",2],["کاملاً",3]]},
+    {q:"قبل از خواب چقدر با گوشی یا صفحه نمایش کار می‌کنید؟", o:[["کمتر از ۱۵ دقیقه",0],["نیم‌ساعت",1],["یک‌ساعت",2],["بیش از دو ساعت",3]]}
+  ],
+  tiers:[
+    {max:33, title:"خواب شما سالم و باکیفیت است ✅",
+     text:"شما الگوی خواب خوبی دارید: به‌موقع به خواب می‌روید، خواب کافی می‌گیرید و روزها شاداب هستید. این یکی از مهم‌ترین پایه‌های سلامت جسم و روان است.",
+     tips:["همین برنامه منظم را حتی در تعطیلات حفظ کنید","اتاق خواب را تاریک و خنک نگه دارید","کافئین را بعدازظهر محدود کنید","هر چند وقت یک‌بار این تست را تکرار کنید"]},
+    {max:66, title:"کیفیت خواب شما متوسط است — بهبود لازم دارد ⚠️",
+     text:"بخشی از شب‌های شما با دیر خوابیدن، بیدار شدن یا خستگی صبحگاهی همراه است. کمبود خواب مزمن روی تمرکز، خلق و حتی وزن اثر می‌گذارد؛ خبر خوب اینکه با بهداشت خواب، سریع بهتر می‌شود.",
+     tips:["ساعت خواب و بیداری ثابت (حتی روزهای تعطیل)","۳۰ دقیقه قبل از خواب، صفحه‌نمایش را کنار بگذارید","قهوه و چای بعد از ساعت ۱۵ ممنوع","اتاق خواب را فقط برای خواب نگه دارید"]},
+    {max:100, title:"شما مشکل جدی خواب دارید — پیگیری کنید 🔴",
+     text:"پاسخ‌های شما نشانه‌های بی‌خوابی یا اختلال خواب را نشان می‌دهد. خواب درمان‌نشده می‌تواند به مرور روی سلامت قلب، حافظه و خلق اثر بگذارد؛ مراجعه به متخصص توصیه می‌شود.",
+     tips:["با پزشک یا متخصص خواب مشورت کنید؛ دارو را خودسرانه مصرف نکنید","یک هفته خواب‌نامه بنویسید (ساعت خواب، بیداری، کافئین)","قرارداد درمانی شناختی-رفتاری بی‌خوابی (CBT-I) مؤثرترین درمان غیردارویی است","چرت روزانه را به کمتر از ۲۰ دقیقه محدود کنید"]}
+  ]},
+
+/* ---------- ۱۷. اعتیاد به گوشی ---------- */
+phone:{cat:'digital', name:'اعتیاد به گوشی و فضای مجازی', icon:'📱', engine:'score', betterHigh:false, price:300000, duration:'۴ دقیقه',
+  desc:'وابستگی شما به گوشی و شبکه‌های اجتماعی و تأثیرش روی زندگی روزمره.',
+  questions:[
+    {q:"روزانه چند بار گوشی‌تان را چک می‌کنید؟", o:[["کمتر از ۱۰ بار",0],["۱۰ تا ۳۰ بار",1],["۳۰ تا ۷۰ بار",2],["بیش از ۷۰ بار",3]]},
+    {q:"وقتی گوشی نزدیکتان نیست، چقدر دلهره می‌گیرید؟", o:[["تقریباً هرگز",0],["گاهی",1],["اغلب",2],["تقریباً همیشه",3]]},
+    {q:"قبل از خواب تا چه ساعتی با گوشی کار می‌کنید؟", o:[["کمتر از ۱۵ دقیقه",0],["نیم‌ساعت",1],["یک‌ساعت",2],["بیش از دو ساعت",3]]},
+    {q:"در مهمانی یا دورهمی چقدر گوشی‌تان را برمی‌دارید؟", o:[["تقریباً هرگز",0],["گاهی",1],["اغلب",2],["تقریباً همیشه",3]]},
+    {q:"چقدر کارهای مهم (خواب، درس، کار) به خاطر گوشی عقب می‌افتد؟", o:[["تقریباً هرگز",0],["گاهی",1],["اغلب",2],["تقریباً همیشه",3]]},
+    {q:"بعد از دیدن محتوای ناراحت‌کننده در فضای مجازی، چقدر حال‌وحال‌تان بد می‌شود؟", o:[["تقریباً هرگز",0],["گاهی",1],["اغلب",2],["تقریباً همیشه",3]]},
+    {q:"چند بار سعی کرده‌اید استفاده‌تان را کم کنید و نشده است؟", o:[["هرگز لازم نشده",0],["یک‌بار",1],["چند بار",2],["بارها و هر بار شکست خوردم",3]]},
+    {q:"چقدر بدون دلیل خاص گوشی را باز می‌کنید؟", o:[["تقریباً هرگز",0],["گاهی",1],["اغلب",2],["تقریباً همیشه",3]]},
+    {q:"در گفت‌وگوی حضوری، حواستان به اعلان‌های گوشی است؟", o:[["تقریباً هرگز",0],["گاهی",1],["اغلب",2],["تقریباً همیشه",3]]},
+    {q:"چقدر احساس می‌کنید استفاده از گوشی از کنترل شما خارج شده؟", o:[["اصلاً",0],["کم",1],["زیاد",2],["کاملاً",3]]}
+  ],
+  tiers:[
+    {max:33, title:"رابطه شما با گوشی سالم است ✅",
+     text:"شما از گوشی و فضای مجازی به‌عنوان ابزار استفاده می‌کنید، نه اینکه ابزار شما باشد. تسلط شما بر زمان صفحه‌نمایش در حد مطلوبی است.",
+     tips:["همین تعادل را با «ساعت بدون گوشی» روزانه حفظ کنید","اعلان‌های غیرضروری را خاموش نگه دارید","محتوایی که حالتان را بد می‌کند را آنفالو کنید"]},
+    {max:66, title:"استفاده شما از گوشی بیش از حد معمول است ⚠️",
+     text:"نشانه‌هایی از وابستگی به گوشی در شما دیده می‌شود: چک کردن مکرر، عقب افتادن کارها یا تأثیر روی خواب و روابط. این وضعیت با چند تغییر کوچک قابل کنترل است.",
+     tips:["«ساعت طلایی» تعریف کنید: ۱ ساعت قبل از خواب بدون گوشی","گوشی را در اتاق دیگر شارژ کنید","اپ‌های اعتیادآور را از صفحه اول حذف کنید","روزی یک پیاده‌روی بدون گوشی تجربه کنید"]},
+    {max:100, title:"وابستگی شما به گوشی جدی است 🔴",
+     text:"پاسخ‌های شما نشان می‌دهد استفاده از گوشی و فضای مجازی به بخشی از کنترل زندگی روزمره شما تبدیل شده و چند بار برای کاهش آن ناموفق بوده‌اید. این یک مشکل رایج امروزی — و قابل درمان — است.",
+     tips:["یک هفته «صفر»: هر روز ۲ ساعت بدون گوشی (به‌تدریج بیشتر)","اپ‌های مصرف‌کننده زمان را محدود و تایمر بگذارید","با یک مشاور درباره اعتیاد رفتاری صحبت کنید","خواب و ورزش را اولویت بدهید — پر کردن زمان خالی با گزینه سالم بهترین راه است"]}
+  ]},
+
+/* ---------- ۱۸. هوش منطقی ---------- */
+logic:{cat:'mind', name:'هوش منطقی و استدلال', icon:'🧩', engine:'quiz', price:300000, duration:'۵ دقیقه',
+  desc:'۱۰ مسئله منطقی و الگو — پاسخ درست را انتخاب کن و ببین ذهن تیزت چند درصد کار می‌کند!',
+  questions:[
+    {q:"الگوی اعداد را کامل کنید: ۲، ۶، ۱۲، ۲۰، ۳۰، ...", o:[["۳۶",0],["۴۰",0],["۴۲",1],["۴۴",0]]},
+    {q:"۳ گربه در ۳ دقیقه ۳ موش می‌گیرند. ۱۰۰ گربه چند دقیقه طول می‌کشد ۱۰۰ موش بگیرند؟", o:[["۳ دقیقه",1],["۳۰ دقیقه",0],["۱۰۰ دقیقه",0],["۳۰۰ دقیقه",0]]},
+    {q:"مردی به عکسی نگاه کرد و گفت: «این نه برادر من است، نه خواهرم، نه پسرم و نه دخترم؛ اما پسرِ پدر من است.» گوینده کیست؟", o:[["پسر گوینده",0],["خودِ گوینده",1],["برادر گوینده",0],["پسرخاله گوینده",0]]},
+    {q:"الگوی اعداد را کامل کنید: ۱، ۴، ۹، ۱۶، ...", o:[["۲۰",0],["۲۳",0],["۲۵",1],["۳۲",0]]},
+    {q:"کدام عدد بقیه را ندارد؟", o:[["۲۵",0],["۳۶",0],["۴۹",0],["۵۵",1]]},
+    {q:"اگر فردا دوشنبه باشد، امروز چندشنبه است؟", o:[["یکشنبه",1],["سه‌شنبه",0],["شنبه",0],["چهارشنبه",0]]},
+    {q:"الان ساعت ۱۱:۴۵ شب است. ۲ ساعت و ۳۰ دقیقه دیگر ساعت چند است؟", o:[["۱:۴۵ بامداد",0],["۲:۱۵ بامداد",1],["۲:۳۰ بامداد",0],["۱۱:۴۵ شب",0]]},
+    {q:"۱ کیلو پنبه و ۱ کیلو آهن: کدام سنگین‌تر است؟", o:[["پنبه",0],["آهن",0],["هر دو به یک اندازه",1],["بستگی به فضا دارد",0]]},
+    {q:"الگوی حروف را کامل کنید: A، C، F، J، O، ...", o:[["T",0],["U",1],["V",0],["W",0]]},
+    {q:"«همه سگ‌ها حیوان‌اند. برخی حیوانات گربه‌اند.» آیا برخی سگ‌ها گربه‌اند؟", o:[["بله",0],["خیر",1],["حتماً",0],["اطلاعات کافی نیست",0]]}
+  ],
+  tiers:[
+    {max:39, title:"استدلال شما در مسیر تمرین است 🌱",
+     text:"چند مسئله را درست حل کردید — این خوب است، چون مهارت منطقی مثل عضله است: با تمرین قوی‌تر می‌شود. الگوها و مسائل کلامی را بیشتر تمرین کنید.",
+     tips:["روزی یک مسئله کوچک منطقی حل کنید (جامو، سودوکو، شطرنج)","هنگام حل مسئله، اول اطلاعات را دقیق بخوان؛ بیشتر اشتباه‌ها از عجله است","بازی‌های استدلالی مثل شطرنج یا بازی‌های تخته‌ای را امتحان کنید","نتیجه را با روش حل مقایسه کنید، نه فقط جواب را نگاه کن"]},
+    {max:69, title:"منطق شما خوب کار می‌کند 👍",
+     text:"شما در اکثر مسائل به درستی رسیدید و استدلال خوبی دارید. با کمی تمرین بیشتر روی الگوهای عددی، می‌توانید به سطح عالی برسید.",
+     tips:["در مسائل عددی، همیشه فرق بین عضو‌ها را بنویس","قبل از انتخاب گزینه نهایی، یک بار دیگر گزینه‌ها را رد کن","پادکست‌ها یا کتاب‌های تفکر انتقادی بخوانید","ماهی یک‌بار دوباره تست بزنید و روند را ببینید"]},
+    {max:100, title:"ذهن تیز و استدلال عالی دارید 🧠",
+     text:"تقریباً همه مسائل را درست حل کردید! الگویابی، استدلال کلامی و دقت ذهنی شما در سطح بسیار خوبی است. از این توانایی در کار و تصمیم‌گیری‌های مهم استفاده کنید.",
+     tips:["سراغ مسائل پیچیده‌تر بروید: منطق، آمار، برنامه‌نویسی","از توانایی‌تان برای آموزش به دیگران استفاده کنید","مواظب باشید در زندگی روزمره بیش از حد منطقی به مسائل عاطفی نگاه نکنید","نتیجه تست را به عنوان نقطه شروع نگه دارید و هر چند ماه تکرار کنید"]}
+  ]}
+};
+/* ═══════════ ابزارها ═══════════ */
+const $ = id => document.getElementById(id);
+const fa = n => Number(n).toLocaleString("fa-IR");
+const PRICE = p => fa(p) + " تومان";
+const paidKey = id => "ty_paid_" + id;
+let cur = null, qi = 0, answers = [];
+
+/* ═══════════ ناوبری ═══════════ */
+function go(screen){
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  $("screen-" + screen).classList.add("active");
+  window.scrollTo({top:0, behavior:"smooth"});
+  if(screen === "home") renderHome();
+}
+function scrollToCats(e){ e.preventDefault(); $("cats").scrollIntoView({behavior:"smooth"}); }
+
+/* ═══════════ کارت‌ها ═══════════ */
+function testCard(id){
+  const t = TESTS[id], cat = CATS.find(c => c.id === t.cat);
+  const isPaid = localStorage.getItem(paidKey(id));
+  return `<div class="card" onclick="startTest('${id}')">
+    <div class="icon">${t.icon}</div>
+    <h3>${t.name}</h3>
+    <p>${t.desc}</p>
+    <div class="meta">
+      <span class="badge">${cat.icon} ${cat.name.split(" ")[0]} · ${fa(t.questions.length)} سؤال</span>
+      <span>${isPaid ? "✅ خریداری‌شده" : "🔓 " + PRICE(t.price)}</span>
+    </div>
+  </div>`;
+}
+function renderHome(){
+  const cg = $("cat-grid"); cg.innerHTML = "";
+  CATS.forEach(c => {
+    const ids = Object.keys(TESTS).filter(id => TESTS[id].cat === c.id);
+    const el = document.createElement("div");
+    el.className = "card cat-card"; el.onclick = () => openCat(c.id);
+    el.innerHTML = `
+      <div class="icon">${c.icon}</div>
+      <h3>${c.name}</h3>
+      <p>${c.desc}</p>
+      <div class="cnt">${ids.length ? fa(ids.length) + " تست آماده" : "🚧 به‌زودی"}</div>`;
+    cg.appendChild(el);
+  });
+  const tg = $("test-grid"); tg.innerHTML = "";
+  Object.keys(TESTS).forEach(id => tg.insertAdjacentHTML("beforeend", testCard(id)));
+}
+function openCat(cid){
+  const c = CATS.find(x => x.id === cid);
+  const ids = Object.keys(TESTS).filter(id => TESTS[id].cat === cid);
+  $("c-title").textContent = c.icon + " " + c.name;
+  $("c-desc").textContent = c.desc;
+  const g = $("c-grid"); g.innerHTML = "";
+  ids.forEach(id => g.insertAdjacentHTML("beforeend", testCard(id)));
+  $("c-empty").style.display = ids.length ? "none" : "block";
+  g.style.display = ids.length ? "grid" : "none";
+  go("category");
+}
+
+/* ═══════════ اجرای تست ═══════════ */
+function startTest(id){
+  cur = id; qi = 0;
+  answers = new Array(TESTS[id].questions.length).fill(null);
+  $("t-name").textContent = TESTS[cur].icon + " " + TESTS[cur].name;
+  renderQ();
+  go("test");
+}
+function renderQ(){
+  const t = TESTS[cur], q = t.questions[qi];
+  $("t-count").textContent = `سؤال ${fa(qi+1)} از ${fa(t.questions.length)}`;
+  $("t-bar").style.width = ((qi) / t.questions.length * 100) + "%";
+  $("q-text").textContent = q.q;
+  const box = $("q-opts"); box.innerHTML = "";
+  const keys = ["الف","ب","ج","د"];
+  q.o.forEach((opt, i) => {
+    const b = document.createElement("button");
+    b.className = "opt" + (answers[qi] === i ? " sel" : "");
+    b.innerHTML = `<span class="k">${keys[i]}</span><span>${opt[0]}</span>`;
+    b.onclick = () => { answers[qi] = i; renderQ(); };
+    box.appendChild(b);
+  });
+  $("btn-prev").style.visibility = qi === 0 ? "hidden" : "visible";
+  $("btn-next").textContent = qi === t.questions.length - 1 ? "دیدن نتیجه 🎉" : "بعدی";
+}
+function prevQ(){ if(qi > 0){ qi--; renderQ(); } }
+function nextQ(){
+  if(answers[qi] === null){ alert("لطفاً یکی از گزینه‌ها را انتخاب کنید"); return; }
+  if(qi < TESTS[cur].questions.length - 1){ qi++; renderQ(); }
+  else finish();
+}
+
+/* ═══════════ امتیازدهی ═══════════ */
+function getTier(t, pct){ return t.tiers.find(x => pct <= x.max) || t.tiers[t.tiers.length - 1]; }
+function calc(){
+  const t = TESTS[cur];
+  if(t.engine === "dims"){
+    const sc = {EI:0, SN:0, TF:0, JP:0}, n = {EI:0, SN:0, TF:0, JP:0};
+    t.questions.forEach((q, i) => {
+      if(answers[i] === null) return;
+      sc[q.d] += q.o[answers[i]][1]; n[q.d]++;
+    });
+    const pct = {}, letters = {};
+    for(const k in AXES){
+      pct[k] = n[k] ? Math.round(sc[k] / n[k] * 100) : 0;
+      letters[k] = pct[k] >= 50 ? AXES[k].p1 : AXES[k].p0;
+    }
+    const code = letters.EI + letters.SN + letters.TF + letters.JP;
+    return {engine:"dims", pct, letters, code};
+  }
+  if(t.engine === "type"){
+    const cnt = {};
+    t.questions.forEach((q, i) => {
+      const k = q.o[answers[i]][1];
+      cnt[k] = (cnt[k] || 0) + 1;
+    });
+    let best = null;
+    for(const k in cnt) if(best === null || cnt[k] > cnt[best]) best = k;
+    return {engine:"type", type:best, pct:Math.round((cnt[best] || 0) / t.questions.length * 100)};
+  }
+  if(t.engine === "quiz"){
+    let c = 0;
+    t.questions.forEach((q, i) => { if(q.o[answers[i]][1] === 1) c++; });
+    return {engine:"quiz", correct:c, pct:Math.round(c / t.questions.length * 100)};
+  }
+  let sum = 0, max = 0;
+  t.questions.forEach((q, i) => {
+    sum += q.o[answers[i]][1];
+    max += Math.max(...q.o.map(x => x[1]));
+  });
+  return {engine:"score", pct:Math.round(sum / max * 100)};
+}
+function previewOf(t, r){
+  if(r.engine === "dims"){ const ty = t.types[r.code]; return [ty.name, ty.text]; }
+  if(r.engine === "type"){ const ty = t.types[r.type]; return [ty.name, ty.text]; }
+  const tier = getTier(t, r.pct); return [tier.title, tier.text];
+}
+function finish(){
+  const t = TESTS[cur];
+  if(localStorage.getItem(paidKey(cur))){ showResult(); go("result"); return; }
+  const [title, text] = previewOf(t, calc());
+  $("lk-title").textContent = title;
+  $("lk-text").textContent = text;
+  $("lk-test-name").textContent = t.name;
+  $("lk-price").textContent = PRICE(t.price);
+  $("gw-item").textContent = "گزارش " + t.name;
+  $("gw-amount").innerHTML = fa(t.price) + ' <small style="font-size:.9rem">تومان</small>';
+  $("gw-ref").textContent = "REF-" + Date.now().toString().slice(-8);
+  go("locked");
+}
+
+/* ═══════════ پرداخت نمایشی ═══════════ */
+function doPay(){
+  $("gw-form").style.display = "none";
+  $("gw-loading").style.display = "block";
+  setTimeout(() => {
+    $("gw-loading").style.display = "none";
+    $("gw-ok").style.display = "block";
+    setTimeout(() => {
+      localStorage.setItem(paidKey(cur), "1");
+      $("gw-form").style.display = "block";
+      $("gw-ok").style.display = "none";
+      showResult(); go("result");
+    }, 1400);
+  }, 1600);
+}
+
+/* ═══════════ نمایش نتیجه ═══════════ */
+function ringHTML(num, lbl, color, isCode){
+  return `<div class="ring" style="background:${color}">
+    <div class="num${isCode ? " code" : ""}">${num}</div><div class="lbl">${lbl}</div></div>`;
+}
+function showResult(){
+  const t = TESTS[cur], r = calc();
+  let html = "";
+
+  if(r.engine === "dims"){
+    const ty = t.types[r.code];
+    let bars = "";
+    for(const k in AXES){
+      const a = AXES[k], p = r.pct[k];
+      bars += `<div class="bar-wrap">
+        <div class="bar-title"><span>${a.n1} ${fa(p)}٪</span><span>${a.n0}</span></div>
+        <div class="bar"><div style="width:${p}%; background:${ty.color}"></div></div>
+      </div>`;
+    }
+    html = `
+      <div class="score-ring">
+        ${ringHTML(r.code, "تیپ شما", ty.color, true)}
+        <div><h3>${ty.name}</h3><p>نتیجه ۱۲ پرسش شما در چهار محور شخصیتی</p></div>
+      </div>
+      ${bars}
+      <h4>تحلیل تیپ شما</h4>
+      <p>${ty.text}</p>
+      <h4>شغل‌های همسو با این تیپ</h4>
+      <div class="chips">${(ty.jobs || []).map(j => `<span class="chip">${j}</span>`).join("")}</div>
+      <h4>نکته مهم</h4>
+      <p style="font-size:.85rem; color:var(--muted)">تیپ شخصیتی یک جهت‌گیری طبیعی است، نه برچسب؛ همه افراد می‌توانند در موقعیت‌های مختلف از محورهای مقابل استفاده کنند.</p>`;
+  }
+  else if(r.engine === "type"){
+    const ty = t.types[r.type];
+    const items = (ty.jobs || ty.tips || []).map(x =>
+      `<li><span>${ty.jobs ? "📌" : "✅"}</span><span>${x}</span></li>`).join("");
+    html = `
+      <div class="score-ring">
+        ${ringHTML(fa(r.pct) + "٪", "همخوانی", ty.color)}
+        <div><h3>${ty.name}</h3><p>بر اساس ${fa(t.questions.length)} پرسش شما</p></div>
+      </div>
+      <div class="bar"><div style="width:${r.pct}%; background:${ty.color}"></div></div>
+      <div class="bar-labels"><span>کمتر</span><span>بیشتر</span></div>
+      <h4>تحلیل نتیجه</h4>
+      <p>${ty.text}</p>
+      <h4>${ty.jobs ? "شغل‌های پیشنهادی" : "راه‌های تقویت یادگیری"}</h4>
+      <ul class="tips">${items}</ul>`;
+  }
+  else if(r.engine === "quiz"){
+    const tier = getTier(t, r.pct);
+    const list = t.questions.map((q, i) => {
+      const ok = q.o[answers[i]][1] === 1;
+      const right = q.o.find(x => x[1] === 1)[0];
+      return `<li><span class="${ok ? "ok" : "no"}">${ok ? "✅" : "❌"}</span>
+        <span><b>${q.q}</b>${ok ? "" : `<br><span style="color:var(--muted)">پاسخ درست: ${right}</span>`}</span></li>`;
+    }).join("");
+    html = `
+      <div class="score-ring">
+        ${ringHTML(fa(r.pct) + "٪", "پاسخ درست", "#5b5bd6")}
+        <div><h3>${tier.title}</h3><p>${fa(r.correct)} پاسخ درست از ${fa(t.questions.length)} سؤال</p></div>
+      </div>
+      <div class="bar"><div style="width:${r.pct}%; background:#5b5bd6"></div></div>
+      <div class="bar-labels"><span>۰٪</span><span>۱۰۰٪</span></div>
+      <h4>تحلیل نتیجه</h4>
+      <p>${tier.text}</p>
+      <h4>پیشنهادها</h4>
+      <ul class="tips">${tier.tips.map(x => `<li><span>✅</span><span>${x}</span></li>`).join("")}</ul>
+      <h4>پاسخ‌ها</h4>
+      <ul class="qlist">${list}</ul>`;
+  }
+  else {
+    const tier = getTier(t, r.pct);
+    const goodness = t.betterHigh ? r.pct : 100 - r.pct;
+    const color = goodness >= 66 ? "#28a745" : goodness >= 34 ? "#f59e0b" : "#e5484d";
+    html = `
+      <div class="score-ring">
+        ${ringHTML(fa(r.pct) + "٪", t.betterHigh ? "امتیاز شما" : "شاخص", color)}
+        <div><h3>${tier.title}</h3><p>نتیجه آزمون ${t.name}</p></div>
+      </div>
+      <div class="bar"><div style="width:${r.pct}%; background:${color}"></div></div>
+      <div class="bar-labels"><span>${t.betterHigh ? "کمتر" : "بهتر"}</span><span>${t.betterHigh ? "بهتر" : "بیشتر"}</span></div>
+      <h4>تحلیل نتیجه</h4>
+      <p>${tier.text}</p>
+      <h4>پیشنهادهای عملی</h4>
+      <ul class="tips">${tier.tips.map(x => `<li><span>✅</span><span>${x}</span></li>`).join("")}</ul>
+      <h4>توجه مهم</h4>
+      <p style="font-size:.85rem; color:var(--muted)">این آزمون جنبه خودارزیابی دارد و جایگزین تشخیص یا درمان توسط روان‌پزشک یا روان‌شناس متخصص نیست.</p>`;
+  }
+  $("r-card").innerHTML = html;
+}
+function retake(){ startTest(cur); }
+
+/* ═══════════ شروع ═══════════ */
+renderHome();
+</script>
+</body>
+</html>
