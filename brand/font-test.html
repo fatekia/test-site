@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>آزمون فونت تبریزی جلی</title>
+<style>
+  @font-face {
+    font-family: "Tabrizi Jali";
+    src: url("../fonts/TabriziJali-Regular.woff2") format("woff2"),
+         url("../fonts/TabriziJali-Regular.woff") format("woff");
+    font-display: swap;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Vazirmatn, "Segoe UI", Tahoma, sans-serif;
+    background: #ECE0B7; color: #131A24;
+    padding: 40px 20px; line-height: 2;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; }
+  .tabrizi { font-family: "Tabrizi Jali", Vazirmatn, sans-serif; font-weight: normal; }
+  h1 { font-size: 20px; margin-bottom: 8px; }
+  .sub { color: #6B6355; font-size: 14px; margin-bottom: 32px; }
+  .card {
+    background: #F6F1E4; border: 1px solid #D8CBA4; border-radius: 16px;
+    padding: 24px 28px; margin-bottom: 20px;
+  }
+  .label { font-size: 12px; color: #9C664E; font-weight: bold; margin-bottom: 10px; letter-spacing: .5px; }
+  .big { font-size: 52px; line-height: 1.7; }
+  .mid { font-size: 34px; line-height: 1.8; }
+  .price { font-size: 40px; color: #A11A39; }
+  .normal { font-size: 17px; }
+  .note { background: #131A24; color: #ECE0B7; border-radius: 16px; padding: 20px 24px; font-size: 14px; margin-top: 28px; }
+  .note b { color: #ECE0B7; }
+  .tag { display: inline-block; background: #A11A39; color: #fff; font-size: 12px; border-radius: 999px; padding: 2px 12px; margin-left: 6px; vertical-align: middle; }
+  .tag.warn { background: #9C664E; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>🧪 صفحه آزمون فونت «تبریزی جلی»</h1>
+  <p class="sub">فونت برند جدید ما (چاپ‌نویس) — این صفحه فقط برای دیدن کیفیت فونت در مرورگر ساخته شده</p>
+
+  <div class="card">
+    <div class="label">۱ — تیتر اصلی (بدون نیم‌فاصله)</div>
+    <div class="tabrizi big">خودت رو کشف کن 🪞</div>
+  </div>
+
+  <div class="card">
+    <div class="label">۲ — نوشته لوگویی</div>
+    <div class="tabrizi mid">کاوش؛ خانه تست‌های آنلاین</div>
+  </div>
+
+  <div class="card">
+    <div class="label">۳ — ارقام فارسی و قیمت</div>
+    <div class="tabrizi price">۵۰۰٬۰۰۰ تومان</div>
+  </div>
+
+  <div class="card">
+    <div class="label">۴ — کلمات با نیم‌فاصله <span class="tag warn">دقت کن</span></div>
+    <div class="tabrizi mid">نگرانی‌های روزمره · می‌خواهم بدانم · آینه‌ی فردا</div>
+    <p class="normal" style="color:#6B6355; margin-top:8px">
+      اگه وصل‌شدگی کلمات وسطش یکم بریده شد، یعنی فونت نیم‌فاصله (ZWNJ) نداره — طبیعیه و راه‌حل داره.
+    </p>
+  </div>
+
+  <div class="card">
+    <div class="label">۵ — مقایسه با متن معمولی سایت (وزیرمتن)</div>
+    <p class="normal">این متن با فونت وزیرمتن (Vazirmatn) نوشته شده که فونت اصلی بدنه سایت ماست — خوانا و مدرن. فونت تبریزی فقط برای تیترها و لوگو استفاده می‌شود.</p>
+  </div>
+
+  <div class="note">
+    <b>جمع‌بندی:</b> تبریزی جلی = فونت <b>نمایشی</b> (لوگو، تیتر، بخش‌های خاص) · وزیرمتن = فونت <b>متن</b> (بدنه سایت) ·
+    ارقام فارسی (۵۰۰٬۰۰۰) ✅ · حروف فارسی کامل ✅ · نیم‌فاصله ⚠️ (بررسی شد — نداره)
+  </div>
+
+</div>
+</body>
+</html>

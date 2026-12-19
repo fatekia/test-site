@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" font-family="Tahoma, 'Segoe UI', Vazirmatn, sans-serif">
+  <defs>
+    <linearGradient id="g1v" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#A11A39"/>
+      <stop offset="1" stop-color="#20101F"/>
+    </linearGradient>
+    <clipPath id="c2v"><circle cx="450" cy="190" r="95"/></clipPath>
+    <clipPath id="c3v"><circle cx="725" cy="190" r="95"/></clipPath>
+  </defs>
+
+  <rect width="900" height="560" fill="#F6F1E4"/>
+
+  <text x="450" y="44" text-anchor="middle" font-size="24" font-weight="bold" fill="#131A24">پالت پوستر + سه ایده لوگو (نسخه ۲)</text>
+  <text x="450" y="72" text-anchor="middle" font-size="13" fill="#6B6355">الهام از ترکیب رنگ و حالت مینیمال پوستری که فرستادی</text>
+
+  <!-- ===== Concept 1 ===== -->
+  <rect x="80" y="95" width="190" height="190" rx="46" fill="url(#g1v)"/>
+  <path d="M 137 163 C 137 125 213 125 213 163 C 213 189 175 194 175 221"
+        fill="none" stroke="#ECE0B7" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="175" cy="250" r="14" fill="#ECE0B7"/>
+  <text x="175" y="317" text-anchor="middle" font-size="17" font-weight="bold" fill="#131A24">لوگوی ۱ — آدمِ سؤالی</text>
+  <text x="175" y="343" text-anchor="middle" font-size="13" fill="#6B6355">«کیستم؟» — پرسش اصلی ورود به سایت</text>
+
+  <!-- ===== Concept 2 ===== -->
+  <circle cx="450" cy="190" r="95" fill="#471A2E"/>
+  <g clip-path="url(#c2v)">
+    <path d="M 350 192 C 385 172 415 212 450 192 S 515 172 555 192 L 555 85 L 350 85 Z" fill="#A11A39"/>
+    <path d="M 350 192 C 385 172 415 212 450 192 S 515 172 555 192"
+          fill="none" stroke="#ECE0B7" stroke-width="6"/>
+    <circle cx="450" cy="145" r="15" fill="#ECE0B7"/>
+  </g>
+  <text x="450" y="317" text-anchor="middle" font-size="17" font-weight="bold" fill="#131A24">لوگوی ۲ — آینه‌ی بازتاب</text>
+  <text x="450" y="343" text-anchor="middle" font-size="13" fill="#6B6355">نیمه بالا واقعیت، نیمه پایین بازتاب تو</text>
+
+  <!-- ===== Concept 3 ===== -->
+  <circle cx="725" cy="190" r="95" fill="#A11A39"/>
+  <g clip-path="url(#c3v)">
+    <circle cx="680" cy="165" r="25" fill="#ECE0B7"/>
+    <path d="M 648 283 L 648 220 Q 648 185 680 185 Q 712 185 712 220 L 712 283 Z" fill="#ECE0B7"/>
+    <circle cx="770" cy="165" r="25" fill="#ECE0B7"/>
+    <path d="M 738 283 L 738 220 Q 738 185 770 185 Q 802 185 802 220 L 802 283 Z" fill="#ECE0B7"/>
+    <circle cx="725" cy="143" r="9" fill="#ECE0B7"/>
+  </g>
+  <text x="725" y="317" text-anchor="middle" font-size="17" font-weight="bold" fill="#131A24">لوگوی ۳ — روبه‌روی آینه</text>
+  <text x="725" y="343" text-anchor="middle" font-size="13" fill="#6B6355">دو سایه روبه‌رو — گفت‌وگو با خودت</text>
+
+  <!-- ===== Palette ===== -->
+  <text x="450" y="390" text-anchor="middle" font-size="16" font-weight="bold" fill="#131A24">پالت استخراج‌شده از پوستر + نقش هر رنگ در سایت</text>
+
+  <rect x="45"  y="404" width="150" height="56" rx="12" fill="#A11A39"/>
+  <text x="120" y="438" text-anchor="middle" font-size="15" font-weight="bold" fill="#FFFFFF">#A11A39</text>
+  <text x="120" y="484" text-anchor="middle" font-size="12" fill="#44403A">شرابی — دکمه و هدر</text>
+
+  <rect x="210" y="404" width="150" height="56" rx="12" fill="#9C664E"/>
+  <text x="285" y="438" text-anchor="middle" font-size="15" font-weight="bold" fill="#FFFFFF">#9C664E</text>
+  <text x="285" y="484" text-anchor="middle" font-size="12" fill="#44403A">مسی — قیمت و تأکید</text>
+
+  <rect x="375" y="404" width="150" height="56" rx="12" fill="#471A2E"/>
+  <text x="450" y="438" text-anchor="middle" font-size="15" font-weight="bold" fill="#FFFFFF">#471A2E</text>
+  <text x="450" y="484" text-anchor="middle" font-size="12" fill="#44403A">آلویی — گرادیان و عمق</text>
+
+  <rect x="540" y="404" width="150" height="56" rx="12" fill="#ECE0B7" stroke="#D8CBA4"/>
+  <text x="615" y="438" text-anchor="middle" font-size="15" font-weight="bold" fill="#131A24">#ECE0B7</text>
+  <text x="615" y="484" text-anchor="middle" font-size="12" fill="#44403A">کرم — پس‌زمینه صفحه</text>
+
+  <rect x="705" y="404" width="150" height="56" rx="12" fill="#131A24"/>
+  <text x="780" y="438" text-anchor="middle" font-size="15" font-weight="bold" fill="#ECE0B7">#131A24</text>
+  <text x="780" y="484" text-anchor="middle" font-size="12" fill="#44403A">جوهری — تیتر و متن</text>
+
+  <text x="450" y="520" text-anchor="middle" font-size="13" fill="#6B6355">پس‌زمینه کرم به‌جای سفید = حس کاغذ و مجله · مینیمال، گرم و لاکچری</text>
+  <text x="450" y="545" text-anchor="middle" font-size="13" fill="#6B6355">کارکردی‌ها جدا هستند: موفقیت = سبز ملایم · خطا = قرمز روشن</text>
+</svg>

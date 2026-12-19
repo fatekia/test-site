@@ -193,3 +193,11 @@
     .ring{min-width:100px; height:100px}
     .ring .num{font-size:1.5rem}
   }
+
+/* ═══ فونت برند: تبریزی جلی (چاپ‌نویس) — برای لوگو و تیترها ═══ */
+@font-face {
+  font-family: "Tabrizi Jali";
+  src: url("../fonts/TabriziJali-Regular.woff2") format("woff2"),
+       url("../fonts/TabriziJali-Regular.woff") format("woff");
+  font-display: swap;
+}
