@@ -3,76 +3,86 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>آزمون فونت تبریزی جلی</title>
+<title>سیستم فونت برند — آزمون</title>
 <style>
   @font-face {
     font-family: "Tabrizi Jali";
-    src: url("../fonts/TabriziJali-Regular.woff2") format("woff2"),
-         url("../fonts/TabriziJali-Regular.woff") format("woff");
+    src: url("../fonts/TabriziJali-Regular.woff2") format("woff2");
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Far Bardiya";
+    src: url("../fonts/FarBardiya-Regular.woff2") format("woff2");
     font-display: swap;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
-    font-family: Vazirmatn, "Segoe UI", Tahoma, sans-serif;
-    background: #ECE0B7; color: #131A24;
-    padding: 40px 20px; line-height: 2;
+    font-family: "Far Bardiya", Vazirmatn, Tahoma, sans-serif;
+    background: #ECE0B7; color: #131A24; padding: 40px 20px; line-height: 2.1;
   }
-  .wrap { max-width: 780px; margin: 0 auto; }
-  .tabrizi { font-family: "Tabrizi Jali", Vazirmatn, sans-serif; font-weight: normal; }
-  h1 { font-size: 20px; margin-bottom: 8px; }
-  .sub { color: #6B6355; font-size: 14px; margin-bottom: 32px; }
-  .card {
-    background: #F6F1E4; border: 1px solid #D8CBA4; border-radius: 16px;
-    padding: 24px 28px; margin-bottom: 20px;
-  }
-  .label { font-size: 12px; color: #9C664E; font-weight: bold; margin-bottom: 10px; letter-spacing: .5px; }
-  .big { font-size: 52px; line-height: 1.7; }
-  .mid { font-size: 34px; line-height: 1.8; }
-  .price { font-size: 40px; color: #A11A39; }
-  .normal { font-size: 17px; }
-  .note { background: #131A24; color: #ECE0B7; border-radius: 16px; padding: 20px 24px; font-size: 14px; margin-top: 28px; }
-  .note b { color: #ECE0B7; }
-  .tag { display: inline-block; background: #A11A39; color: #fff; font-size: 12px; border-radius: 999px; padding: 2px 12px; margin-left: 6px; vertical-align: middle; }
-  .tag.warn { background: #9C664E; }
+  .wrap { max-width: 800px; margin: 0 auto; }
+  .tabrizi { font-family: "Tabrizi Jali", Vazirmatn, serif; font-weight: normal; }
+  .far { font-family: "Far Bardiya", Vazirmatn, sans-serif; }
+  .vaz { font-family: Vazirmatn, sans-serif; }
+  h1 { font-size: 20px; margin-bottom: 6px; }
+  .sub { color: #6B6355; font-size: 14px; margin-bottom: 28px; }
+  .card { background: #F6F1E4; border: 1px solid #D8CBA4; border-radius: 16px; padding: 22px 26px; margin-bottom: 18px; }
+  .role { display: inline-block; background: #A11A39; color: #fff; font-size: 12px; border-radius: 999px; padding: 3px 14px; margin-bottom: 12px; }
+  .role.masi { background: #9C664E; }
+  .role.ink { background: #131A24; }
+  .big { font-size: 50px; line-height: 1.7; }
+  .q { font-size: 26px; line-height: 2; }
+  .q .num { color: #A11A39; font-weight: bold; }
+  .opts { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+  .opt { background: #fff; border: 1.5px solid #D8CBA4; border-radius: 12px; padding: 8px 22px; font-size: 18px; }
+  .opt.sel { border-color: #A11A39; background: #F9E9EC; }
+  .cmp { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .note { background: #131A24; color: #ECE0B7; border-radius: 16px; padding: 18px 24px; font-size: 14px; margin-top: 24px; line-height: 2; }
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <h1>🧪 صفحه آزمون فونت «تبریزی جلی»</h1>
-  <p class="sub">فونت برند جدید ما (چاپ‌نویس) — این صفحه فقط برای دیدن کیفیت فونت در مرورگر ساخته شده</p>
+  <h1>🎨 سیستم فونت نهایی برند</h1>
+  <p class="sub">سه نقش مشخص — هر فونت یه کار</p>
 
   <div class="card">
-    <div class="label">۱ — تیتر اصلی (بدون نیم‌فاصله)</div>
+    <span class="role ink">نقش ۱ — لوگو و تیترها</span>
     <div class="tabrizi big">خودت رو کشف کن 🪞</div>
+    <div class="tabrizi" style="font-size:30px; color:#A11A39;">کاوش؛ خانه تست‌های آنلاین</div>
   </div>
 
   <div class="card">
-    <div class="label">۲ — نوشته لوگویی</div>
-    <div class="tabrizi mid">کاوش؛ خانه تست‌های آنلاین</div>
+    <span class="role">نقش ۲ — سؤالات تست (فار بردیا)</span>
+    <div class="q far"><span class="num">۳.</span> آیا در روزهای اخیر احساس دلهره و نگرانی‌های بی‌دلیل داشته‌اید؟</div>
+    <div class="opts far">
+      <span class="opt sel">هیچ‌وقت</span>
+      <span class="opt">گاهی</span>
+      <span class="opt">اغلب</span>
+      <span class="opt">همیشه</span>
+    </div>
   </div>
 
   <div class="card">
-    <div class="label">۳ — ارقام فارسی و قیمت</div>
-    <div class="tabrizi price">۵۰۰٬۰۰۰ تومان</div>
-  </div>
-
-  <div class="card">
-    <div class="label">۴ — کلمات با نیم‌فاصله <span class="tag warn">دقت کن</span></div>
-    <div class="tabrizi mid">نگرانی‌های روزمره · می‌خواهم بدانم · آینه‌ی فردا</div>
-    <p class="normal" style="color:#6B6355; margin-top:8px">
-      اگه وصل‌شدگی کلمات وسطش یکم بریده شد، یعنی فونت نیم‌فاصله (ZWNJ) نداره — طبیعیه و راه‌حل داره.
+    <span class="role masi">نقش ۳ — متن‌های توضیحی و نتیجه</span>
+    <p class="far" style="font-size:18px;">
+      نتیجه اول قفل است؛ با پرداخت، تحلیل کامل و پیشنهادهای اختصاصی فوراً باز می‌شود.
+      کلماتی مثل نگرانی‌ها، می‌خواهم و آینه‌ی فردا با نیم‌فاصله درست نوشته می‌شوند ✅
     </p>
   </div>
 
   <div class="card">
-    <div class="label">۵ — مقایسه با متن معمولی سایت (وزیرمتن)</div>
-    <p class="normal">این متن با فونت وزیرمتن (Vazirmatn) نوشته شده که فونت اصلی بدنه سایت ماست — خوانا و مدرن. فونت تبریزی فقط برای تیترها و لوگو استفاده می‌شود.</p>
+    <span class="role ink">مقایسه — همان جمله با دو فونت</span>
+    <div class="cmp">
+      <div><small style="color:#9C664E">فار بردیا:</small> <span class="far" style="font-size:21px">پرداخت امن · باز شدن فوری گزارش · دسترسی دائمی</span></div>
+      <div><small style="color:#9C664E">وزیرمتن:</small> <span class="vaz" style="font-size:21px">پرداخت امن · باز شدن فوری گزارش · دسترسی دائمی</span></div>
+    </div>
   </div>
 
   <div class="note">
-    <b>جمع‌بندی:</b> تبریزی جلی = فونت <b>نمایشی</b> (لوگو، تیتر، بخش‌های خاص) · وزیرمتن = فونت <b>متن</b> (بدنه سایت) ·
-    ارقام فارسی (۵۰۰٬۰۰۰) ✅ · حروف فارسی کامل ✅ · نیم‌فاصله ⚠️ (بررسی شد — نداره)
+    ✅ <b>تبریزی جلی</b> → لوگو، تیترها (نمایشی)<br>
+    ✅ <b>فار بردیا</b> → سؤالات، دکمه‌ها، متن‌ها (ZWNJ و «؟» کامل داره)<br>
+    ✅ <b>وزیرمتن</b> → فونت پشتیبان برای حروفی که فار نداره
   </div>
 
 </div>

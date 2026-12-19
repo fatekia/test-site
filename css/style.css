@@ -5,7 +5,7 @@
   }
   *{box-sizing:border-box; margin:0; padding:0}
   body{
-    font-family:Vazirmatn,"Segoe UI",Tahoma,sans-serif; background:var(--bg);
+    font-family:"Far Bardiya",Vazirmatn,"Segoe UI",Tahoma,sans-serif; background:var(--bg);
     color:var(--text); line-height:1.9; -webkit-font-smoothing:antialiased;
   }
   .screen{display:none}
@@ -200,4 +200,16 @@
   src: url("../fonts/TabriziJali-Regular.woff2") format("woff2"),
        url("../fonts/TabriziJali-Regular.woff") format("woff");
   font-display: swap;
+}
+
+/* ═══ فونت اصلی رابط کاربری و سؤالات: فار بردیا ═══ */
+@font-face {
+  font-family: "Far Bardiya";
+  src: url("../fonts/FarBardiya-Regular.woff2") format("woff2"),
+       url("../fonts/FarBardiya-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+:root {
+  --font-display: "Tabrizi Jali", Vazirmatn, serif;   /* لوگو و تیترها */
+  --font-ui: "Far Bardiya", Vazirmatn, Tahoma, sans-serif; /* سؤالات و متن‌ها */
 }
