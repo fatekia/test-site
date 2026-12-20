@@ -19,7 +19,7 @@
 <!-- ═══════════ صفحه اصلی ═══════════ -->
 <section id="screen-home" class="screen active">
   <div class="hero">
-    <h1>خودت رو بشناس، زندگیت رو بهتر بساز</h1>
+    <h1>خودت رو بشناس و زندگیت رو بهتر بساز</h1>
     <p>خانهٔ تست‌های آنلاین</p>
     <div class="type-row"><div class="type-wrap"><span id="typeTxt"></span><span class="caret"></span></div></div>
   </div>
@@ -189,20 +189,22 @@
 
 <footer>
   <b>آینه تو</b> — خانه تست‌های آنلاین<br>
-  نتایج جنبه خودارزیابی دارند و جایگزین تشخیص یا درمان حرفه‌ای نیستند · نسخه نمایشی پرداخت
+  نتایج جنبه خودارزیابی دارند و جایگزین تشخیص یا درمان حرفه‌ای نیستند
 </footer>
 
 <script>
 /* ═══════════ دسته‌بندی‌ها ═══════════ */
 const CATS = [
-  {id:'psych',   icon:'', name:'روان‌شناسی و سلامت روان', desc:'غربالگری استرس، افسردگی، اضطراب و سلامت روان — ابزارهای کمکی برای شناخت وضعیت درونی.'},
-  {id:'self',    icon:'', name:'خودشناسی و شخصیت',       desc:'تیپ شخصیتی، ارزش‌ها و عزت نفس — بیشتر از همه بدان کیستی و چه چیزی برایت مهم است.'},
-  {id:'rel',     icon:'', name:'روابط و خانواده',         desc:'زناشویی، آمادگی ازدواج، فرزندپروری و کیفیت ارتباط با عزیزان.'},
-  {id:'career',  icon:'', name:'شغلی و تحصیلی',           desc:'مسیر شغلی، سبک یادگیری، سازگاری شغلی و مسیریابی تحصیلی.'},
-  {id:'kids',    icon:'', name:'کودک و نوجوان',           desc:'رشد، اضطراب مدرسه، عزت نفس و استعدادهای کودکان و نوجوانان (والدین).' },
-  {id:'body',    icon:'', name:'سلامت جسم و عادات',       desc:'خواب، تغذیه، آمادگی جسمانی و عادات سالم زندگی.'},
-  {id:'digital', icon:'', name:'دیجیتال و سبک زندگی',     desc:'اعتیاد به گوشی، سواد مالی، مدیریت زمان و تعادل کار و زندگی.'},
-  {id:'mind',    icon:'', name:'هوش و مهارت ذهنی',        desc:'منطق، استدلال و مهارت‌های ذهنی — سرگرمی و تمرین هم‌زمان.'}
+  {id:'psych',   icon:'', name:'سلامت روان',   desc:'غربالگری استرس، افسردگی، اضطراب و سلامت روان — ابزارهای کمکی برای شناخت وضعیت درونی.'},
+  {id:'self',    icon:'', name:'خودشناسی',    desc:'تیپ شخصیتی، ارزش‌ها و عزت نفس — بیشتر از همه بدان کیستی و چه چیزی برایت مهم است.'},
+  {id:'rel',     icon:'', name:'روابط',       desc:'زناشویی، آمادگی ازدواج و کیفیت ارتباط با عزیزان.'},
+  {id:'career',  icon:'', name:'شغلی',        desc:'مسیر شغلی و سازگاری با کار — مسیر آینده‌ات رو روشن‌تر کن.'},
+  {id:'edu',     icon:'', name:'تحصیلی',      desc:'سبک یادگیری و مسیریابی تحصیلی — درس خواندن رو برای خودت راحت‌تر کن.'},
+  {id:'kids',    icon:'', name:'کودک',        desc:'رشد، استعداد و فرزندپروری — برای والدینی که می‌خوان بهتر کمک کنن.'},
+  {id:'teen',    icon:'', name:'نوجوان',      desc:'عزت نفس و اضطراب مدرسه در سال‌های حساس نوجوانی — با آرامش بیشتری طی کن.'},
+  {id:'body',    icon:'', name:'سلامت جسم',   desc:'خواب، تغذیه، آمادگی جسمانی و عادات سالم زندگی.'},
+  {id:'digital', icon:'', name:'دیجیتال',     desc:'اعتیاد به گوشی، سواد مالی، مدیریت زمان و تعادل کار و زندگی.'},
+  {id:'mind',    icon:'', name:'هوش',         desc:'منطق، استدلال و مهارت‌های ذهنی — سرگرمی و تمرین هم‌زمان.'}
 ];
 
 /* محورهای تست تیپ شخصیتی */
@@ -464,7 +466,7 @@ career:{cat:'career', name:'خودشناسی مسیر شغلی', icon:'', engine
   }},
 
 /* ---------- ۱۰. سبک یادگیری ---------- */
-learning:{cat:'career', name:'سبک یادگیری', icon:'', engine:'type', price:300000, duration:'۵ دقیقه',
+learning:{cat:'edu', name:'سبک یادگیری', icon:'', engine:'type', price:300000, duration:'۵ دقیقه',
   desc:'بیشتر با چشم، گوش یا دست‌هات یاد می‌گیری؟ سبک غالب یادگیری‌ات را پیدا کن.',
   questions:[
     {q:"وقتی می‌خواهید چیز جدیدی یاد بگیرید، ترجیح می‌دهید:", o:[["ببینم: نمودار، ویدیو یا نوشته","V"],["بشنوم: توضیح یا بحث","A"],["امتحان کنم و دست به کار شوم","K"],["جزوام را رنگی کنم و نقشه ذهنی بکشم","V"]]},
@@ -514,7 +516,7 @@ growth:{cat:'kids', name:'رشد هیجانی کودک', icon:'', engine:'score'
   ]},
 
 /* ---------- ۱۲. عزت نفس نوجوان ---------- */
-teensteem:{cat:'kids', name:'عزت نفس نوجوان', icon:'', engine:'score', betterHigh:true, price:500000, duration:'۴ دقیقه',
+teensteem:{cat:'teen', name:'عزت نفس نوجوان', icon:'', engine:'score', betterHigh:true, price:500000, duration:'۴ دقیقه',
   desc:'خودپذیرش، اعتماد به نفس و نگرش نوجوان (۱۳ تا ۱۸ سال) به خودش — مناسب خود نوجوان یا والدین.',
   questions:[
     {q:"چقدر از خودت و توانایی‌هایت راضی هستی؟", o:[["خیلی کم",0],["کم",1],["زیاد",2],["خیلی زیاد",3]]},
@@ -541,7 +543,7 @@ teensteem:{cat:'kids', name:'عزت نفس نوجوان', icon:'', engine:'score
   ]},
 
 /* ---------- ۱۳. اضطراب مدرسه و امتحان ---------- */
-schoolanx:{cat:'kids', name:'اضطراب مدرسه و امتحان', icon:'', engine:'score', betterHigh:false, price:500000, duration:'۴ دقیقه',
+schoolanx:{cat:'teen', name:'اضطراب مدرسه و امتحان', icon:'', engine:'score', betterHigh:false, price:500000, duration:'۴ دقیقه',
   desc:'برای دانش‌آموزان — دلهره مدرسه، امتحان، اجرا در جمع و نگرانی نمره را می‌سنجد.',
   questions:[
     {q:"صبح‌ها قبل از رفتن به مدرسه دل‌درد یا دلهره داری؟", o:[["تقریباً هرگز",0],["گاهی",1],["اغلب",2],["تقریباً همیشه",3]]},
@@ -730,7 +732,9 @@ const CAT_ICO = {
   self:   {c:'#9C664E', s:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="10" rx="5.2" ry="6.8"/><path d="M12 16.8v3.4"/><path d="M9.2 20.2h5.6"/></svg>`},
   rel:    {c:'#85383E', s:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-9.6A3.9 3.9 0 0 1 12 7.2 3.9 3.9 0 0 1 19 10.4C19 15.6 12 20 12 20z"/></svg>`},
   career: {c:'#71774B', s:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.4"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg>`},
-  kids:   {c:'#383C23', s:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M5.8 20c.9-3.6 3.3-5.4 6.2-5.4s5.3 1.8 6.2 5.4"/></svg>`},
+  kids:   {c:'#383C23', s:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5v-6.2"/><path d="M12 14.3c0-3.1 2.4-5.7 5.8-6.2-.3 3.5-2.6 6-5.8 6.2z"/><path d="M12 14.3c0-3.1-2.4-5.7-5.8-6.2.3 3.5 2.6 6 5.8 6.2z"/></svg>`},
+  edu:    {c:'#9C664E', s:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.4 3 8.7l9 4.3 9-4.3z"/><path d="M6.8 10.9v4.1c0 1 2.3 2.3 5.2 2.3s5.2-1.3 5.2-2.3v-4.1"/></svg>`},
+  teen:   {c:'#85383E', s:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M5.8 20c.9-3.6 3.3-5.4 6.2-5.4s5.3 1.8 6.2 5.4"/></svg>`},
   body:   {c:'#9C664E', s:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h4L10 6l4 12 2.5-6h4"/></svg>`},
   digital:{c:'#71774B', s:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.8" width="10" height="18.4" rx="2.6"/><path d="M11 18.4h2"/></svg>`},
   mind:   {c:'#3E0911', s:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0-3.4 10.9c.6.5 1 1.2 1 2h4.8c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/><path d="M9.8 18.6h4.4"/><path d="M10.6 21h2.8"/></svg>`}
@@ -746,7 +750,7 @@ function testCard(id){
     <h3>${t.name}</h3>
     <p>${t.desc}</p>
     <div class="meta">
-      <span class="badge">${cat.name.split(" ")[0]} · ${fa(t.questions.length)} سؤال</span>
+      <span class="badge">${cat.name} · ${fa(t.questions.length)} سؤال</span>
       <span>${isPaid ? "خریداری‌شده" : "رایگان شروع کن"}</span>
     </div>
   </div>`;
