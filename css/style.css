@@ -13,11 +13,12 @@
   }
   *{box-sizing:border-box; margin:0; padding:0}
   body{
-    font-family:"Far Bardiya",Vazirmatn,"Segoe UI",Tahoma,sans-serif; background:
-      url('../images/bg-pin.jpg') center/cover no-repeat,
-      var(--bg);
+    font-family:"Far Bardiya",Vazirmatn,"Segoe UI",Tahoma,sans-serif; background:var(--bg);
     color:var(--text); line-height:1.9; -webkit-font-smoothing:antialiased;
    overflow-x:hidden;}
+/* لایهٔ نقاشی: ثابت و همیشه اندازهٔ صفحه — بدون زوم عجیب موبایل */
+body::before{content:''; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:url('../images/bg-pin.jpg') center/cover no-repeat}
   .screen{display:none}
   .screen.active{display:block; animation:fade .35s ease}
   @keyframes fade{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
@@ -257,7 +258,6 @@ h1, .hero h1, h2.section, .cat-head h2, .card h3, .score-ring h3,
   border-radius:2px; animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 @media (prefers-reduced-motion: reduce){.caret{animation:none}}
-@media (min-width:900px){body{background-attachment:fixed}}
 
 
 /* ═══ منوی کشویی دسته‌ها ═══ */
