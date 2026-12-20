@@ -3,88 +3,91 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>سیستم فونت برند — آزمون</title>
+<title>سیستم نهایی برند — فونت + رنگ</title>
+<link rel="stylesheet" href="../css/style.css">
+<script>if(!location.search)location.replace(location.href+"?v=3")</script>
 <style>
-  @font-face {
-    font-family: "Tabrizi Jali";
-    src: url("../fonts/TabriziJali-Regular.woff2") format("woff2");
-    font-display: swap;
-  }
-  @font-face {
-    font-family: "Far Bardiya";
-    src: url("../fonts/FarBardiya-Regular.woff2") format("woff2");
-    font-display: swap;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    font-family: "Far Bardiya", Vazirmatn, Tahoma, sans-serif;
-    background: #ECE0B7; color: #131A24; padding: 40px 20px; line-height: 2.1;
-  }
-  .wrap { max-width: 800px; margin: 0 auto; }
-  .tabrizi { font-family: "Tabrizi Jali", Vazirmatn, serif; font-weight: normal; }
-  .far { font-family: "Far Bardiya", Vazirmatn, sans-serif; }
-  .vaz { font-family: Vazirmatn, sans-serif; }
-  h1 { font-size: 20px; margin-bottom: 6px; }
-  .sub { color: #6B6355; font-size: 14px; margin-bottom: 28px; }
-  .card { background: #F6F1E4; border: 1px solid #D8CBA4; border-radius: 16px; padding: 22px 26px; margin-bottom: 18px; }
-  .role { display: inline-block; background: #A11A39; color: #fff; font-size: 12px; border-radius: 999px; padding: 3px 14px; margin-bottom: 12px; }
-  .role.masi { background: #9C664E; }
-  .role.ink { background: #131A24; }
-  .big { font-size: 50px; line-height: 1.7; }
-  .q { font-size: 26px; line-height: 2; }
-  .q .num { color: #A11A39; font-weight: bold; }
-  .opts { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
-  .opt { background: #fff; border: 1.5px solid #D8CBA4; border-radius: 12px; padding: 8px 22px; font-size: 18px; }
-  .opt.sel { border-color: #A11A39; background: #F9E9EC; }
-  .cmp { display: grid; grid-template-columns: 1fr; gap: 8px; }
-  .note { background: #131A24; color: #ECE0B7; border-radius: 16px; padding: 18px 24px; font-size: 14px; margin-top: 24px; line-height: 2; }
+  .wrap{max-width:860px;margin:0 auto;padding:36px 20px}
+  .card{background:var(--sand);border:1px solid var(--border);border-radius:18px;padding:26px;margin-bottom:20px}
+  .tag{display:inline-block;background:var(--wine);color:#F3E9E4;font-size:.78rem;padding:4px 12px;border-radius:99px;margin-bottom:14px;font-family:var(--font-ui)}
+  .note{font-size:.86rem;color:var(--muted);margin-top:12px;line-height:1.9;font-family:var(--font-ui)}
+  h1{font-family:var(--font-display);font-weight:700;font-size:1.9rem;color:var(--ink);margin:0 0 6px}
+  .sub{font-family:var(--font-brand);font-weight:400;color:var(--wine-soft);font-size:1.05rem;margin-bottom:28px}
+  .big-title{font-family:var(--font-display);font-weight:700;font-size:2rem;color:var(--ink)}
+  .brand-line{font-family:var(--font-brand);font-weight:400;font-size:1.35rem;color:var(--wine-soft)}
+  .q{font-family:var(--font-ui);font-weight:700;font-size:1.1rem;color:var(--ink);line-height:2.1}
+  .opts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .opt{font-family:var(--font-ui);background:#fff;border:1.5px solid var(--border);border-radius:10px;padding:9px 20px;font-size:.92rem}
+  .opt.sel{border-color:var(--wine);color:var(--wine);background:#F6ECE7;font-weight:700}
+  .btn-demo{display:inline-block;background:var(--wine);color:#F3E9E4;font-family:var(--font-display);font-weight:700;font-size:1.05rem;padding:13px 34px;border-radius:12px;border:none;cursor:pointer}
+  .btn-demo:hover{background:var(--wine-soft)}
+  .price-demo{font-family:var(--font-display);font-weight:700;font-size:1.5rem;color:var(--copper)}
+  .swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:6px}
+  .sw{border-radius:14px;overflow:hidden;border:1px solid var(--border);background:#fff}
+  .sw .c{height:74px}
+  .sw .m{padding:9px 12px;font-family:var(--font-ui);font-size:.8rem;line-height:1.7}
+  .sw .m b{display:block;font-size:.88rem;color:var(--ink)}
+  .sw .m span{color:var(--muted);direction:ltr;display:block;text-align:left;font-family:monospace}
+  .bar702010{display:flex;height:44px;border-radius:12px;overflow:hidden;margin-top:18px;font-family:var(--font-ui);font-size:.78rem;color:#F3E9E4;text-align:center}
+  .bar702010 div{display:flex;align-items:center;justify-content:center}
+  .cmp{background:var(--sand);border:1px solid var(--border);border-radius:14px;padding:18px 22px;margin-top:12px}
+  .cmp .who{font-family:var(--font-ui);font-size:.8rem;color:var(--wine-soft);margin-bottom:6px}
+  .cmp .txt{font-size:1.35rem;color:var(--ink)}
+  .ok{background:var(--kelp);color:#EDE8DC;border-radius:14px;padding:18px 22px;font-family:var(--font-ui);font-size:.9rem;line-height:2.1;margin-top:8px}
 </style>
-<meta http-equiv="Cache-Control" content="no-cache"><script>if(!location.search)location.replace(location.href+"?v=2")</script></head>
+</head>
 <body>
 <div class="wrap">
-
-  <h1>🎨 سیستم فونت نهایی برند</h1>
-  <p class="sub">سه نقش مشخص — هر فونت یه کار</p>
+  <h1>🎨 سیستم نهایی برند: فونت + رنگ</h1>
+  <div class="sub">ترکیبِ تأییدشده — تیتر کوهمرد · زیرتیتر تبریزی · سؤالات فار · پالت ادغام پستر و پین</div>
 
   <div class="card">
-    <span class="role ink">نقش ۱ — لوگو و تیترها</span>
-    <div class="tabrizi big">خودت رو کشف کن 🪞</div>
-    <div class="tabrizi" style="font-size:30px; color:#A11A39;">کاوش؛ خانه تست‌های آنلاین</div>
+    <span class="tag">نقش ۱ — تیترهای بزرگ، دکمه‌ها و اعداد → کوهمرد</span>
+    <div class="big-title">خودت رو کشف کن</div>
+    <div style="margin-top:16px"><button class="btn-demo">شروع تست رایگان</button>
+    <span class="price-demo" style="margin-right:14px">۳۰۰,۰۰۰ تومان</span></div>
+    <div class="note">کوهمرد: پایه‌های چهارگوش، فقط وزن سیاه — کاملاً با وزیرمتن فرق دارد. نیم‌فاصله ✓ «؟» ✓ ارقام فارسی و انگلیسی ✓ — لایسنس آزاد OFL.</div>
   </div>
 
   <div class="card">
-    <span class="role">نقش ۲ — سؤالات تست (فار بردیا)</span>
-    <div class="q far"><span class="num">۳.</span> آیا در روزهای اخیر احساس دلهره و نگرانی‌های بی‌دلیل داشته‌اید؟</div>
-    <div class="opts far">
-      <span class="opt sel">هیچ‌وقت</span>
-      <span class="opt">گاهی</span>
-      <span class="opt">اغلب</span>
-      <span class="opt">همیشه</span>
+    <span class="tag">نقش ۲ — لوگو و زیرتیترهای تزئینی → تبریزی جلی</span>
+    <div class="brand-line">کاوش؛ خانهٔ تست‌های آنلاین</div>
+    <div class="note">⚠️ تبریزی <b>نیم‌فاصله (ZWNJ) ندارد</b> — توی زیرتیترها از کلمهٔ نیم‌فاصله‌دار استفاده نکنید (مثلاً «نگرانی‌ها» خراب می‌شود، «نگراني ها» یا معادل بدون نیم‌فاصله بنویسید). برای سؤالات و متن از فار بردیا استفاده شود.</div>
+  </div>
+
+  <div class="card">
+    <span class="tag">نقش ۳ — سؤالات، گزینه‌ها و متن‌ها → فار بردیا</span>
+    <div class="q">۳. آیا در روزهای اخیر احساس دلهره و نگرانی‌های بی‌دلیل داشته‌اید؟</div>
+    <div class="opts"><span class="opt sel">همیشه</span><span class="opt">اغلب</span><span class="opt">کمی</span><span class="opt">هیچ‌وقت</span></div>
+    <div class="note">خوانا، با نیم‌فاصله و «؟» کامل — برای متن‌های طولانی تست‌ها.</div>
+  </div>
+
+  <div class="card">
+    <span class="tag">پالت رنگ نهایی — ادغام پستر + پین</span>
+    <div class="swatches">
+      <div class="sw"><div class="c" style="background:#D7CAB7"></div><div class="m"><b>بژ زمینه</b><span>#D7CAB7</span></div></div>
+      <div class="sw"><div class="c" style="background:#3E0911"></div><div class="m"><b>شرابی تیره</b><span>#3E0911</span></div></div>
+      <div class="sw"><div class="c" style="background:#85383E"></div><div class="m"><b>آجری کهنه</b><span>#85383E</span></div></div>
+      <div class="sw"><div class="c" style="background:#71774B"></div><div class="m"><b>زیتونی</b><span>#71774B</span></div></div>
+      <div class="sw"><div class="c" style="background:#383C23"></div><div class="m"><b>سبز جلبکی</b><span>#383C23</span></div></div>
+      <div class="sw"><div class="c" style="background:#9C664E"></div><div class="m"><b>مسی</b><span>#9C664E</span></div></div>
     </div>
-  </div>
-
-  <div class="card">
-    <span class="role masi">نقش ۳ — متن‌های توضیحی و نتیجه</span>
-    <p class="far" style="font-size:18px;">
-      نتیجه اول قفل است؛ با پرداخت، تحلیل کامل و پیشنهادهای اختصاصی فوراً باز می‌شود.
-      کلماتی مثل نگرانی‌ها، می‌خواهم و آینه‌ی فردا با نیم‌فاصله درست نوشته می‌شوند ✅
-    </p>
-  </div>
-
-  <div class="card">
-    <span class="role ink">مقایسه — همان جمله با دو فونت</span>
-    <div class="cmp">
-      <div><small style="color:#9C664E">فار بردیا:</small> <span class="far" style="font-size:21px">پرداخت امن · باز شدن فوری گزارش · دسترسی دائمی</span></div>
-      <div><small style="color:#9C664E">وزیرمتن:</small> <span class="vaz" style="font-size:21px">پرداخت امن · باز شدن فوری گزارش · دسترسی دائمی</span></div>
+    <div class="bar702010">
+      <div style="background:#D7CAB7;color:#251A15;flex:70">۷۰٪ زمینه و کارت</div>
+      <div style="background:#3E0911;flex:20">۲۰٪ تیتر و دکمه</div>
+      <div style="background:#71774B;flex:10">۱۰٪ تأکید</div>
     </div>
+    <div class="note">کرمِ پستر (#ECE0B7) و شرابی روشن (#A11A39) به‌عنوان رنگ‌های کمکیِ هاور و حالت فعال باقی می‌مانند. موفقیت = سبز، خطا = قرمز (قواعد کاربردی، جدا از پالت برند).</div>
   </div>
 
-  <div class="note">
-    ✅ <b>تبریزی جلی</b> → لوگو، تیترها (نمایشی)<br>
-    ✅ <b>فار بردیا</b> → سؤالات، دکمه‌ها، متن‌ها (ZWNJ و «؟» کامل داره)<br>
-    ✅ <b>وزیرمتن</b> → فونت پشتیبان برای حروفی که فار نداره
+  <div class="card">
+    <span class="tag">مقایسه سه فونت روی یک جمله</span>
+    <div class="cmp"><div class="who">کوهمرد (تیتر)</div><div class="txt" style="font-family:var(--font-display);font-weight:700">خودت رو کشف کن</div></div>
+    <div class="cmp"><div class="who">تبریزی جلی (زیرتیتر)</div><div class="txt" style="font-family:var(--font-brand)">خودت رو کشف کن</div></div>
+    <div class="cmp"><div class="who">وزیرمتن (قبلاً همه‌جا)</div><div class="txt" style="font-family:Vazirmatn,Tahoma,sans-serif">خودت رو کشف کن</div></div>
   </div>
 
+  <div class="ok">✅ کوهمرد: تیتر و دکمه و عدد &nbsp;·&nbsp; تبریزی: لوگو و زیرتیتر (بدون نیم‌فاصله) &nbsp;·&nbsp; فار: سؤال و متن &nbsp;·&nbsp; وزیرمتن: پشتیبان</div>
 </div>
 </body>
 </html>

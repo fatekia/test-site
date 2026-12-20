@@ -1,7 +1,16 @@
 /* استایل مشترک — استخراج‌شده از index.html */
 :root{
-    --primary:#5b5bd6; --primary-dark:#4343b8; --bg:#f4f5fb; --card:#ffffff;
-    --text:#1f2233; --muted:#6b7086; --border:#e6e8f2; --green:#28a745; --red:#e5484d; --amber:#f59e0b;
+    /* ═══ پالت نهایی — ادغام پستر + پین پاییزی ═══ */
+    --wine:#3E0911; --wine-soft:#85383E; --olive:#71774B; --kelp:#383C23;
+    --copper:#9C664E; --cream:#D7CAB7; --sand:#EFE7DA; --ink:#251A15;
+    /* سازگاری با نام‌های قبلی سایت */
+    --primary:#3E0911; --primary-dark:#85383E;
+    --bg:#D7CAB7; --card:#EFE7DA; --text:#251A15; --muted:#7A6E5F;
+    --border:#C9BCA8; --green:#28a745; --red:#c0392b; --amber:#9C664E;
+    /* ═══ نقش فونت‌ها ═══ */
+    --font-display:"Kuhmard",Vazirmatn,Tahoma,sans-serif; /* تیتر بزرگ، دکمه، اعداد */
+    --font-brand:"Tabrizi Jali",Vazirmatn,serif;          /* لوگو و زیرتیتر تزئینی */
+    --font-ui:"Far Bardiya",Vazirmatn,Tahoma,sans-serif;  /* سؤالات و متن‌ها */
   }
   *{box-sizing:border-box; margin:0; padding:0}
   body{
@@ -18,9 +27,9 @@
   .nav{max-width:1120px; margin:auto; padding:14px 20px; display:flex; align-items:center; justify-content:space-between}
   .logo{font-weight:900; font-size:1.3rem; color:var(--primary); cursor:pointer}
   .logo span{color:var(--text)}
-  .nav .price-tag{font-size:.83rem; color:var(--muted); background:#eef0ff; padding:4px 12px; border-radius:99px}
+  .nav .price-tag{font-size:.83rem; color:var(--muted); background:#F0E4DC; padding:4px 12px; border-radius:99px}
   .hero{
-    background:linear-gradient(135deg,#5b5bd6 0%,#7c4ddb 55%,#9b5de5 100%);
+    background:linear-gradient(135deg,#3E0911 0%,#471A2E 55%,#383C23 100%);
     color:#fff; padding:60px 20px 66px; text-align:center;
   }
   .hero h1{font-size:2.2rem; font-weight:900; margin-bottom:12px}
@@ -48,9 +57,9 @@
   .card h3{font-size:1.08rem; font-weight:800}
   .card p{color:var(--muted); font-size:.9rem; flex:1}
   .card .meta{display:flex; justify-content:space-between; align-items:center; font-size:.8rem; color:var(--muted); gap:8px; flex-wrap:wrap}
-  .badge{background:#eef0ff; color:var(--primary-dark); padding:3px 11px; border-radius:99px; font-weight:700; white-space:nowrap}
+  .badge{background:#F0E4DC; color:var(--primary-dark); padding:3px 11px; border-radius:99px; font-weight:700; white-space:nowrap}
   .badge.green{background:#e9f9ef; color:#1c7a3c}
-  .badge.soon{background:#f1f2f6; color:#8a8fa6}
+  .badge.soon{background:#EAE3D6; color:#8a8fa6}
   .cat-card{align-items:flex-start}
   .cat-card .cnt{font-size:.82rem; color:var(--primary); font-weight:800}
   .steps{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px}
@@ -82,8 +91,8 @@
     background:#f7f8fd; border:2px solid var(--border); border-radius:12px; padding:13px 16px;
     margin-bottom:12px; cursor:pointer; font-size:.96rem; color:var(--text); transition:.15s;
   }
-  .opt:hover{border-color:#b9bcf3; background:#eef0ff}
-  .opt.sel{border-color:var(--primary); background:#eef0ff; font-weight:700}
+  .opt:hover{border-color:#b9bcf3; background:#F0E4DC}
+  .opt.sel{border-color:var(--primary); background:#F0E4DC; font-weight:700}
   .opt .k{
     min-width:28px; height:28px; border-radius:50%; background:#fff; border:1px solid var(--border);
     display:flex; align-items:center; justify-content:center; font-size:.8rem; font-weight:800; color:var(--muted); flex-shrink:0;
@@ -98,8 +107,8 @@
   }
   .btn-primary{background:var(--primary); color:#fff}
   .btn-primary:hover{background:var(--primary-dark)}
-  .btn-ghost{background:#eef0ff; color:var(--primary-dark)}
-  .btn-ghost:hover{background:#e0e3ff}
+  .btn-ghost{background:#F0E4DC; color:var(--primary-dark)}
+  .btn-ghost:hover{background:#E5D6C6}
   .btn-green{background:var(--green); color:#fff}
   .btn-green:hover{filter:brightness(.93)}
   .btn-line{background:#fff; border:1px solid var(--border); color:var(--muted)}
@@ -121,7 +130,7 @@
   .lock-overlay .lt{font-weight:800}
   .lock-overlay .ls{font-size:.88rem; color:var(--muted)}
   .price-card{
-    background:linear-gradient(135deg,#5b5bd6,#9b5de5); color:#fff; border-radius:18px;
+    background:linear-gradient(135deg,#3E0911,#9b5de5); color:#fff; border-radius:18px;
     padding:28px 26px; text-align:center; margin-bottom:18px;
   }
   .price-card .amount{font-size:2rem; font-weight:900; margin:6px 0}
@@ -183,7 +192,7 @@
   .result-actions .btn{flex:1}
   .paid-note{background:#e9f9ef; border:1px solid #b7e6c8; color:#1c7a3c; font-size:.85rem; padding:10px 14px; border-radius:10px; text-align:center; margin-bottom:18px}
   .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:8px}
-  .chip{background:#eef0ff; color:var(--primary-dark); font-size:.83rem; font-weight:700; padding:5px 13px; border-radius:99px}
+  .chip{background:#F0E4DC; color:var(--primary-dark); font-size:.83rem; font-weight:700; padding:5px 13px; border-radius:99px}
   footer{background:#1f2233; color:#9aa0bd; text-align:center; padding:30px 20px; font-size:.85rem}
   footer b{color:#fff}
   @media(max-width:560px){
@@ -193,6 +202,14 @@
     .ring{min-width:100px; height:100px}
     .ring .num{font-size:1.5rem}
   }
+
+/* ═══ فونت تیترهای بزرگ و دکمه‌ها: کوهمرد (Azrast — OFL) ═══ */
+@font-face {
+  font-family: "Kuhmard";
+  src: url("../fonts/Kuhmard-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
 
 /* ═══ فونت برند: تبریزی جلی (چاپ‌نویس) — برای لوگو و تیترها ═══ */
 @font-face {
@@ -209,7 +226,15 @@
        url("../fonts/FarBardiya-Regular.ttf") format("truetype");
   font-display: swap;
 }
-:root {
-  --font-display: "Tabrizi Jali", Vazirmatn, serif;   /* لوگو و تیترها */
-  --font-ui: "Far Bardiya", Vazirmatn, Tahoma, sans-serif; /* سؤالات و متن‌ها */
-}
+
+
+
+/* ═══════ نقش فونت‌ها (سیستم نهایی) ═══════ */
+/* کوهمرد: تیترهای بزرگ، دکمه‌ها، اعداد */
+h1, .hero h1, h2.section, .cat-head h2, .card h3, .score-ring h3,
+.step .n, .btn, .price, .pct, .cnt { font-family:var(--font-display); font-weight:700; }
+/* تبریزی جلی: لوگو و زیرتیترهای تزئینی (نیم‌فاصله ندارد!) */
+.logo, .hero p, .section-title { font-family:var(--font-brand); font-weight:400; }
+.logo { font-size:1.4rem; }
+/* فار بردیا: سؤالات و متن‌ها (پیش‌فرض body) */
+.q-card h3, .gw-q { font-family:var(--font-ui); }
