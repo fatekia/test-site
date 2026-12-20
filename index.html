@@ -6,7 +6,7 @@
 <meta name="description" content="Halura — تست‌های آنلاین روانشناسی، شخصیت، شغلی، روابط، کودک، سلامت و هوش با گزارش تحلیلی اختصاصی">
 <title>Halura | تست‌های آنلاین با گزارش تحلیلی</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="css/style.css?v=16">
+<link rel="stylesheet" href="css/style.css?v=17">
 </head>
 <body>
 
@@ -61,6 +61,7 @@
 <!-- ═══════════ صفحه سؤالات ═══════════ -->
 <section id="screen-test" class="screen">
   <div class="wrap">
+    <button class="back-link" onclick="go('home')">→ بازگشت به صفحه اصلی</button>
     <div class="test-box">
       <div class="progress-head">
         <span id="t-name"></span>
@@ -98,13 +99,7 @@
       <div class="price-card">
         <small>قیمت گزارش تحلیلی «<span id="lk-test-name"></span>»</small>
         <div class="amount" id="lk-price"></div>
-        <small>پرداخت امن · دسترسی فوری و دائمی به نتیجه</small>
         <button class="btn" onclick="go('pay')">پرداخت و دیدن نتیجه</button>
-      </div>
-      <div class="assure">
-        <span>پرداخت امن درگاه</span>
-        <span>باز شدن فوری جواب</span>
-        <span>دسترسی دائمی</span>
       </div>
       <div style="margin-top:18px">
         <button class="btn btn-line" onclick="go('home')">بازگشت به صفحه اصلی</button>
@@ -1015,7 +1010,7 @@ function upsellHTML(t){
     </ul>
     <div class="us-price">${PRICE(t.price)}</div>
     <button class="btn btn-primary" onclick="openPay()">باز کردن تحلیل عمیق</button>
-    <div class="us-sub">پرداخت امن · باز شدن فوری · دسترسی دائمی</div>
+    
   </div>`;
 }
 function deepHTML(t, r){
@@ -1131,9 +1126,7 @@ function showResult(){
       <div class="bar"><div style="width:${r.pct}%; background:${color}"></div></div>
       <div class="bar-labels"><span>${t.betterHigh ? "کمتر" : "بهتر"}</span><span>${t.betterHigh ? "بهتر" : "بیشتر"}</span></div>
       <h4>تحلیل نتیجه</h4>
-      <p>${tier.text}</p>
-      <h4>توجه مهم</h4>
-      <p style="font-size:.85rem; color:var(--muted)">این آزمون جنبه خودارزیابی دارد و جایگزین تشخیص یا درمان توسط روان‌پزشک یا روان‌شناس متخصص نیست.</p>`;
+      <p>${tier.text}</p>`;
   }
   const paid = !!localStorage.getItem(paidKey(cur));
   const pn = document.querySelector(".paid-note");

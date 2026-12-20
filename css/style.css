@@ -261,7 +261,8 @@ h1, .hero h1, h2.section, .cat-head h2, .card h3, .score-ring h3,
 .caret{display:inline-block; width:3px; height:1.15em; background:var(--wine-soft); margin-right:3px;
   border-radius:2px; animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
-@media (prefers-reduced-motion: reduce){.caret{animation:none}}
+@keyframes haloFade{0%,100%{opacity:1} 50%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.caret{animation:none} .logo-txt i{animation:none}}
 
 
 /* ═══ منوی کشویی دسته‌ها ═══ */
@@ -326,7 +327,7 @@ h1, .hero h1, h2.section, .cat-head h2, .card h3, .score-ring h3,
 .logo-txt{display:flex; flex-direction:column; line-height:1.12; text-align:right}
 .logo-txt b{font-family:var(--font-display); font-weight:900; font-size:1.06em; color:var(--primary)}
 .logo-txt i{font-style:normal; font-family:var(--font-ui); font-weight:700; font-size:.56em;
-  letter-spacing:.16em; color:var(--muted); direction:ltr}
+  letter-spacing:.16em; color:var(--muted); direction:ltr; animation:haloFade 4.5s ease-in-out infinite}
 .logo-ico{display:inline-flex; vertical-align:-7px}
 .logo-ico svg{width:34px; height:34px; color:var(--wine)}
 .logo-ico svg{filter:drop-shadow(0 1px 7px rgba(230,192,104,.65))}
