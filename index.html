@@ -1144,9 +1144,6 @@ function doLogin(){
 function logout(){ localStorage.removeItem("ty_user"); updateAuth(); go("home"); }
 updateAuth();
 renderHome();
-initDaily();
-initReveal();
-initParallax();
 
 /* ═══════════ کارت روز، reveal، شمارنده، کاغذپاره، پارالاکس ═══════════ */
 const DAY_MSGS = [
@@ -1248,6 +1245,10 @@ function initParallax(){
     });
   }, {passive:true});
 }
+/* راه‌اندازی — بعد از تعریف همه توابع */
+initDaily();
+initReveal();
+initParallax();
 /* ═══════════ شعار تایپ‌شونده ═══════════ */
 const SLOGANS = [
   ["خودت رو کشف کن", "#3E0911"],
