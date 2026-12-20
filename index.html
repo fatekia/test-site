@@ -6,13 +6,13 @@
 <meta name="description" content="Halura — تست‌های آنلاین روانشناسی، شخصیت، شغلی، روابط، کودک، سلامت و هوش با گزارش تحلیلی اختصاصی">
 <title>Halura | تست‌های آنلاین با گزارش تحلیلی</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="css/style.css?v=11">
+<link rel="stylesheet" href="css/style.css?v=12">
 </head>
 <body>
 
 <header>
   <div class="nav">
-    <div class="logo" onclick="go('home')"><span class="logo-ico"><svg viewBox="0 0 24 24" fill="none"><defs><radialGradient id="orbGlow" cx="50%" cy="50%" r="50%"><stop offset="42%" stop-color="#F7E3AE" stop-opacity=".95"/><stop offset="72%" stop-color="#F3E2B0" stop-opacity=".42"/><stop offset="100%" stop-color="#F3E2B0" stop-opacity="0"/></radialGradient><radialGradient id="orbDisc" cx="50%" cy="40%" r="62%"><stop offset="0%" stop-color="#FFFDF4"/><stop offset="70%" stop-color="#F6EEDC"/><stop offset="100%" stop-color="#EBE0C6"/></radialGradient><linearGradient id="orbRing" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF6"/><stop offset="1" stop-color="#E5D6AC"/></linearGradient></defs><circle cx="12" cy="12" r="11.7" fill="url(#orbGlow)"/><circle cx="12" cy="12" r="9.4" fill="url(#orbDisc)"/><circle cx="12" cy="12" r="7.3" stroke="#CDBB96" stroke-width="2.7" opacity=".5"/><circle cx="12" cy="12" r="7.3" stroke="url(#orbRing)" stroke-width="1.7"/><circle cx="12" cy="12" r="7.3" stroke="#FFFDF6" stroke-width=".6" opacity=".85"/></svg></span><span class="logo-txt"><b>هالورا</b><i>Halura</i></span></div>
+    <div class="logo" onclick="go('home')"><span class="logo-ico"><svg viewBox="0 0 24 24" fill="none"><defs><radialGradient id="orbGlow" cx="50%" cy="50%" r="50%"><stop offset="42%" stop-color="#F3E3AE" stop-opacity=".95"/><stop offset="72%" stop-color="#EFDFAC" stop-opacity=".42"/><stop offset="100%" stop-color="#EFDFAC" stop-opacity="0"/></radialGradient><radialGradient id="orbDisc" cx="50%" cy="40%" r="62%"><stop offset="0%" stop-color="#F9F3E3"/><stop offset="70%" stop-color="#F1E9D5"/><stop offset="100%" stop-color="#E7DCC0"/></radialGradient><linearGradient id="ringGreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A7B88A"/><stop offset="1" stop-color="#5E7350"/></linearGradient></defs><circle cx="12" cy="12" r="11.7" fill="url(#orbGlow)"/><circle cx="12" cy="12" r="9.4" fill="url(#orbDisc)"/><path d="M16.49 6.25 A7.3 7.3 0 1 1 7.51 6.25" stroke="url(#ringGreen)" stroke-width="2.1" stroke-linecap="round"/><path d="M16.49 6.25 A7.3 7.3 0 1 1 7.51 6.25" stroke="#8FA87F" stroke-width=".7" stroke-linecap="round" opacity=".65"/></svg></span><span class="logo-txt"><b>هالورا</b><i>Halura</i></span></div>
     <div class="auth-area" id="authArea"><button class="auth-btn" onclick="go('signup')">ورود / ثبت‌نام</button></div>
   </div>
 </header>
@@ -25,9 +25,9 @@
     <div class="type-row"><div class="type-wrap"><span id="typeTxt"></span><span class="caret"></span></div></div>
   </div>
     <div class="wrap">
-    <h2 class="section" id="cats">چه چیزی رو می‌خوای ببینی؟</h2>
+    <h2 class="section" id="cats">چه تستی را می‌خواهی انجام بدی؟</h2>
     <div class="dropdown" id="catDrop">
-      <button class="drop-trigger" onclick="toggleDrop()"><span class="dr-main"><b>موضوع مورد علاقه‌ات رو از بین دسته‌بندی‌ها پیدا کن</b><i>کلیک کن و ببینشون</i></span><span class="dr-caret"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 9l6.5 6.5L18.5 9"/></svg></span></button>
+      <button class="drop-trigger" onclick="toggleDrop()"><span class="dr-main"><b>انتخاب تست</b><i>کلیک کن و ببینشون</i></span><span class="dr-caret"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 9l6.5 6.5L18.5 9"/></svg></span></button>
       <div class="drop-panel" id="dropPanel"></div>
     </div>
     <h2 class="section" id="pop">پرطرفدارترین تست‌ها</h2>
@@ -894,7 +894,7 @@ function renderHome(){
     dp.insertAdjacentHTML("beforeend",
       `<div class="drop-row" onclick="openCat('${c.id}')">
         ${icoHTML(c.id)}
-        <div class="dr-txt"><b>${c.name}</b><span>${ids.length ? "دیدن تست‌ها" : "به‌زودی"}</span></div>
+        <div class="dr-txt"><b>${c.name}</b></div>
         <span class="dr-arrow">‹</span>
       </div>`);
   });
