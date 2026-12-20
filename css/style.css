@@ -15,7 +15,7 @@
   *{box-sizing:border-box; margin:0; padding:0}
   body{
     font-family:"Far Bardiya",Vazirmatn,"Segoe UI",Tahoma,sans-serif; background:
-      linear-gradient(rgba(215,202,183,.84), rgba(215,202,183,.90)),
+      linear-gradient(rgba(215,202,183,.70), rgba(215,202,183,.80)),
       url('../images/bg-leaves.jpg') center/cover no-repeat,
       var(--bg);
     color:var(--text); line-height:1.9; -webkit-font-smoothing:antialiased;
@@ -200,8 +200,8 @@
   .paid-note{background:#e9f9ef; border:1px solid #b7e6c8; color:#1c7a3c; font-size:.85rem; padding:10px 14px; border-radius:10px; text-align:center; margin-bottom:18px}
   .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:8px}
   .chip{background:#F0E4DC; color:var(--primary-dark); font-size:.83rem; font-weight:700; padding:5px 13px; border-radius:99px}
-  footer{background:#1f2233; color:#9aa0bd; text-align:center; padding:30px 20px; font-size:.85rem}
-  footer b{color:#fff}
+  footer{background:#251A15; color:#C9BCA8; text-align:center; padding:30px 20px; font-size:.85rem}
+  footer b{color:#EFE7DA}
   @media(max-width:560px){
     .hero h1{font-size:1.55rem}
     .q-card{padding:22px 16px}
@@ -249,7 +249,9 @@ h1, .hero h1, h2.section, .cat-head h2, .card h3, .score-ring h3,
 
 /* ═══ آیکون‌های SVG، شعار تایپ‌شونده، جزئیات نرم ═══ */
 #c-title{display:flex; align-items:center; gap:14px}
-#c-title .icon{margin-bottom:0}
+#c-title .icon{width:46px; height:46px; border-radius:16px; display:flex; align-items:center; justify-content:center;
+    background:color-mix(in srgb, var(--ic,#3E0911) 14%, transparent); color:var(--ic,#3E0911); flex-shrink:0}
+  #c-title .icon svg{width:26px; height:26px}
 .hero-mirror{display:inline-flex; vertical-align:-10px; margin-right:10px}
 .hero-mirror svg{width:46px; height:46px; color:#9C664E}
 .notice .n-ico svg, .section .n-ico svg{width:18px; height:18px; vertical-align:-4px; margin-left:6px}
