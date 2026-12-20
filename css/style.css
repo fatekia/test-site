@@ -14,7 +14,7 @@
   *{box-sizing:border-box; margin:0; padding:0}
   body{
     font-family:"Far Bardiya",Vazirmatn,"Segoe UI",Tahoma,sans-serif; background:
-      linear-gradient(rgba(215,202,183,.50), rgba(215,202,183,.62)),
+      linear-gradient(rgba(215,202,183,.42), rgba(215,202,183,.55)),
       url('../images/bg-leaves.jpg') center/cover no-repeat,
       var(--bg);
     color:var(--text); line-height:1.9; -webkit-font-smoothing:antialiased;
@@ -315,4 +315,4 @@ h1, .hero h1, h2.section, .cat-head h2, .card h3, .score-ring h3,
 
 
 /* ═══ تیتر هیرو: سبز روشن زیتونی ═══ */
-.hero h1{color:#A8C06E}
+.hero h1{color:#71774B}
