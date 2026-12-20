@@ -403,7 +403,7 @@ h2.section, .back-link, .cat-head h2, .cat-head p, .empty .big{
 
 
 /* ═══ کارت روانشناس واقعی ═══ */
-.psy{display:flex; align-items:center; gap:14px; padding:18px 20px; margin:2px 0 8px;
+.psy{display:flex; align-items:center; flex-wrap:wrap; gap:14px; padding:18px 20px; margin:2px 0 8px;
   background:var(--card); border:1px solid var(--border); border-radius:26px;
   box-shadow:0 14px 34px rgba(67,49,36,.10); cursor:pointer; transition:.2s}
 .psy:hover{transform:translateY(-5px); box-shadow:0 22px 46px rgba(67,49,36,.18); border-color:var(--olive)}
@@ -412,15 +412,27 @@ h2.section, .back-link, .cat-head h2, .cat-head p, .empty .big{
 .psy-txt{flex:1; min-width:0}
 .psy-txt b{display:block; font-family:var(--font-display); font-weight:800; font-size:1.08rem; color:var(--wine); margin-bottom:3px}
 .psy-txt i{font-style:normal; font-size:.87rem; color:var(--muted); line-height:1.7}
-.psy-tag{flex:0 0 auto; font-size:.73rem; font-weight:800; color:var(--kelp); background:rgba(167,184,138,.30);
-  border-radius:999px; padding:7px 13px; font-family:var(--font-ui); white-space:nowrap}
+.psy-btn{flex:0 0 auto; background:var(--kelp); color:#F5EEDC; border:none; border-radius:999px;
+  padding:12px 20px; font-family:var(--font-display); font-weight:700; font-size:.92rem; cursor:pointer; transition:.2s}
+.psy-btn:hover{background:var(--olive); transform:translateY(-2px)}
+.psy-form{flex:1 0 100%; display:flex; flex-direction:column; gap:9px; margin-top:4px; padding-top:15px; border-top:1px dashed var(--border)}
+.psy-form input{width:100%; box-sizing:border-box; background:#FAF5E9; border:2px solid var(--border);
+  border-radius:12px; padding:12px 14px; font-family:var(--font-ui); font-size:.93rem; color:var(--text)}
+.psy-form input:focus{outline:none; border-color:var(--olive)}
+.psy-form-row{display:flex; gap:9px}
+.psy-send{flex:1; background:var(--kelp); color:#F5EEDC; border:none; border-radius:12px; padding:12px;
+  font-family:var(--font-display); font-weight:700; font-size:.95rem; cursor:pointer; transition:.2s}
+.psy-send:hover{background:#2C4237}
+.psy-cancel{background:transparent; border:1px solid var(--border); color:var(--muted); border-radius:12px;
+  padding:12px 18px; cursor:pointer; font-family:var(--font-ui); font-size:.9rem}
 @media (max-width:480px){
   .psy{padding:15px 15px; gap:11px}
   .psy-ico{flex:0 0 44px; height:44px; border-radius:14px}
   .psy-ico svg{width:24px; height:24px}
   .psy-txt b{font-size:.98rem}
   .psy-txt i{font-size:.8rem}
-  .psy-tag{font-size:.68rem; padding:6px 10px}
+  .psy-btn{font-size:.84rem; padding:11px 15px}
+  .psy-send{padding:11px}
 }
 
 /* یادداشت الزام ثبت‌نام */
