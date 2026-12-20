@@ -400,3 +400,25 @@ h2.section, .back-link, .cat-head h2, .empty .big{
 .consult-btn{margin-top:14px; width:100%}
 .soon{background:#F5EEDC; color:#6B4F3C; font-size:.7rem; padding:2px 9px;
   border-radius:99px; margin-right:8px; font-weight:700; border:1px solid #D9CDB2}
+
+
+/* ═══ کارت روانشناس واقعی ═══ */
+.psy{display:flex; align-items:center; gap:14px; padding:18px 20px; margin:2px 0 8px;
+  background:var(--card); border:1px solid var(--border); border-radius:26px;
+  box-shadow:0 14px 34px rgba(67,49,36,.10); cursor:pointer; transition:.2s}
+.psy:hover{transform:translateY(-5px); box-shadow:0 22px 46px rgba(67,49,36,.18); border-color:var(--olive)}
+.psy-ico{flex:0 0 50px; height:50px; border-radius:16px; background:rgba(111,143,114,.16); display:grid; place-items:center}
+.psy-ico svg{width:27px; height:27px}
+.psy-txt{flex:1; min-width:0}
+.psy-txt b{display:block; font-family:var(--font-display); font-weight:800; font-size:1.08rem; color:var(--wine); margin-bottom:3px}
+.psy-txt i{font-style:normal; font-size:.87rem; color:var(--muted); line-height:1.7}
+.psy-tag{flex:0 0 auto; font-size:.73rem; font-weight:800; color:var(--kelp); background:rgba(167,184,138,.30);
+  border-radius:999px; padding:7px 13px; font-family:var(--font-ui); white-space:nowrap}
+@media (max-width:480px){
+  .psy{padding:15px 15px; gap:11px}
+  .psy-ico{flex:0 0 44px; height:44px; border-radius:14px}
+  .psy-ico svg{width:24px; height:24px}
+  .psy-txt b{font-size:.98rem}
+  .psy-txt i{font-size:.8rem}
+  .psy-tag{font-size:.68rem; padding:6px 10px}
+}
