@@ -80,7 +80,7 @@ body::before{content:''; position:fixed; inset:0; z-index:-1; pointer-events:non
   .back-link:hover{text-decoration:underline}
   .cat-head{margin-bottom:20px}
   .cat-head h2{font-size:1.6rem; font-weight:900}
-  .cat-head p{color:var(--muted); font-size:.95rem}
+  .cat-head p{color:#4A4436; font-size:.95rem; font-weight:600}
   .empty{
     background:var(--card); border:1px dashed #D9CDB2; border-radius:26px; padding:50px 20px;
     text-align:center; color:var(--muted);
@@ -368,7 +368,7 @@ h1, .hero h1, h2.section, .cat-head h2, .card h3, .score-ring h3,
 @media (prefers-reduced-motion:reduce){.score-ring .ring{animation:none}}
 
 /* هالهٔ روشن برای خوانایی متن روی نقاشی پس‌زمینه */
-h2.section, .back-link, .cat-head h2, .empty .big{
+h2.section, .back-link, .cat-head h2, .cat-head p, .empty .big{
   text-shadow:0 0 12px rgba(242,230,201,.95), 0 1px 4px rgba(242,230,201,.85)}
 
 /* صفحات عملکردی: پس‌زمینهٔ ثابت و روشن — بدون نقاشی پشت متن */
@@ -422,3 +422,8 @@ h2.section, .back-link, .cat-head h2, .empty .big{
   .psy-txt i{font-size:.8rem}
   .psy-tag{font-size:.68rem; padding:6px 10px}
 }
+
+/* یادداشت الزام ثبت‌نام */
+.gate-note{background:rgba(111,143,114,.16); border:1px solid var(--olive); color:var(--kelp);
+  border-radius:14px; padding:11px 14px; font-size:.88rem; font-weight:700;
+  margin-bottom:14px; text-align:center; line-height:1.8}

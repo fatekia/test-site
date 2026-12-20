@@ -6,7 +6,7 @@
 <meta name="description" content="Halura — تست‌های آنلاین روانشناسی، شخصیت، شغلی، روابط، کودک، سلامت و هوش با گزارش تحلیلی اختصاصی">
 <title>Halura | تست‌های آنلاین با گزارش تحلیلی</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="css/style.css?v=18">
+<link rel="stylesheet" href="css/style.css?v=19">
 </head>
 <body>
 
@@ -167,6 +167,7 @@
       <button class="back-link" onclick="go('home')">→ بازگشت به صفحه اصلی</button>
       <h2 class="section">حساب رایگان بساز</h2>
       <p class="auth-sub">نتیجه‌ها و خریدهات رو همیشه نگه دار — چند ثانیه بیشتر طول نمی‌کشه.</p>
+      <div class="gate-note" id="gateNote" style="display:none">برای شروع تست اول حسابت رو بساز — رایگانه و چند ثانیه بیشتر طول نمی‌کشه.</div>
       <div class="auth-tabs">
         <button id="tabSignup" class="at active" onclick="authTab('signup')">ثبت‌نام</button>
         <button id="tabLogin" class="at" onclick="authTab('login')">ورود</button>
@@ -846,7 +847,7 @@ const $ = id => document.getElementById(id);
 const fa = n => Number(n).toLocaleString("fa-IR");
 const PRICE = p => fa(p) + " تومان";
 const paidKey = id => "ty_paid_" + id;
-let cur = null, qi = 0, answers = [];
+let cur = null, qi = 0, answers = [], pendingTest = null;
 
 /* ═══════════ ناوبری ═══════════ */
 function go(screen){
@@ -920,6 +921,12 @@ function openCat(cid){
 
 /* ═══════════ اجرای تست ═══════════ */
 function startTest(id){
+  if(!localStorage.getItem("ty_user")){
+    pendingTest = id;
+    const gn = $("gateNote"); if(gn) gn.style.display = "block";
+    go("signup");
+    return;
+  }
   cur = id; qi = 0;
   answers = new Array(TESTS[id].questions.length).fill(null);
   $("t-name").textContent = TESTS[cur].icon + " " + TESTS[cur].name;
@@ -1161,18 +1168,23 @@ function updateAuth(){
     a.innerHTML = `<button class="auth-btn" onclick="go('signup')">ورود / ثبت‌نام</button>`;
   }
 }
+function afterAuth(){
+  const gn = $("gateNote"); if(gn) gn.style.display = "none";
+  if(pendingTest){ const t = pendingTest; pendingTest = null; startTest(t); return; }
+  go("home");
+}
 function doSignup(){
   const n = $("suName").value.trim(), e = $("suEmail").value.trim(), p = $("suPass").value;
   if(!n || !e || p.length < 6){ alert("لطفاً همه فیلدها رو کامل پر کن (رمز حداقل ۶ حرف باشه)."); return; }
   localStorage.setItem("ty_user", JSON.stringify({name:n, email:e}));
-  updateAuth(); go("home");
+  updateAuth(); afterAuth();
 }
 function doLogin(){
   const e = $("liEmail").value.trim(), p = $("liPass").value;
   if(!e || !p){ alert("ایمیل و رمز عبور رو وارد کن."); return; }
   let u = null; try{ u = JSON.parse(localStorage.getItem("ty_user")); }catch(x){}
-  if(u && u.email === e){ updateAuth(); go("home"); }
-  else { localStorage.setItem("ty_user", JSON.stringify({name:e.split("@")[0], email:e})); updateAuth(); go("home"); }
+  if(u && u.email === e){ updateAuth(); afterAuth(); }
+  else { localStorage.setItem("ty_user", JSON.stringify({name:e.split("@")[0], email:e})); updateAuth(); afterAuth(); }
 }
 function logout(){ localStorage.removeItem("ty_user"); updateAuth(); go("home"); }
 updateAuth();
