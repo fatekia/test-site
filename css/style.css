@@ -322,9 +322,13 @@ h1, .hero h1, h2.section, .cat-head h2, .card h3, .score-ring h3,
 
 /* ═══ لوگوی آینه در هدر ═══ */
 .logo{display:inline-flex; align-items:center; gap:9px}
-.logo-fa{font-family:var(--font-ui); font-weight:800; font-size:.76em; opacity:.7}
+.logo-txt{display:flex; flex-direction:column; line-height:1.12; text-align:right}
+.logo-txt b{font-family:var(--font-display); font-weight:900; font-size:1.06em; color:var(--primary)}
+.logo-txt i{font-style:normal; font-family:var(--font-ui); font-weight:700; font-size:.56em;
+  letter-spacing:.16em; color:var(--muted); direction:ltr}
 .logo-ico{display:inline-flex; vertical-align:-7px}
 .logo-ico svg{width:34px; height:34px; color:var(--wine)}
+.logo-ico svg{filter:drop-shadow(0 1px 6px rgba(233,196,110,.6)) drop-shadow(0 0 2px rgba(255,253,244,.9))}
 
 
 /* ═══ تیتر هیرو: سبز روشن زیتونی ═══ */
