@@ -14,11 +14,11 @@
   *{box-sizing:border-box; margin:0; padding:0}
   body{
     font-family:"Far Bardiya",Vazirmatn,"Segoe UI",Tahoma,sans-serif; background:
-      linear-gradient(rgba(215,202,183,.70), rgba(215,202,183,.80)),
+      linear-gradient(rgba(215,202,183,.50), rgba(215,202,183,.62)),
       url('../images/bg-leaves.jpg') center/cover no-repeat,
       var(--bg);
     color:var(--text); line-height:1.9; -webkit-font-smoothing:antialiased;
-  }
+   overflow-x:hidden;}
   .screen{display:none}
   .screen.active{display:block; animation:fade .35s ease}
   @keyframes fade{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
@@ -31,7 +31,7 @@
   .logo span{color:var(--text)}
   .nav .price-tag{font-size:.83rem; color:var(--muted); background:#F0E4DC; padding:4px 12px; border-radius:99px}
   .hero{
-    background:linear-gradient(135deg,#3E0911 0%,#471A2E 55%,#383C23 100%);
+    background:linear-gradient(135deg,#3E0911 0%,#471A2E 42%,#383C23 100%);
     color:#fff; padding:60px 20px 66px; text-align:center;
   }
   .hero h1{font-size:2.2rem; font-weight:900; margin-bottom:12px}
@@ -252,10 +252,10 @@ h1, .hero h1, h2.section, .cat-head h2, .card h3, .score-ring h3,
 .assure span{position:relative}
 .type-row{display:block; width:100%; text-align:center; margin:16px 0 8px}
 .type-wrap{display:inline-flex; align-items:center; justify-content:center; background:rgba(215,202,183,.95); color:var(--wine);
-  font-family:var(--font-display); font-weight:700; font-size:clamp(.8rem, 2.7vw, 1.08rem);
-  padding:11px 26px; border-radius:999px; white-space:nowrap;
+  font-family:var(--font-display); font-weight:700; font-size:clamp(.7rem, 2.9vw, 1.08rem);
+  padding:11px clamp(14px, 3vw, 26px); border-radius:999px; white-space:nowrap;
   margin:0; box-shadow:0 12px 30px rgba(0,0,0,.22); min-height:46px;
-  min-width:min(520px, 88vw)}
+  width:min(560px, 94vw); max-width:94vw; box-sizing:border-box; overflow:hidden}
 .caret{display:inline-block; width:3px; height:1.15em; background:var(--wine-soft); margin-right:3px;
   border-radius:2px; animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
@@ -292,10 +292,10 @@ h1, .hero h1, h2.section, .cat-head h2, .card h3, .score-ring h3,
 
 /* ═══ ثبت‌نام و ورود ═══ */
 .auth-area{display:flex; align-items:center; gap:10px}
-.auth-btn{background:var(--wine); color:#F3E9E4; border:none; border-radius:999px; padding:9px 20px;
+.auth-btn{background:var(--olive); color:#F4F0E4; border:none; border-radius:999px; padding:9px 22px;
   font-family:var(--font-ui); font-weight:700; font-size:.88rem; cursor:pointer; transition:.2s}
-.auth-btn:hover{background:var(--wine-soft)}
-.auth-btn.out{background:transparent; color:var(--wine); border:1.5px solid var(--wine)}
+.auth-btn:hover{background:var(--kelp)}
+.auth-btn.out{background:transparent; color:var(--olive); border:1.5px solid var(--olive)}
 .hello{font-family:var(--font-ui); font-weight:700; font-size:.9rem; color:var(--ink)}
 .auth-card{max-width:470px; margin:34px auto; background:var(--card); border:1px solid var(--border);
   border-radius:26px; padding:34px 30px; box-shadow:0 14px 34px rgba(62,9,17,.10)}
