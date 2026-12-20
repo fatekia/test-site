@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="آینه تو — تست‌های آنلاین روانشناسی، شخصیت، شغلی، روابط، کودک، سلامت و هوش با گزارش تحلیلی اختصاصی">
 <title>آینه تو | تست‌های آنلاین با گزارش تحلیلی</title>
-<link rel="stylesheet" href="css/style.css?v=8">
+<link rel="stylesheet" href="css/style.css?v=9">
 </head>
 <body>
 
@@ -28,16 +28,6 @@
     <div class="dropdown" id="catDrop">
       <button class="drop-trigger" onclick="toggleDrop()"><span class="dr-main"><b>موضوع مورد علاقه‌ات رو از بین دسته‌بندی‌ها پیدا کن</b><i>کلیک کن و ببینشون</i></span><span class="dr-caret"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 9l6.5 6.5L18.5 9"/></svg></span></button>
       <div class="drop-panel" id="dropPanel"></div>
-    </div>
-    <div class="day-card" id="dayCard">
-      <div class="dc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5a7.5 7.5 0 0 1 15 0c0 2.4-1.2 4.2-3 5.3-1.4.9-3 1.3-4.5 1.3s-3.1-.4-4.5-1.3c-1.8-1.1-3-2.9-3-5.3z"/><path d="M12 5.2v3.3"/><path d="M8.9 6.5l1.5 2.1"/><path d="M15.1 6.5l-1.5 2.1"/></svg></div>
-      <div class="dc-body">
-        <div class="dc-msg">
-          <span class="dc-tag">تست روزانه با تحلیل رایگان · <span id="dayDate"></span></span>
-          <p id="dayTestName"></p>
-        </div>
-        <button class="dc-btn" id="dayBtn">شروع رایگان</button>
-      </div>
     </div>
     <h2 class="section" id="pop">پرطرفدارترین تست‌ها</h2>
     <div class="grid" id="test-grid"></div>
@@ -84,7 +74,7 @@
         <button class="btn btn-line" id="btn-prev" onclick="prevQ()">قبلی</button>
         <button class="btn btn-primary" id="btn-next" onclick="nextQ()">بعدی</button>
       </div>
-      <div class="pay-note">تا آخر جواب بده — نتیجهٔ اولیه رایگان است؛ تحلیل کامل گزارش پس از پرداخت باز می‌شه.</div>
+      <div class="pay-note">تا آخر جواب بده — تحلیل پایه رایگانه؛ تحلیل عمیق، راهکارها و مشاوره با دستیار با پرداخت باز می‌شه.</div>
     </div>
   </div>
 </section>
@@ -138,7 +128,7 @@
         <div class="gw-amount" id="gw-amount"></div>
         <div class="gw-actions">
           <button class="btn btn-green" onclick="doPay()">پرداخت</button>
-          <button class="btn btn-line" onclick="go('locked')">انصراف</button>
+          <button class="btn btn-line" onclick="go('result')">انصراف</button>
         </div>
       </div>
       <div class="gw-status" id="gw-loading">
@@ -1004,18 +994,48 @@ function previewOf(t, r){
   if(r.engine === "type"){ const ty = t.types[r.type]; return [ty.name, ty.text]; }
   const tier = getTier(t, r.pct); return [tier.title, tier.text];
 }
-function finish(){
+function finish(){ showResult(); go("result"); }
+function openPay(){
   const t = TESTS[cur];
-  if(localStorage.getItem(paidKey(cur)) || isDailyFree(cur)){ showResult(); go("result"); return; }
-  const [title, text] = previewOf(t, calc());
-  $("lk-title").textContent = title;
-  $("lk-text").textContent = text;
-  $("lk-test-name").textContent = t.name;
-  $("lk-price").textContent = PRICE(t.price);
   $("gw-item").textContent = "گزارش " + t.name;
   $("gw-amount").innerHTML = fa(t.price) + ' <small style="font-size:.9rem">تومان</small>';
   $("gw-ref").textContent = "REF-" + Date.now().toString().slice(-8);
-  go("locked");
+  go("pay");
+}
+function consultSoon(){ alert("مشاوره با دستیار هوش مصنوعی به‌زودی فعال می‌شه!"); }
+function upsellHTML(t){
+  return `<div class="upsell">
+    <div class="us-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.8" width="14" height="9.4" rx="2.6"/><path d="M8.2 10.8V8.2a3.8 3.8 0 0 1 7.6 0v2.6"/><circle cx="12" cy="15.4" r="1.2" fill="currentColor" stroke="none"/></svg></div>
+    <div class="us-t">تحلیل عمیق، راهکارها و مشاوره با دستیار</div>
+    <ul class="us-list">
+      <li>تفسیر عمیق‌تر نتیجه و زوایای پنهانش</li>
+      <li>راهکارها و پیشنهادهای عملی قدم‌به‌قدم</li>
+      <li>مشاوره با دستیار هوش مصنوعی</li>
+    </ul>
+    <div class="us-price">${PRICE(t.price)}</div>
+    <button class="btn btn-primary" onclick="openPay()">باز کردن تحلیل عمیق</button>
+    <div class="us-sub">پرداخت امن · باز شدن فوری · دسترسی دائمی</div>
+  </div>`;
+}
+function deepHTML(t, r){
+  let inner = "";
+  if(r.engine === "dims"){
+    const ty = t.types[r.code];
+    inner = `<h4>شغل‌های همسو با این تیپ</h4><div class="chips">${(ty.jobs || []).map(j => `<span class="chip">${j}</span>`).join("")}</div>`;
+  } else if(r.engine === "type"){
+    const ty = t.types[r.type];
+    const items = (ty.jobs || ty.tips || []).map(x => `<li><span>${x}</span></li>`).join("");
+    inner = `<h4>${ty.jobs ? "شغل‌های پیشنهادی" : "راهکارها و پیشنهادها"}</h4><ul class="tips">${items}</ul>`;
+  } else {
+    const tier = getTier(t, r.pct);
+    const items = (tier.tips || []).map(x => `<li><span class="tcheck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.6l5 5L19.5 6.8"/></svg></span><span>${x}</span></li>`).join("");
+    inner = `<h4>${r.engine === "quiz" ? "پیشنهادها" : "پیشنهادهای عملی"}</h4><ul class="tips">${items}</ul>`;
+  }
+  return `<div class="deep-box">
+    <div class="deep-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.8" width="14" height="9.4" rx="2.6"/><path d="M8.2 10.8V8.2a3.8 3.8 0 0 1 7.6 0v2.6"/></svg> تحلیل عمیق و راهکارها</div>
+    ${inner}
+    <button class="btn btn-primary consult-btn" onclick="consultSoon()">مشاوره با دستیار <span class="soon">به‌زودی</span></button>
+  </div>`;
 }
 
 /* ═══════════ پرداخت نمایشی ═══════════ */
@@ -1063,15 +1083,11 @@ function showResult(){
       ${bars}
       <h4>تحلیل تیپ تو</h4>
       <p>${ty.text}</p>
-      <h4>شغل‌های همسو با این تیپ</h4>
-      <div class="chips">${(ty.jobs || []).map(j => `<span class="chip">${j}</span>`).join("")}</div>
       <h4>نکته مهم</h4>
       <p style="font-size:.85rem; color:var(--muted)">تیپ شخصیتی یک جهت‌گیری طبیعی است، نه برچسب؛ همه افراد می‌توانند در موقعیت‌های مختلف از محورهای مقابل استفاده کنند.</p>`;
   }
   else if(r.engine === "type"){
     const ty = t.types[r.type];
-    const items = (ty.jobs || ty.tips || []).map(x =>
-      `<li><span>${ty.jobs ? "" : ""}</span><span>${x}</span></li>`).join("");
     html = `
       <div class="score-ring">
         ${ringHTML(fa(r.pct) + "٪", "همخوانی", ty.color, false, r.pct)}
@@ -1080,9 +1096,7 @@ function showResult(){
       <div class="bar"><div style="width:${r.pct}%; background:${ty.color}"></div></div>
       <div class="bar-labels"><span>کمتر</span><span>بیشتر</span></div>
       <h4>تحلیل نتیجه</h4>
-      <p>${ty.text}</p>
-      <h4>${ty.jobs ? "شغل‌های پیشنهادی" : "راهکارها و پیشنهادها"}</h4>
-      <ul class="tips">${items}</ul>`;
+      <p>${ty.text}</p>`;
   }
   else if(r.engine === "quiz"){
     const tier = getTier(t, r.pct);
@@ -1101,8 +1115,6 @@ function showResult(){
       <div class="bar-labels"><span>۰٪</span><span>۱۰۰٪</span></div>
       <h4>تحلیل نتیجه</h4>
       <p>${tier.text}</p>
-      <h4>پیشنهادها</h4>
-      <ul class="tips">${tier.tips.map(x => `<li><span class="tcheck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.6l5 5L19.5 6.8"/></svg></span><span>${x}</span></li>`).join("")}</ul>
       <h4>پاسخ‌ها</h4>
       <ul class="qlist">${list}</ul>`;
   }
@@ -1119,11 +1131,13 @@ function showResult(){
       <div class="bar-labels"><span>${t.betterHigh ? "کمتر" : "بهتر"}</span><span>${t.betterHigh ? "بهتر" : "بیشتر"}</span></div>
       <h4>تحلیل نتیجه</h4>
       <p>${tier.text}</p>
-      <h4>پیشنهادهای عملی</h4>
-      <ul class="tips">${tier.tips.map(x => `<li><span class="tcheck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.6l5 5L19.5 6.8"/></svg></span><span>${x}</span></li>`).join("")}</ul>
       <h4>توجه مهم</h4>
       <p style="font-size:.85rem; color:var(--muted)">این آزمون جنبه خودارزیابی دارد و جایگزین تشخیص یا درمان توسط روان‌پزشک یا روان‌شناس متخصص نیست.</p>`;
   }
+  const paid = !!localStorage.getItem(paidKey(cur));
+  const pn = document.querySelector(".paid-note");
+  if(pn) pn.style.display = paid ? "block" : "none";
+  html += paid ? deepHTML(t, r) : upsellHTML(t);
   $("r-card").innerHTML = html;
   animateNums();
 }
@@ -1164,23 +1178,9 @@ function logout(){ localStorage.removeItem("ty_user"); updateAuth(); go("home");
 updateAuth();
 renderHome();
 
-/* ═══════════ کارت روز، reveal، شمارنده، کاغذپاره، پارالاکس ═══════════ */
-const DAY_TESTS = ["happiness","mbti","stress","focus","logic","anger","esteem","eq","sleep","attachment","marriage","phone"];
-function dailyTestId(){
-  const seed = Math.floor(Date.now() / 86400000);
-  return DAY_TESTS[seed % DAY_TESTS.length];
-}
-function isDailyFree(id){ return dailyTestId() === id; }
-function initDaily(){
-  const tid = dailyTestId();
-  const dn = $("dayTestName"), db = $("dayBtn"), dd = $("dayDate");
-  if(!dn) return;
-  dn.textContent = TESTS[tid].name;
-  try{ dd.textContent = new Date().toLocaleDateString("fa-IR", {month:"long", day:"numeric"}); }catch(e){ dd.textContent = ""; }
-  db.onclick = () => startTest(tid);
-}
+/* ═══════════ reveal، شمارنده، کاغذپاره، پارالاکس ═══════════ */
 function initReveal(){
-  const els = document.querySelectorAll("h2.section, .grid, .steps, .day-card, .cat-head, .q-card, .price-card");
+  const els = document.querySelectorAll("h2.section, .grid, .steps, .cat-head, .q-card, .price-card");
   els.forEach(el => {
     if(el.classList.contains("rv") || el.classList.contains("on")) return;
     el.classList.add("rv");
@@ -1241,7 +1241,6 @@ function initParallax(){
   }, {passive:true});
 }
 /* راه‌اندازی — بعد از تعریف همه توابع */
-initDaily();
 initReveal();
 initParallax();
 /* ═══════════ شعار تایپ‌شونده ═══════════ */
