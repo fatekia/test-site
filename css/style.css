@@ -415,6 +415,7 @@ h2.section, .back-link, .cat-head h2, .cat-head p, .empty .big{
 .psy-btn{flex:0 0 auto; background:var(--kelp); color:#F5EEDC; border:none; border-radius:999px;
   padding:12px 20px; font-family:var(--font-display); font-weight:700; font-size:.92rem; cursor:pointer; transition:.2s}
 .psy-btn:hover{background:var(--olive); transform:translateY(-2px)}
+.psy-form-t{font-family:var(--font-display); font-weight:800; font-size:.98rem; color:var(--wine); margin-bottom:2px}
 .psy-form{flex:1 0 100%; display:flex; flex-direction:column; gap:9px; margin-top:4px; padding-top:15px; border-top:1px dashed var(--border)}
 .psy-form input{width:100%; box-sizing:border-box; background:#FAF5E9; border:2px solid var(--border);
   border-radius:12px; padding:12px 14px; font-family:var(--font-ui); font-size:.93rem; color:var(--text)}
