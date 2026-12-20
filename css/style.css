@@ -310,3 +310,9 @@ h1, .hero h1, h2.section, .cat-head h2, .card h3, .score-ring h3,
 .auth-form input:focus{outline:none; border-color:var(--wine-soft); background:#fff}
 .auth-note{margin-top:18px; font-size:.8rem; color:var(--muted); background:#EFE7DA; border-radius:16px;
   padding:13px 17px; line-height:1.9; font-family:var(--font-ui)}
+
+
+/* ═══ لوگوی آینه در هدر ═══ */
+.logo{display:inline-flex; align-items:center; gap:9px}
+.logo-ico{display:inline-flex; vertical-align:-7px}
+.logo-ico svg{width:34px; height:34px; color:var(--wine)}
