@@ -36,12 +36,8 @@
   }
   .hero h1{font-size:2.2rem; font-weight:900; margin-bottom:12px}
   .hero p{max-width:640px; margin:2px auto 18px; opacity:.97; font-size:1.45rem; font-weight:700; font-family:var(--font-ui); color:#F3E9E4}
-  .hero .cta{
-    display:inline-block; margin-top:6px;
-    display:inline-block; background:#fff; color:var(--primary-dark); font-weight:800;
-    padding:13px 34px; border-radius:15px; cursor:pointer; text-decoration:none; transition:.2s;
-  }
-  .hero .cta:hover{transform:translateY(-2px); box-shadow:0 10px 24px rgba(0,0,0,.2)}
+  
+  
   .notice{
     max-width:1120px; margin:24px auto 0; padding:12px 20px; border-radius:20px;
     background:#fff7e6; border:1px solid #f5d98b; color:#8a6116; font-size:.88rem; text-align:center;
@@ -316,3 +312,7 @@ h1, .hero h1, h2.section, .cat-head h2, .card h3, .score-ring h3,
 .logo{display:inline-flex; align-items:center; gap:9px}
 .logo-ico{display:inline-flex; vertical-align:-7px}
 .logo-ico svg{width:34px; height:34px; color:var(--wine)}
+
+
+/* ═══ تیتر هیرو: سبز روشن زیتونی ═══ */
+.hero h1{color:#A8C06E}
