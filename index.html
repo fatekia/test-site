@@ -12,6 +12,7 @@
 <header>
   <div class="nav">
     <div class="logo" onclick="go('home')">آینه تو</div>
+    <div class="auth-area" id="authArea"><button class="auth-btn" onclick="go('signup')">ورود / ثبت‌نام</button></div>
   </div>
 </header>
 
@@ -19,14 +20,17 @@
 <section id="screen-home" class="screen active">
   <div class="hero">
     <h1>خودت رو کشف کن <span class="hero-mirror"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="10" rx="5.2" ry="6.8"/><path d="M12 16.8v3.4"/><path d="M9.2 20.2h5.6"/></svg></span></h1>
+    <p>خانهٔ تست‌های آنلاین</p>
     <div class="type-wrap"><span id="typeTxt"></span><span class="caret"></span></div>
-    <p>آینه تو؛ خانه تست‌های آنلاین از روانشناسی و شخصیت گرفته تا شغلی، روابط، سلامت و هوش. سؤالات رایگان است؛ گزارش تحلیلی کامل بعد از پرداخت باز می‌شود.</p>
     <a class="cta" href="#cats" onclick="scrollToCats(event)">دسته‌بندی تست‌ها ↓</a>
   </div>
   <div class="notice"><span class="n-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 9.5a5.8 5.8 0 1 1 11.6 0c0 4.6 1.9 5.6 1.9 5.6H4.3s1.9-1 1.9-5.6z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg></span> حالت نمایشی: درگاه پرداخت شبیه‌سازی شده و مبلغی کسر نمی‌شود (آماده اتصال به درگاه پرداخت)</div>
   <div class="wrap">
-    <h2 class="section" id="cats"><span class="n-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="2.2"/><rect x="13" y="4" width="7" height="7" rx="2.2"/><rect x="4" y="13" width="7" height="7" rx="2.2"/><rect x="13" y="13" width="7" height="7" rx="2.2"/></svg></span> دسته‌بندی‌ها</h2>
-    <div class="grid" id="cat-grid"></div>
+    <h2 class="section" id="cats">چه چیزی ذهنت رو درگیر کرده؟</h2>
+    <div class="dropdown" id="catDrop">
+      <button class="drop-trigger" onclick="toggleDrop()">یک موضوع رو انتخاب کن<span class="dr-caret">▾</span></button>
+      <div class="drop-panel" id="dropPanel"></div>
+    </div>
     <h2 class="section"> پرطرفدارترین تست‌ها</h2>
     <div class="grid" id="test-grid"></div>
     <h2 class="section">چطور کار می‌کند؟</h2>
@@ -72,6 +76,7 @@
         <button class="btn btn-line" id="btn-prev" onclick="prevQ()">قبلی</button>
         <button class="btn btn-primary" id="btn-next" onclick="nextQ()">بعدی</button>
       </div>
+      <div class="pay-note">تا آخر جواب بده — نتیجهٔ اولیه رایگان است؛ تحلیل کامل گزارش پس از پرداخت باز می‌شود.</div>
     </div>
   </div>
 </section>
@@ -152,6 +157,33 @@
         <button class="btn btn-ghost" onclick="retake()">تست دوباره</button>
         <button class="btn btn-primary" onclick="go('home')">آزمون‌های دیگر</button>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ ثبت‌نام و ورود ═══════════ -->
+<section id="screen-signup" class="screen">
+  <div class="wrap">
+    <div class="auth-card">
+      <button class="back-link" onclick="go('home')">→ بازگشت به صفحه اصلی</button>
+      <h2 class="section">حساب رایگان بساز</h2>
+      <p class="auth-sub">نتیجه‌ها و خریدهات رو همیشه نگه دار — چند ثانیه بیشتر طول نمی‌کشه.</p>
+      <div class="auth-tabs">
+        <button id="tabSignup" class="at active" onclick="authTab('signup')">ثبت‌نام</button>
+        <button id="tabLogin" class="at" onclick="authTab('login')">ورود</button>
+      </div>
+      <div id="formSignup" class="auth-form">
+        <input id="suName" placeholder="نام و نام خانوادگی">
+        <input id="suEmail" placeholder="ایمیل" type="email" dir="ltr">
+        <input id="suPass" placeholder="رمز عبور (حداقل ۶ حرف)" type="password" dir="ltr">
+        <button class="btn btn-primary" onclick="doSignup()">ساخت حساب رایگان</button>
+      </div>
+      <div id="formLogin" class="auth-form" style="display:none">
+        <input id="liEmail" placeholder="ایمیل" type="email" dir="ltr">
+        <input id="liPass" placeholder="رمز عبور" type="password" dir="ltr">
+        <button class="btn btn-primary" onclick="doLogin()">ورود</button>
+      </div>
+      <div class="auth-note">نسخهٔ نمایشی: حساب‌ها فعلاً فقط روی همین مرورگر ذخیره می‌شن — بعداً با سیستم واقعی (Supabase) وصل می‌شه.</div>
     </div>
   </div>
 </section>
@@ -716,27 +748,28 @@ function testCard(id){
     <p>${t.desc}</p>
     <div class="meta">
       <span class="badge">${cat.name.split(" ")[0]} · ${fa(t.questions.length)} سؤال</span>
-      <span>${isPaid ? "خریداری‌شده" : PRICE(t.price)}</span>
+      <span>${isPaid ? "خریداری‌شده" : "رایگان شروع کن"}</span>
     </div>
   </div>`;
 }
 function renderHome(){
-  const cg = $("cat-grid"); cg.innerHTML = "";
+  const dp = $("dropPanel"); dp.innerHTML = "";
   CATS.forEach(c => {
     const ids = Object.keys(TESTS).filter(id => TESTS[id].cat === c.id);
-    const el = document.createElement("div");
-    el.className = "card cat-card"; el.onclick = () => openCat(c.id);
-    el.innerHTML = `
-      ${icoHTML(c.id)}
-      <h3>${c.name}</h3>
-      <p>${c.desc}</p>
-      <div class="cnt">${ids.length ? fa(ids.length) + " تست آماده" : "به‌زودی"}</div>`;
-    cg.appendChild(el);
+    dp.insertAdjacentHTML("beforeend",
+      `<div class="drop-row" onclick="openCat('${c.id}')">
+        ${icoHTML(c.id)}
+        <div class="dr-txt"><b>${c.name}</b><span>${ids.length ? fa(ids.length) + " تست آماده" : "به‌زودی"}</span></div>
+        <span class="dr-arrow">‹</span>
+      </div>`);
   });
+  const POP = ["mbti", "stress", "eq"];
   const tg = $("test-grid"); tg.innerHTML = "";
-  Object.keys(TESTS).forEach(id => tg.insertAdjacentHTML("beforeend", testCard(id)));
+  POP.forEach(id => tg.insertAdjacentHTML("beforeend", testCard(id)));
 }
+function toggleDrop(){ $("catDrop").classList.toggle("open"); }
 function openCat(cid){
+  const dd = $("catDrop"); if(dd) dd.classList.remove("open");
   const c = CATS.find(x => x.id === cid);
   const ids = Object.keys(TESTS).filter(id => TESTS[id].cat === cid);
   $("c-title").innerHTML = icoHTML(c.id) + "<span>" + c.name + "</span>";
@@ -948,11 +981,43 @@ function showResult(){
 function retake(){ startTest(cur); }
 
 /* ═══════════ شروع ═══════════ */
+/* ═══════════ حساب کاربری (نمایشی) ═══════════ */
+function authTab(w){
+  $("tabSignup").classList.toggle("active", w === "signup");
+  $("tabLogin").classList.toggle("active", w === "login");
+  $("formSignup").style.display = w === "signup" ? "block" : "none";
+  $("formLogin").style.display = w === "login" ? "block" : "none";
+}
+function updateAuth(){
+  const raw = localStorage.getItem("ty_user"), a = $("authArea");
+  if(!a) return;
+  if(raw){
+    const n = JSON.parse(raw).name || "دوست عزیز";
+    a.innerHTML = `<span class="hello">سلام ${n}</span><button class="auth-btn out" onclick="logout()">خروج</button>`;
+  } else {
+    a.innerHTML = `<button class="auth-btn" onclick="go('signup')">ورود / ثبت‌نام</button>`;
+  }
+}
+function doSignup(){
+  const n = $("suName").value.trim(), e = $("suEmail").value.trim(), p = $("suPass").value;
+  if(!n || !e || p.length < 6){ alert("لطفاً همه فیلدها رو کامل پر کن (رمز حداقل ۶ حرف باشه)."); return; }
+  localStorage.setItem("ty_user", JSON.stringify({name:n, email:e}));
+  updateAuth(); go("home");
+}
+function doLogin(){
+  const e = $("liEmail").value.trim(), p = $("liPass").value;
+  if(!e || !p){ alert("ایمیل و رمز عبور رو وارد کن."); return; }
+  let u = null; try{ u = JSON.parse(localStorage.getItem("ty_user")); }catch(x){}
+  if(u && u.email === e){ updateAuth(); go("home"); }
+  else { localStorage.setItem("ty_user", JSON.stringify({name:e.split("@")[0], email:e})); updateAuth(); go("home"); }
+}
+function logout(){ localStorage.removeItem("ty_user"); updateAuth(); go("home"); }
+updateAuth();
 renderHome();
 /* ═══════════ شعار تایپ‌شونده ═══════════ */
 const SLOGANS = [
   ["آینه تو؛ خودت رو ببین", "#3E0911"],
-  ["هر سؤال، یه قدم به شناخت خودت", "#85383E"],
+  ["هر سؤال و تحلیل، یک قدم به شناخت خودت نزدیکتر می‌شی", "#85383E"],
   ["رایگان سؤال بزن، حرفه‌ای تحلیل کن", "#71774B"],
   ["۱۸ تست آنلاین · ۸ دسته · یک گزارش", "#9C664E"]
 ];
