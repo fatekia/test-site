@@ -33,14 +33,10 @@
       <div class="dc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5a7.5 7.5 0 0 1 15 0c0 2.4-1.2 4.2-3 5.3-1.4.9-3 1.3-4.5 1.3s-3.1-.4-4.5-1.3c-1.8-1.1-3-2.9-3-5.3z"/><path d="M12 5.2v3.3"/><path d="M8.9 6.5l1.5 2.1"/><path d="M15.1 6.5l-1.5 2.1"/></svg></div>
       <div class="dc-body">
         <div class="dc-msg">
-          <span class="dc-tag">پیام امروز · <span id="dayDate"></span></span>
-          <p id="dayMsg"></p>
+          <span class="dc-tag">تست روزانه با تحلیل رایگان · <span id="dayDate"></span></span>
+          <p id="dayTestName"></p>
         </div>
-        <div class="dc-test">
-          <span class="dc-tag">تست امروز</span>
-          <b id="dayTestName"></b>
-          <button class="dc-btn" id="dayBtn">شروع رایگان</button>
-        </div>
+        <button class="dc-btn" id="dayBtn">شروع رایگان</button>
       </div>
     </div>
     <h2 class="section" id="pop">پرطرفدارترین تست‌ها</h2>
@@ -987,7 +983,7 @@ function previewOf(t, r){
 }
 function finish(){
   const t = TESTS[cur];
-  if(localStorage.getItem(paidKey(cur))){ showResult(); go("result"); return; }
+  if(localStorage.getItem(paidKey(cur)) || isDailyFree(cur)){ showResult(); go("result"); return; }
   const [title, text] = previewOf(t, calc());
   $("lk-title").textContent = title;
   $("lk-text").textContent = text;
@@ -1146,40 +1142,16 @@ updateAuth();
 renderHome();
 
 /* ═══════════ کارت روز، reveal، شمارنده، کاغذپاره، پارالاکس ═══════════ */
-const DAY_MSGS = [
-  "تو از چیزی که فکر می‌کنی عمیق‌تری.",
-  "امروز لازم نیست عالی باشی؛ فقط یک قدم جلوتر باش.",
-  "بهترین زمان برای شناخت خودت، همین امروز است.",
-  "آدم‌های بزرگ هم روزهای سخت دارند؛ تفاوت این است که نمی‌ایستند.",
-  "خواب کافی، نصف مشکلات فردا را حل می‌کند.",
-  "مقایسه با دیگران، لذت پیشرفت خودت را می‌گیرد.",
-  "یک «نه» به موقع، بله‌ای است به زندگی خودت.",
-  "احساساتت را اسم بگذار؛ همین کار نصف آرامش است.",
-  "شکست پایان نیست؛ پایانِ تلاش بی‌فکر است.",
-  "برای بقیه زیادی حرف نزن؛ برای خودت وقت بگذار.",
-  "هر «چرا؟» که از خودت می‌پرسی، تو را به خودت نزدیک‌تر می‌کند.",
-  "امروز یک مهارت یاد بگیر، حتی فقط ۱۰ دقیقه.",
-  "بدنت را بشناس؛ سیگنال‌هایش را جدی بگیر.",
-  "مهربانی با خودت، ضعف نیست؛ پایهٔ رشد است.",
-  "عجله نکن؛ بعضی چیزها به اندازهٔ خودشان می‌رسند.",
-  "یک دوست خوب، داروی ارزانی برای روح است.",
-  "به جای «چرا من؟» بپرس «الان چی یاد گرفتم؟»",
-  "کمال‌گرایی را کنار بگذار؛ «خوب» هم شروع خوبی است.",
-  "حرف زدن با کسی که گوش می‌دهد، نصف درمان است.",
-  "هر روز سه چیز: یکی برای ذهن، یکی برای بدن، یکی برای دل.",
-  "آنچه امروز از آن می‌ترسی، فردا لبخندت می‌شود.",
-  "بیش از حد جدی نگیر؛ زندگی کوتاه‌تر از نگرانی است.",
-  "اگر امروز چیزی یاد نگرفتی، فردا را از دست نده.",
-  "یک قدم کوچک امروز، فردا بهترین اتفاق زندگی‌ات می‌شود."
-];
 const DAY_TESTS = ["happiness","mbti","stress","focus","logic","anger","esteem","eq","sleep","attachment","marriage","phone"];
-function initDaily(){
+function dailyTestId(){
   const seed = Math.floor(Date.now() / 86400000);
-  const msg = DAY_MSGS[seed % DAY_MSGS.length];
-  const tid = DAY_TESTS[seed % DAY_TESTS.length];
-  const dm = $("dayMsg"), dn = $("dayTestName"), db = $("dayBtn"), dd = $("dayDate");
-  if(!dm) return;
-  dm.textContent = "«" + msg + "»";
+  return DAY_TESTS[seed % DAY_TESTS.length];
+}
+function isDailyFree(id){ return dailyTestId() === id; }
+function initDaily(){
+  const tid = dailyTestId();
+  const dn = $("dayTestName"), db = $("dayBtn"), dd = $("dayDate");
+  if(!dn) return;
   dn.textContent = TESTS[tid].name;
   try{ dd.textContent = new Date().toLocaleDateString("fa-IR", {month:"long", day:"numeric"}); }catch(e){ dd.textContent = ""; }
   db.onclick = () => startTest(tid);
