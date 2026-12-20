@@ -6,7 +6,7 @@
 <meta name="description" content="Halura — تست‌های آنلاین روانشناسی، شخصیت، شغلی، روابط، کودک، سلامت و هوش با گزارش تحلیلی اختصاصی">
 <title>Halura | تست‌های آنلاین با گزارش تحلیلی</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="css/style.css?v=20">
+<link rel="stylesheet" href="css/style.css?v=21">
 </head>
 <body>
 
@@ -21,7 +21,7 @@
 <section id="screen-home" class="screen active">
   <div class="hero">
     <h1>ذهنت را سبک کن، روشنایی درونت را پیدا کن</h1>
-    <p>تست‌های علمی · مشاوره با دستیار مشاور</p>
+    <p>تست‌های علمی · مشاوره با دستیار هوشمند</p>
     <div class="type-row"><div class="type-wrap"><span id="typeTxt"></span><span class="caret"></span></div></div>
   </div>
     <div class="wrap">
@@ -50,7 +50,7 @@
     <div class="steps">
       <div class="step"><div class="n">۱</div><h4>تست رو انتخاب کن</h4><p>از هر دسته‌بندی که دوست داری شروع کن — همه سؤالات رایگان است.</p></div>
       <div class="step"><div class="n">۲</div><h4>به سؤال‌ها جواب بده</h4><p>چند دقیقه بیشتر طول نمی‌کشه؛ جواب صادقانه بهترین نتیجه رو می‌ده.</p></div>
-      <div class="step"><div class="n">۳</div><h4>گزارشت رو باز کن</h4><p>نتایج رایگان است؛ تحلیل عمیق و دستیار مشاور هزینه دارند.</p></div>
+      <div class="step"><div class="n">۳</div><h4>گزارشت رو باز کن</h4><p>نتایج رایگان است؛ تحلیل عمیق و دستیار هوشمند هزینه دارند.</p></div>
     </div>
   </div>
 </section>
@@ -90,7 +90,7 @@
         <button class="btn btn-line" id="btn-prev" onclick="prevQ()">قبلی</button>
         <button class="btn btn-primary" id="btn-next" onclick="nextQ()">بعدی</button>
       </div>
-      <div class="pay-note">تا آخر جواب بده — تحلیل پایه رایگانه؛ تحلیل عمیق، راهکارها و مشاوره با دستیار با پرداخت باز می‌شه.</div>
+      <div class="pay-note">تا آخر جواب بده — تحلیل پایه رایگانه؛ تحلیل عمیق، راهکارها و مشاوره با دستیار هوشمند با پرداخت باز می‌شه.</div>
     </div>
   </div>
 </section>
@@ -175,7 +175,6 @@
     <div class="auth-card">
       <button class="back-link" onclick="go('home')">→ بازگشت به صفحه اصلی</button>
       <h2 class="section">حساب رایگان بساز</h2>
-      <p class="auth-sub">نتیجه‌ها و خریدهات رو همیشه نگه دار — چند ثانیه بیشتر طول نمی‌کشه.</p>
       <div class="gate-note" id="gateNote" style="display:none">برای شروع تست اول حسابت رو بساز — رایگانه و چند ثانیه بیشتر طول نمی‌کشه.</div>
       <div class="auth-tabs">
         <button id="tabSignup" class="at active" onclick="authTab('signup')">ثبت‌نام</button>
@@ -188,11 +187,10 @@
         <button class="btn btn-primary" onclick="doSignup()">ساخت حساب رایگان</button>
       </div>
       <div id="formLogin" class="auth-form" style="display:none">
-        <input id="liEmail" placeholder="ایمیل" type="email" dir="ltr">
+        <input id="liEmail" placeholder="ایمیل یا نام کاربری" type="text" dir="ltr">
         <input id="liPass" placeholder="رمز عبور" type="password" dir="ltr">
         <button class="btn btn-primary" onclick="doLogin()">ورود</button>
       </div>
-      <div class="auth-note">نسخهٔ نمایشی: حساب‌ها فعلاً فقط روی همین مرورگر ذخیره می‌شن — بعداً با سیستم واقعی (Supabase) وصل می‌شه.</div>
     </div>
   </div>
 </section>
@@ -1019,7 +1017,7 @@ function openPay(){
   $("gw-ref").textContent = "REF-" + Date.now().toString().slice(-8);
   go("pay");
 }
-function consultSoon(){ alert("مشاوره با دستیار هوش مصنوعی به‌زودی فعال می‌شه!"); }
+function consultSoon(){ alert("مشاوره با دستیار هوشمند به‌زودی فعال می‌شه!"); }
 function psyRequest(){
   const f = $("psyForm"); if(!f) return;
   f.style.display = (f.style.display === "none") ? "flex" : "none";
@@ -1038,11 +1036,11 @@ function psySend(){
 function upsellHTML(t){
   return `<div class="upsell">
     <div class="us-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.8" width="14" height="9.4" rx="2.6"/><path d="M8.2 10.8V8.2a3.8 3.8 0 0 1 7.6 0v2.6"/><circle cx="12" cy="15.4" r="1.2" fill="currentColor" stroke="none"/></svg></div>
-    <div class="us-t">تحلیل عمیق، راهکارها و مشاوره با دستیار</div>
+    <div class="us-t">تحلیل عمیق، راهکارها و مشاوره با دستیار هوشمند</div>
     <ul class="us-list">
       <li>تفسیر عمیق‌تر نتیجه و زوایای پنهانش</li>
       <li>راهکارها و پیشنهادهای عملی قدم‌به‌قدم</li>
-      <li>مشاوره با دستیار هوش مصنوعی</li>
+      <li>مشاوره با دستیار هوشمند</li>
     </ul>
     <div class="us-price">${PRICE(t.price)}</div>
     <button class="btn btn-primary" onclick="openPay()">باز کردن تحلیل عمیق</button>
@@ -1066,7 +1064,7 @@ function deepHTML(t, r){
   return `<div class="deep-box">
     <div class="deep-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.8" width="14" height="9.4" rx="2.6"/><path d="M8.2 10.8V8.2a3.8 3.8 0 0 1 7.6 0v2.6"/></svg> تحلیل عمیق و راهکارها</div>
     ${inner}
-    <button class="btn btn-primary consult-btn" onclick="consultSoon()">مشاوره با دستیار <span class="soon">به‌زودی</span></button>
+    <button class="btn btn-primary consult-btn" onclick="consultSoon()">مشاوره با دستیار هوشمند <span class="soon">به‌زودی</span></button>
   </div>`;
 }
 
