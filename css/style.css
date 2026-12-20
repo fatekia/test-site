@@ -5,7 +5,7 @@
     --copper:#8C6B54; --cream:#E8DCC0; --sand:#F5EEDC; --ink:#2C2A22;
     /* سازگاری با نام‌های قبلی سایت */
     --primary:#765548; --primary-dark:#5F4237;
-    --bg:#E8DCC0; --card:#F5EEDC; --text:#2C2A22; --muted:#77705C;
+    --bg:#E8DCC0; --card:#F5EEDC; --text:#2C2A22; --muted:#5E5747;
     --border:#D9CDB2; --green:#28a745; --red:#c0392b; --amber:#8C6B54;
     /* ═══ نقش فونت‌ها ═══ */
     --font-display:"Kuhmard",Vazirmatn,Tahoma,sans-serif; /* تیتر بزرگ، دکمه، اعداد */
@@ -59,9 +59,12 @@ body::before{content:''; position:fixed; inset:0; z-index:-1; pointer-events:non
   .icon svg{width:20px; height:20px}
   .card .icon{margin-bottom:14px}
   .card h3{font-size:1.08rem; font-weight:800}
-  .card p{color:var(--muted); font-size:.9rem; flex:1}
-  .card .meta{display:flex; justify-content:space-between; align-items:center; font-size:.8rem; color:var(--muted); gap:8px; flex-wrap:wrap}
-  .badge{background:#EFE5D0; color:var(--primary-dark); padding:3px 11px; border-radius:99px; font-weight:700; white-space:nowrap}
+  .card p{color:var(--muted); font-size:.9rem; font-weight:600; flex:1}
+  .card .meta{display:flex; justify-content:space-between; align-items:center; font-size:.8rem; font-weight:600; color:var(--muted); gap:8px; flex-wrap:wrap}
+  .c-info{font-size:.79rem; font-weight:700; color:#6B5741; line-height:1.7;
+  background:rgba(232,220,192,.55); padding:7px 12px; border-radius:12px;
+  border:1px dashed #CDBF9E; margin-top:2px}
+.badge{background:#EFE5D0; color:var(--primary-dark); padding:3px 11px; border-radius:99px; font-weight:700; white-space:nowrap}
   .badge.green{background:#e9f9ef; color:#1c7a3c}
   .badge.soon{background:#EAE3D6; color:#8a8fa6}
   .cat-card{align-items:flex-start}
@@ -71,7 +74,7 @@ body::before{content:''; position:fixed; inset:0; z-index:-1; pointer-events:non
   .step .n{width:38px; height:38px; border-radius:50%; background:var(--primary); color:#fff; font-weight:900;
     display:flex; align-items:center; justify-content:center; margin:0 auto 10px}
   .step h4{font-size:1rem; font-weight:800; margin-bottom:6px}
-  .step p{font-size:.87rem; color:var(--muted)}
+  .step p{font-size:.87rem; font-weight:600; color:var(--muted)}
   .back-link{display:inline-flex; align-items:center; gap:6px; color:var(--primary); font-weight:700;
     font-size:.9rem; cursor:pointer; margin-bottom:6px; background:none; border:none; font-family:inherit}
   .back-link:hover{text-decoration:underline}
@@ -86,7 +89,7 @@ body::before{content:''; position:fixed; inset:0; z-index:-1; pointer-events:non
   /* test screen */
   .test-box{max-width:720px; margin:auto}
   .progress-head{display:flex; justify-content:space-between; font-size:.88rem; color:var(--muted); margin-bottom:8px}
-  .progress{height:9px; background:#e6e8f2; border-radius:99px; overflow:hidden; margin-bottom:26px}
+  .progress{height:9px; background:#E3DCC9; border-radius:99px; overflow:hidden; margin-bottom:26px}
   .progress > div{height:100%; background:linear-gradient(90deg,var(--primary),#5F4237); border-radius:99px; transition:width .3s}
   .q-card{background:var(--card); border:1px solid var(--border); border-radius:26px; padding:30px 26px}
   .q-card h3{font-size:1.13rem; font-weight:800; margin-bottom:22px}
@@ -249,7 +252,7 @@ h1, .hero h1, h2.section, .cat-head h2, .card h3, .score-ring h3,
 .tips li .tcheck svg{width:15px; height:15px; color:var(--olive); vertical-align:-3px}
 .assure span{position:relative}
 .type-row{display:block; width:100%; text-align:center; margin:16px 0 8px}
-.type-wrap{display:inline-flex; align-items:center; justify-content:center; background:rgba(215,202,183,.95); color:var(--wine);
+.type-wrap{display:inline-flex; align-items:center; justify-content:center; background:rgba(232,220,192,.95); color:var(--wine);
   font-family:var(--font-display); font-weight:700; font-size:clamp(.7rem, 2.9vw, 1.08rem);
   padding:11px clamp(14px, 3vw, 26px); border-radius:999px; white-space:nowrap;
   margin:0; box-shadow:0 12px 30px rgba(0,0,0,.22); min-height:46px;
@@ -342,7 +345,7 @@ h1, .hero h1, h2.section, .cat-head h2, .card h3, .score-ring h3,
 .dc-ico svg{width:31px; height:31px; color:#8C6B54}
 .dc-body{flex:1; display:flex; gap:16px; align-items:center; flex-wrap:wrap}
 .dc-msg{flex:1; min-width:230px}
-.dc-tag{font-size:.72rem; font-weight:800; color:#8C6B54}
+.dc-tag{font-size:.72rem; font-weight:800; color:#6B4F3C}
 .dc-msg p{font-family:var(--font-display); font-size:1.04rem; color:var(--ink); margin-top:5px; line-height:1.75}
 .dc-test{display:flex; flex-direction:column; gap:7px; align-items:flex-start; background:#F5EFE4;
   border:1px dashed var(--border); border-radius:15px; padding:11px 15px; min-width:200px}
@@ -358,5 +361,13 @@ h1, .hero h1, h2.section, .cat-head h2, .card h3, .score-ring h3,
 @media (prefers-reduced-motion:reduce){.score-ring .ring{animation:none}}
 
 /* هالهٔ روشن برای خوانایی متن روی نقاشی پس‌زمینه */
-h2.section, .back-link, .cat-head h2, .empty .big{
-  text-shadow:0 0 12px rgba(242,230,201,.95), 0 1px 4px rgba(242,230,201,.85)}
+h2.section, .cat-head h2{display:inline-block; background:rgba(245,238,220,.93);
+  padding:.16em .95em; border-radius:18px; box-shadow:0 3px 16px rgba(44,42,34,.15)}
+.back-link{background:rgba(245,238,220,.9); padding:.2em .8em; border-radius:12px;
+  box-shadow:0 2px 10px rgba(44,42,34,.12)}
+.empty .big{display:inline-block; background:rgba(245,238,220,.93); padding:.1em .9em;
+  border-radius:18px; box-shadow:0 3px 16px rgba(44,42,34,.15)}
+
+/* صفحات عملکردی: پس‌زمینهٔ ثابت و روشن — بدون نقاشی پشت متن */
+#screen-test, #screen-pay, #screen-locked, #screen-signup, #screen-result{
+  background:var(--bg); min-height:100vh}
