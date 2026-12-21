@@ -45,7 +45,7 @@
       return;
     }
     const { data, error } = await db.auth.signUp({
-      email, password, options: { data: { full_name: name } }
+      email, password, options: { data: { full_name: name }, emailRedirectTo: "https://fatekia.github.io/test-site/" }
     });
     if (error) { showMessage("ثبت‌نام انجام نشد: " + error.message); return; }
     if (!data.session) {
