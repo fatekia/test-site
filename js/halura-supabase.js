@@ -1,0 +1,152 @@
+/* Halura — Supabase connection. Public publishable key only. */
+(() => {
+  const SUPABASE_URL = "https://caoaaddxjisnetmkejrc.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_mD500lkZHUxZ6pQdFEH3qQ_OOW8YGJW";
+  if (!window.supabase || !window.supabase.createClient) {
+    console.error("Halura: Supabase client library did not load.");
+    return;
+  }
+
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  window.haluraSupabase = db;
+  let currentSession = null;
+
+  function showMessage(message) { window.alert(message); }
+
+  window.updateAuth = function () {
+    const area = document.getElementById("authArea");
+    if (!area) return;
+    area.replaceChildren();
+    if (currentSession && currentSession.user) {
+      const hello = document.createElement("span");
+      hello.className = "hello";
+      hello.textContent = currentSession.user.user_metadata?.full_name ||
+        currentSession.user.email || "حساب کاربری";
+      const out = document.createElement("button");
+      out.className = "auth-btn out";
+      out.textContent = "خروج";
+      out.addEventListener("click", window.logout);
+      area.append(hello, out);
+    } else {
+      const login = document.createElement("button");
+      login.className = "auth-btn";
+      login.textContent = "ورود / ثبت‌نام";
+      login.addEventListener("click", () => window.go("signup"));
+      area.append(login);
+    }
+  };
+
+  window.doSignup = async function () {
+    const name = document.getElementById("suName").value.trim();
+    const email = document.getElementById("suEmail").value.trim();
+    const password = document.getElementById("suPass").value;
+    if (!name || !email || password.length < 6) {
+      showMessage("لطفاً نام، ایمیل و رمز عبور حداقل ۶ حرفی را وارد کن.");
+      return;
+    }
+    const { data, error } = await db.auth.signUp({
+      email, password, options: { data: { full_name: name } }
+    });
+    if (error) { showMessage("ثبت‌نام انجام نشد: " + error.message); return; }
+    if (!data.session) {
+      showMessage("حساب ساخته شد. برای فعال‌کردن آن، ایمیل تأیید را بررسی کن؛ سپس وارد شو.");
+      window.authTab("login");
+      document.getElementById("liEmail").value = email;
+      return;
+    }
+    currentSession = data.session;
+    window.updateAuth();
+    window.afterAuth();
+    await loadProgress();
+  };
+
+  window.doLogin = async function () {
+    const email = document.getElementById("liEmail").value.trim();
+    const password = document.getElementById("liPass").value;
+    if (!email || !password) { showMessage("ایمیل و رمز عبور را وارد کن."); return; }
+    const { data, error } = await db.auth.signInWithPassword({ email, password });
+    if (error) { showMessage("ورود انجام نشد. ایمیل و رمز عبور را بررسی کن."); return; }
+    currentSession = data.session;
+    window.updateAuth();
+    window.afterAuth();
+    await loadProgress();
+  };
+
+  window.logout = async function () {
+    const { error } = await db.auth.signOut();
+    if (error) { showMessage("خروج انجام نشد: " + error.message); return; }
+    currentSession = null;
+    window.updateAuth();
+    window.go("home");
+  };
+
+  async function loadProgress() {
+    if (!currentSession?.user) return;
+    const { data, error } = await db.from("user_progress")
+      .select("completed_paths,suggested_path")
+      .eq("user_id", currentSession.user.id).maybeSingle();
+    if (error) { console.warn("Halura progress load:", error.message); return; }
+    if (data?.completed_paths) {
+      try { localStorage.setItem("halura_done_paths", JSON.stringify(data.completed_paths)); } catch (_) {}
+    }
+    if (data?.suggested_path) {
+      try { localStorage.setItem("halura_suggested_path", data.suggested_path); } catch (_) {}
+    }
+  }
+
+  async function saveProgress() {
+    if (!currentSession?.user) return;
+    let completed = [];
+    try { completed = JSON.parse(localStorage.getItem("halura_done_paths") || "[]"); } catch (_) {}
+    const suggested = localStorage.getItem("halura_suggested_path");
+    const payload = {
+      user_id: currentSession.user.id,
+      completed_paths: Array.isArray(completed) ? completed : [],
+      suggested_path: ["calm","self","rel","work"].includes(suggested) ? suggested : null,
+      updated_at: new Date().toISOString()
+    };
+    const { error } = await db.from("user_progress").upsert(payload, { onConflict: "user_id" });
+    if (error) console.warn("Halura progress save:", error.message);
+  }
+
+  async function saveAssessmentResult() {
+    if (!currentSession?.user || !window.cur || !window.TESTS?.[window.cur]) return;
+    let result;
+    try { result = window.calc(); } catch (_) { return; }
+    if (!result || typeof result !== "object") return;
+    const safeResult = {};
+    ["engine","pct","code","type","correct"].forEach(k => {
+      if (["string","number"].includes(typeof result[k])) safeResult[k] = result[k];
+    });
+    const pathKey = ({calm:"calm",self:"self",rel:"rel",work:"work"})[window.activePath] || null;
+    const { error } = await db.from("assessment_results").insert({
+      user_id: currentSession.user.id,
+      test_id: window.cur,
+      path_key: pathKey,
+      result_data: safeResult
+    });
+    if (error) console.warn("Halura assessment save:", error.message);
+    await saveProgress();
+  }
+
+  const originalFinish = window.finish;
+  if (typeof originalFinish === "function") {
+    window.finish = function () {
+      originalFinish();
+      saveAssessmentResult();
+    };
+  }
+
+  db.auth.getSession().then(async ({ data, error }) => {
+    if (error) console.warn("Halura auth session:", error.message);
+    currentSession = data?.session || null;
+    window.updateAuth();
+    if (currentSession) await loadProgress();
+  });
+
+  db.auth.onAuthStateChange((_event, session) => {
+    currentSession = session;
+    window.updateAuth();
+    if (session) setTimeout(loadProgress, 0);
+  });
+})();
