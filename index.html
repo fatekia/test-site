@@ -45,8 +45,13 @@
   </div>
   <section class="halura-path" id="path-finder">
     <div class="path-inner">
-      <div class="path-topline"><span class="eyebrow journey-english">Halora Journey</span><span class="journey-chip">مسیر تو، با ریتم خودت</span></div>
-      <div class="path-heading"><div><h2>یکی از چهار مسیر زیر را برای شروع انتخاب کن.</h2><p>می‌توانی پیشنهاد هالورا را ببینی یا خودت مسیر دلخواهت را انتخاب کنی.</p></div><button class="hero-start path-start" onclick="startIntro()">شروع مسیر <span>←</span></button></div>
+      <div class="journey-route">
+        <span class="eyebrow journey-english">Halura Journey</span>
+        <span class="journey-route-arrow" aria-hidden="true"><svg viewBox="0 0 180 24" focusable="false"><path d="M176 12H8m0 0 9-8m-9 8 9 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/></svg></span>
+        <a class="journey-start-link" href="#screen-intro" onclick="startIntro();return false;">شروع مسیر <span aria-hidden="true">←</span></a>
+        <span class="journey-chip">مسیر تو، با ریتم خودت</span>
+      </div>
+      <div class="path-heading"><div><h2>یکی از چهار مسیر زیر را برای شروع انتخاب کن.</h2><p>می‌توانی پیشنهاد هالورا را ببینی یا خودت مسیر دلخواهت را انتخاب کنی.</p></div></div>
       <div class="journey-tabs" role="tablist" aria-label="مسیرهای هالورا">
         <button class="journey-tab active" role="tab" aria-selected="true" data-path="calm" onclick="selectPathTab('calm')"><span class="tab-symbol">☼</span><span><b>حال من</b><small>احساسات و تعادل</small></span></button>
         <button class="journey-tab" role="tab" aria-selected="false" data-path="self" onclick="selectPathTab('self')"><span class="tab-symbol">✧</span><span><b>شناخت من</b><small>شخصیت و ارزش‌ها</small></span></button>
