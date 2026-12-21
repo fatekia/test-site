@@ -126,6 +126,21 @@
       result_data: safeResult
     });
     if (error) console.warn("Halura assessment save:", error.message);
+    if (pathKey) {
+      const now = new Date().toISOString();
+      const activity = {
+        user_id: currentSession.user.id, path_key: pathKey, domain_key: "assessment",
+        activity_key: "assessment:" + cur, activity_type: "assessment", status: "completed",
+        progress_data: safeResult, started_at: now, completed_at: now, updated_at: now
+      };
+      const activitySave = await db.from("user_activity_progress").upsert(activity, { onConflict: "user_id,activity_key" });
+      if (activitySave.error) console.warn("Halura activity save:", activitySave.error.message);
+      const pathSave = await db.from("path_progress").upsert({
+        user_id: currentSession.user.id, path_key: pathKey, status: "in_progress",
+        current_stage: cur, last_activity_at: now, updated_at: now
+      }, { onConflict: "user_id,path_key" });
+      if (pathSave.error) console.warn("Halura path save:", pathSave.error.message);
+    }
     await saveProgress();
   }
 
