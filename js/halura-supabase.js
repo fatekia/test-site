@@ -82,12 +82,34 @@
 
   async function loadProgress() {
     if (!currentSession?.user) return;
+    let legacyStartedPaths = [];
+    try {
+      const started = JSON.parse(localStorage.getItem("halura_started_paths") || "[]");
+      const oldDone = JSON.parse(localStorage.getItem("halura_done_paths") || "[]");
+      legacyStartedPaths = [...new Set([...(Array.isArray(started) ? started : []), ...(Array.isArray(oldDone) ? oldDone : [])])].filter(key => ["calm","self","rel","work"].includes(key));
+    } catch (_) {}
     const { data, error } = await db.from("user_progress")
       .select("completed_paths,suggested_path")
       .eq("user_id", currentSession.user.id).maybeSingle();
     if (error) { console.warn("Halura progress load:", error.message); return; }
     if (data?.completed_paths) {
       try { localStorage.setItem("halura_done_paths", JSON.stringify(data.completed_paths)); } catch (_) {}
+    }
+    if (legacyStartedPaths.length) {
+      const { data: savedPaths, error: pathLoadError } = await db.from("path_progress")
+        .select("path_key,status").eq("user_id", currentSession.user.id);
+      if (pathLoadError) console.warn("Halura path migration load:", pathLoadError.message);
+      const savedMap = Object.fromEntries((savedPaths || []).map(row => [row.path_key,row.status]));
+      for (const key of legacyStartedPaths) {
+        if (!savedMap[key] || savedMap[key] === "not_started") {
+          const { error: pathMigrationError } = await db.from("path_progress").upsert({
+            user_id: currentSession.user.id, path_key: key, status: "in_progress",
+            current_stage: "migrated_local_progress", last_activity_at: new Date().toISOString(),
+            updated_at: new Date().toISOString()
+          }, { onConflict: "user_id,path_key" });
+          if (pathMigrationError) console.warn("Halura local progress migration:", pathMigrationError.message);
+        }
+      }
     }
     if (data?.suggested_path) {
       try { localStorage.setItem("halura_suggested_path", data.suggested_path); } catch (_) {}
