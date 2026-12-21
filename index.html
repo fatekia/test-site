@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="هالورا؛ همراه مسیر خودشناسی و رشد پیوسته. با پرسش‌های هدفمند، بینش‌های تازه و قدم‌های کوچک، شناخت عمیق‌تری از خودت بساز.">
+<meta name="description" content="هالورا؛ همراه رشد همه‌جانبه تو. از شناخت خود و تعادل زندگی تا روابط، مهارت‌ها و ساختن آینده‌ای که می‌خواهی.">
 <title>هالورا | هر روز، یک قدم نزدیک‌تر به خودت</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,6 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Estedad:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=24">
 <link rel="stylesheet" href="css/halura-refresh.css?v=16">
+<link rel="stylesheet" href="css/halura-dashboard.css?v=1">
 </head>
 <body>
 
@@ -42,7 +43,7 @@
         <path d="M310 118q10-14 20 0q-10 15-20 0ZM321 103q9-12 17 0q-8 12-17 0Z" fill="#829477" stroke="#E8DCC0" stroke-width="1.4"/>
       </svg>
     </div>
-    <span class="hero-eyebrow">هالورا؛ همراه مسیر رشد تو</span>
+    <span class="hero-eyebrow">هالورا؛ همراه رشد همه‌جانبه تو</span>
     <h1>هر روز، یک قدم نزدیک‌تر به خودت</h1>
     <p>با شناخت بهتر خودت شروع کن، قدم‌هایت را دنبال کن و رشدت را در طول زمان ببین.</p>
   </div>
@@ -322,10 +323,22 @@
     </div>
   </div>
 </section>
+<section id="screen-dashboard" class="screen">
+  <div class="wrap hd-shell">
+    <div class="hd-screen-top"><button class="back-link" onclick="window.go(&quot;home&quot;)">→ بازگشت به صفحه اصلی</button><button class="hd-refresh" onclick="window.openDashboard()">به‌روزرسانی</button></div>
+    <div id="dashboardContent"><div class="hd-loading">در حال بارگذاری…</div></div>
+  </div>
+</section>
+<section id="screen-growth-path" class="screen">
+  <div class="wrap hd-shell">
+    <button class="back-link" onclick="window.openDashboard()">→ بازگشت به صفحه شخصی</button>
+    <div id="growthPathContent"></div>
+  </div>
+</section>
 
 <footer class="halura-footer">
   <div class="footer-inner">
-    <div class="footer-brand"><b>هالورا</b><span>Halura</span><p>خودشناسی یک آزمون نیست؛ مسیری پیوسته برای شناخت، انتخاب و رشد است.</p></div>
+    <div class="footer-brand"><b>هالورا</b><span>Halura</span><p>هالورا همراه رشد همه‌جانبه توست؛ از شناخت خودت تا پرورش ذهن، سلامت، روابط و توانمندی‌هایت.</p></div>
     <p class="footer-note">محتوای هالورا برای خودآگاهی و یادگیری است و جایگزین تشخیص، درمان یا مشاوره تخصصی نیست.</p>
     <div class="footer-copy">© هالورا</div>
   </div>
@@ -1422,6 +1435,7 @@ function updateAuth(){
 function afterAuth(){
   const gn = $("gateNote"); if(gn) gn.style.display = "none";
   if(pendingTest){ const t = pendingTest; pendingTest = null; startTest(t); return; }
+  if(window.haluraSupabase) { window.openDashboard(); return; }
   go("home");
 }
 function doSignup(){
@@ -1510,6 +1524,7 @@ initParallax();
 </script>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/halura-supabase.js?v=1"></script>
+<script src="js/halura-supabase.js?v=2"></script>
+<script src="js/halura-dashboard.js?v=1"></script>
 </body>
 </html>
