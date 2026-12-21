@@ -47,7 +47,7 @@
   <section class="halura-path" id="path-finder">
     <div class="path-inner">
       <div class="path-topline"><span class="eyebrow">مسیرهای هالورا</span><span class="journey-chip">مسیر تو، با ریتم خودت</span></div>
-      <div class="path-heading"><div><h2>از کدوم مسیر شروع می‌کنی؟</h2><p>هر قدم، شناخت تازه‌ای از خودت.</p></div><div class="level-card"><span class="level-orb">✧</span><span><b>سفر رشد تو</b><small id="journey-xp">۰ امتیاز تجربه</small></span></div></div>
+      <div class="path-heading"><div><h2>از کدوم مسیر شروع می‌کنی؟</h2><p>چهار مسیر مستقل داری؛ یکی را انتخاب کن. پیشنهاد هالورا اجباری نیست.</p></div><div class="level-card"><span class="level-orb">✧</span><span><b>پیشرفت من</b><small id="journey-xp">۰ امتیاز تجربه</small></span></div></div>
       <div class="journey-tabs" role="tablist" aria-label="مسیرهای هالورا">
         <button class="journey-tab active" role="tab" aria-selected="true" data-path="calm" onclick="selectPathTab('calm')"><span class="tab-symbol">☼</span><span><b>حال من</b><small>احساسات و تعادل</small></span></button>
         <button class="journey-tab" role="tab" aria-selected="false" data-path="self" onclick="selectPathTab('self')"><span class="tab-symbol">✧</span><span><b>شناخت من</b><small>شخصیت و ارزش‌ها</small></span></button>
@@ -55,7 +55,7 @@
         <button class="journey-tab" role="tab" aria-selected="false" data-path="work" onclick="selectPathTab('work')"><span class="tab-symbol">⌁</span><span><b>مسیر من</b><small>توانمندی و آینده</small></span></button>
       </div>
       <div class="journey-panel">
-        <div class="journey-panel-copy"><span class="panel-kicker" id="path-kicker">مسیر اول · مراقبت از خود</span><h3 id="path-panel-title">اول از حال امروزت شروع کن.</h3><p id="path-panel-desc">یک ارزیابی کوتاه انجام بده، بعد یک تمرین ساده برای مراقبت از خودت دریافت کن.</p><div class="path-meta"><span>◷ حدود ۵ دقیقه</span><span>✦ شروع رایگان</span></div><button class="journey-cta" id="path-cta" onclick="openPathTests()">شروع ارزیابی اولیه <span>←</span></button></div>
+        <div class="journey-panel-copy"><span class="panel-kicker" id="path-kicker">مسیر حال من</span><h3 id="path-panel-title">اول از حال امروزت شروع کن.</h3><p id="path-panel-desc">یک ارزیابی کوتاه انجام بده، بعد یک تمرین ساده برای مراقبت از خودت دریافت کن.</p><div class="path-meta"><span>◷ حدود ۵ دقیقه</span><span>✦ شروع رایگان</span></div><button class="journey-cta" id="path-cta" onclick="openPathTests()">شروع ارزیابی اولیه <span>←</span></button></div>
         <div class="journey-art" aria-hidden="true"><div class="art-sun"></div><div class="art-leaf leaf-one"></div><div class="art-leaf leaf-two"></div><div class="art-stem"></div><div class="art-stone"></div><span class="art-spark spark-one">✦</span><span class="art-spark spark-two">✧</span></div>
       </div>
       
@@ -65,9 +65,13 @@
     <div class="about-inner">
       <div class="about-copy">
         <span class="about-kicker">درباره هالورا</span>
-        <h2 id="about-title">قرار نیست یک‌شبه تغییر کنی؛ قرار است خودت را بهتر بشناسی.</h2>
-        <p>هالورا کمک می‌کند مکث کنی، به تجربه‌ها و انتخاب‌هایت دقیق‌تر نگاه کنی و الگوهای تکرارشونده را بهتر بشناسی. پرسش‌ها نقطه شروع‌اند؛ بینش، تمرین‌های کوچک و بازنگری در طول زمان، مسیر رشد را می‌سازند.</p>
-        <small>پاسخ‌ها و نتیجه‌ها برای خودآگاهی و تأمل‌اند؛ تشخیص قطعی یا جایگزین کمک تخصصی نیستند.</small>
+        <h2 id="about-title">هالورا چطور به تو کمک می‌کند؟</h2>
+        <ul class="about-points">
+          <li>با پرسش‌های کوتاه، تجربه‌ها و الگوهای خودت را بهتر می‌شناسی.</li>
+          <li>نتیجه‌ها به تو برای فکرکردن و انتخاب قدم بعدی کمک می‌کنند.</li>
+          <li>با تمرین‌های کوچک، تغییرها را در طول زمان پیگیری می‌کنی.</li>
+        </ul>
+        <small>نتیجه‌ها برای خودآگاهی‌اند؛ نه تشخیص روان‌شناختی.</small>
       </div>
       <div class="about-illustration" aria-hidden="true">
         <svg viewBox="0 0 260 190" role="img" xmlns="http://www.w3.org/2000/svg">
