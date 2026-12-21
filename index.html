@@ -54,9 +54,14 @@
         <button class="journey-tab" role="tab" aria-selected="false" data-path="rel" onclick="selectPathTab('rel')"><span class="tab-symbol">♡</span><span><b>ارتباط من</b><small>روابط و همدلی</small></span></button>
         <button class="journey-tab" role="tab" aria-selected="false" data-path="work" onclick="selectPathTab('work')"><span class="tab-symbol">⌁</span><span><b>مسیر من</b><small>توانمندی و آینده</small></span></button>
       </div>
-      <div class="journey-panel">
+      <div class="journey-panel" id="journey-panel" data-path="calm">
         <div class="journey-panel-copy"><span class="panel-kicker" id="path-kicker">مسیر حال من</span><h3 id="path-panel-title">اول از حال امروزت شروع کن.</h3><p id="path-panel-desc">یک ارزیابی کوتاه انجام بده، بعد یک تمرین ساده برای مراقبت از خودت دریافت کن.</p><div class="path-meta"><span>◷ حدود ۵ دقیقه</span><span>✦ شروع رایگان</span></div><button class="journey-cta" id="path-cta" onclick="openPathTests()">شروع ارزیابی اولیه <span>←</span></button></div>
-        <div class="journey-art" aria-hidden="true"><div class="art-sun"></div><div class="art-leaf leaf-one"></div><div class="art-leaf leaf-two"></div><div class="art-stem"></div><div class="art-stone"></div><span class="art-spark spark-one">✦</span><span class="art-spark spark-two">✧</span></div>
+        <div class="journey-art" aria-hidden="true">
+          <div class="path-scene path-scene-calm"><svg viewBox="0 0 260 190" role="img"><circle cx="130" cy="82" r="44" fill="#D9C69E" opacity=".58"/><path d="M25 151Q85 132 130 151T235 151" fill="none" stroke="#9DAA8A" stroke-width="2"/><path d="M130 151Q123 112 139 76" fill="none" stroke="#5E765B" stroke-width="4" stroke-linecap="round"/><path d="M132 111Q93 111 88 82Q120 73 132 111Z" fill="#829477"/><path d="M137 91Q144 55 177 54Q176 86 137 91Z" fill="#AAB18D"/><path d="M58 164Q130 150 202 164" fill="none" stroke="#C9B98F" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <div class="path-scene path-scene-self"><svg viewBox="0 0 260 190" role="img"><ellipse cx="130" cy="91" rx="57" ry="68" fill="#E3D8BD" stroke="#A28B68" stroke-width="2"/><ellipse cx="130" cy="91" rx="43" ry="54" fill="#F5EEDC"/><path d="M130 145Q119 113 135 83Q148 59 171 51" fill="none" stroke="#61775B" stroke-width="4" stroke-linecap="round"/><path d="M135 100Q101 99 98 72Q127 67 135 100Z" fill="#829477"/><path d="M143 79Q147 48 176 43Q178 70 143 79Z" fill="#AAB18D"/><circle cx="130" cy="91" r="4" fill="#B99A6A"/></svg></div>
+          <div class="path-scene path-scene-rel"><svg viewBox="0 0 260 190" role="img"><path d="M83 153Q80 108 105 73M177 153Q180 108 155 73" fill="none" stroke="#667B5D" stroke-width="4" stroke-linecap="round"/><path d="M104 91Q67 91 67 60Q96 54 104 91Z" fill="#829477"/><path d="M156 91Q193 91 193 60Q164 54 156 91Z" fill="#AAB18D"/><path d="M104 119Q130 95 156 119Q130 147 104 119Z" fill="#B98D78"/><path d="M130 117C112 99 101 112 130 139C159 112 148 99 130 117Z" fill="#F0D8C6" stroke="#9C6F5E" stroke-width="2"/><path d="M38 157Q130 143 222 157" fill="none" stroke="#C9B98F" stroke-width="2"/></svg></div>
+          <div class="path-scene path-scene-work"><svg viewBox="0 0 260 190" role="img"><path d="M34 157Q83 147 112 126T225 49" fill="none" stroke="#C5AE82" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 8"/><ellipse cx="75" cy="145" rx="18" ry="7" fill="#C9B98F"/><ellipse cx="126" cy="116" rx="17" ry="7" fill="#B7B79A"/><ellipse cx="179" cy="79" rx="16" ry="7" fill="#A2AA83"/><path d="M178 78Q165 47 181 28" fill="none" stroke="#5F765B" stroke-width="4" stroke-linecap="round"/><path d="M177 49Q147 49 146 27Q169 21 177 49Z" fill="#829477"/><path d="M182 38Q188 12 211 12Q211 34 182 38Z" fill="#AAB18D"/><circle cx="221" cy="40" r="17" fill="#D8BF91" opacity=".65"/></svg></div>
+        </div>
       </div>
       
     </div>
@@ -71,7 +76,7 @@
           <li>نتیجه‌ها به تو برای فکرکردن و انتخاب قدم بعدی کمک می‌کنند.</li>
           <li>با تمرین‌های کوچک، تغییرها را در طول زمان پیگیری می‌کنی.</li>
         </ul>
-        <small>نتیجه‌ها برای خودآگاهی‌اند؛ نه تشخیص روان‌شناختی.</small>
+        
       </div>
       <div class="about-illustration" aria-hidden="true">
         <svg viewBox="0 0 260 190" role="img" xmlns="http://www.w3.org/2000/svg">
@@ -1044,14 +1049,15 @@ function openSuggestedPath(){startPathAssessment(suggestedPath);}
 function startPathAssessment(key){if(!PATH_START_TESTS[key]||!TESTS[PATH_START_TESTS[key]])return;selectPathTab(key);startTest(PATH_START_TESTS[key]);}
 const PATHS = {
   calm:{cat:'psych', kicker:'مسیر حال من', title:'به حال امروزت فرصت شنیده‌شدن بده.', desc:'احساسات، فشارهای روزمره و چیزهایی را که به تعادل تو کمک می‌کنند، با مهربانی و بدون قضاوت بررسی کن.'},
-  self:{cat:'self', kicker:'مسیر دوم · شناخت من', title:'خودت را فراتر از یک برچسب بشناس.', desc:'ارزش‌ها، ویژگی‌ها، علاقه‌ها و توانمندی‌هایت را کشف کن؛ هیچ آزمونی تمامِ تو را تعریف نمی‌کند.'},
-  rel:{cat:'rel', kicker:'مسیر سوم · ارتباط من', title:'ارتباط آگاهانه از شناخت خودمان شروع می‌شود.', desc:'نیازها، مرزهای شخصی و الگوهای ارتباطی‌ات را بهتر ببین تا رابطه‌های سالم‌تری بسازی.'},
-  work:{cat:'career', kicker:'مسیر چهارم · مسیر من', title:'آینده را با قدم‌های کوچک روشن‌تر کن.', desc:'علایق، توانمندی‌ها و اولویت‌هایت را بشناس و برای انتخاب‌های تحصیلی و شغلی آگاهانه‌تر آماده شو.'}
+  self:{cat:'self', kicker:'مسیر شناخت من', title:'خودت را فراتر از یک برچسب بشناس.', desc:'ارزش‌ها، ویژگی‌ها، علاقه‌ها و توانمندی‌هایت را کشف کن؛ هیچ آزمونی تمامِ تو را تعریف نمی‌کند.'},
+  rel:{cat:'rel', kicker:'مسیر ارتباط من', title:'ارتباط آگاهانه از شناخت خودمان شروع می‌شود.', desc:'نیازها، مرزهای شخصی و الگوهای ارتباطی‌ات را بهتر ببین تا رابطه‌های سالم‌تری بسازی.'},
+  work:{cat:'career', kicker:'مسیر من', title:'آینده را با قدم‌های کوچک روشن‌تر کن.', desc:'علایق، توانمندی‌ها و اولویت‌هایت را بشناس و برای انتخاب‌های تحصیلی و شغلی آگاهانه‌تر آماده شو.'}
 };
 let activePath = 'calm';
 function selectPathTab(key){
   if(!PATHS[key]) return;
   activePath = key;
+  $('journey-panel').dataset.path = key;
   document.querySelectorAll('.journey-tab').forEach(el=>{
     const on = el.dataset.path === key;
     el.classList.toggle('active',on); el.setAttribute('aria-selected',on?'true':'false');
