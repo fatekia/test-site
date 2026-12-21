@@ -24,27 +24,8 @@
     <h1>ذهنت را سبک کن، روشنایی درونت را پیدا کن</h1>
     <p>تست‌های علمی · مشاوره با دستیار هوشمند</p>
     <div class="type-row"><div class="type-wrap"><span id="typeTxt"></span><span class="caret"></span></div></div>
+    <a class="hero-start" href="#cats">از اینجا شروع کن <span aria-hidden="true">←</span></a>
   </div>
-  <section class="path-finder" id="path-finder">
-    <div class="path-shell">
-      <div class="path-heading"><span class="path-eyebrow">از همین‌جا شروع کن</span><h2>الان دوست داری کدام بخش زندگی‌ات را بهتر بشناسی؟</h2><p>لازم نیست از قبل بدانی چه آزمونی مناسب توست؛ نزدیک‌ترین موضوع به دغدغه‌ات را انتخاب کن تا مسیر شروع را نشانت بدهیم.</p></div>
-      <div class="path-choices">
-        <button class="path-choice choice-mind" onclick="openCat('psych')"><span class="choice-symbol">☼</span><b>آرامش و حال بهتر</b><small>استرس، نگرانی، خواب و تعادل روانی</small><span class="choice-link">شروع این مسیر ←</span></button>
-        <button class="path-choice choice-self" onclick="openCat('self')"><span class="choice-symbol">✦</span><b>شناخت خودم</b><small>شخصیت، عزت‌نفس، احساسات و توانایی‌ها</small><span class="choice-link">شروع این مسیر ←</span></button>
-        <button class="path-choice choice-rel" onclick="openCat('rel')"><span class="choice-symbol">♡</span><b>روابط بهتر</b><small>ارتباط، صمیمیت و شناخت الگوهای رابطه</small><span class="choice-link">شروع این مسیر ←</span></button>
-        <button class="path-choice choice-work" onclick="openCat('career')"><span class="choice-symbol">↗</span><b>کار و آینده من</b><small>علایق، توانمندی‌ها و انتخاب مسیر شغلی</small><span class="choice-link">شروع این مسیر ←</span></button>
-      </div>
-      <div class="journey-heading"><span class="path-eyebrow">نقشه راه هالورا</span><h2>از اولین سؤال تا یک تغییر واقعی</h2><p>هر مرحله روشن است؛ می‌دانی کجا هستی، چه چیزی دریافت می‌کنی و قدم بعدی چیست.</p></div>
-      <div class="journey-steps">
-        <article class="journey-card"><span class="journey-number">۱</span><img src="images/characters/01-discover.svg" alt="شخصی در حال انتخاب مسیر" loading="lazy"><b>مسیرت را انتخاب کن</b><p>موضوعی را انتخاب کن که این روزها برایت مهم‌تر است؛ از میان دسته‌های پیشنهادی یا فهرست آزمون‌ها.</p><small>خروجی: مسیر مناسب برای شروع</small></article>
-        <article class="journey-card"><span class="journey-number">۲</span><img src="images/characters/02-assess.svg" alt="شخصی در حال پاسخ دادن به پرسش‌ها" loading="lazy"><b>آزمون هدفمند را انجام بده</b><p>به سؤال‌ها با توجه به تجربه واقعی خودت پاسخ بده. زمان و تعداد سؤال‌ها پیش از شروع مشخص است.</p><small>خروجی: پاسخ‌های تو</small></article>
-        <article class="journey-card"><span class="journey-number">۳</span><img src="images/characters/03-insight.svg" alt="شخصی در حال بررسی گزارش" loading="lazy"><b>گزارشت را بفهم</b><p>نتیجه را همراه با توضیح ساده، نقاط قوت، زمینه‌های قابل توجه و پیشنهادهای متناسب بخوان.</p><small>خروجی: بینش و پیشنهاد عملی</small></article>
-        <article class="journey-card"><span class="journey-number">۴</span><img src="images/characters/04-practice.svg" alt="شخصی در حال انجام تمرین" loading="lazy"><b>یک تمرین کوچک انجام بده</b><p>یک تسک کوتاه و مشخص انتخاب کن؛ آن را در زندگی روزمره امتحان کن و تجربه‌ات را ثبت کن.</p><small>خروجی: اقدام قابل اجرا</small></article>
-        <article class="journey-card"><span class="journey-number">۵</span><img src="images/characters/05-progress.svg" alt="شخصی در حال مرور پیشرفت" loading="lazy"><b>پیشرفتت را مرور کن</b><p>بعد از چند تمرین، دوباره به تجربه‌هایت نگاه کن و تصمیم بگیر قدم بعدی چه باشد.</p><small>خروجی: مسیر ادامه‌دار رشد</small></article>
-      </div>
-      <p class="journey-footnote">هالورا ابزار خودشناسی و یادگیری است؛ نتایج آزمون‌ها تشخیص پزشکی یا روان‌شناختی نیستند و جایگزین کمک تخصصی نمی‌شوند.</p>
-    </div>
-  </section>
   <div class="wrap">
     <h2 class="section" id="cats">چه تستی را می‌خواهی انجام بدی؟</h2>
     <div class="dropdown" id="catDrop">
@@ -67,12 +48,6 @@
           <button class="psy-cancel" onclick="psyRequest()">انصراف</button>
         </div>
       </div>
-    </div>
-    <h2 class="section">چطور کار می‌کند؟</h2>
-    <div class="steps">
-      <div class="step"><div class="n">۱</div><h4>تست رو انتخاب کن</h4><p>از هر دسته‌بندی که دوست داری شروع کن — همه سؤالات رایگان است.</p></div>
-      <div class="step"><div class="n">۲</div><h4>به سؤال‌ها جواب بده</h4><p>چند دقیقه بیشتر طول نمی‌کشه؛ جواب صادقانه بهترین نتیجه رو می‌ده.</p></div>
-      <div class="step"><div class="n">۳</div><h4>گزارشت رو باز کن</h4><p>نتایج رایگان است؛ تحلیل عمیق و دستیار هوشمند هزینه دارند.</p></div>
     </div>
   </div>
 </section>
