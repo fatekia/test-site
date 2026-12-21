@@ -323,70 +323,41 @@ body>*{position:relative;z-index:1}
 
 
 
-/* Halora botanical backdrop — delicate leaf line art, not a blurred photo */
-html{background:#e8dcc0}
+
+/* Halora leaf pattern — painted directly into backgrounds to avoid stacking bugs */
 body{
-  position:relative!important;
-  isolation:isolate!important;
-  background:transparent!important;
-}
-body::before{
-  content:""!important;
-  position:fixed!important;
-  inset:0!important;
-  z-index:0!important;
-  pointer-events:none!important;
-  opacity:.22!important;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%23765548' stroke-width='1.5' stroke-linecap='round' opacity='.72'%3E%3Cpath d='M-12 190Q48 142 70 48M30 143Q-2 117 2 82Q38 88 46 122M58 93Q84 54 126 52Q112 91 70 106M94 61Q102 22 145 8Q150 48 110 75M116 185Q154 148 169 99M146 144Q126 119 137 91Q170 103 163 134M164 109Q185 75 218 79Q211 112 176 122'/%3E%3C/g%3E%3C/svg%3E")!important;
-  background-position:center top!important;
-  background-size:220px 220px!important;
+  background-color:#e8dcc0!important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 300'%3E%3Cg fill='none' stroke='%23765548' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round' opacity='.46'%3E%3Cpath d='M-18 280C58 230 83 152 108 42M38 234C2 202 -2 163 16 132C55 148 67 185 54 218M66 180C69 132 108 96 151 100C145 143 111 173 66 180M94 111C95 66 131 25 176 18C180 64 148 98 94 111M126 280C183 232 210 174 229 102M158 238C124 211 125 178 145 153C182 170 188 207 158 238M195 180C202 135 241 106 280 111C270 151 239 177 195 180M226 112C234 69 271 39 314 44C308 83 274 111 226 112M238 294C281 255 306 207 323 160M273 249C246 225 248 196 266 175C299 189 305 221 273 249'/%3E%3C/g%3E%3C/svg%3E")!important;
+  background-size:360px 300px!important;
+  background-position:0 0!important;
   background-repeat:repeat!important;
+  background-attachment:fixed!important;
+  isolation:auto!important;
 }
-body>*{position:relative;z-index:1}
+body::before{content:none!important;display:none!important}
 .hero{
-  position:relative!important;
-  overflow:hidden!important;
-  background:linear-gradient(115deg,rgba(95,66,55,.88),rgba(63,81,66,.82))!important;
+  background-color:#5f4237!important;
+  background-image:
+    linear-gradient(115deg,rgba(95,66,55,.82),rgba(63,81,66,.78)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 210'%3E%3Cg fill='none' stroke='%23f5eedc' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round' opacity='.8'%3E%3Cpath d='M-15 196C48 150 66 95 83 16M18 160C-6 133 -2 100 14 78C43 89 53 119 42 144M52 119C56 83 86 55 119 59C112 92 87 115 52 119M74 67C80 35 108 7 141 6C141 38 116 62 74 67M116 206C160 166 179 122 194 65M145 174C122 153 126 128 141 110C168 123 172 151 145 174M173 113C181 79 208 58 239 63C232 91 208 111 173 113'/%3E%3C/g%3E%3C/svg%3E")!important;
+  background-size:cover,240px 210px!important;
+  background-position:center,center!important;
+  background-repeat:no-repeat,repeat!important;
 }
-.hero::after{
-  content:""!important;
-  position:absolute!important;
-  inset:0!important;
-  z-index:0!important;
-  pointer-events:none!important;
-  opacity:.28!important;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cpath d='M-10 150Q50 110 72 35M38 116Q8 87 5 62Q37 66 48 94M66 74Q92 43 122 42Q111 75 78 87M95 48Q103 15 139 4Q142 37 108 57' fill='none' stroke='%23f5eedc' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")!important;
-  background-size:190px!important;
+.hero::after{display:none!important;content:none!important}
+.halura-path{background-color:rgba(245,238,220,.72)!important;background-image:none!important}
+.halura-about{background-color:rgba(238,231,215,.72)!important;background-image:none!important}
+.path-start,.hero-start.path-start{
+  background:#91a98b!important;
+  color:#263b2c!important;
+  padding:8px 17px!important;
+  min-height:40px!important;
+  gap:9px!important;
+  font-size:.84rem!important;
+  font-weight:800!important;
+  box-shadow:0 5px 14px rgba(48,66,49,.12)!important;
 }
-.hero>*{position:relative;z-index:1}
-.halura-path{
-  position:relative!important;
-  isolation:isolate!important;
-  background:rgba(245,238,220,.62)!important;
-}
-.halura-about{
-  position:relative!important;
-  isolation:isolate!important;
-  background:rgba(238,231,215,.58)!important;
-}
-.journey-art .path-scene{display:none!important}
-.journey-panel[data-path="calm"] .journey-art .path-scene-calm,
-.journey-panel[data-path="self"] .journey-art .path-scene-self,
-.journey-panel[data-path="rel"] .journey-art .path-scene-rel,
-.journey-panel[data-path="work"] .journey-art .path-scene-work{display:block!important}
-.path-heading{align-items:center!important}
-.path-start{flex:0 0 auto;white-space:nowrap;margin-inline-start:10px}
-.journey-english{
-  font-family:Arial,sans-serif!important;
-  font-size:.78rem!important;
-  font-weight:700!important;
-  letter-spacing:.12em!important;
-  color:#6b775c!important;
-  direction:ltr!important;
-}
+.path-start:hover,.hero-start.path-start:hover{background:#a6b99f!important}
 @media(max-width:600px){
-  .path-heading{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:12px!important}
-  .path-heading h2{max-width:100%!important;font-size:1.22rem!important;line-height:1.85!important;margin-bottom:6px!important}
-  .path-heading p{font-size:.84rem!important;line-height:1.8!important}
-  .path-start{align-self:flex-start!important;margin:0!important}
+  .path-start,.hero-start.path-start{padding:7px 15px!important;min-height:37px!important;font-size:.8rem!important}
 }
