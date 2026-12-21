@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Halura — تست‌های آنلاین روانشناسی، شخصیت، شغلی، روابط، کودک، سلامت و هوش با گزارش تحلیلی اختصاصی">
-<title>Halura | تست‌های آنلاین با گزارش تحلیلی</title>
+<meta name="description" content="هالورا؛ همراه مسیر خودشناسی و رشد پیوسته. با پرسش‌های هدفمند، بینش‌های تازه و قدم‌های کوچک، شناخت عمیق‌تری از خودت بساز.">
+<title>هالورا | هر روز، یک قدم نزدیک‌تر به خودت</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="css/style.css?v=24">
 <link rel="stylesheet" href="css/halura-refresh.css?v=3">
@@ -41,17 +41,18 @@
     </div>
     <span class="hero-eyebrow">هالورا؛ همراه مسیر رشد تو</span>
     <h1>هر روز، یک قدم نزدیک‌تر به خودت.</h1>
-    <p>با آزمون‌های هدفمند، خودت را بهتر بشناس و برای رشدت قدم‌های کوچک و روشن بردار.</p>
+    <p class="hero-philosophy">خودشناسی یک آزمون نیست؛ مسیری پیوسته برای شناخت، انتخاب و رشد است.</p>
+    <p>با شناخت بهتر خودت شروع کن، قدم‌هایت را دنبال کن و رشدت را در طول زمان ببین.</p>
   </div>
   <section class="halura-path" id="path-finder">
     <div class="path-inner">
       <div class="path-topline"><span class="eyebrow">HALURA JOURNEY</span><span class="journey-chip">✦ مسیر تو، با ریتم خودت</span></div>
-      <div class="path-heading"><div><h2>از کجا دوست داری شروع کنی؟</h2><p>یک مسیر را انتخاب کن؛ هالورا قدم بعدی را به تو پیشنهاد می‌دهد.</p></div><div class="level-card"><span class="level-orb">✧</span><span><b>سفر رشد تو</b><small id="journey-xp">۰ امتیاز تجربه</small></span></div></div>
+      <div class="path-heading"><div><h2>دوست داری کدام بخش از خودت را بیشتر بشناسی؟</h2><p>هر مسیر، فرصتی برای دیدن یک بُعد از زندگی توست؛ با هر قدم، شناختت روشن‌تر می‌شود.</p></div><div class="level-card"><span class="level-orb">✧</span><span><b>سفر رشد تو</b><small id="journey-xp">۰ امتیاز تجربه</small></span></div></div>
       <div class="journey-tabs" role="tablist" aria-label="مسیرهای هالورا">
-        <button class="journey-tab active" role="tab" aria-selected="true" data-path="calm" onclick="selectPathTab('calm')"><span class="tab-symbol">☼</span><span><b>آرامش</b><small>حال بهتر</small></span></button>
-        <button class="journey-tab" role="tab" aria-selected="false" data-path="self" onclick="selectPathTab('self')"><span class="tab-symbol">✧</span><span><b>خودشناسی</b><small>شناخت من</small></span></button>
-        <button class="journey-tab" role="tab" aria-selected="false" data-path="rel" onclick="selectPathTab('rel')"><span class="tab-symbol">♡</span><span><b>روابط</b><small>ارتباط بهتر</small></span></button>
-        <button class="journey-tab" role="tab" aria-selected="false" data-path="work" onclick="selectPathTab('work')"><span class="tab-symbol">⌁</span><span><b>کار و آینده</b><small>توانمندی من</small></span></button>
+        <button class="journey-tab active" role="tab" aria-selected="true" data-path="calm" onclick="selectPathTab('calm')"><span class="tab-symbol">☼</span><span><b>حال من</b><small>احساسات و تعادل</small></span></button>
+        <button class="journey-tab" role="tab" aria-selected="false" data-path="self" onclick="selectPathTab('self')"><span class="tab-symbol">✧</span><span><b>شناخت من</b><small>شخصیت و ارزش‌ها</small></span></button>
+        <button class="journey-tab" role="tab" aria-selected="false" data-path="rel" onclick="selectPathTab('rel')"><span class="tab-symbol">♡</span><span><b>ارتباط من</b><small>روابط و همدلی</small></span></button>
+        <button class="journey-tab" role="tab" aria-selected="false" data-path="work" onclick="selectPathTab('work')"><span class="tab-symbol">⌁</span><span><b>مسیر من</b><small>توانمندی و آینده</small></span></button>
       </div>
       <div class="journey-panel">
         <div class="journey-panel-copy"><span class="panel-kicker" id="path-kicker">مسیر اول · مراقبت از خود</span><h3 id="path-panel-title">آرامش، از یک مکث کوچک شروع می‌شود.</h3><p id="path-panel-desc">با چند پرسش کوتاه، تصویر روشن‌تری از فشارهای روزمره و عادت‌های آرام‌کننده‌ات پیدا کن.</p><div class="path-meta"><span>◷ حدود ۵ دقیقه</span><span>✦ شروع رایگان</span></div><button class="journey-cta" id="path-cta" onclick="openPathTests()">دیدن آزمون‌های این مسیر <span>←</span></button></div>
@@ -64,17 +65,17 @@
     <div class="about-inner">
       <div class="about-copy">
         <span class="about-kicker">درباره هالورا</span>
-        <h2 id="about-title">هالورا چه کمکی می‌کند؟</h2>
-        <p>هالورا فضایی برای مکث، خودشناسی و رشد قدم‌به‌قدم است. با پاسخ‌دادن به پرسش‌های هدفمند، تصویری روشن‌تر از موضوعی که برایت مهم است می‌سازی و یک تمرین کوچک برای ادامه مسیر پیدا می‌کنی.</p>
-        <small>نتایج برای خودآگاهی و تأمل‌اند؛ نه تشخیص پزشکی یا روان‌شناختی.</small>
+        <h2 id="about-title">قرار نیست یک‌شبه تغییر کنی؛ قرار است خودت را بهتر بشناسی.</h2>
+        <p>هالورا کمک می‌کند مکث کنی، به تجربه‌ها و انتخاب‌هایت دقیق‌تر نگاه کنی و الگوهای تکرارشونده را بهتر بشناسی. پرسش‌ها نقطه شروع‌اند؛ بینش، تمرین‌های کوچک و بازنگری در طول زمان، مسیر رشد را می‌سازند.</p>
+        <small>پاسخ‌ها و نتیجه‌ها برای خودآگاهی و تأمل‌اند؛ تشخیص قطعی یا جایگزین کمک تخصصی نیستند.</small>
       </div>
       <div class="mini-roadmap" aria-label="مراحل مسیر در هالورا">
-        <div class="mini-roadmap-title">مسیر تو در هالورا</div>
+        <div class="mini-roadmap-title">رشد، یک مسیر پیوسته است</div>
         <ol>
-          <li><span>۱</span><b>انتخاب مسیر</b></li>
-          <li><span>۲</span><b>پاسخ به آزمون</b></li>
-          <li><span>۳</span><b>دریافت بینش</b></li>
-          <li><span>۴</span><b>تمرین و پیگیری</b></li>
+          <li><span>۱</span><b>مکث و شناخت</b></li>
+          <li><span>۲</span><b>کشف الگوها</b></li>
+          <li><span>۳</span><b>انتخاب یک قدم</b></li>
+          <li><span>۴</span><b>تمرین و بازنگری</b></li>
         </ol>
       </div>
     </div>
@@ -116,7 +117,7 @@
         <button class="btn btn-line" id="btn-prev" onclick="prevQ()">قبلی</button>
         <button class="btn btn-primary" id="btn-next" onclick="nextQ()">بعدی</button>
       </div>
-      <div class="pay-note">تا آخر جواب بده — تحلیل پایه رایگانه؛ تحلیل عمیق، راهکارها و مشاوره با دستیار هوشمند با پرداخت باز می‌شه.</div>
+      <div class="pay-note">به پرسش‌ها با توجه به تجربه واقعی خودت پاسخ بده. پس از پایان، نتیجه‌ای برای تأمل و شناخت بهتر دریافت می‌کنی؛ این نتیجه تشخیص تخصصی نیست.</div>
     </div>
   </div>
 </section>
@@ -132,8 +133,8 @@
         </div>
         <div class="lock-overlay">
           <div class="lock-emoji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.8" width="14" height="9.4" rx="2.6"/><path d="M8.2 10.8V8.2a3.8 3.8 0 0 1 7.6 0v2.6"/><circle cx="12" cy="15.4" r="1.2" fill="currentColor" stroke="none"/></svg></div>
-          <div class="lt">گزارش تو آماده است، اما قفل است</div>
-          <div class="ls">برای دیدن تحلیل کامل و پیشنهادها</div>
+          <div class="lt">گزارش تکمیلی این مسیر</div>
+          <div class="ls">برای دیدن توضیحات بیشتر و پیشنهادهای عملی</div>
         </div>
       </div>
       <div class="price-card">
@@ -223,7 +224,7 @@
 
 <footer class="halura-footer">
   <div class="footer-inner">
-    <div class="footer-brand"><b>هالورا</b><span>Halura</span><p>هر روز، یک قدم نزدیک‌تر به خودت.</p></div>
+    <div class="footer-brand"><b>هالورا</b><span>Halura</span><p>خودشناسی یک آزمون نیست؛ مسیری پیوسته برای شناخت، انتخاب و رشد است.</p></div>
     <div class="footer-links"><a href="#path-finder">شروع مسیر رشد</a><a href="#about-halura">درباره هالورا</a></div>
     <p class="footer-note">محتوای هالورا برای خودآگاهی و یادگیری است و جایگزین تشخیص، درمان یا مشاوره تخصصی نیست.</p>
     <div class="footer-copy">© هالورا</div>
@@ -233,16 +234,16 @@
 <script>
 /* ═══════════ دسته‌بندی‌ها ═══════════ */
 const CATS = [
-  {id:'psych',   icon:'', name:'سلامت روان',   desc:'غربالگری استرس، افسردگی، اضطراب و سلامت روان — ابزارهای کمکی برای شناخت وضعیت درونی.'},
-  {id:'self',    icon:'', name:'خودشناسی',    desc:'تیپ شخصیتی، ارزش‌ها و عزت نفس — بیشتر از همه بدان کیستی و چه چیزی برایت مهم است.'},
-  {id:'rel',     icon:'', name:'روابط',       desc:'زناشویی، آمادگی ازدواج و کیفیت ارتباط با عزیزان.'},
-  {id:'career',  icon:'', name:'شغلی',        desc:'مسیر شغلی و سازگاری با کار — مسیر آینده‌ات رو روشن‌تر کن.'},
-  {id:'edu',     icon:'', name:'تحصیلی',      desc:'سبک یادگیری و مسیریابی تحصیلی — درس خواندن رو برای خودت راحت‌تر کن.'},
-  {id:'kids',    icon:'', name:'کودک',        desc:'رشد، استعداد و فرزندپروری — برای والدینی که می‌خوان بهتر کمک کنن.'},
-  {id:'teen',    icon:'', name:'نوجوان',      desc:'عزت نفس و اضطراب مدرسه در سال‌های حساس نوجوانی — با آرامش بیشتری طی کن.'},
-  {id:'body',    icon:'', name:'سلامت جسم',   desc:'خواب، تغذیه، آمادگی جسمانی و عادات سالم زندگی.'},
-  {id:'digital', icon:'', name:'دیجیتال',     desc:'اعتیاد به گوشی، سواد مالی، مدیریت زمان و تعادل کار و زندگی.'},
-  {id:'mind',    icon:'', name:'هوش',         desc:'منطق، استدلال و مهارت‌های ذهنی — سرگرمی و تمرین هم‌زمان.'}
+  {id:'psych',   icon:'', name:'حال و تعادل', desc:'پرسش‌هایی برای تأمل درباره فشارهای روزمره، احساسات و شیوه مراقبت از خود.'},
+  {id:'self',    icon:'', name:'شناخت خود', desc:'نگاهی به ویژگی‌ها، ارزش‌ها، علاقه‌ها و توانمندی‌هایی که بخشی از هویت تو هستند.'},
+  {id:'rel',     icon:'', name:'ارتباط و رابطه', desc:'شناخت بهتر نیازها، مرزهای شخصی و شیوه ارتباط با دیگران.'},
+  {id:'career',  icon:'', name:'تحصیل و مسیر شغلی', desc:'کشف علاقه‌ها و توانمندی‌ها برای تصمیم‌های آگاهانه‌تر درباره آینده.'},
+  {id:'edu',     icon:'', name:'یادگیری و تحصیل', desc:'شناخت عادت‌ها و ترجیح‌های یادگیری و پیدا کردن روش‌های مناسب‌تر مطالعه.'},
+  {id:'kids',    icon:'', name:'رشد کودک و والدگری', desc:'موضوع‌هایی برای همراهی آگاهانه‌تر با رشد و نیازهای کودکان.'},
+  {id:'teen',    icon:'', name:'دوران نوجوانی', desc:'پرسش‌هایی درباره تجربه‌های نوجوانی، اعتمادبه‌نفس و سازگاری با تغییرات.'},
+  {id:'body',    icon:'', name:'سبک زندگی و تندرستی', desc:'تأمل درباره خواب، عادت‌های روزانه و مراقبت متعادل از جسم.'},
+  {id:'digital', icon:'', name:'زندگی دیجیتال', desc:'بررسی رابطه با فناوری، مدیریت زمان و ایجاد تعادل در استفاده روزمره.'},
+  {id:'mind',    icon:'', name:'توانایی‌های ذهنی', desc:'تمرین‌هایی برای کنجکاوی، استدلال و شناخت شیوه فکرکردن.'}
 ];
 
 /* محورهای تست تیپ شخصیتی */
@@ -933,10 +934,10 @@ function testCard(id){
   </div>`;
 }
 const PATHS = {
-  calm:{cat:'psych', kicker:'مسیر اول · مراقبت از خود', title:'آرامش، از یک مکث کوچک شروع می‌شود.', desc:'با چند پرسش کوتاه، تصویر روشن‌تری از فشارهای روزمره و عادت‌های آرام‌کننده‌ات پیدا کن.'},
-  self:{cat:'self', kicker:'مسیر دوم · شناخت خود', title:'خودت را از زاویه‌ای تازه ببین.', desc:'ارزش‌ها، ویژگی‌های شخصیتی و چیزهایی را کشف کن که به تو انگیزه و معنا می‌دهند.'},
-  rel:{cat:'rel', kicker:'مسیر سوم · ارتباط آگاهانه', title:'رابطه بهتر، با شناخت الگوها آغاز می‌شود.', desc:'به شیوه ارتباط، مرزهای شخصی و نیازهایت در رابطه با دیگران توجه کن.'},
-  work:{cat:'career', kicker:'مسیر چهارم · ساختن آینده', title:'قدم بعدی شغلی‌ات را روشن‌تر کن.', desc:'علایق، توانمندی‌ها و سبک کاری مناسب خودت را بهتر بشناس.'}
+  calm:{cat:'psych', kicker:'مسیر اول · حال من', title:'به حال امروزت فرصت شنیده‌شدن بده.', desc:'احساسات، فشارهای روزمره و چیزهایی را که به تعادل تو کمک می‌کنند، با مهربانی و بدون قضاوت بررسی کن.'},
+  self:{cat:'self', kicker:'مسیر دوم · شناخت من', title:'خودت را فراتر از یک برچسب بشناس.', desc:'ارزش‌ها، ویژگی‌ها، علاقه‌ها و توانمندی‌هایت را کشف کن؛ هیچ آزمونی تمامِ تو را تعریف نمی‌کند.'},
+  rel:{cat:'rel', kicker:'مسیر سوم · ارتباط من', title:'ارتباط آگاهانه از شناخت خودمان شروع می‌شود.', desc:'نیازها، مرزهای شخصی و الگوهای ارتباطی‌ات را بهتر ببین تا رابطه‌های سالم‌تری بسازی.'},
+  work:{cat:'career', kicker:'مسیر چهارم · مسیر من', title:'آینده را با قدم‌های کوچک روشن‌تر کن.', desc:'علایق، توانمندی‌ها و اولویت‌هایت را بشناس و برای انتخاب‌های تحصیلی و شغلی آگاهانه‌تر آماده شو.'}
 };
 let activePath = 'calm';
 function selectPathTab(key){
@@ -1109,11 +1110,11 @@ function psySend(){
 function upsellHTML(t){
   return `<div class="upsell">
     <div class="us-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.8" width="14" height="9.4" rx="2.6"/><path d="M8.2 10.8V8.2a3.8 3.8 0 0 1 7.6 0v2.6"/><circle cx="12" cy="15.4" r="1.2" fill="currentColor" stroke="none"/></svg></div>
-    <div class="us-t">تحلیل عمیق، راهکارها و مشاوره با دستیار هوشمند</div>
+    <div class="us-t">گزارش تکمیلی و پیشنهادهای عملی</div>
     <ul class="us-list">
       <li>تفسیر عمیق‌تر نتیجه و زوایای پنهانش</li>
       <li>راهکارها و پیشنهادهای عملی قدم‌به‌قدم</li>
-      <li>مشاوره با دستیار هوشمند</li>
+      <li>پیشنهادهایی برای ادامه مسیر و تمرین روزمره</li>
     </ul>
     <div class="us-price">${PRICE(t.price)}</div>
     <button class="btn btn-primary" onclick="openPay()">باز کردن تحلیل عمیق</button>
