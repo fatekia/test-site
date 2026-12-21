@@ -46,30 +46,19 @@
   </div>
   <section class="halura-path" id="path-finder">
     <div class="path-inner">
-      <div class="path-title">
-        <span class="path-kicker">مسیر رشد هالورا</span>
-        <h2>از شناخت خودت تا تغییرهای کوچک روزانه</h2>
-        <p>اول بگو دوست داری روی کدام بخش زندگی‌ات کار کنی.</p>
+      <div class="path-topline"><span class="eyebrow">HALURA JOURNEY</span><span class="journey-chip">✦ مسیر تو، با ریتم خودت</span></div>
+      <div class="path-heading"><div><h2>از کجا دوست داری شروع کنی؟</h2><p>یک مسیر را انتخاب کن؛ هالورا قدم بعدی را به تو پیشنهاد می‌دهد.</p></div><div class="level-card"><span class="level-orb">✧</span><span><b>سفر رشد تو</b><small id="journey-xp">۰ امتیاز تجربه</small></span></div></div>
+      <div class="journey-tabs" role="tablist" aria-label="مسیرهای هالورا">
+        <button class="journey-tab active" role="tab" aria-selected="true" data-path="calm" onclick="selectPathTab('calm')"><span class="tab-symbol">☼</span><span><b>آرامش</b><small>حال بهتر</small></span></button>
+        <button class="journey-tab" role="tab" aria-selected="false" data-path="self" onclick="selectPathTab('self')"><span class="tab-symbol">✧</span><span><b>خودشناسی</b><small>شناخت من</small></span></button>
+        <button class="journey-tab" role="tab" aria-selected="false" data-path="rel" onclick="selectPathTab('rel')"><span class="tab-symbol">♡</span><span><b>روابط</b><small>ارتباط بهتر</small></span></button>
+        <button class="journey-tab" role="tab" aria-selected="false" data-path="work" onclick="selectPathTab('work')"><span class="tab-symbol">⌁</span><span><b>کار و آینده</b><small>توانمندی من</small></span></button>
       </div>
-      <div class="path-goals">
-        <button class="goal-card goal-calm" onclick="openCat('psych')"><span class="goal-art" aria-hidden="true">❧</span><b>آرامش و حال بهتر</b><small>استرس، نگرانی و خواب</small><span>شروع مسیر ←</span></button>
-        <button class="goal-card goal-self" onclick="openCat('self')"><span class="goal-art" aria-hidden="true">✿</span><b>شناخت خودم</b><small>شخصیت، احساسات و عزت‌نفس</small><span>شروع مسیر ←</span></button>
-        <button class="goal-card goal-rel" onclick="openCat('rel')"><span class="goal-art" aria-hidden="true">❀</span><b>روابط بهتر</b><small>ارتباط و الگوهای رابطه</small><span>شروع مسیر ←</span></button>
-        <button class="goal-card goal-work" onclick="openCat('career')"><span class="goal-art" aria-hidden="true">✧</span><b>کار و آینده من</b><small>علایق و توانمندی‌ها</small><span>شروع مسیر ←</span></button>
+      <div class="journey-panel">
+        <div class="journey-panel-copy"><span class="panel-kicker" id="path-kicker">مسیر اول · مراقبت از خود</span><h3 id="path-panel-title">آرامش، از یک مکث کوچک شروع می‌شود.</h3><p id="path-panel-desc">با چند پرسش کوتاه، تصویر روشن‌تری از فشارهای روزمره و عادت‌های آرام‌کننده‌ات پیدا کن.</p><div class="path-meta"><span>◷ حدود ۵ دقیقه</span><span>✦ شروع رایگان</span></div><button class="journey-cta" id="path-cta" onclick="openPathTests()">دیدن آزمون‌های این مسیر <span>←</span></button></div>
+        <div class="journey-art" aria-hidden="true"><div class="art-sun"></div><div class="art-leaf leaf-one"></div><div class="art-leaf leaf-two"></div><div class="art-stem"></div><div class="art-stone"></div><span class="art-spark spark-one">✦</span><span class="art-spark spark-two">✧</span></div>
       </div>
-      <div class="roadmap-title"><h3>در هالورا چه اتفاقی می‌افتد؟</h3><span>نقشه راه تو</span></div>
-      <div class="roadmap">
-        <article class="road-step"><i>۱</i><b>شناخت اولیه</b><small>هدفت و دغدغه‌ات را می‌شناسیم</small><em>رایگان</em></article>
-        <span class="road-arrow">←</span>
-        <article class="road-step"><i>۲</i><b>آزمون هدفمند</b><small>فقط آزمون‌های مرتبط با هدفت</small><em>رایگان</em></article>
-        <span class="road-arrow">←</span>
-        <article class="road-step"><i>۳</i><b>گزارش تو</b><small>خلاصه نتیجه و یک پیشنهاد شروع</small><em>رایگان</em></article>
-        <span class="road-arrow">←</span>
-        <article class="road-step road-paid"><i>۴</i><b>تمرین‌های شخصی</b><small>برنامه روزانه بر اساس پاسخ‌ها</small><em>بخش پیشرفته: پولی</em></article>
-        <span class="road-arrow">←</span>
-        <article class="road-step road-paid"><i>۵</i><b>پیگیری پیشرفت</b><small>مرور تجربه و تنظیم قدم بعدی</small><em>بخش پیشرفته: پولی</em></article>
-      </div>
-      <p class="path-note">قرار نیست همه آزمون‌ها را انجام بدهی؛ هالورا باید آزمون مناسب را بر اساس هدف تو پیشنهاد کند.</p>
+      <div class="journey-footer"><div class="journey-progress-copy"><b>نقشه مسیر تو</b><span>هر قدم کوچک، یک پیشرفت واقعی است.</span></div><div class="journey-steps"><div class="journey-step done"><i>✓</i><span>انتخاب مسیر</span></div><div class="journey-line"></div><div class="journey-step"><i>۲</i><span>آزمون کوتاه</span></div><div class="journey-line"></div><div class="journey-step"><i>۳</i><span>بینش شخصی</span></div><div class="journey-line"></div><div class="journey-step"><i>۴</i><span>تمرین روزانه</span></div></div></div>
     </div>
   </section>
   <div class="wrap">
@@ -905,6 +894,7 @@ function go(screen){
   $("screen-" + screen).classList.add("active");
   window.scrollTo({top:0, behavior:"smooth"});
   if(screen === "home") renderHome();
+selectPathTab("calm");
 }
 function scrollToCats(e){ e.preventDefault(); $("cats").scrollIntoView({behavior:"smooth"}); }
 
@@ -937,6 +927,32 @@ function testCard(id){
       <span>${isPaid ? "خریداری‌شده" : "رایگان شروع کن"}</span>
     </div>
   </div>`;
+}
+const PATHS = {
+  calm:{cat:'psych', kicker:'مسیر اول · مراقبت از خود', title:'آرامش، از یک مکث کوچک شروع می‌شود.', desc:'با چند پرسش کوتاه، تصویر روشن‌تری از فشارهای روزمره و عادت‌های آرام‌کننده‌ات پیدا کن.'},
+  self:{cat:'self', kicker:'مسیر دوم · شناخت خود', title:'خودت را از زاویه‌ای تازه ببین.', desc:'ارزش‌ها، ویژگی‌های شخصیتی و چیزهایی را کشف کن که به تو انگیزه و معنا می‌دهند.'},
+  rel:{cat:'rel', kicker:'مسیر سوم · ارتباط آگاهانه', title:'رابطه بهتر، با شناخت الگوها آغاز می‌شود.', desc:'به شیوه ارتباط، مرزهای شخصی و نیازهایت در رابطه با دیگران توجه کن.'},
+  work:{cat:'career', kicker:'مسیر چهارم · ساختن آینده', title:'قدم بعدی شغلی‌ات را روشن‌تر کن.', desc:'علایق، توانمندی‌ها و سبک کاری مناسب خودت را بهتر بشناس.'}
+};
+let activePath = 'calm';
+function selectPathTab(key){
+  if(!PATHS[key]) return;
+  activePath = key;
+  document.querySelectorAll('.journey-tab').forEach(el=>{
+    const on = el.dataset.path === key;
+    el.classList.toggle('active',on); el.setAttribute('aria-selected',on?'true':'false');
+  });
+  const p = PATHS[key];
+  $('path-kicker').textContent=p.kicker; $('path-panel-title').textContent=p.title; $('path-panel-desc').textContent=p.desc;
+  const done = JSON.parse(localStorage.getItem('halura_done_paths')||'[]');
+  $('journey-xp').textContent = fa(done.length*25) + ' امتیاز تجربه';
+}
+function openPathTests(){ openCat(PATHS[activePath].cat); }
+function awardPathProgress(){
+  const key = activePath;
+  const done = JSON.parse(localStorage.getItem('halura_done_paths')||'[]');
+  if(!done.includes(key)){ done.push(key); localStorage.setItem('halura_done_paths',JSON.stringify(done)); }
+  $('journey-xp').textContent = fa(done.length*25) + ' امتیاز تجربه';
 }
 function renderHome(){
   const dp = $("dropPanel"); dp.innerHTML = "";
@@ -1052,7 +1068,7 @@ function previewOf(t, r){
   if(r.engine === "type"){ const ty = t.types[r.type]; return [ty.name, ty.text]; }
   const tier = getTier(t, r.pct); return [tier.title, tier.text];
 }
-function finish(){ showResult(); go("result"); }
+function finish(){ awardPathProgress(); showResult(); go("result"); }
 function openPay(){
   const t = TESTS[cur];
   $("gw-item").textContent = "گزارش " + t.name;
