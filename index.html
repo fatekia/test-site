@@ -13,7 +13,7 @@
 
 <header>
   <div class="nav">
-    <div class="logo" onclick="go('home')"><span class="logo-ico"><svg viewBox="0 0 24 24" fill="none"><defs><radialGradient id="orbGlow" cx="50%" cy="50%" r="50%"><stop offset="42%" stop-color="#F3E3AE" stop-opacity=".95"/><stop offset="72%" stop-color="#EFDFAC" stop-opacity=".42"/><stop offset="100%" stop-color="#EFDFAC" stop-opacity="0"/></radialGradient><radialGradient id="orbDisc" cx="50%" cy="40%" r="62%"><stop offset="0%" stop-color="#EDE4CE"/><stop offset="70%" stop-color="#E8DCC0"/><stop offset="100%" stop-color="#E2D6B8"/></radialGradient><linearGradient id="ringGreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A7B88A"/><stop offset="1" stop-color="#5E7350"/></linearGradient></defs><circle cx="12" cy="12" r="11.7" fill="url(#orbGlow)"/><circle cx="12" cy="12" r="9.4" fill="url(#orbDisc)"/><path d="M16.49 6.25 A7.3 7.3 0 1 1 7.51 6.25" stroke="url(#ringGreen)" stroke-width="2.1" stroke-linecap="round"/><path d="M16.49 6.25 A7.3 7.3 0 1 1 7.51 6.25" stroke="#8FA87F" stroke-width=".7" stroke-linecap="round" opacity=".65"/></svg></span><span class="logo-txt"><b>هالورا</b><i>Halura</i></span></div>
+    <div class="logo" onclick="go('home')"><span class="logo-ico"><svg viewBox="0 0 24 24" fill="none"><defs><radialGradient id="orbGlow" cx="50%" cy="50%" r="50%"><stop offset="42%" stop-color="#F3E3AE" stop-opacity=".95"/><stop offset="72%" stop-color="#EFDFAC" stop-opacity=".42"/><stop offset="100%" stop-color="#EFDFAC" stop-opacity="0"/></radialGradient><radialGradient id="orbDisc" cx="50%" cy="40%" r="62%"><stop offset="0%" stop-color="#EDE4CE"/><stop offset="70%" stop-color="#E8DCC0"/><stop offset="100%" stop-color="#E2D6B8"/></radialGradient><linearGradient id="ringGreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A7B88A"/><stop offset="1" stop-color="#5E7350"/></linearGradient></defs><circle cx="12" cy="12" r="11.7" fill="url(#orbGlow)"/><circle cx="12" cy="12" r="9.4" fill="url(#orbDisc)"/><g class="logo-orbit"><path d="M16.49 6.25 A7.3 7.3 0 1 1 7.51 6.25" stroke="url(#ringGreen)" stroke-width="2.1" stroke-linecap="round"/><path d="M16.49 6.25 A7.3 7.3 0 1 1 7.51 6.25" stroke="#8FA87F" stroke-width=".7" stroke-linecap="round" opacity=".65"/></g></svg></span><span class="logo-txt"><b>هالورا</b><i>Halura</i></span></div>
     <nav class="site-links"><a href="#path-finder">مسیر رشد</a><a href="#about-halura">هالورا چیست؟</a></nav><div class="auth-area" id="authArea"><button class="auth-btn" onclick="go('signup')">ورود / ثبت‌نام</button></div>
   </div>
 </header>
@@ -49,9 +49,16 @@
         <span class="eyebrow journey-english">Halura Journey</span>
         <span class="journey-route-arrow" aria-hidden="true"><svg viewBox="0 0 180 24" focusable="false"><path d="M176 12H8m0 0 9-8m-9 8 9 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/></svg></span>
         <a class="journey-start-link" href="#screen-intro" onclick="startIntro();return false;">شروع مسیر <span aria-hidden="true">←</span></a>
-        <span class="journey-chip">مسیر تو، با ریتم خودت</span>
+        
       </div>
       <div class="path-heading"><div><h2>یکی از چهار مسیر زیر را برای شروع انتخاب کن.</h2><p>می‌توانی پیشنهاد هالورا را ببینی یا خودت مسیر دلخواهت را انتخاب کنی.</p></div></div>
+      <div class="journey-subline">
+        <span class="journey-motto">مسیر تو، با ریتم خودت</span>
+        <div class="level-card" aria-live="polite">
+          <span class="level-orb" aria-hidden="true">✧</span>
+          <span><b>پیشرفت من</b><small id="journey-xp">۰ امتیاز تجربه</small></span>
+        </div>
+      </div>
       <div class="journey-tabs" role="tablist" aria-label="مسیرهای هالورا">
         <button class="journey-tab active" role="tab" aria-selected="true" data-path="calm" onclick="selectPathTab('calm')"><span class="tab-symbol">☼</span><span><b>حال من</b><small>احساسات و تعادل</small></span></button>
         <button class="journey-tab" role="tab" aria-selected="false" data-path="self" onclick="selectPathTab('self')"><span class="tab-symbol">✧</span><span><b>شناخت من</b><small>شخصیت و ارزش‌ها</small></span></button>
@@ -1068,12 +1075,19 @@ function selectPathTab(key){
   });
   const p = PATHS[key];
   $('path-kicker').textContent=p.kicker; $('path-panel-title').textContent=p.title; $('path-panel-desc').textContent=p.desc;
+  updateJourneyXp();
+}
+function updateJourneyXp(){
+  const done = JSON.parse(localStorage.getItem('halura_done_paths')||'[]');
+  const xp = $('journey-xp');
+  if(xp) xp.textContent = fa(done.length*25) + ' امتیاز تجربه';
 }
 function openPathTests(){ startPathAssessment(activePath); }
 function awardPathProgress(){
   const key = activePath;
   const done = JSON.parse(localStorage.getItem('halura_done_paths')||'[]');
   if(!done.includes(key)){ done.push(key); localStorage.setItem('halura_done_paths',JSON.stringify(done)); }
+  updateJourneyXp();
 }
 function renderHome(){
   const dp = $("dropPanel"); dp.innerHTML = "";
