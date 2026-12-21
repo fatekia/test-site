@@ -296,3 +296,27 @@ footer{background:#3F5142;color:#E8DCC0}
  .path-heading p{font-size:.9rem!important}
  .about-copy p,.about-points li{font-size:.9rem!important}
 }
+
+
+/* Restore the original soft leaf backdrop and show a distinct illustration per path */
+body::before{
+  z-index:0!important;
+  background-image:url('../images/bg-leaves.jpg')!important;
+  background-position:center center!important;
+  background-size:cover!important;
+  opacity:.88!important;
+}
+body>*{position:relative;z-index:1}
+.journey-art{display:grid;place-items:center;min-height:250px}
+.path-scene{display:none;width:min(88%,290px);animation:pathSceneIn .35s ease both}
+.path-scene svg{display:block;width:100%;height:auto;filter:drop-shadow(0 9px 12px rgba(63,57,43,.08))}
+.journey-panel[data-path="calm"] .path-scene-calm,
+.journey-panel[data-path="self"] .path-scene-self,
+.journey-panel[data-path="rel"] .path-scene-rel,
+.journey-panel[data-path="work"] .path-scene-work{display:block}
+.journey-panel[data-path="calm"] .journey-art{background:radial-gradient(circle at 50% 44%,#f4ecd8,#dce5d7 78%)}
+.journey-panel[data-path="self"] .journey-art{background:radial-gradient(circle at 50% 44%,#f5eddb,#e9dfce 78%)}
+.journey-panel[data-path="rel"] .journey-art{background:radial-gradient(circle at 50% 44%,#f5e9df,#e9d8ce 78%)}
+.journey-panel[data-path="work"] .journey-art{background:radial-gradient(circle at 50% 44%,#f3edda,#dce5d9 78%)}
+@keyframes pathSceneIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){.journey-art{min-height:170px}.path-scene{width:min(72%,245px)}}
