@@ -379,3 +379,17 @@ body::before{
   background:linear-gradient(180deg,rgba(248,245,236,.56),rgba(239,232,215,.48))!important;
 }
 .halura-about{background:rgba(238,231,215,.48)!important}
+
+
+/* Mobile hierarchy for the longer pathway invitation */
+@media(max-width:600px){
+  .path-heading{display:block!important}
+  .path-heading h2{
+    max-width:100%!important;
+    font-size:1.22rem!important;
+    line-height:1.85!important;
+    margin-bottom:6px!important;
+  }
+  .path-heading p{font-size:.84rem!important;line-height:1.8!important}
+  .level-card{width:max-content;margin-top:12px}
+}
