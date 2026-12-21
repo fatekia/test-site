@@ -14,7 +14,7 @@
 <header>
   <div class="nav">
     <div class="logo" onclick="go('home')"><span class="logo-ico"><svg viewBox="0 0 24 24" fill="none"><defs><radialGradient id="orbGlow" cx="50%" cy="50%" r="50%"><stop offset="42%" stop-color="#F3E3AE" stop-opacity=".95"/><stop offset="72%" stop-color="#EFDFAC" stop-opacity=".42"/><stop offset="100%" stop-color="#EFDFAC" stop-opacity="0"/></radialGradient><radialGradient id="orbDisc" cx="50%" cy="40%" r="62%"><stop offset="0%" stop-color="#EDE4CE"/><stop offset="70%" stop-color="#E8DCC0"/><stop offset="100%" stop-color="#E2D6B8"/></radialGradient><linearGradient id="ringGreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A7B88A"/><stop offset="1" stop-color="#5E7350"/></linearGradient></defs><circle cx="12" cy="12" r="11.7" fill="url(#orbGlow)"/><circle cx="12" cy="12" r="9.4" fill="url(#orbDisc)"/><path d="M16.49 6.25 A7.3 7.3 0 1 1 7.51 6.25" stroke="url(#ringGreen)" stroke-width="2.1" stroke-linecap="round"/><path d="M16.49 6.25 A7.3 7.3 0 1 1 7.51 6.25" stroke="#8FA87F" stroke-width=".7" stroke-linecap="round" opacity=".65"/></svg></span><span class="logo-txt"><b>هالورا</b><i>Halura</i></span></div>
-    <nav class="site-links"><a href="#path-finder">مسیر رشد</a><a href="#cats">آزمون‌ها</a><a href="#pop">محبوب‌ها</a></nav><div class="auth-area" id="authArea"><button class="auth-btn" onclick="go('signup')">ورود / ثبت‌نام</button></div>
+    <nav class="site-links"><a href="#path-finder">مسیر رشد</a><a href="#about-halura">هالورا چیست؟</a></nav><div class="auth-area" id="authArea"><button class="auth-btn" onclick="go('signup')">ورود / ثبت‌نام</button></div>
   </div>
 </header>
 
@@ -57,33 +57,28 @@
         <div class="journey-panel-copy"><span class="panel-kicker" id="path-kicker">مسیر اول · مراقبت از خود</span><h3 id="path-panel-title">آرامش، از یک مکث کوچک شروع می‌شود.</h3><p id="path-panel-desc">با چند پرسش کوتاه، تصویر روشن‌تری از فشارهای روزمره و عادت‌های آرام‌کننده‌ات پیدا کن.</p><div class="path-meta"><span>◷ حدود ۵ دقیقه</span><span>✦ شروع رایگان</span></div><button class="journey-cta" id="path-cta" onclick="openPathTests()">دیدن آزمون‌های این مسیر <span>←</span></button></div>
         <div class="journey-art" aria-hidden="true"><div class="art-sun"></div><div class="art-leaf leaf-one"></div><div class="art-leaf leaf-two"></div><div class="art-stem"></div><div class="art-stone"></div><span class="art-spark spark-one">✦</span><span class="art-spark spark-two">✧</span></div>
       </div>
-      <div class="journey-footer"><div class="journey-progress-copy"><b>نقشه مسیر تو</b><span>هر قدم کوچک، یک پیشرفت واقعی است.</span></div><div class="journey-steps"><div class="journey-step done"><i>✓</i><span>انتخاب مسیر</span></div><div class="journey-line"></div><div class="journey-step"><i>۲</i><span>آزمون کوتاه</span></div><div class="journey-line"></div><div class="journey-step"><i>۳</i><span>بینش شخصی</span></div><div class="journey-line"></div><div class="journey-step"><i>۴</i><span>تمرین روزانه</span></div></div></div>
+      
     </div>
   </section>
-  <div class="wrap">
-    <h2 class="section" id="cats">چه تستی را می‌خواهی انجام بدی؟</h2>
-    <div class="dropdown" id="catDrop">
-      <button class="drop-trigger" onclick="toggleDrop()"><span class="dr-main"><b>انتخاب تست</b><i>کلیک کن و ببینشون</i></span><span class="dr-caret"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 9l6.5 6.5L18.5 9"/></svg></span></button>
-      <div class="drop-panel" id="dropPanel"></div>
-    </div>
-    <h2 class="section" id="pop">پرطرفدارترین تست‌ها</h2>
-    <div class="grid" id="test-grid"></div>
-    <div class="psy">
-      <span class="psy-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3F5142" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3 9 9 0 0 1-3.8-.7L3.5 20.5l1.4-4.6A8.3 8.3 0 0 1 12.5 3.2 8.4 8.4 0 0 1 21 11.5z"/><circle cx="8.5" cy="11.5" r="1" fill="#3F5142" stroke="none"/><circle cx="12.5" cy="11.5" r="1" fill="#3F5142" stroke="none"/><circle cx="16.5" cy="11.5" r="1" fill="#3F5142" stroke="none"/></svg></span>
-      <span class="psy-txt"><b>گفتگو با روانشناس</b><i>گفتگوی آنلاین و محرمانه، بدون نیاز به مراجعه</i></span>
-      <button class="psy-btn" onclick="psyRequest()">درخواست مشاوره</button>
-      <div class="psy-form" id="psyForm" style="display:none">
-        <div class="psy-form-t">درخواست مشاوره</div>
-        <input id="psyName" placeholder="نام و نام خانوادگی">
-        <input id="psyPhone" placeholder="شماره تماس" inputmode="tel">
-        <input id="psyNote" placeholder="یادداشت (اختیاری)">
-        <div class="psy-form-row">
-          <button class="psy-send" onclick="psySend()">ثبت درخواست</button>
-          <button class="psy-cancel" onclick="psyRequest()">انصراف</button>
-        </div>
+  <section class="halura-about" id="about-halura" aria-labelledby="about-title">
+    <div class="about-inner">
+      <div class="about-copy">
+        <span class="about-kicker">درباره هالورا</span>
+        <h2 id="about-title">هالورا چه کمکی می‌کند؟</h2>
+        <p>هالورا فضایی برای مکث، خودشناسی و رشد قدم‌به‌قدم است. با پاسخ‌دادن به پرسش‌های هدفمند، تصویری روشن‌تر از موضوعی که برایت مهم است می‌سازی و یک تمرین کوچک برای ادامه مسیر پیدا می‌کنی.</p>
+        <small>نتایج برای خودآگاهی و تأمل‌اند؛ نه تشخیص پزشکی یا روان‌شناختی.</small>
+      </div>
+      <div class="mini-roadmap" aria-label="مراحل مسیر در هالورا">
+        <div class="mini-roadmap-title">مسیر تو در هالورا</div>
+        <ol>
+          <li><span>۱</span><b>انتخاب مسیر</b></li>
+          <li><span>۲</span><b>پاسخ به آزمون</b></li>
+          <li><span>۳</span><b>دریافت بینش</b></li>
+          <li><span>۴</span><b>تمرین و پیگیری</b></li>
+        </ol>
       </div>
     </div>
-  </div>
+  </section>
 </section>
 
 <!-- ═══════════ صفحه دسته ═══════════ -->
@@ -226,9 +221,13 @@
   </div>
 </section>
 
-<footer>
-  <b>هالورا Halura</b> — خانه تست‌های آنلاین<br>
-  نتایج جنبه خودارزیابی دارند و جایگزین تشخیص یا درمان حرفه‌ای نیستند
+<footer class="halura-footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><b>هالورا</b><span>Halura</span><p>هر روز، یک قدم نزدیک‌تر به خودت.</p></div>
+    <div class="footer-links"><a href="#path-finder">شروع مسیر رشد</a><a href="#about-halura">درباره هالورا</a></div>
+    <p class="footer-note">محتوای هالورا برای خودآگاهی و یادگیری است و جایگزین تشخیص، درمان یا مشاوره تخصصی نیست.</p>
+    <div class="footer-copy">© هالورا</div>
+  </div>
 </footer>
 
 <script>
