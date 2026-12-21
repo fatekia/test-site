@@ -1096,7 +1096,7 @@ function openPay(){
   $("gw-ref").textContent = "REF-" + Date.now().toString().slice(-8);
   go("pay");
 }
-function consultSoon(){ alert("مشاوره با دستیار هوشمند به‌زودی فعال می‌شه!"); }
+function consultSoon(){ alert("بخش راهنمایی تکمیلی هنوز فعال نشده است."); }
 /* ─── اطلاع‌رسانی تلگرام — توکن و چت‌آیدی رو بعداً اینجا پر کن ─── */
 const TG_TOKEN = "";
 const TG_CHAT = "";
@@ -1151,7 +1151,7 @@ function deepHTML(t, r){
   return `<div class="deep-box">
     <div class="deep-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.8" width="14" height="9.4" rx="2.6"/><path d="M8.2 10.8V8.2a3.8 3.8 0 0 1 7.6 0v2.6"/></svg> تحلیل عمیق و راهکارها</div>
     ${inner}
-    <button class="btn btn-primary consult-btn" onclick="consultSoon()">مشاوره با دستیار هوشمند <span class="soon">به‌زودی</span></button>
+    <button class="btn btn-primary consult-btn" onclick="consultSoon()">راهنمایی تکمیلی <span class="soon">به‌زودی</span></button>
   </div>`;
 }
 
