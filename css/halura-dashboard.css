@@ -1,0 +1,53 @@
+/* Halura personal dashboard — restrained extension of the existing palette */
+#screen-dashboard .wrap,#screen-growth-path .wrap{max-width:1040px}
+.hd-shell{padding:42px 0 64px}
+.hd-welcome{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 0 24px}
+.hd-kicker{display:block;color:var(--wine-soft,#8b6a58);font-size:.82rem;font-weight:700;margin-bottom:7px}
+.hd-welcome h2{margin:0 0 8px;color:var(--text,#514b3d);font-family:var(--font-display)!important;font-size:clamp(1.45rem,3vw,2rem)}
+.hd-welcome p{margin:0;color:var(--muted,#827a69);line-height:1.9}
+.hd-mark{width:54px;height:54px;display:grid;place-items:center;border-radius:50%;background:#e8eadf;color:#74856b;font-size:1.7rem;flex:0 0 auto}
+.hd-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 36px}
+.hd-overview>div,.hd-panel{padding:18px;border:1px solid rgba(126,112,86,.16);border-radius:16px;background:rgba(250,247,239,.72)}
+.hd-overview span{display:block;color:var(--muted,#827a69);font-size:.83rem;margin-bottom:8px}
+.hd-overview strong{font-size:1.2rem;color:var(--text,#514b3d)}
+.hd-section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:0 0 15px}
+.hd-section-head h3{margin:0;color:var(--text,#514b3d);font-family:var(--font-display)!important;font-size:1.25rem}
+.hd-section-head p,.hd-muted{margin:0;color:var(--muted,#827a69);font-size:.85rem;line-height:1.8}
+.hd-path-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.hd-path-card,.hd-domain-card{border:1px solid rgba(126,112,86,.17);border-radius:17px;background:rgba(250,247,239,.82);padding:20px;min-width:0}
+.hd-path-top{display:flex;align-items:center;gap:9px;color:var(--text,#514b3d);font-weight:800}
+.hd-path-dot{width:10px;height:10px;border-radius:50%;background:#899779;box-shadow:0 0 0 4px rgba(137,151,121,.13)}
+.hd-path-top small{margin-right:auto;color:var(--muted,#827a69);font-size:.75rem;font-weight:500}
+.hd-path-card h4{margin:16px 0 6px;font-size:1rem;color:var(--wine,#765548)}
+.hd-path-card>p,.hd-domain-card p{margin:0;color:var(--muted,#827a69);font-size:.88rem;line-height:1.9;min-height:50px}
+.hd-progress{height:6px;border-radius:9px;background:#e8e4d8;overflow:hidden;margin:17px 0 8px}
+.hd-progress span{display:block;height:100%;border-radius:9px;background:#8b9b7d}
+.hd-path-meta{display:flex;justify-content:space-between;gap:8px;color:var(--muted,#827a69);font-size:.72rem}
+.hd-link-btn{border:0;background:transparent;color:var(--kelp,#63765b);font:inherit;font-weight:800;padding:12px 0 0;cursor:pointer}
+.hd-lower-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:24px}
+.hd-panel .hd-section-head{margin-bottom:10px}
+.hd-recent-title{margin:8px 0;color:var(--text,#514b3d);font-weight:700}
+.hd-goal-row{display:flex;gap:10px;padding:8px 0;color:var(--text,#514b3d);border-bottom:1px solid rgba(126,112,86,.12)}
+.hd-private-note{margin:22px 0 0;color:var(--muted,#827a69);font-size:.78rem;text-align:center}
+.hd-domain-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:24px 0}
+.hd-domain-card{position:relative;padding:20px 20px 18px}
+.hd-domain-number{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#e7eadf;color:#65775b;font-weight:700}
+.hd-domain-card h3{margin:14px 0 6px;color:var(--text,#514b3d);font-size:1rem}
+.hd-domain-card p{min-height:0}
+.hd-path-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.hd-loading,.hd-error{padding:30px;text-align:center;color:var(--muted,#827a69);border:1px solid rgba(126,112,86,.16);border-radius:16px}
+@media(max-width:680px){
+ .hd-shell{padding:28px 0 44px}
+ .hd-overview{gap:7px}
+ .hd-overview>div{padding:13px 10px}
+ .hd-overview span{font-size:.72rem}
+ .hd-overview strong{font-size:1rem}
+ .hd-path-grid,.hd-domain-grid,.hd-lower-grid{grid-template-columns:1fr}
+ .hd-path-card,.hd-domain-card{padding:17px}
+ .hd-section-head{display:block}
+ .hd-section-head p{margin-top:7px}
+ .hd-path-meta{font-size:.68rem}
+ .hd-welcome{align-items:flex-start}
+ .hd-mark{width:42px;height:42px}
+ .hd-path-actions>*{width:100%}
+}
