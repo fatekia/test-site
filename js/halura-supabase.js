@@ -43,7 +43,7 @@
     return String(value || "").normalize("NFKC").trim().toLowerCase();
   }
   function validUsername(value) {
-    return /^[\\p{L}\\p{N}._-]{3,24}$/u.test(value) &&
+    return /^[\p{L}\p{N}._-]{3,24}$/u.test(value) &&
       !/^[._-]|[._-]$/.test(value) && !/[._-]{2}/.test(value);
   }
   function usernameAuthEmail(value) {
