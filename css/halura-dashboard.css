@@ -51,3 +51,7 @@
  .hd-mark{width:42px;height:42px}
  .hd-path-actions>*{width:100%}
 }
+.hd-screen-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.hd-refresh{border:0;background:transparent;color:var(--kelp,#63765b);font:inherit;font-weight:700;cursor:pointer;padding:8px 0}
+.hd-dashboard-nav{margin-inline-start:8px}
+@media(max-width:600px){.hd-screen-top{align-items:flex-start}.hd-dashboard-nav{font-size:.76rem;padding:8px 10px}}
