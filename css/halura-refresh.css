@@ -352,3 +352,30 @@ body::before{
 .journey-panel[data-path="self"] .journey-art .path-scene-self,
 .journey-panel[data-path="rel"] .journey-art .path-scene-rel,
 .journey-panel[data-path="work"] .journey-art .path-scene-work{display:block!important}
+
+
+/* Visible botanical texture on the pathway and about sections */
+.halura-path,.halura-about{
+  position:relative!important;
+  isolation:isolate!important;
+}
+.halura-path::before,.halura-about::before{
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:0!important;
+  pointer-events:none!important;
+  background-image:url("../images/bg-leaves.jpg")!important;
+  background-position:center center!important;
+  background-size:cover!important;
+  background-repeat:no-repeat!important;
+  opacity:.22!important;
+}
+.path-inner,.about-inner{
+  position:relative!important;
+  z-index:1!important;
+}
+.halura-path{
+  background:linear-gradient(180deg,rgba(248,245,236,.56),rgba(239,232,215,.48))!important;
+}
+.halura-about{background:rgba(238,231,215,.48)!important}
