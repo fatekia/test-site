@@ -548,3 +548,62 @@ html,body,button,input,textarea,select{font-family:"Estedad",Tahoma,sans-serif!i
  .flow-arrow{height:20px;transform:rotate(-90deg);margin:0 8px;line-height:1;flex:0 0 28px}
  .flow-arrow svg{height:28px;width:40px}
 }
+
+
+/* Organic, hand-drawn upward Halura journey */
+.journey-flow-up{
+  display:flex!important;
+  flex-direction:column-reverse!important;
+  align-items:stretch!important;
+  gap:0!important;
+  width:min(100%,560px);
+  margin:24px auto 10px!important;
+  padding:12px 20px 8px!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.journey-flow-up .journey-flow-step{
+  width:72%;
+  min-height:58px;
+  flex:0 0 auto;
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:11px!important;
+  padding:7px 4px!important;
+  text-align:right!important;
+}
+.journey-flow-up .journey-flow-step:nth-of-type(odd){align-self:flex-start}
+.journey-flow-up .journey-flow-step:nth-of-type(even){align-self:flex-end}
+.journey-flow-up .flow-number{
+  width:25px;height:25px;flex:0 0 25px;
+  color:#65785d;background:rgba(224,231,211,.72);
+  border:1px solid rgba(111,132,99,.25);
+  font-size:.72rem;font-weight:600;
+}
+.journey-flow-up .journey-flow-step b{
+  color:#514b3d;font-size:.88rem;font-weight:700;line-height:1.6
+}
+.journey-flow-up .journey-flow-step small{
+  color:#827a69;font-size:.73rem;line-height:1.6
+}
+.journey-flow-up .flow-arrow{
+  display:flex!important;
+  align-self:center!important;
+  justify-content:center;
+  width:150px;height:58px;flex:0 0 58px;
+  margin:0!important;
+  color:#9a987b;
+  transform:none!important;
+}
+.journey-flow-up .flow-arrow svg{width:100%;height:100%;overflow:visible}
+@media(max-width:700px){
+  .journey-flow-up{width:min(100%,420px);padding:8px 8px 4px!important;margin:18px auto 8px!important}
+  .journey-flow-up .journey-flow-step{width:82%;min-height:54px;gap:9px!important}
+  .journey-flow-up .journey-flow-step b{font-size:.84rem}
+  .journey-flow-up .journey-flow-step small{font-size:.7rem}
+  .journey-flow-up .flow-arrow{width:126px;height:54px;flex-basis:54px}
+}
