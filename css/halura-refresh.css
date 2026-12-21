@@ -409,3 +409,18 @@ body{
  body{background-size:auto 1000px!important;background-repeat:repeat-y!important}
  .path-start,.hero-start.path-start{padding:6px 13px!important;min-height:35px!important;font-size:.78rem!important}
 }
+
+
+/* Smaller, softer start-path button */
+.path-start,.hero-start.path-start{
+  background:#c5cfbb!important;
+  color:#53624e!important;
+  padding:5px 11px!important;
+  min-height:31px!important;
+  gap:6px!important;
+  font-size:.73rem!important;
+  font-weight:750!important;
+  box-shadow:0 2px 7px rgba(63,81,66,.08)!important;
+}
+.path-start:hover,.hero-start.path-start:hover{background:#d1d9c9!important}
+@media(max-width:600px){.path-start,.hero-start.path-start{padding:4px 10px!important;min-height:29px!important;font-size:.7rem!important}}
