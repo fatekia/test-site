@@ -440,3 +440,22 @@ h2.section, .back-link, .cat-head h2, .cat-head p, .empty .big{
 .gate-note{background:rgba(111,143,114,.16); border:1px solid var(--olive); color:var(--kelp);
   border-radius:14px; padding:11px 14px; font-size:.88rem; font-weight:700;
   margin-bottom:14px; text-align:center; line-height:1.8}
+
+/* Header access to the personal area */
+.personal-page-btn{
+  background:transparent!important;
+  color:var(--kelp)!important;
+  border:1px solid rgba(63,81,66,.42)!important;
+  white-space:nowrap;
+}
+.personal-page-btn:hover{background:rgba(111,143,114,.12)!important}
+.auth-card{display:block!important;visibility:visible!important;opacity:1!important}
+#screen-signup .auth-tabs,#screen-signup .auth-form{display:block}
+#screen-signup .auth-tabs{display:flex}
+#screen-signup .auth-form[style*="display:none"]{display:none!important}
+@media(max-width:560px){
+  .nav{gap:7px;flex-wrap:wrap}
+  .auth-area{gap:6px}
+  .auth-btn{padding:8px 11px;font-size:.76rem}
+  .personal-page-btn{padding:8px 10px!important;font-size:.74rem!important}
+}
