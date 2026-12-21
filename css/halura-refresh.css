@@ -320,3 +320,35 @@ body>*{position:relative;z-index:1}
 .journey-panel[data-path="work"] .journey-art{background:radial-gradient(circle at 50% 44%,#f3edda,#dce5d9 78%)}
 @keyframes pathSceneIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:760px){.journey-art{min-height:170px}.path-scene{width:min(72%,245px)}}
+
+
+/* Visibility and backdrop fix: keep the leaf artwork behind the page */
+html{background:#e8dcc0}
+body{
+  position:relative!important;
+  isolation:isolate!important;
+  background:transparent!important;
+}
+body::before{
+  content:""!important;
+  position:fixed!important;
+  inset:0!important;
+  z-index:-1!important;
+  pointer-events:none!important;
+  background-image:url("../images/bg-leaves.jpg")!important;
+  background-position:center center!important;
+  background-size:cover!important;
+  background-repeat:no-repeat!important;
+  opacity:.34!important;
+}
+/* Let the leaf artwork softly show through the two home sections */
+.halura-path{
+  background:linear-gradient(180deg,rgba(248,245,236,.82),rgba(239,232,215,.76))!important;
+}
+.halura-about{background:rgba(238,231,215,.76)!important}
+/* Exactly one pathway illustration is visible at a time */
+.journey-art .path-scene{display:none!important}
+.journey-panel[data-path="calm"] .journey-art .path-scene-calm,
+.journey-panel[data-path="self"] .journey-art .path-scene-self,
+.journey-panel[data-path="rel"] .journey-art .path-scene-rel,
+.journey-panel[data-path="work"] .journey-art .path-scene-work{display:block!important}
