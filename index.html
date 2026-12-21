@@ -6,6 +6,9 @@
 <meta name="description" content="هالورا؛ همراه مسیر خودشناسی و رشد پیوسته. با پرسش‌های هدفمند، بینش‌های تازه و قدم‌های کوچک، شناخت عمیق‌تری از خودت بساز.">
 <title>هالورا | هر روز، یک قدم نزدیک‌تر به خودت</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Estedad:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=24">
 <link rel="stylesheet" href="css/halura-refresh.css?v=11">
 </head>
@@ -45,11 +48,12 @@
   </div>
   <section class="halura-path" id="path-finder">
     <div class="path-inner">
-      <div class="journey-route">
+      <div class="journey-route" aria-label="Halura Journey؛ شروع مسیر">
         <span class="eyebrow journey-english">Halura Journey</span>
-        <span class="journey-route-arrow" aria-hidden="true"><svg viewBox="0 0 54 24" focusable="false"><path d="M52 12H5m0 0 8-7m-8 7 8 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <a class="journey-start-link" href="#screen-intro" onclick="startIntro();return false;">شروع مسیر <span aria-hidden="true">←</span></a>
+        <span class="journey-route-arrow" aria-hidden="true"><svg viewBox="0 0 76 32" focusable="false"><path d="M72 7C54 7 53 25 34 25S17 8 4 16m0 0 8-6m-8 6 9 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <a class="journey-start-link" href="#screen-intro" onclick="startIntro();return false;">شروع مسیر</a>
       </div>
+      <p class="journey-select-prompt">یکی از چهار مسیر را انتخاب کن</p>
       <div class="journey-tabs" role="tablist" aria-label="مسیرهای هالورا">
         <button class="journey-tab active" role="tab" aria-selected="true" data-path="calm" onclick="selectPathTab('calm')"><span class="tab-symbol">☼</span><span><b>حال من</b><small>احساسات و تعادل</small></span></button>
         <button class="journey-tab" role="tab" aria-selected="false" data-path="self" onclick="selectPathTab('self')"><span class="tab-symbol">✧</span><span><b>شناخت من</b><small>شخصیت و ارزش‌ها</small></span></button>
@@ -75,13 +79,13 @@
       </div>
       <div class="journey-flow" aria-label="مراحل مسیر رشد در هالورا">
         <div class="journey-flow-step"><span class="flow-number">۱</span><b>آزمون‌های شناخت</b><small>پاسخ به چند پرسش هدفمند</small></div>
-        <span class="flow-arrow" aria-hidden="true">←</span>
+        <span class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 54 30" focusable="false"><path d="M50 6C37 6 38 24 25 24S12 8 4 15m0 0 7-6m-7 6 8 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         <div class="journey-flow-step"><span class="flow-number">۲</span><b>جایگاه فعلی تو</b><small>دیدن نقطه شروع در چهار مسیر</small></div>
-        <span class="flow-arrow" aria-hidden="true">←</span>
+        <span class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 54 30" focusable="false"><path d="M50 6C37 6 38 24 25 24S12 8 4 15m0 0 7-6m-7 6 8 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         <div class="journey-flow-step"><span class="flow-number">۳</span><b>مأموریت‌های روزانه</b><small>تمرین‌های کوتاه و جذاب</small></div>
-        <span class="flow-arrow" aria-hidden="true">←</span>
+        <span class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 54 30" focusable="false"><path d="M50 6C37 6 38 24 25 24S12 8 4 15m0 0 7-6m-7 6 8 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         <div class="journey-flow-step"><span class="flow-number">۴</span><b>امتیاز و پیشرفت</b><small>ثبت قدم‌هایی که برمی‌داری</small></div>
-        <span class="flow-arrow" aria-hidden="true">←</span>
+        <span class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 54 30" focusable="false"><path d="M50 6C37 6 38 24 25 24S12 8 4 15m0 0 7-6m-7 6 8 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         <div class="journey-flow-step"><span class="flow-number">۵</span><b>رشد در چهار مسیر</b><small>تغییرهای کوچک و پیوسته</small></div>
       </div>
       
