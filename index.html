@@ -894,7 +894,6 @@ function go(screen){
   $("screen-" + screen).classList.add("active");
   window.scrollTo({top:0, behavior:"smooth"});
   if(screen === "home") renderHome();
-selectPathTab("calm");
 }
 function scrollToCats(e){ e.preventDefault(); $("cats").scrollIntoView({behavior:"smooth"}); }
 
