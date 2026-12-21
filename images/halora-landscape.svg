@@ -27,14 +27,7 @@
 <!-- mist bands -->
 <path d="M0 650Q240 570 470 650T920 630T1200 650V900Q930 830 700 900T230 870T0 910Z" fill="url(#mist)"/>
 <path d="M0 870Q240 800 500 870T960 850T1200 880V1060Q920 1000 650 1050T180 1040T0 1080Z" fill="#f2e6c9" opacity=".3"/>
-<!-- pavilion -->
-<g transform="translate(890 425)" stroke="#4b5140" stroke-width="12" stroke-linejoin="round">
- <path d="M-30 70L0 25L130 25L165 70Z" fill="#765548"/>
- <path d="M-55 28Q62-70 190 28L160 24Q65-26-25 24Z" fill="#3f5142"/>
- <path d="M-30 70V190M150 70V190M-42 190H164" fill="none"/>
- <path d="M-15 90H135M-15 120H135M-15 150H135" fill="none" stroke-width="7"/>
- <path d="M-58 28L-75 38M188 28L205 38" fill="none"/>
-</g>
+<!-- Pavilion removed at user request -->
 <!-- left blossom branch -->
 <g fill="none" stroke="#594d3b" stroke-width="17" stroke-linecap="round">
  <path d="M-70 110Q130 180 250 100T470 40"/>
