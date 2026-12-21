@@ -1006,3 +1006,29 @@ h1,h2.section,.cat-head h2,.logo-txt b,.journey-flow-step b,.flow-number,
  .journey-road-step{width:37%!important}
  .journey-road-step b{font-size:.68rem!important}
 }
+
+
+/* Clear, continuous winding route: one S-curve with visible directional arrowheads */
+.journey-road-drawing{z-index:0!important;overflow:visible!important}
+.journey-road-main{
+ fill:none!important;
+ stroke:#788d6c!important;
+ stroke-width:2.1!important;
+ stroke-linecap:round!important;
+ stroke-linejoin:round!important;
+ stroke-dasharray:1.2 3.2!important;
+ opacity:1!important;
+}
+.journey-road-arrowheads{
+ fill:none!important;
+ stroke:#647d59!important;
+ stroke-width:1.65!important;
+ stroke-linecap:round!important;
+ stroke-linejoin:round!important;
+ opacity:1!important;
+}
+.journey-road-step{z-index:2!important;background:rgba(245,238,220,.97)!important}
+@media(max-width:600px){
+ .journey-road-main{stroke-width:2.5!important;stroke-dasharray:1.5 3.5!important}
+ .journey-road-arrowheads{stroke-width:1.9!important}
+}
