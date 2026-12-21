@@ -1000,6 +1000,8 @@ function startTest(id){
     return;
   }
   cur = id; qi = 0;
+  const catToPath = {psych:'calm',self:'self',rel:'rel',career:'work'};
+  if(catToPath[TESTS[id].cat]) selectPathTab(catToPath[TESTS[id].cat]);
   answers = new Array(TESTS[id].questions.length).fill(null);
   $("t-name").textContent = TESTS[cur].icon + " " + TESTS[cur].name;
   renderQ();
