@@ -424,3 +424,32 @@ body{
 }
 .path-start:hover,.hero-start.path-start:hover{background:#d1d9c9!important}
 @media(max-width:600px){.path-start,.hero-start.path-start{padding:4px 10px!important;min-height:29px!important;font-size:.7rem!important}}
+
+
+/* Halura Journey route: brand flows into the start link */
+.journey-route{display:flex;align-items:center;gap:18px;margin:0 0 26px;direction:rtl}
+.journey-route .journey-english{white-space:nowrap;font-size:.78rem;letter-spacing:.16em;color:#756e5d}
+.journey-route-arrow{display:flex;align-items:center;flex:1;min-width:36px;max-width:230px;color:#89977a;opacity:.9}
+.journey-route-arrow svg{display:block;width:100%;height:24px;overflow:visible}
+.journey-start-link{display:inline-flex;align-items:center;gap:9px;white-space:nowrap;text-decoration:none;color:#52654d;background:#e4eadc;border:1px solid #cbd6c2;border-radius:999px;padding:8px 15px;font-size:.82rem;font-weight:800;transition:background .2s,transform .2s}
+.journey-start-link:hover{background:#d7e1ce;transform:translateY(-1px)}
+.journey-start-link span{font-size:1rem}
+.journey-route .journey-chip{white-space:nowrap}
+.path-heading h2{white-space:nowrap;font-size:clamp(.86rem,2.4vw,1.9rem)!important}
+.path-heading{margin-bottom:22px}
+@media(max-width:600px){
+ .journey-route{gap:9px;margin-bottom:20px}
+ .journey-route .journey-english{font-size:.64rem;letter-spacing:.1em}
+ .journey-route-arrow{min-width:16px}
+ .journey-start-link{padding:6px 10px;font-size:.72rem;gap:5px}
+ .journey-route .journey-chip{font-size:.61rem;padding:5px 8px}
+ .path-heading h2{font-size:clamp(.82rem,3.55vw,1.05rem)!important}
+ .path-heading{margin-bottom:18px}
+}
+@media(max-width:380px){
+ .journey-route{gap:6px}
+ .journey-route .journey-chip{font-size:.57rem;padding:4px 6px}
+ .journey-route .journey-english{font-size:.59rem}
+ .journey-start-link{font-size:.68rem;padding:5px 8px}
+ .path-heading h2{font-size:.79rem!important}
+}
