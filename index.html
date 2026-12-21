@@ -6,7 +6,7 @@
 <meta name="description" content="Halura — تست‌های آنلاین روانشناسی، شخصیت، شغلی، روابط، کودک، سلامت و هوش با گزارش تحلیلی اختصاصی">
 <title>Halura | تست‌های آنلاین با گزارش تحلیلی</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="css/style.css?v=22">
+<link rel="stylesheet" href="css/style.css?v=23">
 </head>
 <body>
 
@@ -1019,6 +1019,13 @@ function openPay(){
   go("pay");
 }
 function consultSoon(){ alert("مشاوره با دستیار هوشمند به‌زودی فعال می‌شه!"); }
+/* ─── اطلاع‌رسانی تلگرام — توکن و چت‌آیدی رو بعداً اینجا پر کن ─── */
+const TG_TOKEN = "";
+const TG_CHAT = "";
+function tgNotify(msg){
+  if(!TG_TOKEN || !TG_CHAT) return;
+  fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendMessage?chat_id=${TG_CHAT}&text=${encodeURIComponent(msg)}`, {mode:"no-cors"}).catch(()=>{});
+}
 function psyRequest(){
   const f = $("psyForm"); if(!f) return;
   f.style.display = (f.style.display === "none") ? "flex" : "none";
@@ -1032,6 +1039,7 @@ function psySend(){
   localStorage.setItem("psy_requests", JSON.stringify(arr));
   $("psyName").value = ""; $("psyPhone").value = ""; $("psyNote").value = "";
   $("psyForm").style.display = "none";
+  tgNotify(`درخواست مشاوره جدید از سایت هالورا\nنام: ${n}\nشماره: ${ph}${note ? "\nیادداشت: " + note : ""}`);
   alert("درخواستت ثبت شد! به‌زودی باهات تماس می‌گیریم.");
 }
 function upsellHTML(t){
