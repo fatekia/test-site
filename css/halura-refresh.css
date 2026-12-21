@@ -322,7 +322,8 @@ body>*{position:relative;z-index:1}
 @media(max-width:760px){.journey-art{min-height:170px}.path-scene{width:min(72%,245px)}}
 
 
-/* Visibility and backdrop fix: keep the leaf artwork behind the page */
+
+/* Halora botanical backdrop — delicate leaf line art, not a blurred photo */
 html{background:#e8dcc0}
 body{
   position:relative!important;
@@ -333,63 +334,59 @@ body::before{
   content:""!important;
   position:fixed!important;
   inset:0!important;
-  z-index:-1!important;
+  z-index:0!important;
   pointer-events:none!important;
-  background-image:url("../images/bg-leaves.jpg")!important;
-  background-position:center center!important;
-  background-size:cover!important;
-  background-repeat:no-repeat!important;
-  opacity:.34!important;
+  opacity:.22!important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%23765548' stroke-width='1.5' stroke-linecap='round' opacity='.72'%3E%3Cpath d='M-12 190Q48 142 70 48M30 143Q-2 117 2 82Q38 88 46 122M58 93Q84 54 126 52Q112 91 70 106M94 61Q102 22 145 8Q150 48 110 75M116 185Q154 148 169 99M146 144Q126 119 137 91Q170 103 163 134M164 109Q185 75 218 79Q211 112 176 122'/%3E%3C/g%3E%3C/svg%3E")!important;
+  background-position:center top!important;
+  background-size:220px 220px!important;
+  background-repeat:repeat!important;
 }
-/* Let the leaf artwork softly show through the two home sections */
-.halura-path{
-  background:linear-gradient(180deg,rgba(248,245,236,.82),rgba(239,232,215,.76))!important;
-}
-.halura-about{background:rgba(238,231,215,.76)!important}
-/* Exactly one pathway illustration is visible at a time */
-.journey-art .path-scene{display:none!important}
-.journey-panel[data-path="calm"] .journey-art .path-scene-calm,
-.journey-panel[data-path="self"] .journey-art .path-scene-self,
-.journey-panel[data-path="rel"] .journey-art .path-scene-rel,
-.journey-panel[data-path="work"] .journey-art .path-scene-work{display:block!important}
-
-
-/* Visible botanical texture on the pathway and about sections */
-.halura-path,.halura-about{
+body>*{position:relative;z-index:1}
+.hero{
   position:relative!important;
-  isolation:isolate!important;
+  overflow:hidden!important;
+  background:linear-gradient(115deg,rgba(95,66,55,.88),rgba(63,81,66,.82))!important;
 }
-.halura-path::before,.halura-about::before{
+.hero::after{
   content:""!important;
   position:absolute!important;
   inset:0!important;
   z-index:0!important;
   pointer-events:none!important;
-  background-image:url("../images/bg-leaves.jpg")!important;
-  background-position:center center!important;
-  background-size:cover!important;
-  background-repeat:no-repeat!important;
-  opacity:.22!important;
+  opacity:.28!important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cpath d='M-10 150Q50 110 72 35M38 116Q8 87 5 62Q37 66 48 94M66 74Q92 43 122 42Q111 75 78 87M95 48Q103 15 139 4Q142 37 108 57' fill='none' stroke='%23f5eedc' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")!important;
+  background-size:190px!important;
 }
-.path-inner,.about-inner{
-  position:relative!important;
-  z-index:1!important;
-}
+.hero>*{position:relative;z-index:1}
 .halura-path{
-  background:linear-gradient(180deg,rgba(248,245,236,.56),rgba(239,232,215,.48))!important;
+  position:relative!important;
+  isolation:isolate!important;
+  background:rgba(245,238,220,.62)!important;
 }
-.halura-about{background:rgba(238,231,215,.48)!important}
-
-
-/* Mobile hierarchy for the longer pathway invitation */
+.halura-about{
+  position:relative!important;
+  isolation:isolate!important;
+  background:rgba(238,231,215,.58)!important;
+}
+.journey-art .path-scene{display:none!important}
+.journey-panel[data-path="calm"] .journey-art .path-scene-calm,
+.journey-panel[data-path="self"] .journey-art .path-scene-self,
+.journey-panel[data-path="rel"] .journey-art .path-scene-rel,
+.journey-panel[data-path="work"] .journey-art .path-scene-work{display:block!important}
+.path-heading{align-items:center!important}
+.path-start{flex:0 0 auto;white-space:nowrap;margin-inline-start:10px}
+.journey-english{
+  font-family:Arial,sans-serif!important;
+  font-size:.78rem!important;
+  font-weight:700!important;
+  letter-spacing:.12em!important;
+  color:#6b775c!important;
+  direction:ltr!important;
+}
 @media(max-width:600px){
-  .path-heading{display:block!important}
-  .path-heading h2{
-    max-width:100%!important;
-    font-size:1.22rem!important;
-    line-height:1.85!important;
-    margin-bottom:6px!important;
-  }
+  .path-heading{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:12px!important}
+  .path-heading h2{max-width:100%!important;font-size:1.22rem!important;line-height:1.85!important;margin-bottom:6px!important}
   .path-heading p{font-size:.84rem!important;line-height:1.8!important}
-  .level-card{width:max-content;margin-top:12px}
+  .path-start{align-self:flex-start!important;margin:0!important}
 }
