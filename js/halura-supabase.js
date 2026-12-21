@@ -110,18 +110,18 @@
   }
 
   async function saveAssessmentResult() {
-    if (!currentSession?.user || !window.cur || !window.TESTS?.[window.cur]) return;
+    if (!currentSession?.user || !cur || !TESTS?.[cur]) return;
     let result;
-    try { result = window.calc(); } catch (_) { return; }
+    try { result = calc(); } catch (_) { return; }
     if (!result || typeof result !== "object") return;
     const safeResult = {};
     ["engine","pct","code","type","correct"].forEach(k => {
       if (["string","number"].includes(typeof result[k])) safeResult[k] = result[k];
     });
-    const pathKey = ({calm:"calm",self:"self",rel:"rel",work:"work"})[window.activePath] || null;
+    const pathKey = ({calm:"calm",self:"self",rel:"rel",work:"work"})[activePath] || null;
     const { error } = await db.from("assessment_results").insert({
       user_id: currentSession.user.id,
-      test_id: window.cur,
+      test_id: cur,
       path_key: pathKey,
       result_data: safeResult
     });
