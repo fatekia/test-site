@@ -244,3 +244,20 @@ footer{background:#3F5142;color:#E8DCC0}
 .intro-recommendation p{margin:0;color:#777262;font-size:.9rem;line-height:2}
 .intro-again{display:block;margin:16px auto 0;color:#777262}
 @media(max-width:700px){.hero-start{margin-top:11px;padding:10px 18px}.intro-shell,.intro-result-shell{margin:18px auto 42px;padding:22px 18px;border-radius:18px}.intro-question-card{padding:18px 0}.intro-option{padding:12px}.intro-nav .btn{min-width:105px}}
+
+
+/* Clear first-step CTA and pathway-to-practice flow */
+.hero-start{background:transparent!important;color:#5f7353!important;border:0!important;border-bottom:1px solid rgba(95,115,83,.4)!important;border-radius:0!important;padding:7px 2px!important;margin-top:12px!important;box-shadow:none!important;font-family:inherit!important;font-size:.92rem!important}
+.hero-start:hover{background:transparent!important;transform:translateX(-2px)!important;color:#3f5142!important}
+.hero-start span{margin-right:8px}
+.intro-alternatives{margin:24px 0 4px;padding-top:18px;border-top:1px solid #e8e0d1}
+.intro-alternatives>span{display:block;color:#807968;font-size:.8rem;margin-bottom:12px}
+.intro-path-choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.intro-path-choices button{padding:10px 6px;border:1px solid #e1d8c6;border-radius:11px;background:#fffdf7;color:#5a5548;font:inherit;font-size:.82rem;cursor:pointer}
+.intro-path-choices button:hover{border-color:#819477;background:#edf0e7}
+.path-practice{margin-top:24px;padding:22px;border:1px solid #dfe3d5;border-radius:17px;background:#f2f1e8}
+.practice-kicker{color:#718064;font-size:.78rem;font-weight:800}
+.path-practice h4{margin:7px 0;color:#403d32}
+.path-practice p{margin:0;color:#575345;line-height:2}
+.practice-foot{margin:12px 0 17px;color:#8b8474;font-size:.77rem;line-height:1.8}
+@media(max-width:600px){.intro-path-choices{grid-template-columns:repeat(2,minmax(0,1fr))}.path-practice{padding:17px}}
