@@ -111,7 +111,7 @@ footer{background:#3F5142;color:#E8DCC0}
 .journey-panel-copy h3{font:700 clamp(1.25rem,2.5vw,1.7rem)/1.65 var(--font-display);color:#464537;margin:8px 0}
 .journey-panel-copy p{max-width:510px;color:#777363;font-size:.88rem;line-height:2;margin:0 0 13px}
 .path-meta{display:flex;gap:16px;color:#898372;font-size:.73rem;margin-bottom:18px}
-.journey-cta{font:700 .83rem inherit;display:inline-flex;align-items:center;gap:20px;border:0;border-radius:30px;background:#6c8062;color:white;padding:11px 18px;cursor:pointer;transition:.2s}
+.journey-cta{font-family:inherit;font-size:.83rem;font-weight:700;display:inline-flex;align-items:center;gap:20px;border:0;border-radius:30px;background:#6c8062;color:white;padding:11px 18px;cursor:pointer;transition:.2s}
 .journey-cta:hover{background:#4b624e;transform:translateY(-2px)}
 .journey-cta span{font-size:1.1rem}
 .journey-art{position:relative;min-height:250px;overflow:hidden;background:radial-gradient(circle at 54% 46%,#f5edda 0 20%,transparent 21%),linear-gradient(135deg,#e9e9dc,#dce4d5)}
