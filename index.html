@@ -13,7 +13,7 @@
 
 <header>
   <div class="nav">
-    <div class="logo" onclick="go('home')"><span class="logo-ico"><svg viewBox="0 0 24 24" fill="none"><defs><radialGradient id="orbGlow" cx="50%" cy="50%" r="50%"><stop offset="42%" stop-color="#F3E3AE" stop-opacity=".95"/><stop offset="72%" stop-color="#EFDFAC" stop-opacity=".42"/><stop offset="100%" stop-color="#EFDFAC" stop-opacity="0"/></radialGradient><radialGradient id="orbDisc" cx="50%" cy="40%" r="62%"><stop offset="0%" stop-color="#EDE4CE"/><stop offset="70%" stop-color="#E8DCC0"/><stop offset="100%" stop-color="#E2D6B8"/></radialGradient><linearGradient id="ringGreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A7B88A"/><stop offset="1" stop-color="#5E7350"/></linearGradient></defs><circle cx="12" cy="12" r="11.7" fill="url(#orbGlow)"/><circle cx="12" cy="12" r="9.4" fill="url(#orbDisc)"/><path d="M16.49 6.25 A7.3 7.3 0 1 1 7.51 6.25" stroke="url(#ringGreen)" stroke-width="2.1" stroke-linecap="round"/><path d="M16.49 6.25 A7.3 7.3 0 1 1 7.51 6.25" stroke="#8FA87F" stroke-width=".7" stroke-linecap="round" opacity=".65"/></svg></span><span class="logo-txt"><b>هالورا</b><i>Halura</i></span><span class="brand-tagline">مسیر تو، با ریتم خودت</span></div>
+    <div class="logo" onclick="go('home')"><span class="logo-ico"><svg viewBox="0 0 24 24" fill="none"><defs><radialGradient id="orbGlow" cx="50%" cy="50%" r="50%"><stop offset="42%" stop-color="#F3E3AE" stop-opacity=".95"/><stop offset="72%" stop-color="#EFDFAC" stop-opacity=".42"/><stop offset="100%" stop-color="#EFDFAC" stop-opacity="0"/></radialGradient><radialGradient id="orbDisc" cx="50%" cy="40%" r="62%"><stop offset="0%" stop-color="#EDE4CE"/><stop offset="70%" stop-color="#E8DCC0"/><stop offset="100%" stop-color="#E2D6B8"/></radialGradient><linearGradient id="ringGreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A7B88A"/><stop offset="1" stop-color="#5E7350"/></linearGradient></defs><circle cx="12" cy="12" r="11.7" fill="url(#orbGlow)"/><circle cx="12" cy="12" r="9.4" fill="url(#orbDisc)"/><path d="M16.49 6.25 A7.3 7.3 0 1 1 7.51 6.25" stroke="url(#ringGreen)" stroke-width="2.1" stroke-linecap="round"/><path d="M16.49 6.25 A7.3 7.3 0 1 1 7.51 6.25" stroke="#8FA87F" stroke-width=".7" stroke-linecap="round" opacity=".65"/></svg></span><span class="logo-txt"><b>هالورا</b><i>Halura</i></span></div>
     <nav class="site-links"><a href="#path-finder">مسیر رشد</a><a href="#about-halura">هالورا چیست؟</a></nav><div class="auth-area" id="authArea"><button class="auth-btn" onclick="go('signup')">ورود / ثبت‌نام</button></div>
   </div>
 </header>
@@ -42,10 +42,11 @@
     <span class="hero-eyebrow">هالورا؛ همراه مسیر رشد تو</span>
     <h1>هر روز، یک قدم نزدیک‌تر به خودت.</h1>
     <p>با شناخت بهتر خودت شروع کن، قدم‌هایت را دنبال کن و رشدت را در طول زمان ببین.</p>
+    <button class="hero-start" onclick="startIntro()">شروع خودشناسی <span>←</span></button>
   </div>
   <section class="halura-path" id="path-finder">
     <div class="path-inner">
-      <div class="path-topline"><span class="eyebrow">مسیرهای هالورا</span></div>
+      <div class="path-topline"><span class="eyebrow">مسیرهای هالورا</span><span class="journey-chip">مسیر تو، با ریتم خودت</span></div>
       <div class="path-heading"><div><h2>از کدوم مسیر شروع می‌کنی؟</h2><p>هر قدم، شناخت تازه‌ای از خودت.</p></div><div class="level-card"><span class="level-orb">✧</span><span><b>سفر رشد تو</b><small id="journey-xp">۰ امتیاز تجربه</small></span></div></div>
       <div class="journey-tabs" role="tablist" aria-label="مسیرهای هالورا">
         <button class="journey-tab active" role="tab" aria-selected="true" data-path="calm" onclick="selectPathTab('calm')"><span class="tab-symbol">☼</span><span><b>حال من</b><small>احساسات و تعادل</small></span></button>
@@ -92,6 +93,46 @@
       </div>
     </div>
   </section>
+</section>
+
+<!-- ═══════════ پرسش‌های آغازین خودشناسی ═══════════ -->
+<section id="screen-intro" class="screen">
+  <div class="wrap">
+    <button class="back-link" onclick="go('home')">→ بازگشت به صفحه اصلی</button>
+    <div class="intro-shell">
+      <div class="intro-kicker">قدم اول · شناخت اولیه</div>
+      <h2>قبل از انتخاب مسیر، کمی از خودت بگو.</h2>
+      <p class="intro-lead">این چند پرسش کوتاه کمک می‌کند نقطه شروع مناسب‌تری پیدا کنیم. پاسخ درست یا غلطی وجود ندارد.</p>
+      <div class="intro-progress"><span id="intro-count">پرسش ۱ از ۶</span><div class="progress"><div id="intro-bar" style="width:0%"></div></div></div>
+      <div class="intro-question-card">
+        <h3 id="intro-question"></h3>
+        <div id="intro-options" class="intro-options"></div>
+      </div>
+      <div class="intro-nav">
+        <button class="btn btn-line" id="intro-prev" onclick="introPrev()">قبلی</button>
+        <button class="btn btn-primary" id="intro-next" onclick="introNext()">بعدی</button>
+      </div>
+      <p class="intro-note">این پرسش‌ها ابزار تشخیص روان‌شناختی نیستند؛ فقط برای پیدا کردن نقطه شروع گفت‌وگو با خودت طراحی شده‌اند.</p>
+    </div>
+  </div>
+</section>
+
+<section id="screen-intro-result" class="screen">
+  <div class="wrap">
+    <div class="intro-result-shell">
+      <div class="intro-kicker">نقطه شروع تو</div>
+      <h2>از اینجا می‌توانی شروع کنی.</h2>
+      <p id="intro-result-text"></p>
+      <div class="intro-recommendation">
+        <span>پیشنهاد هالورا برای شروع</span>
+        <h3 id="intro-result-path"></h3>
+        <p id="intro-result-desc"></p>
+      </div>
+      <button class="btn btn-primary" onclick="openSuggestedPath()">رفتن به پرسش‌های این مسیر <span>←</span></button>
+      <button class="back-link intro-again" onclick="startIntro()">پاسخ‌دادن دوباره</button>
+      <p class="intro-note">این پیشنهاد قطعی یا برچسبی درباره شخصیت تو نیست؛ هر زمان خواستی می‌توانی مسیر دیگری را انتخاب کنی.</p>
+    </div>
+  </div>
 </section>
 
 <!-- ═══════════ صفحه دسته ═══════════ -->
@@ -944,6 +985,47 @@ function testCard(id){
     </div>
   </div>`;
 }
+/* ═══════════ شناخت اولیه و پیشنهاد مسیر ═══════════ */
+const INTRO_QUESTIONS = [
+ {q:'این روزها بیشتر دوست داری کدام بخش از زندگی‌ات را بهتر بشناسی؟',o:[['احساسات و حال درونی‌ام','calm'],['ویژگی‌ها و خواسته‌های خودم','self'],['رابطه‌ها و ارتباطم با دیگران','rel'],['توانایی‌ها و آینده‌ام','work']]},
+ {q:'وقتی با یک مسئله روبه‌رو می‌شوی، معمولاً اول چه چیزی ذهنت را درگیر می‌کند؟',o:[['فشار و احساسی که تجربه می‌کنم','calm'],['اینکه چرا چنین واکنشی دارم','self'],['تأثیرش بر رابطه‌ام با دیگران','rel'],['راه‌حل و قدم بعدی','work']]},
+ {q:'کدام موضوع برایت سؤال‌برانگیزتر است؟',o:[['چطور آرام‌تر و متعادل‌تر باشم؟','calm'],['واقعاً چه چیزهایی برایم مهم‌اند؟','self'],['چطور بهتر حرف بزنم و شنونده باشم؟','rel'],['در چه مسیری توانایی بیشتری دارم؟','work']]},
+ {q:'در پایان یک روز خوب، دوست داری چه حسی داشته باشی؟',o:[['سبکی و آرامش','calm'],['حس نزدیک‌تر شدن به خودم','self'],['صمیمیت و ارتباط خوب','rel'],['پیشرفت و حرکت رو به جلو','work']]},
+ {q:'اگر قرار باشد روی یک تغییر کوچک تمرکز کنی، کدام را انتخاب می‌کنی؟',o:[['مراقبت بهتر از حال و انرژی‌ام','calm'],['شناخت عادت‌ها و ارزش‌هایم','self'],['بهتر کردن کیفیت رابطه‌هایم','rel'],['روشن‌تر کردن هدف‌هایم','work']]},
+ {q:'دوست داری هالورا در قدم اول بیشتر در چه چیزی همراهت باشد؟',o:[['شناخت احساسات و مدیریت فشار روزمره','calm'],['شناخت شخصیت، علاقه‌ها و ارزش‌ها','self'],['شناخت نیازها و مرزهای ارتباطی','rel'],['کشف توانمندی‌ها و مسیر آینده','work']]}
+];
+let introIndex=0, introAnswers=new Array(INTRO_QUESTIONS.length).fill(null), suggestedPath='self';
+function startIntro(){introIndex=0;introAnswers=new Array(INTRO_QUESTIONS.length).fill(null);renderIntro();go('intro');}
+function renderIntro(){
+ const q=INTRO_QUESTIONS[introIndex];
+ $('intro-count').textContent='پرسش '+fa(introIndex+1)+' از '+fa(INTRO_QUESTIONS.length);
+ $('intro-bar').style.width=((introIndex+1)/INTRO_QUESTIONS.length*100)+'%';
+ $('intro-question').textContent=q.q;
+ const box=$('intro-options');box.innerHTML='';
+ q.o.forEach((opt,i)=>{const b=document.createElement('button');b.type='button';b.className='intro-option'+(introAnswers[introIndex]===opt[1]?' selected':'');b.innerHTML='<span class="intro-option-mark">'+['الف','ب','ج','د'][i]+'</span><span>'+opt[0]+'</span>';b.onclick=()=>{introAnswers[introIndex]=opt[1];renderIntro();};box.appendChild(b);});
+ $('intro-prev').style.visibility=introIndex===0?'hidden':'visible';
+ $('intro-next').textContent=introIndex===INTRO_QUESTIONS.length-1?'دیدن پیشنهاد من':'بعدی';
+}
+function introPrev(){if(introIndex>0){introIndex--;renderIntro();}}
+function introNext(){
+ if(!introAnswers[introIndex]){alert('برای ادامه یکی از گزینه‌ها را انتخاب کن.');return;}
+ if(introIndex<INTRO_QUESTIONS.length-1){introIndex++;renderIntro();return;}
+ const scores={calm:0,self:0,rel:0,work:0};introAnswers.forEach(k=>scores[k]++);
+ suggestedPath=Object.keys(scores).sort((a,b)=>scores[b]-scores[a])[0];
+ const names={calm:'حال من',self:'شناخت من',rel:'ارتباط من',work:'مسیر من'};
+ const descriptions={
+  calm:'با پرسش‌هایی درباره احساسات، فشارهای روزمره و راه‌های مراقبت از خودت شروع کن.',
+  self:'با پرسش‌هایی درباره ویژگی‌ها، ارزش‌ها، علاقه‌ها و توانمندی‌هایت شروع کن.',
+  rel:'با پرسش‌هایی درباره نیازها، مرزها و الگوهای ارتباطی‌ات شروع کن.',
+  work:'با پرسش‌هایی درباره علاقه‌ها، توانمندی‌ها و انتخاب‌های آینده شروع کن.'
+ };
+ $('intro-result-text').textContent='از پاسخ‌هایت پیداست که در این مقطع، این موضوع می‌تواند نقطه شروع مناسبی برای تأمل و شناخت بیشتر باشد.';
+ $('intro-result-path').textContent=names[suggestedPath];
+ $('intro-result-desc').textContent=descriptions[suggestedPath];
+ try{localStorage.setItem('halura_intro_answers',JSON.stringify(introAnswers));localStorage.setItem('halura_suggested_path',suggestedPath);}catch(e){}
+ go('intro-result');
+}
+function openSuggestedPath(){selectPathTab(suggestedPath);openCat(PATHS[suggestedPath].cat);}
 const PATHS = {
   calm:{cat:'psych', kicker:'مسیر اول · حال من', title:'به حال امروزت فرصت شنیده‌شدن بده.', desc:'احساسات، فشارهای روزمره و چیزهایی را که به تعادل تو کمک می‌کنند، با مهربانی و بدون قضاوت بررسی کن.'},
   self:{cat:'self', kicker:'مسیر دوم · شناخت من', title:'خودت را فراتر از یک برچسب بشناس.', desc:'ارزش‌ها، ویژگی‌ها، علاقه‌ها و توانمندی‌هایت را کشف کن؛ هیچ آزمونی تمامِ تو را تعریف نمی‌کند.'},
@@ -1003,12 +1085,6 @@ function openCat(cid){
 
 /* ═══════════ اجرای تست ═══════════ */
 function startTest(id){
-  if(!localStorage.getItem("ty_user")){
-    pendingTest = id;
-    const gn = $("gateNote"); if(gn) gn.style.display = "block";
-    go("signup");
-    return;
-  }
   cur = id; qi = 0;
   const catToPath = {psych:'calm',self:'self',rel:'rel',career:'work'};
   if(catToPath[TESTS[id].cat]) selectPathTab(catToPath[TESTS[id].cat]);
