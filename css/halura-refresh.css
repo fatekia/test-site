@@ -4,7 +4,7 @@
  --copper:#8C6B54;--cream:#E8DCC0;--sand:#F5EEDC;--ink:#2C2A22;
  --primary:#765548;--primary-dark:#5F4237;--bg:#E8DCC0;--card:#F5EEDC;
  --text:#2C2A22;--muted:#5E5747;--border:#D9CDB2;--green:#6F8F72;
- --amber:#8C6B54;--font-display:"Kuhmard",Vazirmatn,Tahoma,sans-serif;
+ --amber:#8C6B54;--font-display:"Far Bardiya",Vazirmatn,Tahoma,sans-serif;
  --font-ui:"Far Bardiya",Vazirmatn,Tahoma,sans-serif;
 }
 html{scroll-behavior:smooth;background:#E8DCC0}
@@ -452,4 +452,32 @@ body{
  .journey-route .journey-english{font-size:.59rem}
  .journey-start-link{font-size:.68rem;padding:5px 8px}
  .path-heading h2{font-size:.79rem!important}
+}
+
+
+/* Halura logo motion, journey motto and restored experience points */
+.logo-ico{position:relative;isolation:isolate}
+.logo-ico .logo-orbit{transform-box:fill-box;transform-origin:center;animation:halura-orbit 22s linear infinite}
+.logo-ico::after{
+  content:"";position:absolute;inset:1px;border-radius:50%;pointer-events:none;
+  background:linear-gradient(112deg,transparent 25%,rgba(255,250,220,.05) 39%,rgba(255,250,220,.8) 50%,rgba(255,250,220,.08) 61%,transparent 75%);
+  background-size:230% 100%;background-position:100% 0;
+  mix-blend-mode:screen;animation:halura-shimmer 5.8s ease-in-out infinite;
+}
+@keyframes halura-orbit{to{transform:rotate(360deg)}}
+@keyframes halura-shimmer{0%,12%{background-position:120% 0;opacity:0}28%{opacity:.9}68%{background-position:-30% 0;opacity:.7}82%,100%{background-position:-30% 0;opacity:0}}
+.journey-subline{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:-4px 0 22px}
+.journey-motto{display:inline-flex;align-items:center;color:#8a654d;background:rgba(245,238,220,.78);border:1px solid rgba(140,107,84,.2);border-radius:999px;padding:7px 15px;font-family:var(--font-ui);font-size:.88rem;font-weight:700;line-height:1.6}
+.level-card{display:flex;align-items:center;gap:10px;padding:8px 14px;border:1px solid rgba(111,143,114,.34);border-radius:15px;background:rgba(226,234,218,.94);white-space:nowrap;box-shadow:0 5px 16px rgba(67,49,36,.06)}
+.level-orb{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#cbd9bd;color:#526b4c;font-size:1.3rem}
+.level-card b,.level-card small{display:block}
+.level-card b{font-family:var(--font-ui);font-size:.82rem;color:#40563d;font-weight:700}
+.level-card small{font-family:var(--font-ui);font-size:.72rem;color:#65765b;margin-top:1px}
+@media(max-width:600px){
+ .journey-subline{gap:8px;margin:-2px 0 18px}
+ .journey-motto{font-size:.78rem;padding:6px 12px}
+ .level-card{padding:7px 11px}
+}
+@media(prefers-reduced-motion:reduce){
+ .logo-ico .logo-orbit,.logo-ico::after{animation:none}
 }
