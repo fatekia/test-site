@@ -7,7 +7,7 @@
 <title>هالورا | هر روز، یک قدم نزدیک‌تر به خودت</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="css/style.css?v=24">
-<link rel="stylesheet" href="css/halura-refresh.css?v=10">
+<link rel="stylesheet" href="css/halura-refresh.css?v=11">
 </head>
 <body>
 
@@ -1019,7 +1019,7 @@ function renderIntro(){
  $('intro-bar').style.width=((introIndex+1)/INTRO_QUESTIONS.length*100)+'%';
  $('intro-question').textContent=q.q;
  const box=$('intro-options');box.innerHTML='';
- q.o.forEach((opt,i)=>{const b=document.createElement('button');b.type='button';b.className='intro-option'+(introAnswers[introIndex]===opt[1]?' selected':'');b.innerHTML='<span class="intro-option-mark">'+['الف','ب','ج','د'][i]+'</span><span>'+opt[0]+'</span>';b.onclick=()=>{introAnswers[introIndex]=opt[1];renderIntro();};box.appendChild(b);});
+ q.o.forEach((opt,i)=>{const b=document.createElement('button');b.type='button';b.className='intro-option'+(introAnswers[introIndex]===i?' selected':'');b.setAttribute('aria-pressed',introAnswers[introIndex]===i?'true':'false');b.innerHTML='<span class="intro-option-mark">'+['الف','ب','ج','د'][i]+'</span><span>'+opt[0]+'</span>';b.onclick=()=>{introAnswers[introIndex]=i;renderIntro();};box.appendChild(b);});
  $('intro-prev').style.visibility=introIndex===0?'hidden':'visible';
  $('intro-next').textContent=introIndex===INTRO_QUESTIONS.length-1?'دیدن پیشنهاد من':'بعدی';
 }
@@ -1027,7 +1027,7 @@ function introPrev(){if(introIndex>0){introIndex--;renderIntro();}}
 function introNext(){
  if(!introAnswers[introIndex]){alert('برای ادامه یکی از گزینه‌ها را انتخاب کن.');return;}
  if(introIndex<INTRO_QUESTIONS.length-1){introIndex++;renderIntro();return;}
- const scores={calm:0,self:0,rel:0,work:0};introAnswers.forEach(k=>scores[k]++);
+ const scores={calm:0,self:0,rel:0,work:0};introAnswers.forEach((choice,index)=>{const path=INTRO_QUESTIONS[index].o[choice][1];scores[path]++;});
  suggestedPath=Object.keys(scores).sort((a,b)=>scores[b]-scores[a])[0];
  const names={calm:'حال من',self:'شناخت من',rel:'ارتباط من',work:'مسیر من'};
  const descriptions={
