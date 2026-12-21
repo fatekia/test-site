@@ -183,3 +183,15 @@ footer{background:#3F5142;color:#E8DCC0}
  .footer-links{gap:16px}
  .halura-footer{text-align:right}
 }
+
+
+/* Halura brand language: calm editorial illustration and continuous-growth message */
+.hero-philosophy{font-family:var(--font-display);font-size:clamp(1rem,2.2vw,1.2rem)!important;font-weight:700!important;color:#F3E3C5!important;margin:13px auto 5px!important;line-height:2!important}
+.hero>p:not(.hero-philosophy){opacity:.94}
+.about-inner{grid-template-columns:1.05fr .48fr .9fr;gap:26px}
+.about-illustration{display:flex;align-items:center;justify-content:center;min-height:180px;border-radius:22px;background:radial-gradient(circle at 50% 45%,rgba(245,238,220,.95),rgba(232,220,192,.35) 70%);overflow:hidden}
+.about-illustration svg{display:block;width:min(100%,250px);height:auto;filter:drop-shadow(0 8px 12px rgba(63,57,43,.08))}
+.halura-about{position:relative;overflow:hidden}
+.halura-about:before{content:"";position:absolute;width:220px;height:220px;border:1px solid rgba(111,143,114,.13);border-radius:50%;top:-145px;left:-65px;pointer-events:none}
+@media(max-width:900px){.about-inner{grid-template-columns:1fr  .7fr;}.about-copy{grid-column:1/-1}.about-illustration{min-height:145px}}
+@media(max-width:760px){.about-inner{grid-template-columns:1fr}.about-copy{grid-column:auto}.about-illustration{min-height:150px;max-height:170px}.about-illustration svg{width:205px}}
