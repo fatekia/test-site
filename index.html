@@ -43,9 +43,9 @@
         <path d="M310 118q10-14 20 0q-10 15-20 0ZM321 103q9-12 17 0q-8 12-17 0Z" fill="#829477" stroke="#E8DCC0" stroke-width="1.4"/>
       </svg>
     </div>
-    <span class="hero-eyebrow">هالورا؛ همراه رشد همه‌جانبه تو</span>
-    <h1>هر روز، یک قدم نزدیک‌تر به خودت</h1>
-    <p>با شناخت بهتر خودت شروع کن، قدم‌هایت را دنبال کن و رشدت را در طول زمان ببین.</p>
+    <span class="hero-eyebrow">مسیر تو، با ریتم خودت</span>
+    <h1>هالورا؛ همراه رشد همه‌جانبه تو</h1>
+    <p>در چهار مسیرِ حال من، شناخت من، ارتباط من و مسیر من، قدم‌به‌قدم روی سلامت، خودشناسی، رابطه‌ها و توانمندی‌هایت کار کن.</p>
   </div>
   <section class="halura-path" id="path-finder">
     <div class="path-inner">
@@ -73,30 +73,7 @@
           <span><b>پیشرفت من</b><small id="journey-xp">۰ امتیاز تجربه</small></span>
         </span>
       </div>
-      <div class="journey-roadmap">
-        <div class="journey-roadmap-heading">
-          <span class="eyebrow journey-english">Halura Journey</span>
-          <a class="journey-start-link" href="#screen-intro" onclick="startIntro();return false;">شروع مسیر</a>
-        </div>
-        <div class="journey-road journey-road-compact" aria-label="مسیر رشد هالورا از پایین به بالا">
-          <svg class="journey-road-drawing" viewBox="0 0 100 440" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-            <path class="journey-road-main" d="M50 425 C50 405 50 402 50 390 C50 365 62 360 62 342 C62 320 38 316 38 294 C38 272 62 268 62 246 C62 224 38 220 38 198 C38 176 62 172 62 150 C62 128 50 124 50 102 C50 88 50 72 50 56"/>
-            <g class="journey-road-arrowheads">
-              <path d="M45 373 Q50 380 55 373 M45 373 L50 380 L55 373"/>
-              <path d="M43 286 Q38 293 33 286 M43 286 L38 293 L33 286"/>
-              <path d="M57 198 Q62 205 67 198 M57 198 L62 205 L67 198"/>
-              <path d="M57 110 Q50 117 43 110 M57 110 L50 117 L43 110"/>
-              <path d="M44 67 L50 57 L56 67"/>
-            </g>
-          </svg>
-          <div class="journey-road-step road-step-5"><span class="road-step-no">۵</span><b>رشد در چهار مسیر</b></div>
-          <div class="journey-road-step road-step-4"><span class="road-step-no">۴</span><b>پیشرفت من</b></div>
-          <div class="journey-road-step road-step-3"><span class="road-step-no">۳</span><b>تمرین روزانه</b></div>
-          <div class="journey-road-step road-step-2"><span class="road-step-no">۲</span><b>ارزیابی من</b></div>
-          <div class="journey-road-step road-step-1"><span class="road-step-no">۱</span><b>تست شناخت</b></div>
-        </div>
-      </div>
-      </div>
+            </div>
   <section class="halura-about" id="about-halura" aria-labelledby="about-title">
     <div class="about-inner">
       <div class="about-copy">
@@ -310,14 +287,13 @@
         <button id="tabLogin" class="at" onclick="authTab('login')">ورود</button>
       </div>
       <div id="formSignup" class="auth-form">
-        <input id="suName" placeholder="نام و نام خانوادگی">
-        <input id="suEmail" placeholder="ایمیل" type="email" dir="ltr">
-        <input id="suPass" placeholder="رمز عبور (حداقل ۶ حرف)" type="password" dir="ltr">
+        <input id="suUsername" placeholder="نام کاربری" autocomplete="username" maxlength="24">
+        <input id="suPass" placeholder="رمز عبور (حداقل ۶ حرف)" type="password" autocomplete="new-password" dir="ltr">
         <button class="btn btn-primary" onclick="doSignup()">ساخت حساب رایگان</button>
       </div>
       <div id="formLogin" class="auth-form" style="display:none">
-        <input id="liEmail" placeholder="ایمیل یا نام کاربری" type="text" dir="ltr">
-        <input id="liPass" placeholder="رمز عبور" type="password" dir="ltr">
+        <input id="liUsername" placeholder="نام کاربری" type="text" autocomplete="username">
+        <input id="liPass" placeholder="رمز عبور" type="password" autocomplete="current-password" dir="ltr">
         <button class="btn btn-primary" onclick="doLogin()">ورود</button>
       </div>
     </div>
