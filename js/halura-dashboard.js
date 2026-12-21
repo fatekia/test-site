@@ -183,7 +183,7 @@
   if (typeof originalStartTest === "function") {
     window.startTest = function(testId) {
       const result = originalStartTest.apply(this,arguments);
-      const pathKey = window.activeHaluraPath || document.querySelector(".journey-tab.active")?.dataset.path || "calm";
+      const pathKey = document.querySelector(".journey-tab.active")?.dataset.path || window.activeHaluraPath || "calm";
       saveActivity({path_key:pathKey,activity_key:"assessment:"+testId,activity_type:"assessment",status:"in_progress"});
       return result;
     };
