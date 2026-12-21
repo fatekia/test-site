@@ -91,6 +91,29 @@
     }
     if (data?.suggested_path) {
       try { localStorage.setItem("halura_suggested_path", data.suggested_path); } catch (_) {}
+    } else {
+      let localSuggested = null;
+      try { localSuggested = localStorage.getItem("halura_suggested_path"); } catch (_) {}
+      if (["calm","self","rel","work"].includes(localSuggested)) {
+        const { error: suggestionError } = await db.from("user_progress").upsert({
+          user_id: currentSession.user.id, completed_paths: data?.completed_paths || [],
+          suggested_path: localSuggested, updated_at: new Date().toISOString()
+        }, { onConflict: "user_id" });
+        if (suggestionError) console.warn("Halura suggested path save:", suggestionError.message);
+        const answers = localStorage.getItem("halura_intro_answers");
+        if (answers) {
+          let parsedAnswers = [];
+          try { parsedAnswers = JSON.parse(answers); } catch (_) {}
+          const { error: introError } = await db.from("user_activity_progress").upsert({
+            user_id: currentSession.user.id, path_key: localSuggested,
+            domain_key: "initial_assessment", activity_key: "intro:baseline",
+            activity_type: "assessment", status: "completed",
+            progress_data: { answers: parsedAnswers }, completed_at: new Date().toISOString(),
+            updated_at: new Date().toISOString()
+          }, { onConflict: "user_id,activity_key" });
+          if (introError) console.warn("Halura intro save:", introError.message);
+        }
+      }
     }
   }
 
