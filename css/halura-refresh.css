@@ -195,3 +195,25 @@ footer{background:#3F5142;color:#E8DCC0}
 .halura-about:before{content:"";position:absolute;width:220px;height:220px;border:1px solid rgba(111,143,114,.13);border-radius:50%;top:-145px;left:-65px;pointer-events:none}
 @media(max-width:900px){.about-inner{grid-template-columns:1fr  .7fr;}.about-copy{grid-column:1/-1}.about-illustration{min-height:145px}}
 @media(max-width:760px){.about-inner{grid-template-columns:1fr}.about-copy{grid-column:auto}.about-illustration{min-height:150px;max-height:170px}.about-illustration svg{width:205px}}
+
+
+/* Quiet, compact first impression */
+.logo{display:flex;align-items:center;gap:10px}
+.brand-tagline{display:inline-block;margin-right:13px;padding-right:13px;border-right:1px solid rgba(111,143,114,.28);color:#6F765F;font-size:.78rem;font-weight:600;white-space:nowrap}
+.hero{padding:38px 20px 30px!important}
+.hero-art svg{max-height:150px}
+.hero h1{margin-bottom:7px!important}
+.hero>p:not(.hero-philosophy){max-width:570px;font-size:clamp(.86rem,1.8vw,.98rem)!important;line-height:1.85!important}
+.hero-eyebrow{margin-bottom:7px!important;padding:4px 11px!important}
+.path-topline{margin-bottom:14px}
+.footer-inner{gap:10px}
+@media(max-width:700px){
+ .brand-tagline{font-size:.68rem;margin-right:8px;padding-right:8px}
+ .hero{padding:25px 16px 21px!important}
+ .hero-art svg{max-height:112px}
+ .hero h1{font-size:1.55rem!important;line-height:1.5!important;margin-bottom:5px!important}
+ .hero>p:not(.hero-philosophy){font-size:.82rem!important;line-height:1.75!important}
+ .hero-eyebrow{font-size:.68rem!important;margin-bottom:5px!important}
+ .path-topline{margin-bottom:10px}
+}
+@media(max-width:380px){.brand-tagline{font-size:.62rem;margin-right:5px;padding-right:6px}}
