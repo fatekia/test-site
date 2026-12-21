@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Estedad:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=24">
-<link rel="stylesheet" href="css/halura-refresh.css?v=13">
+<link rel="stylesheet" href="css/halura-refresh.css?v=14">
 </head>
 <body>
 
@@ -48,11 +48,6 @@
   </div>
   <section class="halura-path" id="path-finder">
     <div class="path-inner">
-      <div class="journey-route" aria-label="Halura Journey؛ شروع مسیر">
-        <span class="eyebrow journey-english">Halura Journey</span>
-        <span class="journey-route-arrow" aria-hidden="true"><svg viewBox="0 0 76 32" focusable="false"><path d="M72 7C54 7 53 25 34 25S17 8 4 16m0 0 8-6m-8 6 9 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <a class="journey-start-link" href="#screen-intro" onclick="startIntro();return false;">شروع مسیر</a>
-      </div>
       <p class="journey-select-prompt">یکی از چهار مسیر را انتخاب کن</p>
       <div class="journey-tabs" role="tablist" aria-label="مسیرهای هالورا">
         <button class="journey-tab active" role="tab" aria-selected="true" data-path="calm" onclick="selectPathTab('calm')"><span class="tab-symbol">☼</span><span><b>حال من</b><small>احساسات و تعادل</small></span></button>
@@ -77,32 +72,32 @@
           <span><b>پیشرفت من</b><small id="journey-xp">۰ امتیاز تجربه</small></span>
         </span>
       </div>
-      <div class="journey-flow journey-flow-up" aria-label="مسیر پیوسته رشد هالورا؛ حرکت از پایین به بالا">
-        <svg class="journey-road-svg" viewBox="0 0 100 520" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-          <path class="journey-road-line" d="M78 500 C78 466 22 466 22 416 C22 366 78 366 78 312 C78 258 22 258 22 204 C22 150 78 150 78 96"/>
-          <g class="journey-road-arrows" fill="none" stroke="#89977a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M42 445 l-9 10 l12 4"/>
-            <path d="M57 347 l9 -10 l-12 -4"/>
-            <path d="M42 235 l-9 10 l12 4"/>
-            <path d="M57 131 l9 -10 l-12 -4"/>
-            <path d="M78 96 l-7 12 M78 96 l7 12"/>
-          </g>
-        </svg>
-        <div class="journey-flow-step flow-step-1"><span class="flow-number">۱</span><span class="flow-copy"><b>آزمون‌های شناخت</b><small>پاسخ به چند پرسش هدفمند</small></span></div>
-        <div class="journey-flow-step flow-step-2"><span class="flow-number">۲</span><span class="flow-copy"><b>جایگاه فعلی تو</b><small>دیدن نقطه شروع در چهار مسیر</small></span></div>
-        <div class="journey-flow-step flow-step-3"><span class="flow-number">۳</span><span class="flow-copy"><b>مأموریت‌های روزانه</b><small>تمرین‌های کوتاه و جذاب</small></span></div>
-        <div class="journey-flow-step flow-step-4"><span class="flow-number">۴</span><span class="flow-copy"><b>امتیاز و پیشرفت</b><small>ثبت قدم‌هایی که برمی‌داری</small></span></div>
-        <div class="journey-flow-step flow-step-5"><span class="flow-number">۵</span><span class="flow-copy"><b>رشد در چهار مسیر</b><small>تغییرهای کوچک و پیوسته</small></span></div>
+      <div class="journey-roadmap">
+        <div class="journey-roadmap-heading">
+          <span class="eyebrow journey-english">Halura Journey</span>
+          <a class="journey-start-link" href="#screen-intro" onclick="startIntro();return false;">شروع مسیر</a>
+        </div>
+        <div class="journey-road" aria-label="مسیر رشد هالورا از پایین به بالا">
+          <svg class="journey-road-drawing" viewBox="0 0 360 650" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <defs>
+              <marker id="haluraRoadHead" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+                <path d="M1 1 L9 5 L1 9" fill="none" stroke="#718568" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </marker>
+            </defs>
+            <g class="journey-road-strokes">
+              <path d="M112 585 C35 585 28 520 105 520" marker-end="url(#haluraRoadHead)"/>
+              <path d="M255 455 C330 455 332 390 255 390" marker-end="url(#haluraRoadHead)"/>
+              <path d="M105 325 C28 325 28 260 105 260" marker-end="url(#haluraRoadHead)"/>
+              <path d="M255 195 C330 195 332 130 255 130" marker-end="url(#haluraRoadHead)"/>
+            </g>
+          </svg>
+          <div class="journey-road-step road-step-5"><span class="road-step-no">۵</span><span><b>رشد در چهار مسیر</b><small>تغییرهای کوچک و پیوسته</small></span></div>
+          <div class="journey-road-step road-step-4"><span class="road-step-no">۴</span><span><b>امتیاز و پیشرفت</b><small>ثبت قدم‌هایی که برمی‌داری</small></span></div>
+          <div class="journey-road-step road-step-3"><span class="road-step-no">۳</span><span><b>مأموریت‌های روزانه</b><small>تمرین‌های کوتاه و جذاب</small></span></div>
+          <div class="journey-road-step road-step-2"><span class="road-step-no">۲</span><span><b>جایگاه فعلی تو</b><small>دیدن نقطه شروع در چهار مسیر</small></span></div>
+          <div class="journey-road-step road-step-1"><span class="road-step-no">۱</span><span><b>آزمون‌های شناخت</b><small>پاسخ به چند پرسش هدفمند</small></span></div>
+        </div>
       </div>
-        <div class="journey-flow-step flow-step-2"><span class="flow-number">۲</span><span class="flow-copy"><b>جایگاه فعلی تو</b><small>دیدن نقطه شروع در چهار مسیر</small></span></div>
-        <div class="journey-flow-step flow-step-3"><span class="flow-number">۳</span><span class="flow-copy"><b>مأموریت‌های روزانه</b><small>تمرین‌های کوتاه و جذاب</small></span></div>
-        <div class="journey-flow-step flow-step-4"><span class="flow-number">۴</span><span class="flow-copy"><b>امتیاز و پیشرفت</b><small>ثبت قدم‌هایی که برمی‌داری</small></span></div>
-        <div class="journey-flow-step flow-step-5"><span class="flow-number">۵</span><span class="flow-copy"><b>رشد در چهار مسیر</b><small>تغییرهای کوچک و پیوسته</small></span></div>
-      </div>
-      </div>
-      
-    </div>
-  </section>
   <section class="halura-about" id="about-halura" aria-labelledby="about-title">
     <div class="about-inner">
       <div class="about-copy">
