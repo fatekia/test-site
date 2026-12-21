@@ -4,8 +4,8 @@
  --copper:#8C6B54;--cream:#E8DCC0;--sand:#F5EEDC;--ink:#2C2A22;
  --primary:#765548;--primary-dark:#5F4237;--bg:#E8DCC0;--card:#F5EEDC;
  --text:#2C2A22;--muted:#5E5747;--border:#D9CDB2;--green:#6F8F72;
- --amber:#8C6B54;--font-display:"Vazirmatn",Tahoma,sans-serif;
- --font-ui:"Vazirmatn",Tahoma,sans-serif;
+ --amber:#8C6B54;--font-display:"Estedad",Tahoma,sans-serif;
+ --font-ui:"Estedad",Tahoma,sans-serif;
 }
 html{scroll-behavior:smooth;background:#E8DCC0}
 body{background:transparent;color:var(--ink);font-family:var(--font-ui);line-height:1.9}
@@ -484,12 +484,8 @@ body{
 
 
 /* Clearer Persian typography and a single connected Halura roadmap */
-@font-face{
- font-family:"Vazirmatn";
- src:url("../fonts/Vazirmatn-Regular.ttf") format("truetype");
- font-style:normal;font-weight:400;font-display:swap;
-}
-html,body,button,input,textarea,select{font-family:"Vazirmatn",Tahoma,sans-serif}
+
+html,body,button,input,textarea,select{font-family:"Estedad",Tahoma,sans-serif}
 .journey-route{gap:9px;margin:0 0 22px}
 .journey-route-arrow{flex:0 0 48px;min-width:48px;max-width:48px}
 .journey-route-arrow svg{height:20px}
@@ -529,4 +525,26 @@ html,body,button,input,textarea,select{font-family:"Vazirmatn",Tahoma,sans-serif
  .journey-flow-step b,.journey-flow-step small{grid-column:2}
  .flow-arrow{transform:rotate(-90deg);margin:0 8px;line-height:1}
  .journey-footer-tab{gap:7px;margin:18px auto 14px;padding:6px 9px}
+}
+
+
+/* Refined organic journey connectors and restored path prompt */
+html,body,button,input,textarea,select{font-family:"Estedad",Tahoma,sans-serif!important}
+:root{--font-display:"Estedad",Tahoma,sans-serif;--font-ui:"Estedad",Tahoma,sans-serif}
+.journey-route{gap:12px;margin:0 0 12px}
+.journey-route-arrow{flex:0 0 66px;min-width:66px;max-width:66px;color:#8b9878}
+.journey-route-arrow svg{width:100%;height:30px;overflow:visible}
+.journey-start-link{background:transparent!important;border:0!important;border-radius:0!important;padding:4px 0!important;color:#52654d!important;font-size:.88rem!important;font-weight:700!important;box-shadow:none!important;text-decoration:underline;text-decoration-color:rgba(82,101,77,.35);text-underline-offset:5px}
+.journey-start-link:hover{background:transparent!important;transform:translateX(-2px);text-decoration-color:#52654d}
+.journey-select-prompt{margin:0 0 14px;text-align:center;color:#6d705c;font-size:.91rem;font-weight:600;line-height:1.8}
+.flow-arrow{display:flex;align-items:center;justify-content:center;flex:0 0 42px;color:#9a987b}
+.flow-arrow svg{display:block;width:100%;height:30px;overflow:visible}
+.journey-flow{gap:3px}
+@media(max-width:700px){
+ .journey-route{gap:8px;margin-bottom:10px}
+ .journey-route-arrow{flex-basis:48px;min-width:48px;max-width:48px}
+ .journey-route-arrow svg{height:26px}
+ .journey-select-prompt{font-size:.84rem;margin-bottom:10px}
+ .flow-arrow{height:20px;transform:rotate(-90deg);margin:0 8px;line-height:1;flex:0 0 28px}
+ .flow-arrow svg{height:28px;width:40px}
 }
