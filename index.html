@@ -7,7 +7,7 @@
 <title>هالورا | هر روز، یک قدم نزدیک‌تر به خودت</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="css/style.css?v=24">
-<link rel="stylesheet" href="css/halura-refresh.css?v=6">
+<link rel="stylesheet" href="css/halura-refresh.css?v=7">
 </head>
 <body>
 
@@ -42,12 +42,11 @@
     <span class="hero-eyebrow">هالورا؛ همراه مسیر رشد تو</span>
     <h1>هر روز، یک قدم نزدیک‌تر به خودت.</h1>
     <p>با شناخت بهتر خودت شروع کن، قدم‌هایت را دنبال کن و رشدت را در طول زمان ببین.</p>
-    <button class="hero-start" onclick="startIntro()">شروع مسیر <span>←</span></button>
   </div>
   <section class="halura-path" id="path-finder">
     <div class="path-inner">
-      <div class="path-topline"><span class="eyebrow">مسیرهای هالورا</span><span class="journey-chip">مسیر تو، با ریتم خودت</span></div>
-      <div class="path-heading"><div><h2>یکی از چهار مسیر زیر را برای شروع رشد فردی انتخاب کن.</h2><p>می‌توانی پیشنهاد هالورا را ببینی یا خودت مسیر دلخواهت را انتخاب کنی.</p></div><div class="level-card"><span class="level-orb">✧</span><span><b>پیشرفت من</b><small id="journey-xp">۰ امتیاز تجربه</small></span></div></div>
+      <div class="path-topline"><span class="eyebrow journey-english">Halora Journey</span><span class="journey-chip">مسیر تو، با ریتم خودت</span></div>
+      <div class="path-heading"><div><h2>یکی از چهار مسیر زیر را برای شروع انتخاب کن.</h2><p>می‌توانی پیشنهاد هالورا را ببینی یا خودت مسیر دلخواهت را انتخاب کنی.</p></div><button class="hero-start path-start" onclick="startIntro()">شروع مسیر <span>←</span></button></div>
       <div class="journey-tabs" role="tablist" aria-label="مسیرهای هالورا">
         <button class="journey-tab active" role="tab" aria-selected="true" data-path="calm" onclick="selectPathTab('calm')"><span class="tab-symbol">☼</span><span><b>حال من</b><small>احساسات و تعادل</small></span></button>
         <button class="journey-tab" role="tab" aria-selected="false" data-path="self" onclick="selectPathTab('self')"><span class="tab-symbol">✧</span><span><b>شناخت من</b><small>شخصیت و ارزش‌ها</small></span></button>
@@ -1005,12 +1004,12 @@ function testCard(id){
 }
 /* ═══════════ شناخت اولیه و پیشنهاد مسیر ═══════════ */
 const INTRO_QUESTIONS = [
- {q:'این روزها بیشتر دوست داری کدام بخش از زندگی‌ات را بهتر بشناسی؟',o:[['احساسات و حال درونی‌ام','calm'],['ویژگی‌ها و خواسته‌های خودم','self'],['رابطه‌ها و ارتباطم با دیگران','rel'],['توانایی‌ها و آینده‌ام','work']]},
- {q:'وقتی با یک مسئله روبه‌رو می‌شوی، معمولاً اول چه چیزی ذهنت را درگیر می‌کند؟',o:[['فشار و احساسی که تجربه می‌کنم','calm'],['اینکه چرا چنین واکنشی دارم','self'],['تأثیرش بر رابطه‌ام با دیگران','rel'],['راه‌حل و قدم بعدی','work']]},
- {q:'کدام موضوع برایت سؤال‌برانگیزتر است؟',o:[['چطور آرام‌تر و متعادل‌تر باشم؟','calm'],['واقعاً چه چیزهایی برایم مهم‌اند؟','self'],['چطور بهتر حرف بزنم و شنونده باشم؟','rel'],['در چه مسیری توانایی بیشتری دارم؟','work']]},
- {q:'در پایان یک روز خوب، دوست داری چه حسی داشته باشی؟',o:[['سبکی و آرامش','calm'],['حس نزدیک‌تر شدن به خودم','self'],['صمیمیت و ارتباط خوب','rel'],['پیشرفت و حرکت رو به جلو','work']]},
- {q:'اگر قرار باشد روی یک تغییر کوچک تمرکز کنی، کدام را انتخاب می‌کنی؟',o:[['مراقبت بهتر از حال و انرژی‌ام','calm'],['شناخت عادت‌ها و ارزش‌هایم','self'],['بهتر کردن کیفیت رابطه‌هایم','rel'],['روشن‌تر کردن هدف‌هایم','work']]},
- {q:'دوست داری هالورا در قدم اول بیشتر در چه چیزی همراهت باشد؟',o:[['شناخت احساسات و مدیریت فشار روزمره','calm'],['شناخت شخصیت، علاقه‌ها و ارزش‌ها','self'],['شناخت نیازها و مرزهای ارتباطی','rel'],['کشف توانمندی‌ها و مسیر آینده','work']]}
+ {q:'این روزها شرایط زندگی‌ات بیشتر شبیه کدام گزینه است؟',o:[['در حال تحصیل هستم','work'],['شاغلم یا به دنبال کارم','work'],['بیشتر درگیر مسئولیت‌های خانه و خانواده‌ام','rel'],['در آستانه یک تغییر یا شروع تازه‌ام','self']]},
+ {q:'بیشترِ فکر و انرژی‌ات این روزها صرف چه موضوعی می‌شود؟',o:[['فشارها و حال روحی‌ام','calm'],['شناخت خودم و تصمیم‌هایم','self'],['رابطه‌ها و آدم‌های اطرافم','rel'],['تحصیل، کار و آینده‌ام','work']]},
+ {q:'وقتی روز سختی را می‌گذرانی، بیشتر به چه چیزی نیاز داری؟',o:[['آرامش و کمی فاصله گرفتن از فشارها','calm'],['فهمیدن دلیل احساسات و واکنش‌هایم','self'],['حمایت و گفت‌وگوی بهتر با دیگران','rel'],['یک راه‌حل روشن و قدم بعدی','work']]},
+ {q:'کدام موضوع بیشتر از همه ذهنت را مشغول می‌کند؟',o:[['مدیریت استرس و حفظ تعادل','calm'],['اعتماد به خود و شناخت خواسته‌هایم','self'],['درک متقابل و مرزبندی در رابطه‌ها','rel'],['انتخاب مسیر تحصیلی یا شغلی','work']]},
+ {q:'دوست داری کدام بخش از زندگی‌ات تغییر مثبت‌تری کند؟',o:[['حال روزانه و مراقبت از خودم','calm'],['عادت‌ها، باورها و انتخاب‌هایم','self'],['کیفیت ارتباطم با دیگران','rel'],['هدف‌ها و مسیر آینده‌ام','work']]},
+ {q:'هالورا در قدم اول بیشتر در چه زمینه‌ای همراهت باشد؟',o:[['شناخت احساسات و مراقبت از حال خودم','calm'],['شناخت شخصیت، ارزش‌ها و علاقه‌هایم','self'],['شناخت نیازها و مرزهای ارتباطی‌ام','rel'],['کشف توانمندی‌ها و برنامه‌ریزی برای آینده','work']]}
 ];
 let introIndex=0, introAnswers=new Array(INTRO_QUESTIONS.length).fill(null), suggestedPath='self';
 function startIntro(){introIndex=0;introAnswers=new Array(INTRO_QUESTIONS.length).fill(null);renderIntro();go('intro');}
@@ -1064,15 +1063,12 @@ function selectPathTab(key){
   });
   const p = PATHS[key];
   $('path-kicker').textContent=p.kicker; $('path-panel-title').textContent=p.title; $('path-panel-desc').textContent=p.desc;
-  const done = JSON.parse(localStorage.getItem('halura_done_paths')||'[]');
-  $('journey-xp').textContent = fa(done.length*25) + ' امتیاز تجربه';
 }
 function openPathTests(){ startPathAssessment(activePath); }
 function awardPathProgress(){
   const key = activePath;
   const done = JSON.parse(localStorage.getItem('halura_done_paths')||'[]');
   if(!done.includes(key)){ done.push(key); localStorage.setItem('halura_done_paths',JSON.stringify(done)); }
-  $('journey-xp').textContent = fa(done.length*25) + ' امتیاز تجربه';
 }
 function renderHome(){
   const dp = $("dropPanel"); dp.innerHTML = "";
