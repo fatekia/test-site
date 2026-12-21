@@ -366,7 +366,7 @@ body::before{content:none!important;display:none!important}
 /* New illustrated tea-garden landscape background inspired by the reference pin */
 html,body{background-color:#f2e6c9!important}
 body{
-  background-image:url("../images/halora-landscape.svg")!important;
+  background-image:url("../images/halora-landscape.svg?v=2")!important;
   background-size:100% auto!important;
   background-position:center top!important;
   background-repeat:repeat-y!important;
@@ -375,21 +375,21 @@ body{
 .hero{
   background-image:
     linear-gradient(115deg,rgba(63,81,66,.72),rgba(63,81,66,.55)),
-    url("../images/halora-landscape.svg")!important;
+    url("../images/halora-landscape.svg?v=2")!important;
   background-size:cover,cover!important;
   background-position:center,center 22%!important;
   background-repeat:no-repeat!important;
 }
 .halura-path{
   background-color:rgba(242,230,201,.48)!important;
-  background-image:linear-gradient(rgba(242,230,201,.30),rgba(242,230,201,.30)),url("../images/halora-landscape.svg")!important;
+  background-image:linear-gradient(rgba(242,230,201,.30),rgba(242,230,201,.30)),url("../images/halora-landscape.svg?v=2")!important;
   background-size:cover,cover!important;
   background-position:center,center 42%!important;
   background-repeat:no-repeat!important;
 }
 .halura-about{
   background-color:rgba(242,230,201,.5)!important;
-  background-image:linear-gradient(rgba(242,230,201,.30),rgba(242,230,201,.30)),url("../images/halora-landscape.svg")!important;
+  background-image:linear-gradient(rgba(242,230,201,.30),rgba(242,230,201,.30)),url("../images/halora-landscape.svg?v=2")!important;
   background-size:cover,cover!important;
   background-position:center,center 78%!important;
   background-repeat:no-repeat!important;
