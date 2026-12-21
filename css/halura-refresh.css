@@ -361,3 +361,51 @@ body::before{content:none!important;display:none!important}
 @media(max-width:600px){
   .path-start,.hero-start.path-start{padding:7px 15px!important;min-height:37px!important;font-size:.8rem!important}
 }
+
+
+/* New illustrated tea-garden landscape background inspired by the reference pin */
+html,body{background-color:#f2e6c9!important}
+body{
+  background-image:url("../images/halora-landscape.svg")!important;
+  background-size:100% auto!important;
+  background-position:center top!important;
+  background-repeat:repeat-y!important;
+  background-attachment:scroll!important;
+}
+.hero{
+  background-image:
+    linear-gradient(115deg,rgba(63,81,66,.72),rgba(63,81,66,.55)),
+    url("../images/halora-landscape.svg")!important;
+  background-size:cover,cover!important;
+  background-position:center,center 22%!important;
+  background-repeat:no-repeat!important;
+}
+.halura-path{
+  background-color:rgba(242,230,201,.48)!important;
+  background-image:linear-gradient(rgba(242,230,201,.30),rgba(242,230,201,.30)),url("../images/halora-landscape.svg")!important;
+  background-size:cover,cover!important;
+  background-position:center,center 42%!important;
+  background-repeat:no-repeat!important;
+}
+.halura-about{
+  background-color:rgba(242,230,201,.5)!important;
+  background-image:linear-gradient(rgba(242,230,201,.30),rgba(242,230,201,.30)),url("../images/halora-landscape.svg")!important;
+  background-size:cover,cover!important;
+  background-position:center,center 78%!important;
+  background-repeat:no-repeat!important;
+}
+.hero::after{display:none!important;content:none!important}
+.path-start,.hero-start.path-start{
+  background:#a7b88a!important;
+  color:#344536!important;
+  padding:7px 15px!important;
+  min-height:38px!important;
+  font-size:.82rem!important;
+  border-radius:999px!important;
+  box-shadow:0 4px 12px rgba(63,81,66,.13)!important;
+}
+.path-start:hover,.hero-start.path-start:hover{background:#b6c49c!important}
+@media(max-width:600px){
+ body{background-size:auto 1000px!important;background-repeat:repeat-y!important}
+ .path-start,.hero-start.path-start{padding:6px 13px!important;min-height:35px!important;font-size:.78rem!important}
+}
