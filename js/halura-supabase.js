@@ -36,22 +36,40 @@
     }
   };
 
+  // Supabase Auth does not offer username/password as a native provider.
+  // A deterministic, non-deliverable alias is used internally; email confirmation
+  // must be disabled in the Supabase Auth dashboard before enabling this flow.
+  function normalizeUsername(value) {
+    return String(value || "").normalize("NFKC").trim().toLowerCase();
+  }
+  function validUsername(value) {
+    return /^[\\p{L}\\p{N}._-]{3,24}$/u.test(value) &&
+      !/^[._-]|[._-]$/.test(value) && !/[._-]{2}/.test(value);
+  }
+  function usernameAuthEmail(value) {
+    const encoded = Array.from(normalizeUsername(value))
+      .map(char => char.codePointAt(0).toString(16)).join("-");
+    return "u-" + encoded + "@username.halura.invalid";
+  }
+
   window.doSignup = async function () {
-    const name = document.getElementById("suName").value.trim();
-    const email = document.getElementById("suEmail").value.trim();
+    const username = normalizeUsername(document.getElementById("suUsername").value);
     const password = document.getElementById("suPass").value;
-    if (!name || !email || password.length < 6) {
-      showMessage("لطفاً نام، ایمیل و رمز عبور حداقل ۶ حرفی را وارد کن.");
+    if (!validUsername(username) || password.length < 6) {
+      showMessage("نام کاربری باید ۳ تا ۲۴ نویسه و شامل حروف، عدد، نقطه، خط تیره یا زیرخط باشد؛ رمز عبور هم حداقل ۶ نویسه باشد.");
       return;
     }
     const { data, error } = await db.auth.signUp({
-      email, password, options: { data: { full_name: name }, emailRedirectTo: "https://fatekia.github.io/test-site/" }
+      email: usernameAuthEmail(username),
+      password,
+      options: { data: { username, full_name: username } }
     });
-    if (error) { showMessage("ثبت‌نام انجام نشد: " + error.message); return; }
+    if (error) {
+      showMessage("ثبت‌نام انجام نشد: " + error.message);
+      return;
+    }
     if (!data.session) {
-      showMessage("حساب ساخته شد. برای فعال‌کردن آن، ایمیل تأیید را بررسی کن؛ سپس وارد شو.");
-      window.authTab("login");
-      document.getElementById("liEmail").value = email;
+      showMessage("ورود بدون تأیید ایمیل هنوز در تنظیمات احراز هویت سوپابیس فعال نشده است. تا فعال‌شدن آن، حساب جدید قابل استفاده نیست.");
       return;
     }
     currentSession = data.session;
@@ -61,11 +79,14 @@
   };
 
   window.doLogin = async function () {
-    const email = document.getElementById("liEmail").value.trim();
+    const usernameOrEmail = document.getElementById("liUsername").value.trim();
     const password = document.getElementById("liPass").value;
-    if (!email || !password) { showMessage("ایمیل و رمز عبور را وارد کن."); return; }
-    const { data, error } = await db.auth.signInWithPassword({ email, password });
-    if (error) { showMessage("ورود انجام نشد. ایمیل و رمز عبور را بررسی کن."); return; }
+    if (!usernameOrEmail || !password) { showMessage("نام کاربری و رمز عبور را وارد کن."); return; }
+    const loginEmail = usernameOrEmail.includes("@")
+      ? usernameOrEmail
+      : usernameAuthEmail(usernameOrEmail);
+    const { data, error } = await db.auth.signInWithPassword({ email: loginEmail, password });
+    if (error) { showMessage("ورود انجام نشد. نام کاربری و رمز عبور را بررسی کن."); return; }
     currentSession = data.session;
     window.updateAuth();
     window.afterAuth();
