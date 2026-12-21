@@ -95,7 +95,7 @@
               <div class="hd-path-top"><span class="hd-path-dot"></span><span>${esc(PATHS[key].name)}</span><small>${status}</small></div>
               <h4>${esc(PATHS[key].subtitle)}</h4><p>${esc(PATHS[key].description)}</p>
               <div class="hd-progress"><span style="width:${pct}%"></span></div>
-              <div class="hd-path-meta"><span>${fa(pct)}٪</span><span>آخرین فعالیت: ${esc(last)}</span></div>
+              <div class="hd-path-meta"><span>${pct ? fa(pct)+"٪ پیشرفت" : row.status === "in_progress" ? "شروع شده" : "هنوز آغاز نشده"}</span><span>آخرین فعالیت: ${esc(last)}</span></div>
               <button type="button" class="hd-link-btn" onclick="window.openGrowthPath('${key}')">${row.status === "not_started" ? "آشنایی و شروع مسیر" : "ادامه مسیر"} ←</button>
             </article>`;
           }).join("")}
