@@ -931,3 +931,16 @@ h1,h2.section,.cat-head h2,.logo-txt b,.journey-flow-step b,.flow-number,
  .journey-road-step b{font-size:.72rem}
  .journey-road-step small{font-size:.59rem}
 }
+
+/* Keep the winding arrows in the clear gutter between alternating labels */
+.journey-road-step{width:36%!important}
+.road-step-5,.road-step-3,.road-step-1{left:4%!important}
+.road-step-4,.road-step-2{right:4%!important}
+@media(max-width:600px){
+ .journey-road-step{width:36%!important}
+ .road-step-5,.road-step-3,.road-step-1{left:3%!important}
+ .road-step-4,.road-step-2{right:3%!important}
+}
+@media(max-width:360px){
+ .journey-road-step{width:37%!important}
+}
