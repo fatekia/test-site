@@ -42,7 +42,7 @@
     <span class="hero-eyebrow">هالورا؛ همراه مسیر رشد تو</span>
     <h1>هر روز، یک قدم نزدیک‌تر به خودت.</h1>
     <p>با شناخت بهتر خودت شروع کن، قدم‌هایت را دنبال کن و رشدت را در طول زمان ببین.</p>
-    <button class="hero-start" onclick="startIntro()">شروع خودشناسی <span>←</span></button>
+    <button class="hero-start" onclick="startIntro()">شروع مسیر <span>←</span></button>
   </div>
   <section class="halura-path" id="path-finder">
     <div class="path-inner">
@@ -55,7 +55,7 @@
         <button class="journey-tab" role="tab" aria-selected="false" data-path="work" onclick="selectPathTab('work')"><span class="tab-symbol">⌁</span><span><b>مسیر من</b><small>توانمندی و آینده</small></span></button>
       </div>
       <div class="journey-panel">
-        <div class="journey-panel-copy"><span class="panel-kicker" id="path-kicker">مسیر اول · مراقبت از خود</span><h3 id="path-panel-title">آرامش، از یک مکث کوچک شروع می‌شود.</h3><p id="path-panel-desc">با چند پرسش کوتاه، تصویر روشن‌تری از فشارهای روزمره و عادت‌های آرام‌کننده‌ات پیدا کن.</p><div class="path-meta"><span>◷ حدود ۵ دقیقه</span><span>✦ شروع رایگان</span></div><button class="journey-cta" id="path-cta" onclick="openPathTests()">دیدن آزمون‌های این مسیر <span>←</span></button></div>
+        <div class="journey-panel-copy"><span class="panel-kicker" id="path-kicker">مسیر اول · مراقبت از خود</span><h3 id="path-panel-title">اول از حال امروزت شروع کن.</h3><p id="path-panel-desc">یک ارزیابی کوتاه انجام بده، بعد یک تمرین ساده برای مراقبت از خودت دریافت کن.</p><div class="path-meta"><span>◷ حدود ۵ دقیقه</span><span>✦ شروع رایگان</span></div><button class="journey-cta" id="path-cta" onclick="openPathTests()">شروع ارزیابی اولیه <span>←</span></button></div>
         <div class="journey-art" aria-hidden="true"><div class="art-sun"></div><div class="art-leaf leaf-one"></div><div class="art-leaf leaf-two"></div><div class="art-stem"></div><div class="art-stone"></div><span class="art-spark spark-one">✦</span><span class="art-spark spark-two">✧</span></div>
       </div>
       
@@ -128,7 +128,16 @@
         <h3 id="intro-result-path"></h3>
         <p id="intro-result-desc"></p>
       </div>
-      <button class="btn btn-primary" onclick="openSuggestedPath()">رفتن به پرسش‌های این مسیر <span>←</span></button>
+      <button class="btn btn-primary" onclick="openSuggestedPath()">شروع ارزیابی اولیه این مسیر <span>←</span></button>
+      <div class="intro-alternatives">
+        <span>اگر ترجیح می‌دهی، خودت مسیر دیگری را انتخاب کن:</span>
+        <div class="intro-path-choices">
+          <button onclick="chooseIntroPath('calm')">حال من</button>
+          <button onclick="chooseIntroPath('self')">شناخت من</button>
+          <button onclick="chooseIntroPath('rel')">ارتباط من</button>
+          <button onclick="chooseIntroPath('work')">مسیر من</button>
+        </div>
+      </div>
       <button class="back-link intro-again" onclick="startIntro()">پاسخ‌دادن دوباره</button>
       <p class="intro-note">این پیشنهاد قطعی یا برچسبی درباره شخصیت تو نیست؛ هر زمان خواستی می‌توانی مسیر دیگری را انتخاب کنی.</p>
     </div>
@@ -1025,9 +1034,12 @@ function introNext(){
  try{localStorage.setItem('halura_intro_answers',JSON.stringify(introAnswers));localStorage.setItem('halura_suggested_path',suggestedPath);}catch(e){}
  go('intro-result');
 }
-function openSuggestedPath(){selectPathTab(suggestedPath);openCat(PATHS[suggestedPath].cat);}
+const PATH_START_TESTS={calm:'calm_start',self:'self_start',rel:'rel_start',work:'career_start'};
+function chooseIntroPath(key){if(!PATHS[key])return;suggestedPath=key;try{localStorage.setItem('halura_suggested_path',key);}catch(e){}openSuggestedPath();}
+function openSuggestedPath(){startPathAssessment(suggestedPath);}
+function startPathAssessment(key){if(!PATH_START_TESTS[key]||!TESTS[PATH_START_TESTS[key]])return;selectPathTab(key);startTest(PATH_START_TESTS[key]);}
 const PATHS = {
-  calm:{cat:'psych', kicker:'مسیر اول · حال من', title:'به حال امروزت فرصت شنیده‌شدن بده.', desc:'احساسات، فشارهای روزمره و چیزهایی را که به تعادل تو کمک می‌کنند، با مهربانی و بدون قضاوت بررسی کن.'},
+  calm:{cat:'psych', kicker:'مسیر اول · مراقبت از خود', title:'به حال امروزت فرصت شنیده‌شدن بده.', desc:'احساسات، فشارهای روزمره و چیزهایی را که به تعادل تو کمک می‌کنند، با مهربانی و بدون قضاوت بررسی کن.'},
   self:{cat:'self', kicker:'مسیر دوم · شناخت من', title:'خودت را فراتر از یک برچسب بشناس.', desc:'ارزش‌ها، ویژگی‌ها، علاقه‌ها و توانمندی‌هایت را کشف کن؛ هیچ آزمونی تمامِ تو را تعریف نمی‌کند.'},
   rel:{cat:'rel', kicker:'مسیر سوم · ارتباط من', title:'ارتباط آگاهانه از شناخت خودمان شروع می‌شود.', desc:'نیازها، مرزهای شخصی و الگوهای ارتباطی‌ات را بهتر ببین تا رابطه‌های سالم‌تری بسازی.'},
   work:{cat:'career', kicker:'مسیر چهارم · مسیر من', title:'آینده را با قدم‌های کوچک روشن‌تر کن.', desc:'علایق، توانمندی‌ها و اولویت‌هایت را بشناس و برای انتخاب‌های تحصیلی و شغلی آگاهانه‌تر آماده شو.'}
@@ -1045,7 +1057,7 @@ function selectPathTab(key){
   const done = JSON.parse(localStorage.getItem('halura_done_paths')||'[]');
   $('journey-xp').textContent = fa(done.length*25) + ' امتیاز تجربه';
 }
-function openPathTests(){ openCat(PATHS[activePath].cat); }
+function openPathTests(){ startPathAssessment(activePath); }
 function awardPathProgress(){
   const key = activePath;
   const done = JSON.parse(localStorage.getItem('halura_done_paths')||'[]');
@@ -1326,7 +1338,20 @@ function showResult(){
   const paid = !!localStorage.getItem(paidKey(cur));
   const pn = document.querySelector(".paid-note");
   if(pn) pn.style.display = paid ? "block" : "none";
-  html += paid ? deepHTML(t, r) : upsellHTML(t);
+  if(PATH_START_TESTS[cur]){
+    const tier=getTier(t,r.pct);
+    const practice=(tier.tips&&tier.tips[0])||'امروز چند دقیقه مکث کن و یک مشاهده درباره تجربه‌ات یادداشت کن.';
+    const nextNames={calm:'آزمون‌های بیشتر درباره حال و تعادل',self:'آزمون‌های بیشتر برای شناخت ویژگی‌ها و ارزش‌ها',rel:'آزمون‌های بیشتر درباره ارتباط و رابطه',career:'آزمون‌های بیشتر درباره توانمندی و آینده'};
+    html += `<div class="path-practice">
+      <span class="practice-kicker">قدم بعدی · تمرین امروز</span>
+      <h4>یک تمرین کوچک برای شروع</h4>
+      <p>${practice}</p>
+      <div class="practice-foot">این تمرین را با توجه به شرایط خودت انجام بده؛ لازم نیست کامل یا بی‌نقص باشد.</div>
+      <button class="btn btn-primary" onclick="openCat(PATHS[activePath].cat)">${nextNames[activePath]} <span>←</span></button>
+    </div>`;
+  } else {
+    html += paid ? deepHTML(t, r) : upsellHTML(t);
+  }
   $("r-card").innerHTML = html;
   animateNums();
 }
