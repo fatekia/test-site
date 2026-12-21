@@ -1110,15 +1110,15 @@ function selectPathTab(key){
   updateJourneyXp();
 }
 function updateJourneyXp(){
-  const done = JSON.parse(localStorage.getItem('halura_done_paths')||'[]');
+  const started = JSON.parse(localStorage.getItem('halura_started_paths')||'[]');
   const xp = $('journey-xp');
-  if(xp) xp.textContent = fa(done.length*25) + ' امتیاز تجربه';
+  if(xp) xp.textContent = fa(started.length*25) + ' امتیاز تجربه';
 }
 function openPathTests(){ startPathAssessment(activePath); }
 function awardPathProgress(){
   const key = activePath;
-  const done = JSON.parse(localStorage.getItem('halura_done_paths')||'[]');
-  if(!done.includes(key)){ done.push(key); localStorage.setItem('halura_done_paths',JSON.stringify(done)); }
+  const started = JSON.parse(localStorage.getItem('halura_started_paths')||'[]');
+  if(!started.includes(key)){ started.push(key); localStorage.setItem('halura_started_paths',JSON.stringify(started)); }
   updateJourneyXp();
 }
 function renderHome(){
