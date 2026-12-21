@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1800" viewBox="0 0 1200 1800">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f2e6c9"/><stop offset=".55" stop-color="#e9e2ca"/><stop offset="1" stop-color="#d8ddc8"/></linearGradient>
+ <linearGradient id="hill" x2="0" y2="1"><stop stop-color="#a7b88a"/><stop offset="1" stop-color="#3f5142"/></linearGradient>
+ <linearGradient id="mist" x2="0" y2="1"><stop stop-color="#f4ead2" stop-opacity=".08"/><stop offset="1" stop-color="#f4ead2" stop-opacity=".78"/></linearGradient>
+ <g id="leaf"><path d="M0 0C-36-38-31-79 7-92C42-62 35-23 0 0Z" fill="#6f8f72" stroke="#3f5142" stroke-width="3"/><path d="M0 0L6-78" fill="none" stroke="#d7ddc4" stroke-width="2"/></g>
+ <g id="blossom" fill="#f7f0dc" stroke="#b8aa87" stroke-width="2"><ellipse cy="-19" rx="11" ry="19"/><ellipse cy="-19" rx="11" ry="19" transform="rotate(72)"/><ellipse cy="-19" rx="11" ry="19" transform="rotate(144)"/><ellipse cy="-19" rx="11" ry="19" transform="rotate(216)"/><ellipse cy="-19" rx="11" ry="19" transform="rotate(288)"/><circle r="7" fill="#b58d57" stroke="none"/></g>
+</defs>
+<rect width="1200" height="1800" fill="url(#sky)"/>
+<!-- distant ridges -->
+<path d="M0 510Q170 330 320 430T620 390T930 350T1200 420V1040H0Z" fill="#9ba98c" opacity=".55"/>
+<path d="M0 650Q180 470 350 550T680 475T980 500T1200 460V1100H0Z" fill="#6f806c" opacity=".55"/>
+<path d="M0 760Q180 610 360 690T690 600T970 650T1200 570V1200H0Z" fill="#a7b88a" opacity=".68"/>
+<!-- rolling tea hills -->
+<path d="M0 930Q170 770 360 890Q540 1010 700 830Q890 650 1200 830V1800H0Z" fill="url(#hill)"/>
+<path d="M0 1120Q180 930 370 1050T730 1000T1200 900V1800H0Z" fill="#526c50"/>
+<path d="M0 1340Q230 1110 430 1250T830 1190T1200 1110V1800H0Z" fill="#3f5944"/>
+<!-- tea terrace strokes -->
+<g fill="none" stroke="#c4c99c" stroke-width="8" opacity=".38">
+ <path d="M-40 1010Q160 840 365 960T760 870T1240 930"/>
+ <path d="M-40 1090Q160 920 365 1040T760 950T1240 1010"/>
+ <path d="M-40 1180Q160 1010 365 1130T760 1040T1240 1100"/>
+ <path d="M-40 1280Q160 1110 365 1230T760 1140T1240 1200"/>
+ <path d="M-40 1390Q160 1220 365 1340T760 1250T1240 1310"/>
+ <path d="M-40 1510Q160 1340 365 1460T760 1370T1240 1430"/>
+</g>
+<!-- mist bands -->
+<path d="M0 650Q240 570 470 650T920 630T1200 650V900Q930 830 700 900T230 870T0 910Z" fill="url(#mist)"/>
+<path d="M0 870Q240 800 500 870T960 850T1200 880V1060Q920 1000 650 1050T180 1040T0 1080Z" fill="#f2e6c9" opacity=".3"/>
+<!-- pavilion -->
+<g transform="translate(890 425)" stroke="#4b5140" stroke-width="12" stroke-linejoin="round">
+ <path d="M-30 70L0 25L130 25L165 70Z" fill="#765548"/>
+ <path d="M-55 28Q62-70 190 28L160 24Q65-26-25 24Z" fill="#3f5142"/>
+ <path d="M-30 70V190M150 70V190M-42 190H164" fill="none"/>
+ <path d="M-15 90H135M-15 120H135M-15 150H135" fill="none" stroke-width="7"/>
+ <path d="M-58 28L-75 38M188 28L205 38" fill="none"/>
+</g>
+<!-- left blossom branch -->
+<g fill="none" stroke="#594d3b" stroke-width="17" stroke-linecap="round">
+ <path d="M-70 110Q130 180 250 100T470 40"/>
+ <path d="M120 145Q145 55 210 -10"/>
+ <path d="M260 110Q315 60 345 -20"/>
+</g>
+<g>
+ <use href="#leaf" transform="translate(95 126) rotate(-60) scale(1.05)"/>
+ <use href="#leaf" transform="translate(185 93) rotate(25)"/>
+ <use href="#leaf" transform="translate(292 87) rotate(-48)"/>
+ <use href="#leaf" transform="translate(350 55) rotate(32) scale(.8)"/>
+ <use href="#blossom" transform="translate(95 155) scale(1.15)"/>
+ <use href="#blossom" transform="translate(178 92) scale(.9)"/>
+ <use href="#blossom" transform="translate(285 67) scale(.8)"/>
+ <use href="#blossom" transform="translate(380 35) scale(.72)"/>
+</g>
+<!-- right lower branch -->
+<g fill="none" stroke="#594d3b" stroke-width="15" stroke-linecap="round">
+ <path d="M1230 1500Q1040 1390 950 1510T720 1650"/>
+ <path d="M1010 1450Q1025 1550 1110 1630"/>
+ <path d="M875 1540Q825 1610 800 1710"/>
+</g>
+<g>
+ <use href="#leaf" transform="translate(1090 1455) rotate(115)"/>
+ <use href="#leaf" transform="translate(1000 1475) rotate(-35)"/>
+ <use href="#leaf" transform="translate(900 1545) rotate(130)"/>
+ <use href="#leaf" transform="translate(820 1620) rotate(-25)"/>
+ <use href="#blossom" transform="translate(1090 1550) scale(1.25)"/>
+ <use href="#blossom" transform="translate(960 1620) scale(.95)"/>
+ <use href="#blossom" transform="translate(790 1690) scale(.8)"/>
+</g>
+<!-- fine botanical side leaves -->
+<g fill="none" stroke="#6f8f72" stroke-width="5" opacity=".7">
+ <path d="M-20 780Q100 700 170 600M35 740Q-5 690 10 650Q60 672 62 715M88 690Q92 635 145 620Q150 672 108 705"/>
+ <path d="M1210 1030Q1100 960 1060 850M1165 985Q1195 935 1175 900Q1130 920 1135 960M1105 930Q1090 875 1045 865Q1040 915 1080 945"/>
+</g>
+<rect width="1200" height="1800" fill="#f2e6c9" opacity=".13"/>
+</svg>
