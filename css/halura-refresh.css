@@ -48,3 +48,7 @@ footer{background:#3F5142;color:#E8DCC0}
 @media(max-width:700px){.hero{padding:48px 17px 42px}.wrap{padding:25px 16px 44px}.site-links{gap:12px}.site-links a{font-size:.8rem}}
 @media(max-width:560px){.site-links{display:none}.hero h1{font-size:1.7rem}.hero-start{padding:10px 22px}.q-card{padding:22px 16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.caret{animation:none}.card,.hero-start{transition:none}}
+
+.hero-art{width:min(230px,58vw);height:auto;margin:0 auto 10px;filter:drop-shadow(0 8px 10px rgba(30,25,20,.12))}
+.hero-art svg{display:block;width:100%;height:auto;overflow:visible}
+@media(max-width:560px){.hero-art{width:178px;margin-bottom:8px}}
