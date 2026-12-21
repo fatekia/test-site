@@ -261,3 +261,38 @@ footer{background:#3F5142;color:#E8DCC0}
 .path-practice p{margin:0;color:#575345;line-height:2}
 .practice-foot{margin:12px 0 17px;color:#8b8474;font-size:.77rem;line-height:1.8}
 @media(max-width:600px){.intro-path-choices{grid-template-columns:repeat(2,minmax(0,1fr))}.path-practice{padding:17px}}
+
+
+/* Readability and first-action clarity */
+.hero-start{
+  display:inline-flex!important;align-items:center;justify-content:center;
+  min-width:154px;min-height:48px;margin-top:18px!important;padding:12px 22px!important;
+  border:1px solid #405744!important;border-radius:999px!important;
+  background:#405744!important;color:#fff!important;
+  font-size:1rem!important;font-weight:850!important;line-height:1.5;
+  box-shadow:0 7px 18px rgba(48,67,51,.2)!important;
+}
+.hero-start:hover{background:#304936!important;color:#fff!important;transform:translateY(-2px)!important}
+.hero-start span{color:#fff!important}
+.path-heading p{color:#4f5144!important;font-weight:700!important;font-size:.96rem!important;line-height:1.9}
+.journey-tab b{font-size:.98rem!important;font-weight:850!important}
+.journey-tab small{font-size:.76rem!important;font-weight:650!important;opacity:1!important}
+.panel-kicker,.about-kicker,.intro-kicker{font-weight:850!important;color:#4f6848!important}
+.journey-panel-copy h3,.about-copy h2,.intro-shell h2,.intro-result-shell h2{font-weight:850!important}
+.journey-panel-copy p,.about-points li,.about-copy small,.intro-lead,.intro-result-shell>p{color:#4e4b40!important;font-weight:550!important}
+.about-copy h2{font-size:clamp(1.3rem,2.7vw,1.65rem)!important}
+.about-points{display:grid;gap:9px;margin:12px 0 14px;padding:0 20px 0 0;color:#403d32}
+.about-points li{padding-right:3px;font-size:.93rem;line-height:1.9}
+.about-copy small{display:block;color:#625b4d!important;font-size:.8rem!important;font-weight:650!important}
+.halura-about{background:#eee7d7!important}
+.about-inner{align-items:center}
+.intro-question-card h3,.q-card h3{color:#302f28!important;font-weight:850!important}
+.intro-option{color:#39372f!important;font-weight:650!important;font-size:.94rem!important}
+.intro-options .intro-option.selected{font-weight:800!important}
+.intro-progress,.intro-note{color:#5d594d!important;font-weight:600!important}
+.btn-primary,.journey-cta{font-weight:850!important}
+@media(max-width:700px){
+ .hero-start{min-width:148px;min-height:46px;margin-top:15px!important;font-size:.96rem!important}
+ .path-heading p{font-size:.9rem!important}
+ .about-copy p,.about-points li{font-size:.9rem!important}
+}
