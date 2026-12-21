@@ -1043,7 +1043,7 @@ function chooseIntroPath(key){if(!PATHS[key])return;suggestedPath=key;try{localS
 function openSuggestedPath(){startPathAssessment(suggestedPath);}
 function startPathAssessment(key){if(!PATH_START_TESTS[key]||!TESTS[PATH_START_TESTS[key]])return;selectPathTab(key);startTest(PATH_START_TESTS[key]);}
 const PATHS = {
-  calm:{cat:'psych', kicker:'مسیر اول · مراقبت از خود', title:'به حال امروزت فرصت شنیده‌شدن بده.', desc:'احساسات، فشارهای روزمره و چیزهایی را که به تعادل تو کمک می‌کنند، با مهربانی و بدون قضاوت بررسی کن.'},
+  calm:{cat:'psych', kicker:'مسیر حال من', title:'به حال امروزت فرصت شنیده‌شدن بده.', desc:'احساسات، فشارهای روزمره و چیزهایی را که به تعادل تو کمک می‌کنند، با مهربانی و بدون قضاوت بررسی کن.'},
   self:{cat:'self', kicker:'مسیر دوم · شناخت من', title:'خودت را فراتر از یک برچسب بشناس.', desc:'ارزش‌ها، ویژگی‌ها، علاقه‌ها و توانمندی‌هایت را کشف کن؛ هیچ آزمونی تمامِ تو را تعریف نمی‌کند.'},
   rel:{cat:'rel', kicker:'مسیر سوم · ارتباط من', title:'ارتباط آگاهانه از شناخت خودمان شروع می‌شود.', desc:'نیازها، مرزهای شخصی و الگوهای ارتباطی‌ات را بهتر ببین تا رابطه‌های سالم‌تری بسازی.'},
   work:{cat:'career', kicker:'مسیر چهارم · مسیر من', title:'آینده را با قدم‌های کوچک روشن‌تر کن.', desc:'علایق، توانمندی‌ها و اولویت‌هایت را بشناس و برای انتخاب‌های تحصیلی و شغلی آگاهانه‌تر آماده شو.'}
