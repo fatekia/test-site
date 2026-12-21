@@ -138,3 +138,48 @@ footer{background:#3F5142;color:#E8DCC0}
 .hero h1{max-width:780px;margin:0 auto 12px;font-size:clamp(1.8rem,4.2vw,2.7rem);line-height:1.55}
 .hero>p{max-width:650px;margin:0 auto;color:#f1e8d5;font-size:clamp(.9rem,2vw,1.04rem);font-weight:500;line-height:2}
 @media(max-width:700px){.hero{padding:43px 18px 39px}.hero h1{font-size:1.72rem;line-height:1.65}.hero>p{font-size:.88rem;line-height:2}}
+
+
+/* Home page cleanup: reliable pathway tabs, about section and compact footer */
+.journey-tabs{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:100%;direction:rtl}
+.journey-tab{appearance:none;-webkit-appearance:none;box-sizing:border-box;width:100%;min-width:0;margin:0;font-family:var(--font-ui);line-height:1.5;white-space:normal;justify-content:flex-start}
+.journey-tab span{min-width:0}
+.journey-tab b,.journey-tab small{overflow-wrap:anywhere}
+.journey-tab:focus-visible,.journey-cta:focus-visible{outline:3px solid #b78e58;outline-offset:3px}
+.halura-about{padding:38px 20px 42px;background:rgba(232,220,192,.58)}
+.about-inner{max-width:1080px;margin:auto;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:34px}
+.about-kicker{font-size:.76rem;font-weight:800;color:var(--olive)}
+.about-copy h2{margin:5px 0 9px;color:var(--wine-soft);font:700 clamp(1.35rem,3vw,1.8rem)/1.6 var(--font-display)}
+.about-copy p{max-width:650px;margin:0 0 10px;color:#625b4d;font-size:.91rem;line-height:2.1}
+.about-copy small{color:#817866;font-size:.75rem}
+.mini-roadmap{padding:18px 20px;border:1px solid rgba(95,66,55,.15);border-radius:18px;background:rgba(245,238,220,.9)}
+.mini-roadmap-title{margin-bottom:13px;color:var(--wine-soft);font-weight:800;font-size:.88rem}
+.mini-roadmap ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;list-style:none;padding:0;margin:0}
+.mini-roadmap li{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;min-width:0}
+.mini-roadmap li span{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#6c8062;color:#fff;font-size:.74rem;font-weight:800}
+.mini-roadmap li b{font-size:.68rem;line-height:1.6;color:#625b4d}
+.halura-footer{padding:27px 20px 20px;background:#3F5142;color:#E8DCC0;text-align:right}
+.footer-inner{max-width:1080px;margin:auto;display:grid;grid-template-columns:1fr auto;gap:12px 24px;align-items:center}
+.footer-brand b{font:700 1.35rem var(--font-display);color:#F5EEDC}
+.footer-brand span{margin-right:8px;color:#c9c4ad;font-size:.78rem}
+.footer-brand p{margin:2px 0 0;color:#d4cbb5;font-size:.78rem}
+.footer-links{display:flex;gap:18px}
+.footer-links a{color:#F5EEDC;text-decoration:none;font-size:.8rem}
+.footer-links a:hover{text-decoration:underline}
+.footer-note{grid-column:1/-1;margin:4px 0 0;padding-top:12px;border-top:1px solid rgba(232,220,192,.2);color:#d4cbb5;font-size:.72rem}
+.footer-copy{grid-column:1/-1;color:#b9b49f;font-size:.68rem}
+@media(max-width:760px){
+ .journey-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .about-inner{grid-template-columns:1fr;gap:20px}
+ .halura-about{padding:28px 16px}
+}
+@media(max-width:430px){
+ .journey-tabs{gap:8px}
+ .journey-tab{padding:10px 9px;gap:8px}
+ .tab-symbol{flex:0 0 32px}
+ .mini-roadmap{padding:15px 11px}
+ .mini-roadmap li b{font-size:.62rem}
+ .footer-inner{grid-template-columns:1fr;gap:12px}
+ .footer-links{gap:16px}
+ .halura-footer{text-align:right}
+}
