@@ -84,3 +84,50 @@ footer{background:#3F5142;color:#E8DCC0}
 .path-note{text-align:center;margin:13px 0 0;color:#746b5c;font-size:.78rem}
 @media(max-width:850px){.path-goals{grid-template-columns:repeat(2,minmax(0,1fr))}.roadmap{display:grid;grid-template-columns:1fr 1fr}.road-arrow{display:none}.road-step:last-of-type{grid-column:1/-1}}
 @media(max-width:560px){.halura-path{padding:25px 14px 8px}.path-goals{gap:9px}.goal-card{min-height:132px;padding:13px}.roadmap{grid-template-columns:1fr}.road-step:last-of-type{grid-column:auto}.road-step{padding:12px}.roadmap-title{align-items:flex-end}}
+
+
+/* ═══ Halura editorial journey / refined gamified interface ═══ */
+.halura-path{padding:48px 22px 34px;background:linear-gradient(180deg,rgba(248,245,236,.93),rgba(239,232,215,.88));border-block:1px solid rgba(89,75,58,.09)}
+.path-inner{max-width:1080px;margin:auto}
+.path-topline{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.eyebrow{font:800 .68rem/1 Arial,sans-serif;letter-spacing:.2em;color:#8a806d}
+.journey-chip{font-size:.76rem;color:#6b775c;background:#e8ecdf;border:1px solid #dce3d1;border-radius:30px;padding:6px 12px}
+.path-heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:25px}
+.path-heading h2{font:700 clamp(1.55rem,3vw,2.1rem)/1.55 var(--font-display);color:#403d32;margin:0 0 4px}
+.path-heading p{margin:0;color:#777262;font-size:.9rem}
+.level-card{display:flex;align-items:center;gap:10px;padding:10px 15px;border:1px solid #e0d8c6;border-radius:15px;background:#fbf9f2;white-space:nowrap}
+.level-orb{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#e8ecdf;color:#667a59;font-size:1.3rem}
+.level-card b,.level-card small{display:block}.level-card b{font-size:.8rem;color:#4d5140}.level-card small{font-size:.7rem;color:#8b8576}
+.journey-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.journey-tab{font:inherit;text-align:right;display:flex;align-items:center;gap:12px;padding:13px 15px;background:rgba(255,255,255,.55);border:1px solid #e4ddce;border-radius:15px;color:#686454;cursor:pointer;transition:all .22s}
+.journey-tab:hover{background:#fffdf7;transform:translateY(-2px);border-color:#b9c3a9}
+.journey-tab.active{background:#465b4b;border-color:#465b4b;color:#fff;box-shadow:0 8px 22px rgba(50,67,52,.16)}
+.tab-symbol{width:37px;height:37px;display:grid;place-items:center;border-radius:12px;background:#eeeade;color:#697b5d;font-size:1.35rem}
+.journey-tab.active .tab-symbol{background:rgba(255,255,255,.15);color:#f3e7c9}
+.journey-tab b,.journey-tab small{display:block}.journey-tab b{font-size:.91rem}.journey-tab small{font-size:.7rem;opacity:.72}
+.journey-panel{min-height:250px;display:grid;grid-template-columns:1.1fr .9fr;overflow:hidden;border:1px solid #e2d9c7;border-radius:22px;background:#fbf9f2;box-shadow:0 12px 35px rgba(63,57,43,.07)}
+.journey-panel-copy{padding:32px 35px;align-self:center}
+.panel-kicker{font-size:.75rem;color:#829071;font-weight:800}
+.journey-panel-copy h3{font:700 clamp(1.25rem,2.5vw,1.7rem)/1.65 var(--font-display);color:#464537;margin:8px 0}
+.journey-panel-copy p{max-width:510px;color:#777363;font-size:.88rem;line-height:2;margin:0 0 13px}
+.path-meta{display:flex;gap:16px;color:#898372;font-size:.73rem;margin-bottom:18px}
+.journey-cta{font:700 .83rem inherit;display:inline-flex;align-items:center;gap:20px;border:0;border-radius:30px;background:#6c8062;color:white;padding:11px 18px;cursor:pointer;transition:.2s}
+.journey-cta:hover{background:#4b624e;transform:translateY(-2px)}
+.journey-cta span{font-size:1.1rem}
+.journey-art{position:relative;min-height:250px;overflow:hidden;background:radial-gradient(circle at 54% 46%,#f5edda 0 20%,transparent 21%),linear-gradient(135deg,#e9e9dc,#dce4d5)}
+.art-sun{position:absolute;width:110px;height:110px;border-radius:50%;background:#d5b987;opacity:.85;top:45px;right:calc(50% - 55px);box-shadow:0 0 0 18px rgba(213,185,135,.13),0 0 0 38px rgba(213,185,135,.08)}
+.art-stem{position:absolute;width:5px;height:185px;border-radius:100%;background:#65795d;right:50%;top:65px;transform:rotate(18deg);transform-origin:bottom}
+.art-leaf{position:absolute;width:72px;height:37px;background:#829477;border-radius:100% 0 100% 0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.leaf-one{right:calc(50% + 1px);top:94px;transform:rotate(24deg)}
+.leaf-two{right:calc(50% - 65px);top:137px;transform:rotate(205deg);background:#a2aa83}
+.art-stone{position:absolute;width:150px;height:38px;bottom:28px;right:calc(50% - 75px);border-radius:50%;background:#c9c4ad;box-shadow:0 10px 20px rgba(67,68,51,.1)}
+.art-spark{position:absolute;color:#9b865d}.spark-one{top:43px;left:25%}.spark-two{top:105px;left:17%;font-size:1.4rem}
+.journey-footer{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 5px 0}
+.journey-progress-copy b,.journey-progress-copy span{display:block}.journey-progress-copy b{font-size:.9rem;color:#514e40}.journey-progress-copy span{font-size:.73rem;color:#8b8576}
+.journey-steps{display:flex;align-items:center;gap:9px}
+.journey-step{display:flex;align-items:center;gap:6px;color:#8b8576;font-size:.72rem;white-space:nowrap}
+.journey-step i{font-style:normal;width:25px;height:25px;display:grid;place-items:center;border:1px solid #d9d3c4;border-radius:50%;background:#f8f6ef;color:#77715f;font-size:.7rem}
+.journey-step.done i{background:#6c8062;border-color:#6c8062;color:#fff}
+.journey-line{width:25px;height:1px;background:#d8d1c1}
+@media(max-width:760px){.halura-path{padding:32px 16px 25px}.path-heading{align-items:flex-start}.journey-tabs{grid-template-columns:repeat(2,1fr)}.journey-panel{grid-template-columns:1fr}.journey-art{min-height:170px;grid-row:1}.journey-panel-copy{padding:24px}.journey-footer{align-items:flex-start;flex-direction:column}.journey-steps{width:100%;justify-content:space-between;gap:4px}.journey-line{flex:1;min-width:8px}}
+@media(max-width:430px){.path-topline{margin-bottom:18px}.journey-chip{font-size:.66rem}.level-card{padding:7px 9px}.level-card small{font-size:.62rem}.journey-tab{padding:10px;gap:8px}.tab-symbol{width:32px;height:32px}.journey-tab b{font-size:.83rem}.journey-tab small{font-size:.65rem}.journey-steps{gap:3px}.journey-step{font-size:.62rem;gap:3px}.journey-step i{width:22px;height:22px}.journey-line{min-width:4px}}
