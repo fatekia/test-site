@@ -6,15 +6,15 @@
 <meta name="description" content="Halura — تست‌های آنلاین روانشناسی، شخصیت، شغلی، روابط، کودک، سلامت و هوش با گزارش تحلیلی اختصاصی">
 <title>Halura | تست‌های آنلاین با گزارش تحلیلی</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="css/style.css?v=23">
-<link rel="stylesheet" href="css/halura-refresh.css?v=1">
+<link rel="stylesheet" href="css/style.css?v=24">
+<link rel="stylesheet" href="css/halura-refresh.css?v=2">
 </head>
 <body>
 
 <header>
   <div class="nav">
     <div class="logo" onclick="go('home')"><span class="logo-ico"><svg viewBox="0 0 24 24" fill="none"><defs><radialGradient id="orbGlow" cx="50%" cy="50%" r="50%"><stop offset="42%" stop-color="#F3E3AE" stop-opacity=".95"/><stop offset="72%" stop-color="#EFDFAC" stop-opacity=".42"/><stop offset="100%" stop-color="#EFDFAC" stop-opacity="0"/></radialGradient><radialGradient id="orbDisc" cx="50%" cy="40%" r="62%"><stop offset="0%" stop-color="#EDE4CE"/><stop offset="70%" stop-color="#E8DCC0"/><stop offset="100%" stop-color="#E2D6B8"/></radialGradient><linearGradient id="ringGreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A7B88A"/><stop offset="1" stop-color="#5E7350"/></linearGradient></defs><circle cx="12" cy="12" r="11.7" fill="url(#orbGlow)"/><circle cx="12" cy="12" r="9.4" fill="url(#orbDisc)"/><path d="M16.49 6.25 A7.3 7.3 0 1 1 7.51 6.25" stroke="url(#ringGreen)" stroke-width="2.1" stroke-linecap="round"/><path d="M16.49 6.25 A7.3 7.3 0 1 1 7.51 6.25" stroke="#8FA87F" stroke-width=".7" stroke-linecap="round" opacity=".65"/></svg></span><span class="logo-txt"><b>هالورا</b><i>Halura</i></span></div>
-    <div class="auth-area" id="authArea"><button class="auth-btn" onclick="go('signup')">ورود / ثبت‌نام</button></div>
+    <nav class="site-links"><a href="#path-finder">مسیر رشد</a><a href="#cats">آزمون‌ها</a><a href="#pop">محبوب‌ها</a></nav><div class="auth-area" id="authArea"><button class="auth-btn" onclick="go('signup')">ورود / ثبت‌نام</button></div>
   </div>
 </header>
 
@@ -25,23 +25,24 @@
     <p>تست‌های علمی · مشاوره با دستیار هوشمند</p>
     <div class="type-row"><div class="type-wrap"><span id="typeTxt"></span><span class="caret"></span></div></div>
   </div>
-  <section class="growth-intro" aria-label="مسیر رشد هالورا">
-    <div class="growth-inner">
-      <div class="growth-copy">
-        <span class="growth-kicker">از شناخت تا تغییر</span>
-        <h2>قرار نیست فقط نتیجهٔ یک تست را ببینی.</h2>
-        <p>هالورا کمک می‌کند الگوهای رفتاری‌ات را بهتر بشناسی، یک قدم کوچک و واقعی انتخاب کنی و پیشرفتت را در طول زمان دنبال کنی.</p>
+  <section class="path-finder" id="path-finder">
+    <div class="path-shell">
+      <div class="path-heading"><span class="path-eyebrow">از همین‌جا شروع کن</span><h2>الان دوست داری کدام بخش زندگی‌ات را بهتر بشناسی؟</h2><p>لازم نیست از قبل بدانی چه آزمونی مناسب توست؛ نزدیک‌ترین موضوع به دغدغه‌ات را انتخاب کن تا مسیر شروع را نشانت بدهیم.</p></div>
+      <div class="path-choices">
+        <button class="path-choice choice-mind" onclick="openCat('psych')"><span class="choice-symbol">☼</span><b>آرامش و حال بهتر</b><small>استرس، نگرانی، خواب و تعادل روانی</small><span class="choice-link">شروع این مسیر ←</span></button>
+        <button class="path-choice choice-self" onclick="openCat('self')"><span class="choice-symbol">✦</span><b>شناخت خودم</b><small>شخصیت، عزت‌نفس، احساسات و توانایی‌ها</small><span class="choice-link">شروع این مسیر ←</span></button>
+        <button class="path-choice choice-rel" onclick="openCat('rel')"><span class="choice-symbol">♡</span><b>روابط بهتر</b><small>ارتباط، صمیمیت و شناخت الگوهای رابطه</small><span class="choice-link">شروع این مسیر ←</span></button>
+        <button class="path-choice choice-work" onclick="openCat('career')"><span class="choice-symbol">↗</span><b>کار و آینده من</b><small>علایق، توانمندی‌ها و انتخاب مسیر شغلی</small><span class="choice-link">شروع این مسیر ←</span></button>
       </div>
-      <div class="growth-path">
-        <div class="growth-step"><span>۰۱</span><b>شناخت</b><small>پاسخ به پرسش‌های هدفمند</small></div>
-        <i aria-hidden="true">←</i>
-        <div class="growth-step"><span>۰۲</span><b>بینش</b><small>فهم نقاط قوت و زمینه‌های رشد</small></div>
-        <i aria-hidden="true">←</i>
-        <div class="growth-step"><span>۰۳</span><b>اقدام</b><small>تمرین‌های کوچک و قابل انجام</small></div>
-        <i aria-hidden="true">←</i>
-        <div class="growth-step"><span>۰۴</span><b>بازبینی</b><small>دیدن تغییرات در گذر زمان</small></div>
+      <div class="journey-heading"><span class="path-eyebrow">نقشه راه هالورا</span><h2>از اولین سؤال تا یک تغییر واقعی</h2><p>هر مرحله روشن است؛ می‌دانی کجا هستی، چه چیزی دریافت می‌کنی و قدم بعدی چیست.</p></div>
+      <div class="journey-steps">
+        <article class="journey-card"><span class="journey-number">۱</span><img src="images/characters/01-discover.svg" alt="شخصی در حال انتخاب مسیر" loading="lazy"><b>مسیرت را انتخاب کن</b><p>موضوعی را انتخاب کن که این روزها برایت مهم‌تر است؛ از میان دسته‌های پیشنهادی یا فهرست آزمون‌ها.</p><small>خروجی: مسیر مناسب برای شروع</small></article>
+        <article class="journey-card"><span class="journey-number">۲</span><img src="images/characters/02-assess.svg" alt="شخصی در حال پاسخ دادن به پرسش‌ها" loading="lazy"><b>آزمون هدفمند را انجام بده</b><p>به سؤال‌ها با توجه به تجربه واقعی خودت پاسخ بده. زمان و تعداد سؤال‌ها پیش از شروع مشخص است.</p><small>خروجی: پاسخ‌های تو</small></article>
+        <article class="journey-card"><span class="journey-number">۳</span><img src="images/characters/03-insight.svg" alt="شخصی در حال بررسی گزارش" loading="lazy"><b>گزارشت را بفهم</b><p>نتیجه را همراه با توضیح ساده، نقاط قوت، زمینه‌های قابل توجه و پیشنهادهای متناسب بخوان.</p><small>خروجی: بینش و پیشنهاد عملی</small></article>
+        <article class="journey-card"><span class="journey-number">۴</span><img src="images/characters/04-practice.svg" alt="شخصی در حال انجام تمرین" loading="lazy"><b>یک تمرین کوچک انجام بده</b><p>یک تسک کوتاه و مشخص انتخاب کن؛ آن را در زندگی روزمره امتحان کن و تجربه‌ات را ثبت کن.</p><small>خروجی: اقدام قابل اجرا</small></article>
+        <article class="journey-card"><span class="journey-number">۵</span><img src="images/characters/05-progress.svg" alt="شخصی در حال مرور پیشرفت" loading="lazy"><b>پیشرفتت را مرور کن</b><p>بعد از چند تمرین، دوباره به تجربه‌هایت نگاه کن و تصمیم بگیر قدم بعدی چه باشد.</p><small>خروجی: مسیر ادامه‌دار رشد</small></article>
       </div>
-      <p class="growth-note">هر مسیر رشد با یک قدم کوچک شروع می‌شود؛ قرار نیست همه‌چیز را یک‌باره تغییر بدهی.</p>
+      <p class="journey-footnote">هالورا ابزار خودشناسی و یادگیری است؛ نتایج آزمون‌ها تشخیص پزشکی یا روان‌شناختی نیستند و جایگزین کمک تخصصی نمی‌شوند.</p>
     </div>
   </section>
   <div class="wrap">
