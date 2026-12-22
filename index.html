@@ -297,27 +297,15 @@
       <div class="paid-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.6l5 5L19.5 6.8"/></svg> پرداخت انجام شد — گزارش تو باز شد</div>
       <div class="result-card" id="r-card"></div>
       <section id="rasta-inline-growth" class="rasta-inline-growth" style="display:none;margin:24px 0 8px;padding:22px;border:1px solid #dce8dc;border-radius:22px;background:linear-gradient(145deg,#fbfdf9,#f3f8f1);text-align:right">
-        <span style="display:inline-block;color:#66866b;font-size:.78rem;font-weight:800;margin-bottom:8px">ادامه نتیجه ارزیابی رستا</span>
-        <h3 style="margin:0 0 8px;color:#344d38">مسیر رشد و راهکارهای پیشنهادی تو</h3>
-        <p style="margin:0 0 18px;color:#667568;font-size:.92rem">این بخش، ادامه همین گزارش است؛ برای دیدن قدم‌های بعدی لازم نیست به صفحه دیگری بروی.</p>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px">
-          <article style="padding:16px;border-radius:16px;background:#fff;border:1px solid #e5eee3">
-            <b style="color:#45664a">۱. شناخت وضعیت</b>
-            <p style="margin:7px 0 0;font-size:.88rem;color:#68756a">به الگوی انرژی، استراحت و عادت‌های روزانه‌ات توجه کن و فقط یک اولویت را انتخاب کن.</p>
-          </article>
-          <article style="padding:16px;border-radius:16px;background:#fff;border:1px solid #e5eee3">
-            <b style="color:#45664a">۲. یک قدم کوچک</b>
-            <p style="margin:7px 0 0;font-size:.88rem;color:#68756a">یک تغییر ساده و قابل‌اجرا برای این هفته تعیین کن؛ نه چند هدف هم‌زمان.</p>
-          </article>
-          <article style="padding:16px;border-radius:16px;background:#fff;border:1px solid #e5eee3">
-            <b style="color:#45664a">۳. پیگیری و بازنگری</b>
-            <p style="margin:7px 0 0;font-size:.88rem;color:#68756a">در پایان هفته بررسی کن چه چیزی کمک کرد و برنامه را متناسب با شرایطت تنظیم کن.</p>
-          </article>
+        <span style="display:inline-block;color:#66866b;font-size:.78rem;font-weight:800;margin-bottom:8px">جعبه ابزار رشد رستا</span>
+        <h3 style="margin:0 0 8px;color:#344d38">پیشنهادهای عملی متناسب با ارزیابی تو</h3>
+        <p style="margin:0 0 16px;color:#667568;font-size:.9rem">این پیشنهادها برای شروع انتخاب شده‌اند؛ می‌توانی با قدم‌های کوچک آن‌ها را وارد برنامه هفتگی‌ات کنی.</p>
+        <div id="rasta-toolkit-recommendations" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px"></div>
+        <div style="margin-top:14px;padding:14px;border-radius:15px;background:#edf4eb">
+          <b style="color:#45664a">برنامه مطالعه پیشنهادی</b>
+          <p style="margin:6px 0 0;color:#68756a;font-size:.88rem">هفته‌ای ۴ روز، هر بار ۲۰ دقیقه مطالعه کتاب «هنر استراحت». پس از هر جلسه یک نکته کاربردی یادداشت کن؛ پایان هفته ۱۰ دقیقه مرور داشته باش.</p>
         </div>
-        <div style="margin-top:14px;padding:15px;border-radius:16px;background:#edf4eb">
-          <b style="color:#45664a">همراه هوشمند رشد</b>
-          <p style="margin:6px 0 0;color:#68756a;font-size:.88rem">جایگاه گفت‌وگو و برنامه‌ریزی هوشمند در همین مسیر آماده شده است؛ اتصال API هنوز انجام نشده و این قابلیت فعلاً فعال نیست.</p>
-        </div>
+        <p style="margin:13px 0 0;color:#778477;font-size:.76rem">این نسخه آغازین جعبه ابزار است. پیشنهادهای تکمیلی و برنامه‌ریزی هوشمند در مراحل بعد به همین بخش متصل می‌شوند.</p>
       </section>
       <div class="result-actions">
         <button class="btn btn-ghost" onclick="retake()">تست دوباره</button>
@@ -1569,8 +1557,41 @@ function showResult(){
   }
   $("r-card").innerHTML = html;
   const inlineGrowth = $("rasta-inline-growth");
-  if(inlineGrowth) inlineGrowth.style.display = (cur === "calm_start" && paid) ? "block" : "none";
+  if(inlineGrowth) {
+    inlineGrowth.style.display = (cur === "calm_start" && paid) ? "block" : "none";
+    if(cur === "calm_start" && paid) renderRastaGrowthToolkit();
+  }
   animateNums();
+}
+function renderRastaGrowthToolkit(){
+  const mount = $("rasta-toolkit-recommendations");
+  if(!mount) return;
+  const groups = [
+    {name:"انرژی و بازیابی",ids:[0,1]},
+    {name:"زمان شخصی و مکث",ids:[2,3]},
+    {name:"عادت‌ها و تحرک",ids:[4,5]},
+    {name:"محیط و شناخت نیازها",ids:[6,7]}
+  ].map(group => ({...group, score:group.ids.reduce((sum,i)=>sum + (answers[i]===null ? 0 : TESTS.calm_start.questions[i].o[answers[i]][1]),0)}));
+  const focus = groups.reduce((a,b)=>a.score>=b.score?a:b);
+  const focusAdvice = {
+    "انرژی و بازیابی":"برای یک هفته، روزی یک‌بار انرژی‌ات را از ۱ تا ۵ ثبت کن و بنویس پیش از افت انرژی چه اتفاقی افتاده بود.",
+    "زمان شخصی و مکث":"این هفته یک بازه ۱۵ دقیقه‌ای برای مکث یا استراحت در تقویمت مشخص کن و ببین چه چیزی مانع انجامش می‌شود.",
+    "عادت‌ها و تحرک":"فقط یک عادت کوچک انتخاب کن؛ مثلاً زمان مشخصی برای خواب یا چند دقیقه قدم‌زدن آرام.",
+    "محیط و شناخت نیازها":"یک عامل محیطیِ حواس‌پرت‌کن یا انرژی‌گیر را شناسایی کن و یک تغییر کوچک برای کاهش اثرش امتحان کن."
+  };
+  const cards = [
+    {kicker:"کتاب پیشنهادی",title:"هنر استراحت",meta:"کلودیا هموند",body:"برای شناخت شکل‌های مختلف استراحت و پیدا کردن مکث‌های کوتاه و واقع‌بینانه در زندگی روزمره.",detail:"شروع پیشنهادی: روزی ۲۰ دقیقه، ۴ روز در هفته."},
+    {kicker:"تمرین متناسب با اولویت تو",title:""+focus.name,meta:"تمرین یک‌هفته‌ای",body:focusAdvice[focus.name],detail:"در پایان هفته، تجربه‌ات را مرور کن و فقط یک تغییر را نگه دار."},
+    {kicker:"تنفس و آرام‌سازی",title:"مکث با تنفس طبیعی",meta:"۱ تا ۲ دقیقه",body:"در وضعیت راحت بنشین و فقط چند لحظه به ریتم طبیعی نفس‌کشیدنت توجه کن؛ نفس را عمیق یا اجباری نکن. اگر ناراحت شدی، متوقفش کن.",detail:"هدف، ایجاد یک مکث کوتاه است؛ نه درمان یا کنترل اجباری احساسات."},
+    {kicker:"حرکت و بازیابی",title:"قدم‌زدن آرام",meta:"۵ تا ۱۰ دقیقه، در صورت تمایل",body:"زمان کوتاهی با سرعت راحت قدم بزن و به محیط اطرافت توجه کن.",detail:"مدت و شدت را با توان و شرایط خودت هماهنگ کن."}
+  ];
+  mount.innerHTML = cards.map(card => `<article style="padding:16px;border:1px solid #e3eadf;border-radius:15px;background:#fff">
+    <span style="display:block;color:#75876e;font-size:.75rem;font-weight:800;margin-bottom:6px">${card.kicker}</span>
+    <h4 style="margin:0 0 4px;color:#405640;font-size:1rem">${card.title}</h4>
+    <small style="color:#8a887c">${card.meta}</small>
+    <p style="margin:9px 0;color:#657365;font-size:.86rem;line-height:1.9">${card.body}</p>
+    <p style="margin:0;color:#7a8175;font-size:.77rem;line-height:1.8">${card.detail}</p>
+  </article>`).join("");
 }
 function retake(){ startTest(cur); }
 
@@ -1686,6 +1707,6 @@ initParallax();
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/halura-supabase.js?v=5"></script>
 <script src="js/halura-dashboard.js?v=8"></script>
- <script src="js/halura-growth-toolkit.js?v=2"></script>
+ <!-- جعبه ابزار رستا اکنون مستقیماً در صفحه نتیجه ارزیابی نمایش داده می‌شود. -->
 </body>
 </html>
