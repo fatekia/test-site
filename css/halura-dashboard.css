@@ -87,3 +87,32 @@
   #screen-test .progress{margin-bottom:19px}
   #screen-test .test-nav{gap:9px}
 }
+
+
+/* Halura growth toolkit */
+.hgt-toolkit{margin-top:30px;padding:clamp(17px,3vw,25px);border:1px solid rgba(126,112,86,.18);border-radius:20px;background:rgba(250,247,239,.78)}
+.hgt-heading h3{margin:0 0 7px;color:var(--text);font-family:var(--font-display)!important;font-size:1.3rem}
+.hgt-heading>p,.hgt-focus p,.hgt-card p,.hgt-plan>p,.hgt-plan-output p{color:var(--muted);font-size:.86rem;line-height:1.95;margin:7px 0 0}
+.hgt-focus{margin:18px 0;padding:17px;border-radius:15px;background:#edf0e7}
+.hgt-focus span,.hgt-card-kicker{display:block;color:#75816a;font-size:.75rem;font-weight:700;margin-bottom:5px}
+.hgt-focus strong{color:#465440;font-size:1rem}
+.hgt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.hgt-card{padding:17px;border:1px solid rgba(126,112,86,.14);border-radius:15px;background:#fbf8ef}
+.hgt-card h4,.hgt-plan h4{margin:3px 0 5px;color:#514b3d;font-size:1rem}
+.hgt-card .hgt-author{margin-top:0;color:#827a69;font-size:.78rem}
+.hgt-card small{display:block;margin-top:9px;color:#827a69;font-size:.72rem;line-height:1.8}
+.hgt-action,.hgt-generate{margin-top:13px;padding:10px 14px;border:0;border-radius:11px;background:#e7eadf;color:#53654b;font:inherit;font-size:.82rem;font-weight:800;cursor:pointer}
+.hgt-plan{margin-top:17px;padding:18px;border:1px solid rgba(126,112,86,.18);border-radius:15px;background:#f4f1e8}
+.hgt-plan[hidden]{display:none}
+.hgt-plan-head{display:flex;justify-content:space-between;gap:10px;align-items:start}
+.hgt-close{border:0;background:transparent;color:#756d60;font-size:1.4rem;cursor:pointer}
+.hgt-plan-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.hgt-plan-fields label{display:grid;gap:6px;color:#625d52;font-size:.8rem;font-weight:700}
+.hgt-plan-fields input,.hgt-plan-fields select{width:100%;padding:10px;border:1px solid #d9cdb2;border-radius:10px;background:#fffaf0;color:#403d32;font:inherit}
+.hgt-generate{background:#6f8064;color:#fff}
+.hgt-plan-output{margin-top:14px;color:#514b3d;font-size:.85rem;line-height:1.9}
+.hgt-plan-output ol{padding-right:22px;margin:10px 0}
+.hgt-plan-output li{margin:6px 0}
+.hgt-plan-summary{padding:11px;border-radius:10px;background:#e8ecdf;color:#4e5c45;font-weight:800}
+.hgt-note{margin:16px 0 0;color:#827a69;font-size:.74rem;line-height:1.9}
+@media(max-width:620px){.hgt-grid,.hgt-plan-fields{grid-template-columns:1fr}.hgt-toolkit{padding:16px}.hgt-card{padding:15px}}
