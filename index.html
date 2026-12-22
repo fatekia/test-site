@@ -296,6 +296,29 @@
     <div class="result-box">
       <div class="paid-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.6l5 5L19.5 6.8"/></svg> پرداخت انجام شد — گزارش تو باز شد</div>
       <div class="result-card" id="r-card"></div>
+      <section id="rasta-inline-growth" class="rasta-inline-growth" style="display:none;margin:24px 0 8px;padding:22px;border:1px solid #dce8dc;border-radius:22px;background:linear-gradient(145deg,#fbfdf9,#f3f8f1);text-align:right">
+        <span style="display:inline-block;color:#66866b;font-size:.78rem;font-weight:800;margin-bottom:8px">ادامه نتیجه ارزیابی رستا</span>
+        <h3 style="margin:0 0 8px;color:#344d38">مسیر رشد و راهکارهای پیشنهادی تو</h3>
+        <p style="margin:0 0 18px;color:#667568;font-size:.92rem">این بخش، ادامه همین گزارش است؛ برای دیدن قدم‌های بعدی لازم نیست به صفحه دیگری بروی.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px">
+          <article style="padding:16px;border-radius:16px;background:#fff;border:1px solid #e5eee3">
+            <b style="color:#45664a">۱. شناخت وضعیت</b>
+            <p style="margin:7px 0 0;font-size:.88rem;color:#68756a">به الگوی انرژی، استراحت و عادت‌های روزانه‌ات توجه کن و فقط یک اولویت را انتخاب کن.</p>
+          </article>
+          <article style="padding:16px;border-radius:16px;background:#fff;border:1px solid #e5eee3">
+            <b style="color:#45664a">۲. یک قدم کوچک</b>
+            <p style="margin:7px 0 0;font-size:.88rem;color:#68756a">یک تغییر ساده و قابل‌اجرا برای این هفته تعیین کن؛ نه چند هدف هم‌زمان.</p>
+          </article>
+          <article style="padding:16px;border-radius:16px;background:#fff;border:1px solid #e5eee3">
+            <b style="color:#45664a">۳. پیگیری و بازنگری</b>
+            <p style="margin:7px 0 0;font-size:.88rem;color:#68756a">در پایان هفته بررسی کن چه چیزی کمک کرد و برنامه را متناسب با شرایطت تنظیم کن.</p>
+          </article>
+        </div>
+        <div style="margin-top:14px;padding:15px;border-radius:16px;background:#edf4eb">
+          <b style="color:#45664a">همراه هوشمند رشد</b>
+          <p style="margin:6px 0 0;color:#68756a;font-size:.88rem">جایگاه گفت‌وگو و برنامه‌ریزی هوشمند در همین مسیر آماده شده است؛ اتصال API هنوز انجام نشده و این قابلیت فعلاً فعال نیست.</p>
+        </div>
+      </section>
       <div class="result-actions">
         <button class="btn btn-ghost" onclick="retake()">تست دوباره</button>
         <button class="btn btn-primary" onclick="go('home')">آزمون‌های دیگر</button>
@@ -1545,6 +1568,8 @@ function showResult(){
     html += paid ? deepHTML(t, r) : upsellHTML(t);
   }
   $("r-card").innerHTML = html;
+  const inlineGrowth = $("rasta-inline-growth");
+  if(inlineGrowth) inlineGrowth.style.display = (cur === "calm_start" && paid) ? "block" : "none";
   animateNums();
 }
 function retake(){ startTest(cur); }
