@@ -459,3 +459,31 @@ h2.section, .back-link, .cat-head h2, .cat-head p, .empty .big{
   .auth-btn{padding:8px 11px;font-size:.76rem}
   .personal-page-btn{padding:8px 10px!important;font-size:.74rem!important}
 }
+
+
+/* ═══ بهبود فاصله‌گذاری صفحهٔ ارزیابی در موبایل ═══ */
+@media(max-width:560px){
+  #screen-test .wrap{
+    width:100%;
+    padding:26px 20px 48px;
+  }
+  #screen-test .test-box{
+    width:100%;
+    max-width:100%;
+    margin-inline:auto;
+  }
+  #screen-test .q-card{
+    width:100%;
+    padding:24px 20px;
+    border-radius:22px;
+  }
+  #screen-test .q-card h3{
+    line-height:1.9;
+    overflow-wrap:anywhere;
+  }
+  #screen-test .pay-note{
+    border-radius:16px;
+    padding:10px 14px;
+    line-height:1.8;
+  }
+}
