@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="css/halura-refresh.css?v=16">
 <link rel="stylesheet" href="css/halura-dashboard.css?v=3">
 <link rel="stylesheet" href="css/halura-path-colors.css?v=3">
+<link rel="stylesheet" href="css/halura-rasta-result.css?v=1">
 </head>
 <body>
 
@@ -1393,30 +1394,106 @@ function showResult(){
     const tier = getTier(t, r.pct);
     const goodness = t.betterHigh ? r.pct : 100 - r.pct;
     const color = goodness >= 66 ? "#28a745" : goodness >= 34 ? "#f59e0b" : "#e5484d";
-    html = `
-      <div class="score-ring">
-        ${ringHTML(fa(r.pct) + "٪", t.betterHigh ? "امتیاز تو" : "شاخص", color, false, r.pct)}
-        <div><h3>${tier.title}</h3><p>نتیجه آزمون ${t.name}</p></div>
-      </div>
-      <div class="bar"><div style="width:${r.pct}%; background:${color}"></div></div>
-      <div class="bar-labels"><span>${t.betterHigh ? "کمتر" : "بهتر"}</span><span>${t.betterHigh ? "بهتر" : "بیشتر"}</span></div>
-      <h4>تحلیل نتیجه</h4>
-      <p>${tier.text}</p>`;
+    if(cur === "calm_start"){
+      html = `
+        <div class="score-ring rasta-score">
+          ${ringHTML(fa(r.pct) + "٪", "میزان چالش", color, false, r.pct)}
+          <div><span class="rasta-eyebrow">نتیجه ارزیابی اولیه رستا</span><h3>${tier.title}</h3><p>بر پایه پاسخ‌هایت به ${fa(t.questions.length)} پرسش درباره دو هفته اخیر</p></div>
+        </div>
+        <section class="rasta-spectrum" aria-label="طیف میزان دشواری گزارش‌شده">
+          <div class="rasta-spectrum-head"><b>جایگاه تو در طیف</b><span>${fa(r.pct)}٪</span></div>
+          <div class="rasta-spectrum-track"><div class="rasta-spectrum-marker" style="left:${r.pct}%"></div></div>
+          <div class="rasta-spectrum-labels"><span>چالش کمتر</span><span>نیاز به توجه</span><span>چالش بیشتر</span></div>
+          <p>این طیف نشان می‌دهد در پاسخ‌هایت چه اندازه دشواری در زمینه‌های مورد بررسی گزارش کرده‌ای؛ عدد بالاتر یعنی نیاز بیشتر به توجه، نه نمره بهتر یا بدتر بودن تو.</p>
+        </section>
+        <h4>این نتیجه چه معنایی دارد؟</h4><p>${tier.text}</p>
+        <div id="rasta-insights"></div>`;
+    } else {
+      html = `
+        <div class="score-ring">
+          ${ringHTML(fa(r.pct) + "٪", t.betterHigh ? "امتیاز تو" : "شاخص", color, false, r.pct)}
+          <div><h3>${tier.title}</h3><p>نتیجه آزمون ${t.name}</p></div>
+        </div>
+        <div class="bar"><div style="width:${r.pct}%; background:${color}"></div></div>
+        <div class="bar-labels"><span>${t.betterHigh ? "کمتر" : "بهتر"}</span><span>${t.betterHigh ? "بهتر" : "بیشتر"}</span></div>
+        <h4>تحلیل نتیجه</h4><p>${tier.text}</p>`;
+    }
   }
   const paid = !!localStorage.getItem(paidKey(cur));
   const pn = document.querySelector(".paid-note");
   if(pn) pn.style.display = paid ? "block" : "none";
   if(PATH_START_TESTS[cur]){
     const tier=getTier(t,r.pct);
-    const practice=(tier.tips&&tier.tips[0])||'امروز چند دقیقه مکث کن و یک مشاهده درباره تجربه‌ات یادداشت کن.';
-    const nextNames={calm:'آزمون‌های بیشتر درباره حال و تعادل',self:'آزمون‌های بیشتر برای شناخت ویژگی‌ها و ارزش‌ها',rel:'آزمون‌های بیشتر درباره ارتباط و رابطه',career:'آزمون‌های بیشتر درباره توانمندی و آینده'};
-    html += `<div class="path-practice">
-      <span class="practice-kicker">قدم بعدی · تمرین امروز</span>
-      <h4>یک تمرین کوچک برای شروع</h4>
-      <p>${practice}</p>
-      <div class="practice-foot">این تمرین را با توجه به شرایط خودت انجام بده؛ لازم نیست کامل یا بی‌نقص باشد.</div>
-      <button class="btn btn-primary" onclick="openCat(PATHS[activePath].cat)">${nextNames[activePath]} <span>←</span></button>
-    </div>`;
+    if(cur === "calm_start"){
+      const groups = [
+        {name:"انرژی و بازیابی",desc:"خستگی روزانه و کیفیت استراحت",ids:[0,1]},
+        {name:"زمان شخصی و مکث",desc:"فرصت رسیدگی به خود و توقف هنگام خستگی",ids:[2,3]},
+        {name:"عادت‌ها و تحرک",desc:"نظم خواب و فرصت فعالیت متناسب",ids:[4,5]},
+        {name:"محیط و شناخت نیازها",desc:"اثر محیط و شناخت عوامل انرژی‌بخش یا فرساینده",ids:[6,7]}
+      ].map(g=>{
+        const points=g.ids.reduce((sum,i)=>sum + (answers[i]===null?0:t.questions[i].o[answers[i]][1]),0);
+        const pct=Math.round(points/6*100);
+        return {...g,pct};
+      });
+      const least=groups.reduce((a,b)=>a.pct<=b.pct?a:b);
+      const focus=groups.reduce((a,b)=>a.pct>=b.pct?a:b);
+      const practiceByGroup = {
+        "انرژی و بازیابی":"برای چند روز، در پایان روز فقط یک‌بار یادداشت کن چه زمانی انرژی‌ات کمتر شد و چه چیزی پیش از آن اتفاق افتاده بود.",
+        "زمان شخصی و مکث":"یک کار غیرضروری را برای یک روز سبک‌تر کن و یک بازه کوتاه و مشخص برای مکث یا استراحت در نظر بگیر.",
+        "عادت‌ها و تحرک":"فقط یک تغییر کوچک و شدنی در برنامه روزانه انتخاب کن؛ مثلاً زمان ثابتی برای خاموش‌کردن صفحه‌نمایش یا چند دقیقه حرکت ملایم.",
+        "محیط و شناخت نیازها":"در طول روز یک عامل محیطیِ حواس‌پرت‌کن یا انرژی‌گیر را پیدا کن و ببین آیا می‌توانی همان یک مورد را کمی تغییر بدهی."
+      };
+      const status = p => p < 34 ? "چالش کمتر" : p < 67 ? "نیازمند توجه" : "چالش بیشتر";
+      const cards = groups.map(g=>`<div class="rasta-dimension">
+        <div class="rasta-dimension-top"><div><b>${g.name}</b><small>${g.desc}</small></div><strong>${fa(g.pct)}٪</strong></div>
+        <div class="rasta-dimension-track"><span style="width:${g.pct}%"></span></div>
+        <small class="rasta-dimension-status">${status(g.pct)} · میزان دشواری گزارش‌شده</small>
+      </div>`).join("");
+      const insights = `<section class="rasta-detail">
+        <h4>چهار بخش از زندگی روزمره‌ات</h4>
+        <p class="rasta-section-intro">این امتیازها نشان می‌دهند در هر بخش چه میزان دشواری گزارش کرده‌ای. آن‌ها را با هم مقایسه کن، نه با دیگران.</p>
+        <div class="rasta-dimensions">${cards}</div>
+        <div class="rasta-insight-pair">
+          <div><span>بخش همراه‌تر در پاسخ‌هایت</span><b>${least.name}</b><p>در این بخش، دشواری کمتری گزارش کرده‌ای. ببین چه چیزی به حفظ این وضعیت کمک می‌کند.</p></div>
+          <div><span>بخشی که فعلاً توجه بیشتری می‌خواهد</span><b>${focus.name}</b><p>پاسخ‌هایت در این بخش دشواری بیشتری نشان می‌دهند؛ می‌توانی از همین‌جا شروع کنی.</p></div>
+        </div>
+      </section>
+      <section class="rasta-practice">
+        <span class="practice-kicker">قدم بعدی · تمرین رایگان</span>
+        <h4>یک تمرین کوچک برای شروع</h4>
+        <p>${practiceByGroup[focus.name]}</p>
+        <div class="practice-foot">قرار نیست همه‌چیز را یک‌باره تغییر بدهی. همین یک مشاهده یا تغییر کوچک کافی است.</div>
+      </section>
+      <section class="rasta-paid">
+        <span class="rasta-paid-label">برنامه تکمیلی · بخش پولی هالورا</span>
+        <h4>برنامه رشد شخصی رستا</h4>
+        <p>اگر بخواهی از شناخت به عمل برسی، برنامه تکمیلی رستا برای تبدیل نتیجه‌ات به قدم‌های قابل اجرا طراحی می‌شود.</p>
+        <ul><li>برنامه هفتگی متناسب با بخش‌هایی که نیاز به توجه دارند</li><li>تمرین‌های مرحله‌به‌مرحله و قابل انجام</li><li>راهنمایی برای پیگیری عادت‌ها و مرور پیشرفت</li><li>پیشنهاد قدم بعدی بر اساس ارزیابی دوباره</li></ul>
+        <div class="rasta-coming-soon">این برنامه و امکان خرید آن در حال آماده‌سازی است؛ فعلاً هیچ پرداختی انجام نده.</div>
+      </section>
+      <section class="rasta-followup">
+        <h4>ادامه مسیر و پیگیری</h4>
+        <p>پس از مدتی اجرای تمرین‌ها می‌توانی ارزیابی رستا را دوباره انجام بدهی و پاسخ‌های تازه‌ات را با تجربه قبلی مقایسه کنی. ذخیره و مقایسه خودکار نتایج هنوز در حال توسعه است.</p>
+      </section>
+      <div class="rasta-next-tests"><button class="btn btn-primary" onclick="openCat(PATHS.calm.cat)">آزمون‌های بیشتر درباره تعادل و زندگی <span>←</span></button></div>`;
+      const mount = document.createElement("div");
+      mount.innerHTML = insights;
+      const target = document.createElement("div");
+      target.innerHTML = html;
+      const placeholder = target.querySelector("#rasta-insights");
+      if(placeholder) placeholder.replaceWith(mount);
+      html = target.innerHTML;
+    } else {
+      const practice=(tier.tips&&tier.tips[0])||'امروز چند دقیقه مکث کن و یک مشاهده درباره تجربه‌ات یادداشت کن.';
+      const nextNames={calm:'آزمون‌های بیشتر درباره حال و تعادل',self:'آزمون‌های بیشتر برای شناخت ویژگی‌ها و ارزش‌ها',rel:'آزمون‌های بیشتر درباره ارتباط و رابطه',career:'آزمون‌های بیشتر درباره توانمندی و آینده'};
+      html += `<div class="path-practice">
+        <span class="practice-kicker">قدم بعدی · تمرین امروز</span>
+        <h4>یک تمرین کوچک برای شروع</h4>
+        <p>${practice}</p>
+        <div class="practice-foot">این تمرین را با توجه به شرایط خودت انجام بده؛ لازم نیست کامل یا بی‌نقص باشد.</div>
+        <button class="btn btn-primary" onclick="openCat(PATHS[activePath].cat)">${nextNames[activePath]} <span>←</span></button>
+      </div>`;
+    }
   } else {
     html += paid ? deepHTML(t, r) : upsellHTML(t);
   }
