@@ -516,3 +516,19 @@ h2.section, .back-link, .cat-head h2, .cat-head p, .empty .big{
     width:100%;
   }
 }
+
+
+/* ═══ پرداخت نهایی کارت سؤال و فضای پایین آزمون ═══ */
+@media(max-width:560px){
+  #screen-test .test-box{
+    padding-bottom:38px;
+  }
+  #screen-test .q-card{
+    border-radius:32px;
+    overflow:hidden;
+  }
+  #screen-test .pay-note{
+    margin-bottom:0;
+    border-radius:20px;
+  }
+}
