@@ -58,7 +58,7 @@
         <button class="journey-tab" role="tab" aria-selected="false" data-path="work" onclick="selectPathTab('work')"><span class="tab-symbol">⌁</span><span><b>فردا</b><small>مهارت، توانمندی و آینده</small></span></button>
       </div>
       <div class="journey-panel" id="journey-panel" data-path="calm">
-        <div class="journey-panel-copy"><span class="panel-kicker" id="path-kicker">رستا · تعادل و زندگی</span><h3 id="path-panel-title">از ریتم زندگی روزمره‌ات شروع کن.</h3><p id="path-panel-desc">انرژی، استراحت، عادت‌ها و محیط زندگی‌ات را بررسی کن و ببین چه چیزهایی به تعادل بیشترت کمک می‌کنند.</p><div class="path-meta"><span>◷ حدود ۴ دقیقه</span><span>✦ شروع رایگان</span></div><button class="journey-cta" id="path-cta" onclick="openPathTests()">شروع ارزیابی اولیه <span>←</span></button></div>
+        <div class="journey-panel-copy"><span class="panel-kicker" id="path-kicker">رستا · تعادل و زندگی</span><h3 id="path-panel-title">از ریتم زندگی روزمره‌ات شروع کن.</h3><p id="path-panel-desc">به ریتم روزمره‌ات نگاه کن؛ از انرژی و استراحت تا عادت‌ها و سبک زندگی. قدم‌های کوچک و واقع‌بینانه‌ای پیدا کن که به تعادل بیشتر کمک می‌کنند.</p><div class="path-meta"><span>◷ حدود ۴ دقیقه</span><span>✦ شروع رایگان</span></div><button class="journey-cta" id="path-cta" onclick="openPathTests()">شروع ارزیابی اولیه <span>←</span></button></div>
         <div class="journey-art" aria-hidden="true">
           <div class="path-scene path-scene-calm"><svg viewBox="0 0 260 190" role="img"><circle cx="130" cy="82" r="44" fill="#D9C69E" opacity=".58"/><path d="M25 151Q85 132 130 151T235 151" fill="none" stroke="#9DAA8A" stroke-width="2"/><path d="M130 151Q123 112 139 76" fill="none" stroke="#5E765B" stroke-width="4" stroke-linecap="round"/><path d="M132 111Q93 111 88 82Q120 73 132 111Z" fill="#829477"/><path d="M137 91Q144 55 177 54Q176 86 137 91Z" fill="#AAB18D"/><path d="M58 164Q130 150 202 164" fill="none" stroke="#C9B98F" stroke-width="2" stroke-linecap="round"/></svg></div>
           <div class="path-scene path-scene-self"><svg viewBox="0 0 260 190" role="img"><ellipse cx="130" cy="91" rx="57" ry="68" fill="#E3D8BD" stroke="#A28B68" stroke-width="2"/><ellipse cx="130" cy="91" rx="43" ry="54" fill="#F5EEDC"/><path d="M130 145Q119 113 135 83Q148 59 171 51" fill="none" stroke="#61775B" stroke-width="4" stroke-linecap="round"/><path d="M135 100Q101 99 98 72Q127 67 135 100Z" fill="#829477"/><path d="M143 79Q147 48 176 43Q178 70 143 79Z" fill="#AAB18D"/><circle cx="130" cy="91" r="4" fill="#B99A6A"/></svg></div>
@@ -79,11 +79,11 @@
     <div class="about-inner">
       <div class="about-copy">
         <span class="about-kicker">درباره هالورا</span>
-        <h2 id="about-title">هالورا چطور به تو کمک می‌کند؟</h2>
+        <h2 id="about-title">رشد، فراتر از شناختن است؛ وقتِ به‌کاربستن آموخته‌هاست.</h2>
         <ul class="about-points">
-          <li>با پرسش‌های کوتاه، تجربه‌ها و الگوهای خودت را بهتر می‌شناسی.</li>
-          <li>نتیجه‌ها به تو برای فکرکردن و انتخاب قدم بعدی کمک می‌کنند.</li>
-          <li>با تمرین‌های کوچک، تغییرها را در طول زمان پیگیری می‌کنی.</li>
+          <li>با پرسش‌ها و تمرین‌های تأملی، تجربه‌ها، نیازها و الگوهای خودت را روشن‌تر می‌بینی.</li>
+          <li>از دل این شناخت، اولویت‌ها و زمینه‌های قابل‌توجهت را پیدا می‌کنی و قدم بعدی را آگاهانه‌تر انتخاب می‌کنی.</li>
+          <li>با تمرین، یادگیری و بازنگری منظم، آموخته‌ها را وارد زندگی روزمره‌ات می‌کنی و مسیر پیشرفتت را دنبال می‌کنی.</li>
         </ul>
         
       </div>
@@ -101,7 +101,7 @@
         </svg>
       </div>
       <div class="mini-roadmap" aria-label="مراحل مسیر در هالورا">
-        <div class="mini-roadmap-title">رشد، یک مسیر پیوسته است</div>
+        <div class="mini-roadmap-title">از شناخت تا اقدام؛ قدم‌به‌قدم و با ریتم خودت</div>
         <ol>
           <li><span>۱</span><b>مکث و شناخت</b></li>
           <li><span>۲</span><b>کشف الگوها</b></li>
@@ -1102,9 +1102,9 @@ function openSuggestedPath(){startPathAssessment(suggestedPath);}
 function startPathAssessment(key){if(!PATH_START_TESTS[key]||!TESTS[PATH_START_TESTS[key]])return;selectPathTab(key);startTest(PATH_START_TESTS[key]);}
 const PATHS = {
   calm:{cat:'psych', kicker:'رستا · تعادل و زندگی', title:'از ریتم زندگی روزمره‌ات شروع کن.', desc:'انرژی، استراحت، عادت‌ها و محیط زندگی‌ات را بررسی کن و ببین چه چیزهایی به تعادل بیشترت کمک می‌کنند.'},
-  self:{cat:'self', kicker:'ژرفا · خودشناسی و کشف', title:'لایه‌های عمیق‌تر خودت را کشف کن.', desc:'ارزش‌ها، ویژگی‌ها، علاقه‌ها و شیوه فکرکردنت را بهتر بشناس؛ هیچ آزمونی تمامِ تو را تعریف نمی‌کند.'},
-  rel:{cat:'rel', kicker:'مهرانا · روابط و ارتباط انسانی', title:'رابطه‌ها با فهم متقابل جان می‌گیرند.', desc:'نیازها، مرزهای شخصی، همدلی و شیوه گفت‌وگو را بهتر بشناس تا ارتباط‌های سالم‌تری بسازی.'},
-  work:{cat:'career', kicker:'فردا · مهارت و آینده', title:'آینده را با قدم‌های کوچک بساز.', desc:'علایق، توانمندی‌ها و اولویت‌هایت را بشناس و آن‌ها را به مهارت، اقدام و انتخاب‌های آگاهانه‌تر تبدیل کن.'}
+  self:{cat:'self', kicker:'ژرفا · خودشناسی و کشف', title:'لایه‌های عمیق‌تر خودت را کشف کن.', desc:'ارزش‌ها، علاقه‌ها، ویژگی‌ها و توانمندی‌هایت را کشف کن و الگوهای فکری و رفتاری‌ات را بهتر بشناس. شناخت خود، نقطه شروع انتخاب‌های آگاهانه‌تر است.'},
+  rel:{cat:'rel', kicker:'مهرانا · روابط و ارتباط انسانی', title:'رابطه‌ها با فهم متقابل جان می‌گیرند.', desc:'نیازها و مرزهای خودت و دیگران را بهتر درک کن؛ مهارت گفت‌وگو، همدلی و حل اختلاف را پرورش بده و برای رابطه‌هایی سالم‌تر قدم بردار.'},
+  work:{cat:'career', kicker:'فردا · مهارت و آینده', title:'آینده را با قدم‌های کوچک بساز.', desc:'علایق و توانمندی‌هایت را به مسیر یادگیری و مهارت‌آموزی پیوند بده؛ هدف‌های معنادار انتخاب کن و برای تحصیل، کار و آینده قدم‌های عملی بردار.'}
 };
 let activePath = 'calm';
 function selectPathTab(key){
