@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="css/halura-refresh.css?v=16">
 <link rel="stylesheet" href="css/halura-dashboard.css?v=3">
 <link rel="stylesheet" href="css/halura-path-colors.css?v=3">
-<link rel="stylesheet" href="css/halura-rasta-result.css?v=1">
+<link rel="stylesheet" href="css/halura-rasta-result.css?v=2">
 </head>
 <body>
 
@@ -1396,17 +1396,14 @@ function showResult(){
     const color = goodness >= 66 ? "#28a745" : goodness >= 34 ? "#f59e0b" : "#e5484d";
     if(cur === "calm_start"){
       html = `
-        <div class="score-ring rasta-score">
-          ${ringHTML(fa(r.pct) + "٪", "میزان چالش", color, false, r.pct)}
-          <div><span class="rasta-eyebrow">نتیجه ارزیابی اولیه رستا</span><h3>${tier.title}</h3><p>بر پایه پاسخ‌هایت به ${fa(t.questions.length)} پرسش درباره دو هفته اخیر</p></div>
-        </div>
-        <section class="rasta-spectrum" aria-label="طیف میزان دشواری گزارش‌شده">
-          <div class="rasta-spectrum-head"><b>جایگاه تو در طیف</b><span>${fa(r.pct)}٪</span></div>
-          <div class="rasta-spectrum-track"><div class="rasta-spectrum-marker" style="left:${r.pct}%"></div></div>
-          <div class="rasta-spectrum-labels"><span>چالش کمتر</span><span>نیاز به توجه</span><span>چالش بیشتر</span></div>
-          <p>این طیف نشان می‌دهد در پاسخ‌هایت چه اندازه دشواری در زمینه‌های مورد بررسی گزارش کرده‌ای؛ عدد بالاتر یعنی نیاز بیشتر به توجه، نه نمره بهتر یا بدتر بودن تو.</p>
+        <section class="rasta-overview">
+          <span class="rasta-eyebrow">نتیجه ارزیابی اولیه رستا</span>
+          <h3>${r.pct < 34 ? "دشواری کمتر" : r.pct < 67 ? "نیاز به توجه در چند زمینه" : "دشواری پررنگ‌تر در زندگی روزمره"}</h3>
+          <p>این جمع‌بندی از پاسخ‌هایت به ${fa(t.questions.length)} پرسش درباره دو هفته اخیر به دست آمده است.</p>
+          <p class="rasta-overview-note">${r.pct < 34 ? "در مجموع، در این موضوع‌ها دشواری کمتری گزارش کرده‌ای. می‌توانی عادت‌هایی را که به حفظ این وضعیت کمک می‌کنند، بشناسی." : r.pct < 67 ? "پاسخ‌هایت نشان می‌دهد بعضی بخش‌های زندگی روزمره گاهی به توجه بیشتری نیاز دارند. لازم نیست همه را هم‌زمان تغییر بدهی." : "در پاسخ‌هایت چند دشواری پررنگ‌تر دیده می‌شود. بهتر است از یک بخش کوچک و قابل‌تغییر شروع کنی."}</p>
         </section>
-        <h4>این نتیجه چه معنایی دارد؟</h4><p>${tier.text}</p>
+        <h4>جزئیات پاسخ‌هایت</h4><p>${tier.text}</p>
+        <div id="rasta-insights"></div>
         <div id="rasta-insights"></div>`;
     } else {
       html = `
@@ -1432,26 +1429,24 @@ function showResult(){
         {name:"محیط و شناخت نیازها",desc:"اثر محیط و شناخت عوامل انرژی‌بخش یا فرساینده",ids:[6,7]}
       ].map(g=>{
         const points=g.ids.reduce((sum,i)=>sum + (answers[i]===null?0:t.questions[i].o[answers[i]][1]),0);
-        const pct=Math.round(points/6*100);
-        return {...g,pct};
+        return {...g,points};
       });
-      const least=groups.reduce((a,b)=>a.pct<=b.pct?a:b);
-      const focus=groups.reduce((a,b)=>a.pct>=b.pct?a:b);
+      const least=groups.reduce((a,b)=>a.points<=b.points?a:b);
+      const focus=groups.reduce((a,b)=>a.points>=b.points?a:b);
       const practiceByGroup = {
         "انرژی و بازیابی":"برای چند روز، در پایان روز فقط یک‌بار یادداشت کن چه زمانی انرژی‌ات کمتر شد و چه چیزی پیش از آن اتفاق افتاده بود.",
         "زمان شخصی و مکث":"یک کار غیرضروری را برای یک روز سبک‌تر کن و یک بازه کوتاه و مشخص برای مکث یا استراحت در نظر بگیر.",
         "عادت‌ها و تحرک":"فقط یک تغییر کوچک و شدنی در برنامه روزانه انتخاب کن؛ مثلاً زمان ثابتی برای خاموش‌کردن صفحه‌نمایش یا چند دقیقه حرکت ملایم.",
         "محیط و شناخت نیازها":"در طول روز یک عامل محیطیِ حواس‌پرت‌کن یا انرژی‌گیر را پیدا کن و ببین آیا می‌توانی همان یک مورد را کمی تغییر بدهی."
       };
-      const status = p => p < 34 ? "چالش کمتر" : p < 67 ? "نیازمند توجه" : "چالش بیشتر";
+      const status = points => points <= 1 ? "دشواری کمی گزارش کرده‌ای" : points <= 4 ? "گاهی به توجه نیاز دارد" : "دشواری در پاسخ‌هایت پررنگ است";
       const cards = groups.map(g=>`<div class="rasta-dimension">
-        <div class="rasta-dimension-top"><div><b>${g.name}</b><small>${g.desc}</small></div><strong>${fa(g.pct)}٪</strong></div>
-        <div class="rasta-dimension-track"><span style="width:${g.pct}%"></span></div>
-        <small class="rasta-dimension-status">${status(g.pct)} · میزان دشواری گزارش‌شده</small>
+        <div class="rasta-dimension-top"><div><b>${g.name}</b><small>${g.desc}</small></div></div>
+        <p class="rasta-dimension-status">${status(g.points)}</p>
       </div>`).join("");
-      const insights = `<section class="rasta-detail">
+            const insights = `<section class="rasta-detail">
         <h4>چهار بخش از زندگی روزمره‌ات</h4>
-        <p class="rasta-section-intro">این امتیازها نشان می‌دهند در هر بخش چه میزان دشواری گزارش کرده‌ای. آن‌ها را با هم مقایسه کن، نه با دیگران.</p>
+        <p class="rasta-section-intro">برای هر بخش، به‌جای درصد و نمره، یک برداشت ساده از پاسخ‌هایت می‌بینی. این‌ها فقط نشانه‌ای برای انتخاب نقطه شروع‌اند.</p>
         <div class="rasta-dimensions">${cards}</div>
         <div class="rasta-insight-pair">
           <div><span>بخش همراه‌تر در پاسخ‌هایت</span><b>${least.name}</b><p>در این بخش، دشواری کمتری گزارش کرده‌ای. ببین چه چیزی به حفظ این وضعیت کمک می‌کند.</p></div>
@@ -1465,11 +1460,14 @@ function showResult(){
         <div class="practice-foot">قرار نیست همه‌چیز را یک‌باره تغییر بدهی. همین یک مشاهده یا تغییر کوچک کافی است.</div>
       </section>
       <section class="rasta-paid">
-        <span class="rasta-paid-label">برنامه تکمیلی · بخش پولی هالورا</span>
-        <h4>برنامه رشد شخصی رستا</h4>
-        <p>اگر بخواهی از شناخت به عمل برسی، برنامه تکمیلی رستا برای تبدیل نتیجه‌ات به قدم‌های قابل اجرا طراحی می‌شود.</p>
-        <ul><li>برنامه هفتگی متناسب با بخش‌هایی که نیاز به توجه دارند</li><li>تمرین‌های مرحله‌به‌مرحله و قابل انجام</li><li>راهنمایی برای پیگیری عادت‌ها و مرور پیشرفت</li><li>پیشنهاد قدم بعدی بر اساس ارزیابی دوباره</li></ul>
-        <div class="rasta-coming-soon">این برنامه و امکان خرید آن در حال آماده‌سازی است؛ فعلاً هیچ پرداختی انجام نده.</div>
+        <span class="rasta-paid-label">بسته اختصاصی مسیر رستا</span>
+        <h4>بسته رشد رستا</h4>
+        <p>یک برنامه عملی و متناسب با نتیجه ارزیابی تو، برای حرکت قدم‌به‌قدم به‌سوی تعادل بیشتر.</p>
+        <ul><li>برنامه هفتگی متناسب با نیازهایت</li><li>تمرین‌های ساده و مرحله‌به‌مرحله</li><li>راهنمای پیگیری و مرور پیشرفت</li></ul>
+        <div class="rasta-price"><span>قیمت این بسته</span><strong>۵۰۰٬۰۰۰ تومان</strong></div>
+        <div class="rasta-package-total">هر بسته از چهار مسیر هالورا ۵۰۰ هزار تومان است؛ خرید هر چهار بسته: <b>۲٬۰۰۰٬۰۰۰ تومان</b>.</div>
+        <div class="rasta-coming-soon">این قیمت فعلاً برای نمایش و برنامه‌ریزی است؛ درگاه پرداخت و امکان خرید آنلاین هنوز فعال نشده‌اند.</div>
+      </section>
       </section>
       <section class="rasta-followup">
         <h4>ادامه مسیر و پیگیری</h4>
