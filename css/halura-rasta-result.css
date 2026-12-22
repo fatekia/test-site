@@ -1,0 +1,42 @@
+/* Halura — Rasta free result and growth-plan preview */
+.rasta-score{align-items:center;gap:22px}
+.rasta-eyebrow{display:block;color:#7b8069;font-size:.78rem;margin-bottom:7px}
+.rasta-spectrum,.rasta-detail,.rasta-practice,.rasta-paid,.rasta-followup{margin-top:22px;padding:22px;border:1px solid rgba(95,66,55,.13);border-radius:20px;background:rgba(248,245,235,.82)}
+.rasta-spectrum-head,.rasta-dimension-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.rasta-spectrum-head span{font-weight:700;color:#596e52}
+.rasta-spectrum-track{position:relative;direction:ltr;height:13px;margin:17px 4px 9px;border-radius:99px;background:linear-gradient(90deg,#8fa88b 0%,#b7b98b 34%,#d9b66e 66%,#c98279 100%)}
+.rasta-spectrum-marker{position:absolute;top:50%;width:19px;height:19px;border:3px solid #fff;border-radius:50%;background:#4d5545;box-shadow:0 1px 6px #0003;transform:translate(-50%,-50%)}
+.rasta-spectrum-labels{display:flex;justify-content:space-between;gap:8px;font-size:.76rem;color:#6b6558}
+.rasta-spectrum>p,.rasta-section-intro{font-size:.86rem;line-height:1.9;color:#6b6558;margin:13px 0 0}
+.rasta-detail h4,.rasta-practice h4,.rasta-paid h4,.rasta-followup h4{margin:0 0 8px;color:#403d32}
+.rasta-dimensions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:18px}
+.rasta-dimension{padding:15px;border:1px solid rgba(95,66,55,.11);border-radius:15px;background:#fffaf0}
+.rasta-dimension-top{align-items:flex-start}
+.rasta-dimension-top b,.rasta-dimension-top strong{color:#494638}
+.rasta-dimension-top small{display:block;margin-top:5px;color:#777064;font-size:.75rem;line-height:1.7}
+.rasta-dimension-top strong{white-space:nowrap}
+.rasta-dimension-track{height:7px;border-radius:99px;background:#e9e4d8;margin:13px 0 8px;overflow:hidden}
+.rasta-dimension-track span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#a4b49a,#d2aa72,#c98279)}
+.rasta-dimension-status{font-size:.73rem;color:#777064}
+.rasta-insight-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.rasta-insight-pair>div{padding:15px;border-radius:15px;background:#edf1e8}
+.rasta-insight-pair>div+div{background:#f5ece5}
+.rasta-insight-pair span,.rasta-paid-label{display:block;font-size:.76rem;color:#777064;margin-bottom:7px}
+.rasta-insight-pair b{display:block;color:#41483a}
+.rasta-insight-pair p,.rasta-paid p,.rasta-followup p{font-size:.86rem;line-height:1.9;color:#655f53;margin:7px 0 0}
+.rasta-practice{background:#eef2e9;border-color:#dce5d5}
+.rasta-practice>p{line-height:2;color:#4f5749;margin:7px 0}
+.rasta-practice .practice-foot{font-size:.78rem;color:#777064;margin-top:9px;line-height:1.8}
+.rasta-paid{background:#f5f0e7;border-color:#e3d8c7}
+.rasta-paid ul{padding-right:20px;margin:12px 0;color:#5f594e;font-size:.85rem;line-height:2}
+.rasta-coming-soon{padding:11px 13px;border-radius:12px;background:#ebe6dc;color:#716756;font-size:.78rem;line-height:1.8}
+.rasta-followup{background:#f7f5ef}
+.rasta-next-tests{margin-top:20px;display:flex;justify-content:center}
+.rasta-next-tests .btn{max-width:100%}
+@media(max-width:600px){
+ .rasta-spectrum,.rasta-detail,.rasta-practice,.rasta-paid,.rasta-followup{padding:17px;border-radius:17px}
+ .rasta-dimensions,.rasta-insight-pair{grid-template-columns:1fr}
+ .rasta-score{gap:14px}
+ .rasta-spectrum-labels{font-size:.68rem}
+ .rasta-dimension{padding:13px}
+}
