@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="css/style.css?v=24">
 <link rel="stylesheet" href="css/halura-refresh.css?v=16">
 <link rel="stylesheet" href="css/halura-dashboard.css?v=2">
-<link rel="stylesheet" href="css/halura-path-colors.css?v=1">
+<link rel="stylesheet" href="css/halura-path-colors.css?v=2">
 </head>
 <body>
 
@@ -1084,6 +1084,7 @@ let activePath = 'calm';
 function selectPathTab(key){
   if(!PATHS[key]) return;
   activePath = key;
+  document.body.dataset.haluraPath = key;
   $('journey-panel').dataset.path = key;
   document.querySelectorAll('.journey-tab').forEach(el=>{
     const on = el.dataset.path === key;
