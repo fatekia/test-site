@@ -461,11 +461,11 @@ h2.section, .back-link, .cat-head h2, .cat-head p, .empty .big{
 }
 
 
-/* ═══ بهبود فاصله‌گذاری صفحهٔ ارزیابی در موبایل ═══ */
+/* ═══ فاصلهٔ بیشتر از لبه‌های صفحهٔ ارزیابی در موبایل ═══ */
 @media(max-width:560px){
   #screen-test .wrap{
     width:100%;
-    padding:26px 20px 48px;
+    padding:26px 32px 48px;
   }
   #screen-test .test-box{
     width:100%;
@@ -474,7 +474,7 @@ h2.section, .back-link, .cat-head h2, .cat-head p, .empty .big{
   }
   #screen-test .q-card{
     width:100%;
-    padding:24px 20px;
+    padding:24px 18px;
     border-radius:22px;
   }
   #screen-test .q-card h3{
