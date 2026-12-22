@@ -55,3 +55,35 @@
 .hd-refresh{border:0;background:transparent;color:var(--kelp,#63765b);font:inherit;font-weight:700;cursor:pointer;padding:8px 0}
 .hd-dashboard-nav{margin-inline-start:8px}
 @media(max-width:600px){.hd-screen-top{align-items:flex-start}.hd-dashboard-nav{font-size:.76rem;padding:8px 10px}}
+
+
+/* Comfortable mobile gutters and calmer scale on the newer personal screens. */
+#screen-dashboard .hd-shell,#screen-growth-path .hd-shell{
+  width:100%;
+  padding-inline:clamp(16px,4vw,28px);
+}
+#screen-dashboard .hd-shell,#screen-growth-path .hd-shell{max-width:1080px;margin-inline:auto}
+@media(max-width:680px){
+  #screen-dashboard .hd-shell,#screen-growth-path .hd-shell{
+    padding:24px 17px 42px;
+  }
+  .hd-welcome{gap:12px;margin-bottom:20px}
+  .hd-welcome h2{font-size:1.35rem;line-height:1.65}
+  .hd-welcome p{font-size:.9rem;line-height:1.85}
+  .hd-overview{margin-bottom:28px}
+  .hd-overview>div{border-radius:14px}
+  .hd-path-card,.hd-domain-card,.hd-panel{border-radius:16px}
+  .hd-path-card h4,.hd-domain-card h3{font-size:.98rem;line-height:1.7}
+  .hd-path-card>p,.hd-domain-card p{font-size:.84rem;line-height:1.85}
+  .hd-path-meta{flex-wrap:wrap;line-height:1.7}
+  .hd-section-head h3{font-size:1.12rem}
+  #screen-test .wrap,#screen-intro .wrap,#screen-intro-result .wrap{
+    padding:24px 17px 42px;
+  }
+  #screen-test .test-box{width:100%;max-width:620px;margin-inline:auto}
+  #screen-test .q-card{padding:21px 17px;border-radius:19px}
+  #screen-test .q-card h3{font-size:1rem;line-height:1.9;margin-bottom:17px}
+  #screen-test .opt{font-size:.88rem;line-height:1.8;padding:11px 12px;gap:9px}
+  #screen-test .progress{margin-bottom:19px}
+  #screen-test .test-nav{gap:9px}
+}
