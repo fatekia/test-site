@@ -487,3 +487,32 @@ h2.section, .back-link, .cat-head h2, .cat-head p, .empty .big{
     line-height:1.8;
   }
 }
+
+
+/* ═══ تنظیم دقیق حاشیه‌ها و تراز صفحهٔ ارزیابی موبایل ═══ */
+@media(max-width:560px){
+  #screen-test .test-box{
+    box-sizing:border-box;
+    width:100%;
+    padding-inline:24px;
+  }
+  #screen-test .progress{
+    margin-bottom:18px;
+  }
+  #screen-test .q-card{
+    box-sizing:border-box;
+    width:100%;
+    padding:24px 18px;
+  }
+  #screen-test .test-nav{
+    justify-content:center;
+  }
+  #screen-test .test-nav .btn{
+    flex:0 1 58%;
+    width:58%;
+  }
+  #screen-test .pay-note{
+    box-sizing:border-box;
+    width:100%;
+  }
+}
