@@ -131,7 +131,7 @@
         </div>
         <p class="hd-private-note">اطلاعات و پیشرفت این صفحه به حساب کاربری تو متصل است.</p>`;
     } catch (error) {
-      root.innerHTML = '<div class="hd-error">بارگذاری اطلاعات بیشتر از حد معمول طول کشید یا کامل نشد. اتصال را بررسی کن و دوباره تلاش کن.</div>';
+      root.innerHTML = '<div class="hd-error"><p>بارگذاری اطلاعات کامل نشد. اطلاعات حساب در پایگاه داده محفوظ است؛ می‌توانی دوباره تلاش کنی.</p><button type="button" class="btn btn-line" onclick="window.renderHaluraDashboard()">تلاش دوباره</button></div>';
       console.error("Halura dashboard load:", error);
     }
   }
