@@ -40,3 +40,14 @@
  .rasta-spectrum-labels{font-size:.68rem}
  .rasta-dimension{padding:13px}
 }
+
+/* Plain-language Rasta result and package pricing */
+.rasta-overview{margin:20px 0;padding:22px;border:1px solid rgba(95,66,55,.14);border-radius:20px;background:#f3f1e8}
+.rasta-overview h3{margin:5px 0 9px;color:#41483a;font-size:1.2rem}
+.rasta-overview>p{margin:0;color:#625d52;font-size:.9rem;line-height:1.95}
+.rasta-overview .rasta-overview-note{margin-top:10px;padding-top:10px;border-top:1px solid rgba(95,66,55,.12)}
+.rasta-dimension-status{margin:12px 0 0;padding:9px 11px;border-radius:10px;background:#f0f1e9;color:#4f5948;font-size:.82rem;line-height:1.8}
+.rasta-price{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 10px;padding:14px 16px;border-radius:14px;background:#e9eee3}
+.rasta-price span{color:#59614f;font-size:.86rem}.rasta-price strong{color:#40523b;font-size:1.12rem;white-space:nowrap}
+.rasta-package-total{margin:0 0 12px;color:#5e594e;font-size:.82rem;line-height:1.9}
+@media(max-width:600px){.rasta-overview{padding:17px;border-radius:17px}.rasta-price{align-items:flex-start;flex-direction:column;gap:5px}}
