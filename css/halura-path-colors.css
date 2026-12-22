@@ -1,0 +1,48 @@
+/* Four distinct pastel identities across the complete Halura journey */
+:root{
+ --path-calm:#e5eee5; --path-calm-strong:#829b87; --path-calm-ink:#405c49;
+ --path-self:#eee8f5; --path-self-strong:#a695bf; --path-self-ink:#665477;
+ --path-rel:#f7e6eb; --path-rel-strong:#d59eae; --path-rel-ink:#875767;
+ --path-work:#e4edf5; --path-work-strong:#8caec8; --path-work-ink:#45657e;
+}
+.journey-tab[data-path="calm"].active{background:var(--path-calm);border-color:#cbdccb;color:var(--path-calm-ink);box-shadow:0 7px 20px rgba(89,126,96,.12)}
+.journey-tab[data-path="self"].active{background:var(--path-self);border-color:#ddd1eb;color:var(--path-self-ink);box-shadow:0 7px 20px rgba(128,105,155,.12)}
+.journey-tab[data-path="rel"].active{background:var(--path-rel);border-color:#efd0da;color:var(--path-rel-ink);box-shadow:0 7px 20px rgba(173,112,133,.12)}
+.journey-tab[data-path="work"].active{background:var(--path-work);border-color:#cbddea;color:var(--path-work-ink);box-shadow:0 7px 20px rgba(94,133,164,.12)}
+.journey-tab[data-path="calm"].active .tab-symbol{background:#d2e2d3;color:var(--path-calm-ink)}
+.journey-tab[data-path="self"].active .tab-symbol{background:#e0d6ed;color:var(--path-self-ink)}
+.journey-tab[data-path="rel"].active .tab-symbol{background:#f0d2dc;color:var(--path-rel-ink)}
+.journey-tab[data-path="work"].active .tab-symbol{background:#d0e0ed;color:var(--path-work-ink)}
+.journey-panel[data-path="calm"]{background:#f5f8f2;border-color:#d6e3d5}
+.journey-panel[data-path="self"]{background:#f8f5fb;border-color:#e3d9ee}
+.journey-panel[data-path="rel"]{background:#fcf5f7;border-color:#efd9e0}
+.journey-panel[data-path="work"]{background:#f3f7fa;border-color:#d7e4ee}
+.journey-panel[data-path="calm"] .journey-cta{background:var(--path-calm-strong);color:#fff}
+.journey-panel[data-path="self"] .journey-cta{background:var(--path-self-strong);color:#fff}
+.journey-panel[data-path="rel"] .journey-cta{background:var(--path-rel-strong);color:#fff}
+.journey-panel[data-path="work"] .journey-cta{background:var(--path-work-strong);color:#fff}
+.journey-panel[data-path="calm"] .journey-art{background:radial-gradient(circle at 50% 44%,#f2f7ef,#dceadd 78%)}
+.journey-panel[data-path="self"] .journey-art{background:radial-gradient(circle at 50% 44%,#f7f2fb,#e8def1 78%)}
+.journey-panel[data-path="rel"] .journey-art{background:radial-gradient(circle at 50% 44%,#fff3f6,#f0dce4 78%)}
+.journey-panel[data-path="work"] .journey-art{background:radial-gradient(circle at 50% 44%,#f2f7fb,#dce9f3 78%)}
+/* The selected path identity follows the user into the full assessment flow. */
+body[data-halura-path="calm"] #screen-test .test-box,body[data-halura-path="calm"] #screen-result .result-box,body[data-halura-path="calm"] #screen-locked .lock-box{--path-bg:#f3f8f2;--path-border:#d5e4d5;--path-accent:#829b87;--path-ink:#405c49}
+body[data-halura-path="self"] #screen-test .test-box,body[data-halura-path="self"] #screen-result .result-box,body[data-halura-path="self"] #screen-locked .lock-box{--path-bg:#f7f3fa;--path-border:#e1d7ec;--path-accent:#a695bf;--path-ink:#665477}
+body[data-halura-path="rel"] #screen-test .test-box,body[data-halura-path="rel"] #screen-result .result-box,body[data-halura-path="rel"] #screen-locked .lock-box{--path-bg:#fcf3f6;--path-border:#efd6df;--path-accent:#d59eae;--path-ink:#875767}
+body[data-halura-path="work"] #screen-test .test-box,body[data-halura-path="work"] #screen-result .result-box,body[data-halura-path="work"] #screen-locked .lock-box{--path-bg:#f2f7fa;--path-border:#d4e2ed;--path-accent:#8caec8;--path-ink:#45657e}
+body[data-halura-path] #screen-test .test-box,body[data-halura-path] #screen-result .result-box,body[data-halura-path] #screen-locked .lock-box{background:var(--path-bg);border-color:var(--path-border)}
+body[data-halura-path] #screen-test .progress>div,body[data-halura-path] #screen-test #t-bar{background:var(--path-accent)}
+body[data-halura-path] #screen-test .q-card,body[data-halura-path] #screen-result .result-card,body[data-halura-path] #screen-locked .price-card{background:rgba(255,255,255,.72);border-color:var(--path-border)}
+body[data-halura-path] #screen-test .opt.sel{background:var(--path-bg);border-color:var(--path-accent);color:var(--path-ink)}
+body[data-halura-path] #screen-test .opt.sel .k{background:var(--path-accent);color:#fff}
+body[data-halura-path] #screen-test #btn-next,body[data-halura-path] #screen-result .btn-primary,body[data-halura-path] #screen-locked .price-card .btn{background:var(--path-accent);border-color:var(--path-accent);color:#fff}
+body[data-halura-path] #screen-test .progress-head #t-name,body[data-halura-path] #screen-test .progress-head #t-count{color:var(--path-ink)}
+/* Matching colors continue on the personal dashboard. */
+.hd-path-card[data-path="calm"]{background:#f3f8f2;border-color:#d5e4d5}.hd-path-card[data-path="self"]{background:#f7f3fa;border-color:#e1d7ec}
+.hd-path-card[data-path="rel"]{background:#fcf3f6;border-color:#efd6df}.hd-path-card[data-path="work"]{background:#f2f7fa;border-color:#d4e2ed}
+.hd-path-card[data-path="calm"] .hd-path-dot,.hd-path-card[data-path="calm"] .hd-progress span{background:#829b87}
+.hd-path-card[data-path="self"] .hd-path-dot,.hd-path-card[data-path="self"] .hd-progress span{background:#a695bf}
+.hd-path-card[data-path="rel"] .hd-path-dot,.hd-path-card[data-path="rel"] .hd-progress span{background:#d59eae}
+.hd-path-card[data-path="work"] .hd-path-dot,.hd-path-card[data-path="work"] .hd-progress span{background:#8caec8}
+.hd-path-card[data-path="calm"] h4{color:#405c49}.hd-path-card[data-path="self"] h4{color:#665477}
+.hd-path-card[data-path="rel"] h4{color:#875767}.hd-path-card[data-path="work"] h4{color:#45657e}
