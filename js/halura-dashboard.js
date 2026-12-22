@@ -27,12 +27,17 @@
   const pathKeys = Object.keys(PATHS);
 
   async function getUser() {
-    const { data, error } = await db.auth.getUser();
+    // Read the locally stored session first; getUser() makes an extra Auth
+    // network request before the dashboard can even display.
+    const { data, error } = await db.auth.getSession();
     if (error) throw error;
-    return data.user;
+    return data.session?.user || null;
   }
 
   async function openDashboard() {
+    window.go("dashboard");
+    const root = document.getElementById("dashboardContent");
+    if (root) root.innerHTML = '<div class="hd-loading">در حال بررسی حساب کاربری…</div>';
     try {
       const user = await getUser();
       if (!user) {
@@ -40,10 +45,9 @@
         window.go("signup");
         return;
       }
-      window.go("dashboard");
       await renderDashboard(user);
     } catch (error) {
-      alert("بارگذاری حساب کاربری انجام نشد. اتصال اینترنت را بررسی کن و دوباره تلاش کن.");
+      if (root) root.innerHTML = '<div class="hd-error">دریافت اطلاعات حساب با مشکل روبه‌رو شد. لطفاً اتصال را بررسی کن و دوباره «به‌روزرسانی» را بزن.</div>';
       console.error("Halura dashboard:", error);
     }
   }
