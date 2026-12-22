@@ -49,8 +49,14 @@
     try {
       const user = await getUser();
       if (!user) {
-        window.authTab("login");
-        window.go("signup");
+        if (root) root.innerHTML = `
+          <div class="hd-welcome">
+            <div><span class="hd-kicker">فضای شخصی هالورا</span><h2>به فضای شخصی‌ات خوش آمدی</h2>
+            <p>برای دیدن مسیرها و ذخیره پیشرفتت، ابتدا وارد حساب کاربری‌ات شو.</p>
+            <button type="button" class="btn btn-primary" onclick="window.authTab('login');window.go('signup')">ورود به حساب</button>
+            <button type="button" class="btn btn-line" onclick="window.authTab('signup');window.go('signup')">ساخت حساب جدید</button>
+            </div>
+          </div>`;
         return;
       }
       await renderDashboard(user);
@@ -66,7 +72,10 @@
     root.innerHTML = '<div class="hd-loading">در حال بارگذاری مسیر رشد تو…</div>';
     try {
       const user = knownUser || await getUser();
-      if (!user) { window.authTab("login"); window.go("signup"); return; }
+      if (!user) {
+        root.innerHTML = `<div class="hd-error">برای مشاهده صفحه شخصی، ابتدا وارد حساب کاربری‌ات شو. <button type="button" class="btn btn-primary" onclick="window.authTab('login');window.go('signup')">ورود به حساب</button></div>`;
+        return;
+      }
 
       const [profileRes, pathsRes, activityRes, goalsRes] = await withTimeout(Promise.all([
         db.from("user_profiles").select("display_name,created_at").eq("user_id", user.id).maybeSingle(),
