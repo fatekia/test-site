@@ -1000,9 +1000,13 @@ const paidKey = id => "ty_paid_" + id;
 let cur = null, qi = 0, answers = [], pendingTest = null;
 
 /* ═══════════ ناوبری ═══════════ */
-function go(screen){
+function go(screen, fromPopState = false){
   const target = $("screen-" + screen);
   if(!target){ console.error("Halura: screen not found:", screen); return; }
+  if (!fromPopState) {
+    const current = history.state && history.state.haluraScreen;
+    if (current !== screen) history.pushState({haluraScreen:screen}, "", location.href);
+  }
   document.querySelectorAll(".screen").forEach(s => {
     const active = s === target;
     s.classList.toggle("active", active);
@@ -1011,6 +1015,15 @@ function go(screen){
   window.scrollTo({top:0, behavior:"smooth"});
   if(screen === "home") renderHome();
 }
+
+// پشتیبانی از دکمه برگشت گوشی و مرورگر
+if (!history.state || !history.state.haluraScreen) {
+  history.replaceState({haluraScreen:"home"}, "", location.href);
+}
+window.addEventListener("popstate", event => {
+  const previousScreen = event.state && event.state.haluraScreen;
+  go(previousScreen || "home", true);
+});
 function scrollToCats(e){ e.preventDefault(); $("cats").scrollIntoView({behavior:"smooth"}); }
 
 /* ═══════════ آیکون‌های سفارشی دسته‌ها (SVG با رنگ برند) ═══════════ */
