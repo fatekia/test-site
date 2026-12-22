@@ -49,7 +49,7 @@
   function usernameAuthEmail(value) {
     const encoded = Array.from(normalizeUsername(value))
       .map(char => char.codePointAt(0).toString(16)).join("-");
-    return "u-" + encoded + "@username.halura.invalid";
+    return "u-" + encoded + "@halura-user.com";
   }
 
   window.doSignup = async function () {
