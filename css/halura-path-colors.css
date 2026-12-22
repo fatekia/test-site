@@ -46,3 +46,18 @@ body[data-halura-path] #screen-test .progress-head #t-name,body[data-halura-path
 .hd-path-card[data-path="work"] .hd-path-dot,.hd-path-card[data-path="work"] .hd-progress span{background:#8caec8}
 .hd-path-card[data-path="calm"] h4{color:#405c49}.hd-path-card[data-path="self"] h4{color:#665477}
 .hd-path-card[data-path="rel"] h4{color:#875767}.hd-path-card[data-path="work"] h4{color:#45657e}
+
+
+/* All four paths are distinguishable before selection; active state is only a little stronger. */
+.journey-tab[data-path="calm"]{background:#f0f6ef;border:1px solid #dce8da;color:var(--path-calm-ink)}
+.journey-tab[data-path="self"]{background:#f5f1f9;border:1px solid #e7deef;color:var(--path-self-ink)}
+.journey-tab[data-path="rel"]{background:#fbf0f3;border:1px solid #f0dce3;color:var(--path-rel-ink)}
+.journey-tab[data-path="work"]{background:#eff5f9;border:1px solid #dce8f0;color:var(--path-work-ink)}
+.journey-tab[data-path="calm"] .tab-symbol{background:#e0ecdf;color:var(--path-calm-ink)}
+.journey-tab[data-path="self"] .tab-symbol{background:#eae2f2;color:var(--path-self-ink)}
+.journey-tab[data-path="rel"] .tab-symbol{background:#f4dfe6;color:var(--path-rel-ink)}
+.journey-tab[data-path="work"] .tab-symbol{background:#dfeaf2;color:var(--path-work-ink)}
+.journey-tab[data-path="calm"]:hover{background:#e7f0e5}
+.journey-tab[data-path="self"]:hover{background:#eee7f5}
+.journey-tab[data-path="rel"]:hover{background:#f7e6eb}
+.journey-tab[data-path="work"]:hover{background:#e5eef5}
