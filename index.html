@@ -235,7 +235,26 @@
 <!-- ═══════════ درگاه پرداخت (نمایشی) ═══════════ -->
 <section id="screen-pay" class="screen">
   <div class="pay-wrap">
-    <div class="demo-banner"> این صفحه «نمایشی» است — هیچ پرداخت واقعی انجام نمی‌شه</div>
+    <div class="demo-banner">بخش خرید هالورا · پرداخت واقعی هنوز به زیبال متصل نشده است</div>
+    <section class="rasta-paid" style="margin:0 auto 24px;max-width:760px">
+      <span class="rasta-paid-label">محصولات قابل تهیه</span>
+      <h4>یکی از بسته‌های رشد را انتخاب کن</h4>
+      <div class="rasta-offers">
+        <article class="rasta-offer">
+          <span class="rasta-offer-kicker">منابع و تمرین‌های منتخب</span>
+          <h5>جعبه ابزار رشد</h5>
+          <p>کتاب‌ها، تمرین‌های خودشناسی، تنفس و آرام‌سازی، فعالیت‌های حرکتی و محتوای آموزشی.</p>
+          <span class="rasta-offer-status">دسترسی پس از خرید</span>
+        </article>
+        <article class="rasta-offer rasta-offer-featured">
+          <span class="rasta-offer-kicker">برنامه شخصی و مرحله‌به‌مرحله</span>
+          <h5>بسته رشد رسا</h5>
+          <p>نقشه راه اختصاصی، پیشنهادهای متناسب با اولویت‌ها، برنامه‌ریزی و پیگیری پیشرفت.</p>
+          <span class="rasta-offer-status">دسترسی پس از خرید</span>
+        </article>
+      </div>
+      <div class="rasta-coming-soon">هر دو بسته در این بخش معرفی شده‌اند. برای جلوگیری از پرداخت صوری، پرداخت تا زمان اتصال و تأیید واقعی زیبال فعال نمی‌شود.</div>
+    </section>
     <div class="gateway">
       <div class="gw-head">
         <div class="gw-logo">درگاه پرداخت آنلاین<small>Payment Gateway (Demo)</small></div>
@@ -1474,15 +1493,17 @@ function showResult(){
             <h5>جعبه ابزار رشد</h5>
             <p>مجموعه‌ای از کتاب‌ها، تمرین‌ها و محتوای آموزشی برای قدم‌های کوچک و پیوسته.</p>
             <span class="rasta-offer-status">دسترسی پس از تهیه بسته</span>
+            <button class="btn btn-line" type="button" onclick="go('pay')">رفتن به بخش خرید</button>
           </article>
           <article class="rasta-offer rasta-offer-featured">
             <span class="rasta-offer-kicker">برنامه شخصی و مرحله‌به‌مرحله</span>
             <h5>بسته رشد رسا</h5>
             <p>نقشه راه اختصاصی، پیشنهادهای متناسب با اولویت‌ها و برنامه‌ریزی و پیگیری پیشرفت.</p>
             <span class="rasta-offer-status">دسترسی پس از تهیه بسته</span>
+            <button class="btn btn-primary" type="button" onclick="go('pay')">رفتن به بخش خرید</button>
           </article>
         </div>
-        <div class="rasta-coming-soon">امکان خرید و فعال‌شدن لینک‌های دسترسی، پس از اتصال درگاه پرداخت و تکمیل بخش عضویت فعال می‌شود.</div>
+        <div class="rasta-coming-soon">برای تهیه هرکدام، وارد بخش خرید شو. پرداخت واقعی پس از اتصال درگاه زیبال فعال می‌شود.</div>
       </section>
       <section class="rasta-followup">
         <h4>ادامه مسیر و پیگیری</h4>
