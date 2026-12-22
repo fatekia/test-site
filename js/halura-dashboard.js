@@ -112,7 +112,7 @@
             const pct = Math.max(0,Math.min(100,Number(row.progress_percent)||0));
             const status = row.status === "completed" ? "تکمیل‌شده" : row.status === "in_progress" ? "در حال پیشرفت" : "هنوز شروع نشده";
             const last = row.last_activity_at ? new Date(row.last_activity_at).toLocaleDateString("fa-IR") : "هنوز فعالیتی ثبت نشده";
-            return `<article class="hd-path-card">
+            return `<article class="hd-path-card" data-path="${key}">
               <div class="hd-path-top"><span class="hd-path-dot"></span><span>${esc(PATHS[key].name)}</span><small>${status}</small></div>
               <h4>${esc(PATHS[key].subtitle)}</h4><p>${esc(PATHS[key].description)}</p>
               <div class="hd-progress"><span style="width:${pct}%"></span></div>
