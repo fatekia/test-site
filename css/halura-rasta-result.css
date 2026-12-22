@@ -65,3 +65,6 @@
 .rasta-buy-soon{border:0;border-radius:12px;padding:11px 18px;background:#d9dfd2;color:#58634f;font:inherit;font-size:.84rem;font-weight:700;white-space:nowrap;opacity:1;cursor:not-allowed}
 .rasta-package-total{margin:0 0 12px;color:#5e594e;font-size:.82rem;line-height:1.9}
 @media(max-width:600px){.rasta-spectrum{padding:17px;border-radius:17px}.rasta-spectrum-labels{font-size:.68rem}.rasta-price{align-items:stretch;flex-direction:column}.rasta-buy-soon{width:100%}}
+
+/* Package presentation without premature pricing */
+.rasta-paid .rasta-coming-soon{margin-top:14px}
