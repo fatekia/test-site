@@ -51,3 +51,17 @@
 .rasta-price span{color:#59614f;font-size:.86rem}.rasta-price strong{color:#40523b;font-size:1.12rem;white-space:nowrap}
 .rasta-package-total{margin:0 0 12px;color:#5e594e;font-size:.82rem;line-height:1.9}
 @media(max-width:600px){.rasta-overview{padding:17px;border-radius:17px}.rasta-price{align-items:flex-start;flex-direction:column;gap:5px}}
+
+/* Restore the colored spectrum, with plain-language labels */
+.rasta-spectrum{margin:18px 0 22px;padding:20px;border:1px solid rgba(95,66,55,.13);border-radius:20px;background:rgba(248,245,235,.82)}
+.rasta-spectrum-head b{font-size:.95rem;color:#4e5745}
+.rasta-spectrum-track{position:relative;direction:ltr;height:14px;margin:19px 4px 11px;border-radius:99px;background:linear-gradient(90deg,#8fa88b 0%,#b7b98b 34%,#d9b66e 66%,#c98279 100%)}
+.rasta-spectrum-marker{position:absolute;top:50%;width:20px;height:20px;border:3px solid #fff;border-radius:50%;background:#4d5545;box-shadow:0 1px 6px #0003;transform:translate(-50%,-50%)}
+.rasta-spectrum-labels{display:flex;justify-content:space-between;gap:8px;font-size:.76rem;color:#6b6558}
+.rasta-spectrum>p{font-size:.84rem;line-height:1.9;color:#6b6558;margin:13px 0 0}
+.rasta-price{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:16px 0 10px;padding:14px 16px;border-radius:14px;background:#e9eee3}
+.rasta-price>div{display:flex;flex-direction:column;gap:5px}
+.rasta-price span{color:#59614f;font-size:.82rem}.rasta-price strong{color:#40523b;font-size:1.12rem;white-space:nowrap}
+.rasta-buy-soon{border:0;border-radius:12px;padding:11px 18px;background:#d9dfd2;color:#58634f;font:inherit;font-size:.84rem;font-weight:700;white-space:nowrap;opacity:1;cursor:not-allowed}
+.rasta-package-total{margin:0 0 12px;color:#5e594e;font-size:.82rem;line-height:1.9}
+@media(max-width:600px){.rasta-spectrum{padding:17px;border-radius:17px}.rasta-spectrum-labels{font-size:.68rem}.rasta-price{align-items:stretch;flex-direction:column}.rasta-buy-soon{width:100%}}
