@@ -1403,7 +1403,6 @@ function showResult(){
           <p class="rasta-overview-note">${r.pct < 34 ? "در مجموع، در این موضوع‌ها دشواری کمتری گزارش کرده‌ای. می‌توانی عادت‌هایی را که به حفظ این وضعیت کمک می‌کنند، بشناسی." : r.pct < 67 ? "پاسخ‌هایت نشان می‌دهد بعضی بخش‌های زندگی روزمره گاهی به توجه بیشتری نیاز دارند. لازم نیست همه را هم‌زمان تغییر بدهی." : "در پاسخ‌هایت چند دشواری پررنگ‌تر دیده می‌شود. بهتر است از یک بخش کوچک و قابل‌تغییر شروع کنی."}</p>
         </section>
         <h4>جزئیات پاسخ‌هایت</h4><p>${tier.text}</p>
-        <div id="rasta-insights"></div>
         <div id="rasta-insights"></div>`;
     } else {
       html = `
@@ -1444,7 +1443,7 @@ function showResult(){
         <div class="rasta-dimension-top"><div><b>${g.name}</b><small>${g.desc}</small></div></div>
         <p class="rasta-dimension-status">${status(g.points)}</p>
       </div>`).join("");
-            const insights = `<section class="rasta-detail">
+      const insights = `<section class="rasta-detail">
         <h4>چهار بخش از زندگی روزمره‌ات</h4>
         <p class="rasta-section-intro">برای هر بخش، به‌جای درصد و نمره، یک برداشت ساده از پاسخ‌هایت می‌بینی. این‌ها فقط نشانه‌ای برای انتخاب نقطه شروع‌اند.</p>
         <div class="rasta-dimensions">${cards}</div>
@@ -1467,7 +1466,6 @@ function showResult(){
         <div class="rasta-price"><span>قیمت این بسته</span><strong>۵۰۰٬۰۰۰ تومان</strong></div>
         <div class="rasta-package-total">هر بسته از چهار مسیر هالورا ۵۰۰ هزار تومان است؛ خرید هر چهار بسته: <b>۲٬۰۰۰٬۰۰۰ تومان</b>.</div>
         <div class="rasta-coming-soon">این قیمت فعلاً برای نمایش و برنامه‌ریزی است؛ درگاه پرداخت و امکان خرید آنلاین هنوز فعال نشده‌اند.</div>
-      </section>
       </section>
       <section class="rasta-followup">
         <h4>ادامه مسیر و پیگیری</h4>
