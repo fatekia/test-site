@@ -26,10 +26,18 @@
   const fa = value => Number(value || 0).toLocaleString("fa-IR");
   const pathKeys = Object.keys(PATHS);
 
+  function withTimeout(promise, label, ms = 12000) {
+    let timer;
+    return Promise.race([
+      promise,
+      new Promise((_, reject) => { timer = setTimeout(() => reject(new Error(label + " timeout")), ms); })
+    ]).finally(() => clearTimeout(timer));
+  }
+
   async function getUser() {
     // Read the locally stored session first; getUser() makes an extra Auth
     // network request before the dashboard can even display.
-    const { data, error } = await db.auth.getSession();
+    const { data, error } = await withTimeout(db.auth.getSession(), "auth session");
     if (error) throw error;
     return data.session?.user || null;
   }
@@ -47,7 +55,7 @@
       }
       await renderDashboard(user);
     } catch (error) {
-      if (root) root.innerHTML = '<div class="hd-error">دریافت اطلاعات حساب با مشکل روبه‌رو شد. لطفاً اتصال را بررسی کن و دوباره «به‌روزرسانی» را بزن.</div>';
+      if (root) root.innerHTML = '<div class="hd-error">دریافت اطلاعات حساب بیش از حد طول کشید یا با خطا روبه‌رو شد. اتصال را بررسی کن و دوباره «به‌روزرسانی» را بزن.</div>';
       console.error("Halura dashboard:", error);
     }
   }
@@ -60,12 +68,12 @@
       const user = knownUser || await getUser();
       if (!user) { window.authTab("login"); window.go("signup"); return; }
 
-      const [profileRes, pathsRes, activityRes, goalsRes] = await Promise.all([
+      const [profileRes, pathsRes, activityRes, goalsRes] = await withTimeout(Promise.all([
         db.from("user_profiles").select("display_name,created_at").eq("user_id", user.id).maybeSingle(),
         db.from("path_progress").select("path_key,status,progress_percent,current_stage,last_activity_at,updated_at").eq("user_id", user.id),
         db.from("user_activity_progress").select("path_key,domain_key,activity_key,activity_type,status,completed_at,updated_at").eq("user_id", user.id).order("updated_at",{ascending:false}).limit(12),
         db.from("user_goals").select("id,path_key,title,status,target_date").eq("user_id", user.id).eq("status","active").order("updated_at",{ascending:false}).limit(5)
-      ]);
+      ]), "dashboard data");
       for (const result of [profileRes,pathsRes,activityRes,goalsRes]) if (result.error) throw result.error;
 
       const profile = profileRes.data || {};
@@ -114,7 +122,7 @@
         </div>
         <p class="hd-private-note">اطلاعات و پیشرفت این صفحه به حساب کاربری تو متصل است.</p>`;
     } catch (error) {
-      root.innerHTML = '<div class="hd-error">فعلاً نتوانستیم اطلاعات مسیرت را دریافت کنیم. چند لحظه بعد دوباره تلاش کن.</div>';
+      root.innerHTML = '<div class="hd-error">بارگذاری اطلاعات بیشتر از حد معمول طول کشید یا کامل نشد. اتصال را بررسی کن و دوباره تلاش کن.</div>';
       console.error("Halura dashboard load:", error);
     }
   }
