@@ -79,3 +79,7 @@
 .rasta-offer p{margin:0 0 12px;color:#625d52;font-size:.82rem;line-height:1.9}
 .rasta-offer-status{display:inline-block;padding:6px 10px;border-radius:99px;background:#ebe6dc;color:#716756;font-size:.72rem}
 @media(max-width:600px){.rasta-offers{grid-template-columns:1fr}.rasta-offer{padding:15px}}
+
+
+/* The spectrum communicates through its scale labels; omit the extra paragraph. */
+.rasta-spectrum>p{display:none!important}
