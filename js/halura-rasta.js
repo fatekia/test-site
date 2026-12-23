@@ -43,7 +43,7 @@
     ["در دو هفته گذشته، چند وقت یک‌بار پس از خواب یا استراحت هنوز احساس می‌کردی به بازیابی بیشتری نیاز داری؟"],
     ["چقدر در طول روز متوجه می‌شوی چه زمان‌هایی انرژی‌ات کمتر یا بیشتر است؟",ease],
     ["چقدر پیش می‌آید بدون وقفه به کار یا فعالیت ادامه بدهی، حتی وقتی خسته شده‌ای؟"],
-    ["چقدر کیفیت خواب یا زمان استراحتت در روز بعد اثر قابل توجهی دارد؟"],
+    ["چقدر کیفیت خواب یا زمان استراحتت برای بازیابی انرژی ناکافی بوده است؟"],
     ["چقدر برای پیدا کردن روش‌های استراحت متناسب با شرایط خودت نیاز به آزمون و بررسی داری؟"]
   ],[
     {max:33,title:"نشانه‌های بازیابی در پاسخ‌هایت امیدوارکننده‌اند",text:"معمولاً می‌توانی نیاز به استراحت را تشخیص بدهی و فرصت‌هایی برای بازیابی پیدا کنی.",tips:["روشی را که به تو کمک می‌کند آرام‌تر شوی شناسایی و حفظ کن.","برای روزهای شلوغ هم یک مکث کوتاه و انعطاف‌پذیر در نظر بگیر."]},
@@ -75,7 +75,7 @@
     const grid=document.getElementById("rasta-section-grid");if(!grid)return;
     grid.innerHTML=keys.map((key,index)=>{
       const s=sections[key],v=all[key],doneText=v&&v.completed?"ارزیابی تکمیل شده":"هنوز ارزیابی نشده";
-      return '<article class="rasta-section-card" data-section="'+key+'"><div class="rasta-section-card-top"><span class="rasta-section-icon">'+s.icon+'</span><span class="rasta-section-number">'+fa(index+1)+' / ۴</span></div><h3>'+s.title+'</h3><span class="rasta-section-subtitle">'+s.subtitle+'</span><p>'+s.desc+'</p><div class="rasta-section-card-foot"><span>'+doneText+'</span><b>'+(v&&v.completed?'شاخص دشواری: '+fa(v.pct)+' از ۱۰۰':'ارزیابی اولیه · رایگان')+'</b></div><button type="button" class="rasta-section-enter" onclick="openRastaSection(\\''+key+'\\')">'+(v&&v.completed?'مرور و ادامه مسیر':'ورود به این بخش')+' <span>←</span></button></article>';
+      return '<article class="rasta-section-card" data-section="'+key+'"><div class="rasta-section-card-top"><span class="rasta-section-icon">'+s.icon+'</span><span class="rasta-section-number">'+fa(index+1)+' / ۴</span></div><h3>'+s.title+'</h3><span class="rasta-section-subtitle">'+s.subtitle+'</span><p>'+s.desc+'</p><div class="rasta-section-card-foot"><span>'+doneText+'</span><b>'+(v&&v.completed?'شاخص دشواری: '+fa(v.pct)+' از ۱۰۰':'ارزیابی اولیه · رایگان')+'</b></div><button type="button" class="rasta-section-enter" onclick="openRastaSection(\''+key+'\')">'+(v&&v.completed?'مرور و ادامه مسیر':'ورود به این بخش')+' <span>←</span></button></article>';
     }).join("");
   }
   function openHub(){renderHub();go("rasta");}
