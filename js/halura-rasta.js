@@ -1,0 +1,122 @@
+/* Halura Rasta: four independent assessment journeys */
+(function(){
+  "use strict";
+  const sections = {
+    balance:{id:"rasta_balance",title:"تعادل در زندگی روزمره",subtitle:"زمان، مسئولیت‌ها و اولویت‌ها",desc:"ببین میان کارها، مسئولیت‌ها، استراحت و خواسته‌های شخصی‌ات چه تعادلی برقرار است.",focus:"شناخت ریتم روزانه و پیدا کردن جا برای اولویت‌های مهم",icon:"◷"},
+    habits:{id:"rasta_habits",title:"عادت‌ها و سبک زندگی",subtitle:"روتین‌ها و انتخاب‌های روزانه",desc:"عادت‌های کوچک و تکرارشونده‌ات را مرور کن و ببین کدام‌یک به زندگی دلخواهت نزدیک‌ترت می‌کنند.",focus:"ساختن عادت‌های کوچک، واقع‌بینانه و پایدار",icon:"↻"},
+    energy:{id:"rasta_energy",title:"انرژی، استراحت و بازیابی",subtitle:"شناخت انرژی و فرصت تجدید قوا",desc:"به کیفیت استراحت، نشانه‌های خستگی و چیزهایی که انرژی‌ات را کم یا زیاد می‌کنند توجه کن.",focus:"شناخت الگوی انرژی و بهتر کردن فرصت‌های بازیابی",icon:"☼"},
+    care:{id:"rasta_care",title:"مراقبت از خود و مدیریت فشار",subtitle:"نیازها، مکث و حمایت",desc:"بررسی کن هنگام شلوغی و فشار روزمره چقدر نیازهایت را می‌شناسی و برای مراقبت از خودت جا باز می‌کنی.",focus:"شناخت نیازها و انتخاب راه‌های امن و شدنی برای مراقبت",icon:"♡"}
+  };
+  const opts=[["تقریباً هرگز",0],["به‌ندرت",1],["گاهی",2],["بیشتر روزها",3]];
+  const ease=[["به‌خوبی",0],["معمولاً",1],["گاهی دشوار است",2],["اغلب دشوار است",3]];
+  function test(name,desc,questions,tiers){
+    return {cat:"psych",name:name,icon:"",engine:"score",betterHigh:false,price:0,duration:"۳ دقیقه",desc:desc,basis:"پرسش‌های تأملی هالورا؛ غیرتشخیصی",questions:questions.map(q=>({q:q[0],o:q[1]||opts})),tiers:tiers};
+  }
+  const commonTiers=[
+    {max:33,title:"پایه‌های این بخش در وضعیت همراه‌تری هستند",text:"پاسخ‌هایت نشان می‌دهد در این موضوع، دشواری کمتری تجربه می‌کنی. می‌توانی عواملی را که به حفظ این وضعیت کمک می‌کنند بشناسی.",tips:["یک رفتار یا عادت مفید را که به تو کمک می‌کند شناسایی و حفظ کن.","برای هفته آینده یک هدف کوچک و واقع‌بینانه انتخاب کن."]},
+    {max:66,title:"این بخش گاهی به توجه و بازبینی نیاز دارد",text:"در بعضی موقعیت‌ها این موضوع برایت آسان و در بعضی موقعیت‌ها دشوارتر است. یک تغییر کوچک و قابل انجام می‌تواند نقطه شروع خوبی باشد.",tips:["برای چند روز فقط یک موقعیت مرتبط با این موضوع را یادداشت کن.","یک تغییر کوچک انتخاب کن و در پایان هفته تجربه‌ات را مرور کن."]},
+    {max:100,title:"این بخش فعلاً به توجه بیشتری نیاز دارد",text:"پاسخ‌هایت نشان می‌دهد در این موضوع با دشواری‌هایی روبه‌رو هستی. لازم نیست همه چیز را یک‌باره تغییر بدهی؛ از یک قدم کوچک شروع کن.",tips:["یک عامل مشخص را که بیشترین دشواری را ایجاد می‌کند پیدا کن.","از یک فرد قابل اعتماد یا متخصص مناسب، در صورت نیاز، کمک بگیر."]}
+  ];
+  TESTS.rasta_balance=test("تعادل در زندگی روزمره","مروری بر توازن زمان، مسئولیت‌ها و اولویت‌های روزانه.",[
+    ["در روزهای معمولی، چقدر پیش می‌آید مسئولیت‌ها فرصت رسیدگی به کارهای مهم شخصی را از تو بگیرند؟"],
+    ["چقدر برای هماهنگ کردن کارها و مسئولیت‌ها با زمان استراحتت دشواری داری؟"],
+    ["چقدر احساس می‌کنی برنامه روزانه‌ات با اولویت‌های واقعی تو هماهنگ نیست؟"],
+    ["چقدر پیش می‌آید برای انجام همه کارها از زمان شخصی یا فعالیت‌های دلخواهت صرف‌نظر کنی؟"],
+    ["چقدر می‌توانی در طول هفته زمانی متناسب برای مسئولیت‌ها، استراحت و علایقت پیدا کنی؟",ease]
+  ],[
+    {max:33,title:"تعادل روزمره‌ات در این مقطع همراهت است",text:"پاسخ‌هایت نشان می‌دهد در بیشتر روزها میان مسئولیت‌ها و زمان شخصی‌ات هماهنگی نسبی وجود دارد. عوامل کمک‌کننده را بشناس و حفظ کن.",tips:["سه اولویت اصلی هفته را مشخص کن و برای هرکدام زمان واقع‌بینانه بگذار.","یک فعالیت کوچک و دلخواه را در برنامه هفتگی نگه دار."]},
+    {max:66,title:"چند بخش از برنامه روزانه‌ات به تنظیم نیاز دارد",text:"گاهی میان مسئولیت‌ها، اولویت‌ها و زمان شخصی‌ات ناهماهنگی ایجاد می‌شود. تغییر یک بخش کوچک از برنامه می‌تواند شروع مناسبی باشد.",tips:["برای یک هفته فقط یک اولویت را انتخاب کن و زمان مشخصی به آن بده.","در پایان روز، یک کار کم‌اولویت را که می‌تواند جابه‌جا شود مشخص کن."]},
+    {max:100,title:"تعادل روزمره‌ات فعلاً فشار زیادی تحمل می‌کند",text:"هماهنگ کردن مسئولیت‌ها و نیازهای شخصی در این مقطع دشوار شده است. از بازبینی یک تعهد یا اولویت شروع کن.",tips:["فهرست کارها را مرور کن و یک مورد کم‌اولویت را سبک‌تر یا جابه‌جا کن.","اگر ممکن است، درباره تقسیم یک مسئولیت با فردی قابل اعتماد گفت‌وگو کن."]}
+  ]);
+  TESTS.rasta_habits=test("عادت‌ها و سبک زندگی","شناخت عادت‌های روزانه و میزان هماهنگی آن‌ها با سبک زندگی دلخواهت.",[
+    ["چقدر پیش می‌آید برنامه‌ای که برای یک عادت کوچک در نظر گرفته‌ای، در شلوغی روز فراموش شود؟"],
+    ["چقدر در حفظ یک روال ساده و تکرارشونده، مثل زمان مشخص برای مطالعه یا مرتب‌کردن وسایل، دشواری داری؟"],
+    ["چقدر استفاده از تلفن یا صفحه‌نمایش، زمان برنامه‌ریزی‌شده برای کارهای دیگر را جابه‌جا می‌کند؟"],
+    ["وقتی یک عادت تازه را شروع می‌کنی، چقدر پیش می‌آید هدف را بزرگ‌تر از زمان و توان در دسترست انتخاب کنی؟"],
+    ["چقدر برای تشخیص عادت‌هایی که به سبک زندگی دلخواهت کمک می‌کنند، نیاز به فکر و بررسی داری؟"]
+  ],[
+    {max:33,title:"عادت‌های روزانه‌ات پایه‌های مناسبی دارند",text:"در بیشتر مواقع می‌توانی روال‌های ساده را حفظ کنی و درباره انتخاب‌هایت آگاهانه تصمیم بگیری.",tips:["یکی از عادت‌های مفیدت را انتخاب کن و دلیل موفقیتش را یادداشت کن.","اگر عادت تازه‌ای اضافه می‌کنی، آن را کوچک و مشخص نگه دار."]},
+    {max:66,title:"چند عادتت با کمی بازبینی بهتر می‌شوند",text:"برخی روال‌ها در روزهای شلوغ به‌هم می‌ریزند. کوچک‌تر کردن هدف و پیوند دادن آن به یک کار ثابت می‌تواند کمک کند.",tips:["یک عادت دو دقیقه‌ای انتخاب کن و آن را به یک زمان ثابت پیوند بده.","برای استفاده از صفحه‌نمایش یک زمان پایان یا وقفه مشخص در نظر بگیر."]},
+    {max:100,title:"وقت خوبی برای بازطراحی چند عادت روزانه است",text:"حفظ روال‌های دلخواه در این مقطع دشوار است. به‌جای برنامه سنگین، فقط یک تغییر کوچک را برای چند روز امتحان کن.",tips:["یک عادت را انتخاب کن و نسخه بسیار ساده آن را برای سه روز انجام بده.","مانع اصلی انجام آن را یادداشت کن و فقط همان مانع را کوچک‌تر کن."]}
+  ]);
+  TESTS.rasta_energy=test("انرژی، استراحت و بازیابی","مروری بر کیفیت استراحت، شناخت انرژی و فرصت بازیابی در روزهای اخیر.",[
+    ["در دو هفته گذشته، چند وقت یک‌بار پس از خواب یا استراحت هنوز احساس می‌کردی به بازیابی بیشتری نیاز داری؟"],
+    ["چقدر در طول روز متوجه می‌شوی چه زمان‌هایی انرژی‌ات کمتر یا بیشتر است؟",ease],
+    ["چقدر پیش می‌آید بدون وقفه به کار یا فعالیت ادامه بدهی، حتی وقتی خسته شده‌ای؟"],
+    ["چقدر کیفیت خواب یا زمان استراحتت در روز بعد اثر قابل توجهی دارد؟"],
+    ["چقدر برای پیدا کردن روش‌های استراحت متناسب با شرایط خودت نیاز به آزمون و بررسی داری؟"]
+  ],[
+    {max:33,title:"نشانه‌های بازیابی در پاسخ‌هایت امیدوارکننده‌اند",text:"معمولاً می‌توانی نیاز به استراحت را تشخیص بدهی و فرصت‌هایی برای بازیابی پیدا کنی.",tips:["روشی را که به تو کمک می‌کند آرام‌تر شوی شناسایی و حفظ کن.","برای روزهای شلوغ هم یک مکث کوتاه و انعطاف‌پذیر در نظر بگیر."]},
+    {max:66,title:"شناخت انرژی و استراحتت می‌تواند دقیق‌تر شود",text:"در برخی روزها فرصت بازیابی کافی یا شناخت نشانه‌های خستگی دشوار می‌شود. ثبت کوتاه تجربه‌ها می‌تواند الگوی شخصی‌ات را روشن‌تر کند.",tips:["برای چند روز، زمان‌هایی را که انرژی‌ات تغییر می‌کند یادداشت کن.","یک استراحت کوتاه و بی‌فشار را در میانه روز امتحان کن."]},
+    {max:100,title:"بازیابی و استراحتت به توجه بیشتری نیاز دارد",text:"خستگی یا کمبود فرصت استراحت در روزهای اخیر پررنگ بوده است. اگر خستگی یا اختلال خواب مداوم و آزاردهنده است، بهتر است با متخصص سلامت گفت‌وگو کنی.",tips:["برای چند روز، یک زمان آرام و قابل‌دسترس برای استراحت در نظر بگیر.","اگر خستگی مداوم است یا زندگی روزمره را مختل می‌کند، از متخصص سلامت راهنمایی بگیر."]}
+  ]);
+  TESTS.rasta_care=test("مراقبت از خود و مدیریت فشار","شناخت نیازهای شخصی و راه‌های مراقبت متناسب هنگام فشارهای روزمره.",[
+    ["چقدر پیش می‌آید نیاز به استراحت، خلوت یا کمک را نادیده بگیری تا کارهای دیگر را تمام کنی؟"],
+    ["وقتی فشار روزمره زیاد می‌شود، چقدر تشخیص اینکه در آن لحظه به چه چیزی نیاز داری دشوار است؟"],
+    ["چقدر برای درخواست کمک یا صحبت با فرد قابل اعتماد درباره یک مسئولیت دشوار مکث می‌کنی؟"],
+    ["چقدر می‌توانی بین مسئولیت‌های دیگران و زمان لازم برای رسیدگی به نیازهای خودت مرز بگذاری؟",ease],
+    ["وقتی برنامه مطابق انتظار پیش نمی‌رود، چقدر با خودت سخت‌گیر می‌شوی؟"]
+  ],[
+    {max:33,title:"برای نیازهای خودت جا باز می‌کنی",text:"معمولاً می‌توانی نیازهایت را ببینی و هنگام فشار، راهی برای مراقبت از خود پیدا کنی.",tips:["یک روش مراقبت ساده و در دسترس را برای روزهای شلوغ حفظ کن.","با خودت همان‌قدر منصف باش که با یک دوست رفتار می‌کنی."]},
+    {max:66,title:"مراقبت از خودت گاهی زیر فشار می‌رود",text:"در بعضی موقعیت‌ها رسیدگی به نیازهای خودت به تعویق می‌افتد. توجه به نشانه‌های خستگی و درخواست حمایت می‌تواند نقطه شروع باشد.",tips:["وقتی فشار بالا می‌رود، از خودت بپرس اکنون به چه چیز کوچکی نیاز دارم؟","یک مسئولیت قابل تقسیم را با فردی قابل اعتماد مطرح کن."]},
+    {max:100,title:"نیازهای خودت در شلوغی‌ها جا می‌مانند",text:"مراقبت از خود و مرزبندی در این مقطع دشوار شده است. قدم‌های کوچک و حمایت گرفتن می‌تواند کمک‌کننده باشد.",tips:["یک نیاز ساده را نام ببر و برای آن زمان یا حمایت مشخصی در نظر بگیر.","اگر فشارها سنگین یا مداوم‌اند، با فرد قابل اعتماد یا متخصص مناسب صحبت کن."]}
+  ]);
+  let activeSection="balance";
+  function readResults(){try{return JSON.parse(localStorage.getItem("halura_rasta_section_results")||"{}")||{};}catch(e){return {};}}
+  function saveResult(key,pct){const all=readResults();all[key]={pct:Math.max(0,Math.min(100,Number(pct)||0)),completed:true,updatedAt:new Date().toISOString()};try{localStorage.setItem("halura_rasta_section_results",JSON.stringify(all));}catch(e){}}
+  function renderHub(){
+    const all=readResults(),keys=Object.keys(sections),done=keys.filter(k=>all[k]&&all[k].completed);
+    const avg=done.length?Math.round(done.reduce((sum,k)=>sum+all[k].pct,0)/done.length):null;
+    const score=document.getElementById("rasta-overall-score"),caption=document.getElementById("rasta-overall-caption"),fill=document.getElementById("rasta-overall-fill"),note=document.getElementById("rasta-overall-note");
+    if(score)score.textContent=fa(done.length)+" از ۴ بخش";
+    if(caption)caption.textContent=done.length?"تکمیل "+fa(done.length)+" بخش از چهار بخش رستا":"هنوز ارزیابی‌ای تکمیل نکرده‌ای.";
+    if(fill)fill.style.width=(done.length*25)+"%";
+    if(note)note.textContent=avg===null?"با تکمیل هر بخش، برآیند چهار ارزیابی در این قسمت به‌روزرسانی می‌شود.":"میانگین شاخص دشواری در بخش‌های ارزیابی‌شده: "+fa(avg)+" از ۱۰۰. با تکمیل بخش‌های دیگر، این برآیند کامل‌تر می‌شود.";
+    const grid=document.getElementById("rasta-section-grid");if(!grid)return;
+    grid.innerHTML=keys.map((key,index)=>{
+      const s=sections[key],v=all[key],doneText=v&&v.completed?"ارزیابی تکمیل شده":"هنوز ارزیابی نشده";
+      return '<article class="rasta-section-card" data-section="'+key+'"><div class="rasta-section-card-top"><span class="rasta-section-icon">'+s.icon+'</span><span class="rasta-section-number">'+fa(index+1)+' / ۴</span></div><h3>'+s.title+'</h3><span class="rasta-section-subtitle">'+s.subtitle+'</span><p>'+s.desc+'</p><div class="rasta-section-card-foot"><span>'+doneText+'</span><b>'+(v&&v.completed?'شاخص دشواری: '+fa(v.pct)+' از ۱۰۰':'ارزیابی اولیه · رایگان')+'</b></div><button type="button" class="rasta-section-enter" onclick="openRastaSection(\\''+key+'\\')">'+(v&&v.completed?'مرور و ادامه مسیر':'ورود به این بخش')+' <span>←</span></button></article>';
+    }).join("");
+  }
+  function openHub(){renderHub();go("rasta");}
+  function openSection(key){
+    const s=sections[key];if(!s)return;activeSection=key;
+    const v=readResults()[key],root=document.getElementById("rasta-detail-content");
+    root.innerHTML='<article class="rasta-detail-card" data-section="'+key+'"><span class="rasta-hub-kicker">رستا · بخش '+fa(Object.keys(sections).indexOf(key)+1)+' از ۴</span><h2>'+s.title+'</h2><p class="rasta-detail-lead">'+s.desc+'</p><div class="rasta-detail-focus"><b>در این بخش چه چیزی را بررسی می‌کنی؟</b><span>'+s.focus+'</span></div><div class="rasta-detail-steps"><div><span>۱</span><b>ارزیابی اولیه</b><small>پرسش‌های اختصاصی همین موضوع</small></div><div><span>۲</span><b>شناخت نتیجه</b><small>برداشت روشن از پاسخ‌ها و نقطه شروع</small></div><div><span>۳</span><b>جعبه ابزار رشد</b><small>تمرین، پیشنهاد و منابع مرتبط</small></div><div><span>۴</span><b>پیگیری پیشرفت</b><small>مرور تجربه و ارزیابی دوباره</small></div></div>'+(v&&v.completed?'<div class="rasta-last-result">آخرین ارزیابی تو: شاخص دشواری '+fa(v.pct)+' از ۱۰۰. می‌توانی ارزیابی را دوباره انجام بدهی یا تمرین‌هایت را ادامه بدهی.</div>':'')+'<button type="button" class="rasta-detail-start" onclick="startRastaSectionAssessment()">شروع ارزیابی اولیه <span>←</span></button><p class="rasta-detail-note">پاسخ‌ها برای شناخت و انتخاب تمرین طراحی شده‌اند؛ نتیجه تشخیص تخصصی یا قضاوت درباره تو نیست.</p></article>';
+    go("rasta-detail");
+  }
+  function startAssessment(){const s=sections[activeSection];if(s&&TESTS[s.id])window.startTest(s.id);}
+  function resultHtml(t,r){
+    const tier=getTier(t,r.pct),sectionKey=Object.keys(sections).find(k=>sections[k].id===cur),s=sections[sectionKey];
+    const status=r.pct<34?"دشواری کمتر در این بخش":r.pct<67?"این بخش گاهی به توجه نیاز دارد":"در این بخش به توجه بیشتری نیاز داری";
+    const tips=(tier.tips||[]).map(x=>"<li>"+x+"</li>").join("");
+    return '<section class="rasta-overview"><span class="rasta-eyebrow">نتیجه ارزیابی · '+s.title+'</span><h3>'+status+'</h3><p>این جمع‌بندی بر اساس '+fa(t.questions.length)+' پرسش همین موضوع است.</p><p class="rasta-overview-note">'+tier.text+'</p></section><section class="rasta-spectrum" aria-label="طیف پاسخ‌ها"><div class="rasta-spectrum-head"><b>جایگاه پاسخ‌هایت در طیف</b></div><div class="rasta-spectrum-track"><div class="rasta-spectrum-marker" style="left:'+r.pct+'%"></div></div><div class="rasta-spectrum-labels"><span>دشواری کمتر</span><span>گاهی نیاز به توجه</span><span>دشواری بیشتر</span></div><p>نشانگر، میزان دشواری گزارش‌شده در همین موضوع را نشان می‌دهد؛ این عدد امتیاز شخصی یا تشخیص تخصصی نیست.</p></section><section class="rasta-practice"><span class="practice-kicker">قدم بعدی · تمرین رایگان</span><h4>یک تمرین کوچک برای شروع</h4><p>'+(tier.tips[0]||"یک تجربه روزمره مرتبط با این موضوع را یادداشت کن.")+'</p></section><section class="rasta-toolkit-preview"><span class="practice-kicker">ادامه مسیر · جعبه ابزار رشد</span><h4>ابزارهای شروع در این بخش</h4><div class="rasta-toolkit-mini"><article><b>تمرین هفتگی</b><p>'+tier.tips[0]+'</p></article><article><b>دفترچه مشاهده</b><p>موقعیت‌هایی را که این موضوع را آسان‌تر یا دشوارتر می‌کنند، کوتاه یادداشت کن.</p></article><article><b>منابع یادگیری</b><p>راهنماها، کتاب‌ها و محتوای کوتاه مرتبط با همین موضوع در این بخش گردآوری می‌شوند.</p></article></div><ul class="rasta-result-tips">'+tips+'</ul></section><section class="rasta-paid"><span class="rasta-paid-label">برنامه اختصاصی مسیر رستا</span><h4>بسته رشد رستا</h4><p>یک برنامه رشد یکپارچه بر اساس نتیجه هر چهار بخش رستا، با تمرین‌ها و پیگیری مرحله‌به‌مرحله.</p><ul><li>برنامه هفتگی متناسب با اولویت‌ها</li><li>تمرین‌های کوتاه برای هر چهار بخش</li><li>پیگیری عادت‌ها و مرور پیشرفت</li></ul><div class="rasta-price"><div><span>قیمت بسته کامل رستا</span><strong>۵۰۰٬۰۰۰ تومان</strong></div><button class="rasta-buy-soon" type="button" disabled>خرید به‌زودی</button></div><div class="rasta-package-total">این بسته شامل هر چهار زیرموضوع رستا است. هر یک از چهار مسیر اصلی هالورا بسته مستقل ۵۰۰ هزار تومانی دارد؛ خرید هر چهار مسیر ۲٬۰۰۰٬۰۰۰ تومان می‌شود.</div><div class="rasta-coming-soon">درگاه پرداخت هنوز وصل نشده است؛ امکان خرید آنلاین فعلاً فعال نیست.</div></section><div class="rasta-next-tests"><button class="btn btn-primary" type="button" onclick="openRastaHub()">بازگشت به چهار بخش رستا <span>←</span></button></div>';
+  }
+  const oldShow=window.showResult;
+  window.showResult=function(){
+    oldShow.apply(this,arguments);
+    if(cur&&cur.indexOf("rasta_")===0){
+      const t=TESTS[cur],r=calc(),card=document.getElementById("r-card");
+      if(card)card.innerHTML=resultHtml(t,r);
+    }
+  };
+  const oldFinish=window.finish;
+  window.finish=function(){
+    if(cur&&cur.indexOf("rasta_")===0){
+      const key=Object.keys(sections).find(k=>sections[k].id===cur),r=calc();
+      if(key)saveResult(key,r.pct);
+    }
+    oldFinish.apply(this,arguments);
+  };
+  const oldStartPath=window.startPathAssessment;
+  window.startPathAssessment=function(key){if(key==="calm"){openHub();return;}if(oldStartPath)oldStartPath(key);};
+  window.openPathTests=function(){if(activePath==="calm")openHub();else window.startPathAssessment(activePath);};
+  window.openRastaHub=openHub;
+  window.renderRastaHub=renderHub;
+  window.openRastaSection=openSection;
+  window.startRastaSectionAssessment=startAssessment;
+  window.returnFromResult=function(){if(cur&&cur.indexOf("rasta_")===0)openHub();else go("home");};
+  const oldSelect=window.selectPathTab;
+  window.selectPathTab=function(key){oldSelect(key);const c=document.getElementById("path-cta");if(c)c.innerHTML=(key==="calm"?"ورود به مسیر رستا":"ورود به مسیر "+({self:"ژرفا",rel:"مهرانا",work:"فردا"}[key]))+' <span>←</span>';};
+  renderHub();
+})();
