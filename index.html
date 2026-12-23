@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="css/halura-dashboard.css?v=4">
 <link rel="stylesheet" href="css/halura-path-colors.css?v=3">
 <link rel="stylesheet" href="css/halura-rasta-result.css?v=5">
+<link rel="stylesheet" href="css/halura-rasta-hub.css?v=1">
 </head>
 <body>
 
@@ -59,7 +60,7 @@
         <button class="journey-tab" role="tab" aria-selected="false" data-path="work" onclick="selectPathTab('work')"><span class="tab-symbol">⌁</span><span><b>فردا</b><small>مهارت، توانمندی و آینده</small></span></button>
       </div>
       <div class="journey-panel" id="journey-panel" data-path="calm">
-        <div class="journey-panel-copy"><span class="panel-kicker" id="path-kicker">رستا · تعادل و زندگی</span><h3 id="path-panel-title">از ریتم زندگی روزمره‌ات شروع کن.</h3><p id="path-panel-desc">به ریتم روزمره‌ات نگاه کن؛ از انرژی و استراحت تا عادت‌ها و سبک زندگی. قدم‌های کوچک و واقع‌بینانه‌ای پیدا کن که به تعادل بیشتر کمک می‌کنند.</p><div class="path-meta"><span>◷ حدود ۴ دقیقه</span><span>✦ شروع رایگان</span></div><button class="journey-cta" id="path-cta" onclick="openPathTests()">شروع ارزیابی اولیه <span>←</span></button></div>
+        <div class="journey-panel-copy"><span class="panel-kicker" id="path-kicker">رستا · تعادل و زندگی</span><h3 id="path-panel-title">از ریتم زندگی روزمره‌ات شروع کن.</h3><p id="path-panel-desc">به ریتم روزمره‌ات نگاه کن؛ از انرژی و استراحت تا عادت‌ها و سبک زندگی. قدم‌های کوچک و واقع‌بینانه‌ای پیدا کن که به تعادل بیشتر کمک می‌کنند.</p><div class="path-meta"><span>◷ حدود ۴ دقیقه</span><span>✦ شروع رایگان</span></div><button class="journey-cta" id="path-cta" onclick="openPathTests()">ورود به مسیر رستا <span>←</span></button></div>
         <div class="journey-art" aria-hidden="true">
           <div class="path-scene path-scene-calm"><svg viewBox="0 0 260 190" role="img"><circle cx="130" cy="82" r="44" fill="#D9C69E" opacity=".58"/><path d="M25 151Q85 132 130 151T235 151" fill="none" stroke="#9DAA8A" stroke-width="2"/><path d="M130 151Q123 112 139 76" fill="none" stroke="#5E765B" stroke-width="4" stroke-linecap="round"/><path d="M132 111Q93 111 88 82Q120 73 132 111Z" fill="#829477"/><path d="M137 91Q144 55 177 54Q176 86 137 91Z" fill="#AAB18D"/><path d="M58 164Q130 150 202 164" fill="none" stroke="#C9B98F" stroke-width="2" stroke-linecap="round"/></svg></div>
           <div class="path-scene path-scene-self"><svg viewBox="0 0 260 190" role="img"><ellipse cx="130" cy="91" rx="57" ry="68" fill="#E3D8BD" stroke="#A28B68" stroke-width="2"/><ellipse cx="130" cy="91" rx="43" ry="54" fill="#F5EEDC"/><path d="M130 145Q119 113 135 83Q148 59 171 51" fill="none" stroke="#61775B" stroke-width="4" stroke-linecap="round"/><path d="M135 100Q101 99 98 72Q127 67 135 100Z" fill="#829477"/><path d="M143 79Q147 48 176 43Q178 70 143 79Z" fill="#AAB18D"/><circle cx="130" cy="91" r="4" fill="#B99A6A"/></svg></div>
@@ -183,6 +184,7 @@
 </section>
 
 <!-- ═══════════ صفحه سؤالات ═══════════ -->
+<section id="screen-rasta" class="screen"><div class="wrap rasta-hub-wrap"><button class="back-link" onclick="go('home')">→ بازگشت به مسیرهای هالورا</button><header class="rasta-hub-head"><span class="rasta-hub-kicker">مسیر رشد · رستا</span><h2>تعادل و زندگی</h2><p>چهار بخش به‌هم‌پیوسته برای شناخت بهتر زندگی روزمره‌ات. هر بخش ارزیابی و مسیر رشد جداگانه دارد؛ با ریتم خودت پیش برو.</p></header><section class="rasta-overall"><div class="rasta-overall-top"><div><b>پیشرفت کلی رستا</b><small id="rasta-overall-caption">هنوز ارزیابی‌ای تکمیل نکرده‌ای.</small></div><strong id="rasta-overall-score">۰ از ۴</strong></div><div class="rasta-overall-track"><span id="rasta-overall-fill"></span></div><p id="rasta-overall-note">با تکمیل هر بخش، برآیند چهار ارزیابی در این قسمت به‌روزرسانی می‌شود.</p></section><div class="rasta-section-grid" id="rasta-section-grid"></div><p class="rasta-hub-note">نتیجه هر بخش برای انتخاب تمرین و ابزار مناسب استفاده می‌شود. این ارزیابی‌ها برای خودشناسی و یادگیری‌اند و ابزار تشخیص تخصصی نیستند.</p></div></section><section id="screen-rasta-detail" class="screen"><div class="wrap rasta-detail-wrap"><button class="back-link" onclick="openRastaHub()">→ بازگشت به چهار بخش رستا</button><div id="rasta-detail-content"></div></div></section>
 <section id="screen-test" class="screen">
   <div class="wrap">
     <button class="back-link" onclick="go('home')">→ بازگشت به صفحه اصلی</button>
@@ -309,7 +311,7 @@
       </section>
       <div class="result-actions">
         <button class="btn btn-ghost" onclick="retake()">تست دوباره</button>
-        <button class="btn btn-primary" onclick="go('home')">آزمون‌های دیگر</button>
+        <button class="btn btn-primary" onclick="go('home')">بازگشت به مسیر رستا</button>
       </div>
     </div>
   </div>
@@ -1707,6 +1709,7 @@ initParallax();
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/halura-supabase.js?v=5"></script>
 <script src="js/halura-dashboard.js?v=8"></script>
+<script src="js/halura-rasta.js?v=1"></script>
  <!-- جعبه ابزار رستا اکنون مستقیماً در صفحه نتیجه ارزیابی نمایش داده می‌شود. -->
 </body>
 </html>
