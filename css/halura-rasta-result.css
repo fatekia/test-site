@@ -83,3 +83,9 @@
 
 /* The spectrum communicates through its scale labels; omit the extra paragraph. */
 .rasta-spectrum>p{display:none!important}
+
+
+/* Compact, centered result navigation buttons with breathing room below */
+.result-actions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;max-width:480px;margin:24px auto 18px;padding:0 12px 14px}
+.result-actions .btn{flex:0 1 auto;min-width:150px;padding:10px 17px;font-size:.86rem;line-height:1.5;border-radius:13px}
+@media(max-width:600px){.result-actions{gap:9px;margin:20px auto 14px;padding:0 8px 18px}.result-actions .btn{min-width:0;padding:9px 13px;font-size:.82rem}}
