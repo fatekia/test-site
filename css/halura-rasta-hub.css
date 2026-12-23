@@ -11,7 +11,7 @@
 .rasta-overall-top small{color:#748071;font-size:.78rem}
 .rasta-overall-top strong{color:#526b50;font-size:1rem;white-space:nowrap}
 .rasta-overall-track{height:11px;margin:16px 0 9px;border-radius:99px;background:#dce7d9;overflow:hidden}
-.rasta-overall-track span{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#9caf91,#6f8e6d);transition:width .25s ease}
+.rasta-overall-track span{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#8fa88b 0%,#b7b98b 34%,#d9b66e 66%,#c98279 100%);transition:width .25s ease}
 .rasta-overall>p{margin:0;color:#738071;font-size:.78rem;line-height:1.8}
 .rasta-section-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .rasta-section-card{display:flex;flex-direction:column;min-width:0;padding:21px;border:1px solid #dce7d9;border-radius:21px;background:linear-gradient(150deg,#fbfdf9,#f0f5ed);box-shadow:0 7px 20px rgba(67,89,61,.045)}
