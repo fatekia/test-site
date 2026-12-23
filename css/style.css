@@ -550,3 +550,32 @@ h2.section, .back-link, .cat-head h2, .cat-head p, .empty .big{
   }
   #screen-test .q-card{border-radius:26px;}
 }
+
+
+/* Hero brand motto — make the main promise clearly visible */
+.hero .hero-eyebrow{
+  display:inline-block;
+  position:relative;
+  margin:0 auto 19px;
+  padding:0 4px 11px;
+  color:#F1DDAF;
+  font-family:var(--font-display);
+  font-size:clamp(1.25rem,2.7vw,1.7rem);
+  font-weight:800;
+  line-height:1.65;
+  text-shadow:0 2px 14px rgba(20,25,18,.24);
+}
+.hero .hero-eyebrow::after{
+  content:"";
+  position:absolute;
+  width:58px;
+  height:2px;
+  right:50%;
+  bottom:0;
+  transform:translateX(50%);
+  border-radius:99px;
+  background:linear-gradient(90deg,transparent,#D7C49B,transparent);
+}
+@media(max-width:560px){
+  .hero .hero-eyebrow{font-size:1.28rem;margin-bottom:16px;padding-bottom:9px}
+}
