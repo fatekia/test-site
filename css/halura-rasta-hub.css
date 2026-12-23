@@ -1,0 +1,56 @@
+/* Rasta four-section hub — same soft botanical green as the existing path */
+.rasta-hub-wrap,.rasta-detail-wrap{max-width:980px}
+.rasta-hub-head{padding:24px 0 18px;text-align:center}
+.rasta-hub-kicker{display:inline-block;color:#71866a;font-size:.8rem;font-weight:800;letter-spacing:.02em}
+.rasta-hub-head h2{margin:8px 0;color:#405640;font-size:clamp(1.7rem,4vw,2.25rem)}
+.rasta-hub-head p{max-width:650px;margin:0 auto;color:#687365;line-height:2;font-size:.92rem}
+.rasta-overall{margin:14px 0 24px;padding:20px 22px;border:1px solid #dce7d9;border-radius:20px;background:#f0f5ed}
+.rasta-overall-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.rasta-overall-top>div{display:flex;flex-direction:column;gap:5px}
+.rasta-overall-top b{color:#405640;font-size:1rem}
+.rasta-overall-top small{color:#748071;font-size:.78rem}
+.rasta-overall-top strong{color:#526b50;font-size:1rem;white-space:nowrap}
+.rasta-overall-track{height:11px;margin:16px 0 9px;border-radius:99px;background:#dce7d9;overflow:hidden}
+.rasta-overall-track span{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#9caf91,#6f8e6d);transition:width .25s ease}
+.rasta-overall>p{margin:0;color:#738071;font-size:.78rem;line-height:1.8}
+.rasta-section-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.rasta-section-card{display:flex;flex-direction:column;min-width:0;padding:21px;border:1px solid #dce7d9;border-radius:21px;background:linear-gradient(150deg,#fbfdf9,#f0f5ed);box-shadow:0 7px 20px rgba(67,89,61,.045)}
+.rasta-section-card-top{display:flex;align-items:center;justify-content:space-between}
+.rasta-section-icon{display:grid;place-items:center;width:43px;height:43px;border-radius:15px;background:#e1ebdd;color:#587451;font-size:1.35rem}
+.rasta-section-number{color:#82917d;font-size:.76rem}
+.rasta-section-card h3{margin:15px 0 4px;color:#405640;font-size:1.13rem}
+.rasta-section-subtitle{color:#7b8b75;font-size:.8rem}
+.rasta-section-card>p{margin:12px 0 16px;color:#687365;font-size:.86rem;line-height:1.95;flex:1}
+.rasta-section-card-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:11px 0;border-top:1px solid #e1e9de;color:#7a8775;font-size:.73rem}
+.rasta-section-card-foot b{color:#637b5d;font-weight:700}
+.rasta-section-enter,.rasta-detail-start{display:flex;justify-content:center;align-items:center;gap:12px;width:100%;border:0;border-radius:13px;padding:13px 16px;background:#718b6b;color:white;font:inherit;font-weight:700;cursor:pointer}
+.rasta-section-enter:hover,.rasta-detail-start:hover{background:#5f795a}
+.rasta-hub-note,.rasta-detail-note{margin:20px 0;color:#7c8578;font-size:.77rem;line-height:1.9;text-align:center}
+.rasta-detail-card{max-width:760px;margin:26px auto;padding:clamp(20px,4vw,34px);border:1px solid #dce7d9;border-radius:24px;background:linear-gradient(150deg,#fbfdf9,#f0f5ed)}
+.rasta-detail-card h2{margin:9px 0;color:#405640;font-size:clamp(1.45rem,4vw,2rem)}
+.rasta-detail-lead{color:#687365;line-height:2}
+.rasta-detail-focus{display:flex;flex-direction:column;gap:7px;margin:20px 0;padding:16px;border-radius:15px;background:#e5eee1;color:#566b50;line-height:1.8}
+.rasta-detail-focus b{font-size:.87rem}.rasta-detail-focus span{font-size:.82rem}
+.rasta-detail-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:20px 0}
+.rasta-detail-steps>div{display:grid;grid-template-columns:30px 1fr;column-gap:9px;align-items:center;padding:13px;border:1px solid #e1e9de;border-radius:14px;background:#fff}
+.rasta-detail-steps>div>span{grid-row:span 2;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#e8f0e5;color:#5e7958;font-weight:800}
+.rasta-detail-steps b{color:#50634b;font-size:.83rem}
+.rasta-detail-steps small{color:#879083;font-size:.72rem;line-height:1.6}
+.rasta-last-result{margin:15px 0;padding:12px 14px;border-radius:13px;background:#e8f0e5;color:#5b7055;font-size:.82rem;line-height:1.8}
+.rasta-detail-start{margin-top:20px;padding:15px}
+.rasta-toolkit-preview{margin:20px 0;padding:20px;border:1px solid #dce7d9;border-radius:20px;background:#f7faf5}
+.rasta-toolkit-preview h4{margin:6px 0 14px;color:#405640}
+.rasta-toolkit-mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.rasta-toolkit-mini article{padding:14px;border:1px solid #e1e9de;border-radius:14px;background:#fff}
+.rasta-toolkit-mini b{color:#536b4e;font-size:.86rem}
+.rasta-toolkit-mini p{margin:7px 0 0;color:#71806e;font-size:.78rem;line-height:1.85}
+.rasta-result-tips{margin:15px 0 0;padding-right:20px;color:#647360;font-size:.83rem;line-height:2}
+@media(max-width:650px){
+ .rasta-hub-head{padding:17px 0 13px}
+ .rasta-overall{padding:16px;border-radius:17px}
+ .rasta-section-grid{grid-template-columns:1fr;gap:12px}
+ .rasta-section-card{padding:18px;border-radius:18px}
+ .rasta-detail-steps{grid-template-columns:1fr}
+ .rasta-toolkit-mini{grid-template-columns:1fr}
+ .rasta-detail-card{margin:18px auto;padding:20px;border-radius:19px}
+}
