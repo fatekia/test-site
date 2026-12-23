@@ -43,7 +43,7 @@
     ["در دو هفته گذشته، چند وقت یک‌بار پس از خواب یا استراحت هنوز احساس می‌کردی به بازیابی بیشتری نیاز داری؟"],
     ["چقدر در طول روز متوجه می‌شوی چه زمان‌هایی انرژی‌ات کمتر یا بیشتر است؟",ease],
     ["چقدر پیش می‌آید بدون وقفه به کار یا فعالیت ادامه بدهی، حتی وقتی خسته شده‌ای؟"],
-    ["چقدر کیفیت خواب یا زمان استراحتت برای بازیابی انرژی ناکافی بوده است؟"],
+    ["چقدر کیفیت خواب یا زمان استراحتت برای بازیابی انرژی کافی نبوده است؟"],
     ["چقدر برای پیدا کردن روش‌های استراحت متناسب با شرایط خودت نیاز به آزمون و بررسی داری؟"]
   ],[
     {max:33,title:"نشانه‌های بازیابی در پاسخ‌هایت امیدوارکننده‌اند",text:"معمولاً می‌توانی نیاز به استراحت را تشخیص بدهی و فرصت‌هایی برای بازیابی پیدا کنی.",tips:["روشی را که به تو کمک می‌کند آرام‌تر شوی شناسایی و حفظ کن.","برای روزهای شلوغ هم یک مکث کوتاه و انعطاف‌پذیر در نظر بگیر."]},
@@ -68,10 +68,10 @@
     const all=readResults(),keys=Object.keys(sections),done=keys.filter(k=>all[k]&&all[k].completed);
     const avg=done.length?Math.round(done.reduce((sum,k)=>sum+all[k].pct,0)/done.length):null;
     const score=document.getElementById("rasta-overall-score"),caption=document.getElementById("rasta-overall-caption"),fill=document.getElementById("rasta-overall-fill"),note=document.getElementById("rasta-overall-note");
-    if(score)score.textContent=fa(done.length)+" از ۴ بخش";
-    if(caption)caption.textContent=done.length?"تکمیل "+fa(done.length)+" بخش از چهار بخش رستا":"هنوز ارزیابی‌ای تکمیل نکرده‌ای.";
-    if(fill)fill.style.width=(done.length*25)+"%";
-    if(note)note.textContent=avg===null?"با تکمیل هر بخش، برآیند چهار ارزیابی در این قسمت به‌روزرسانی می‌شود.":"میانگین شاخص دشواری در بخش‌های ارزیابی‌شده: "+fa(avg)+" از ۱۰۰. با تکمیل بخش‌های دیگر، این برآیند کامل‌تر می‌شود.";
+    if(score)score.textContent=avg===null?"—":fa(avg)+" از ۱۰۰";
+    if(caption)caption.textContent=done.length?fa(done.length)+" از ۴ بخش ارزیابی شده":"هنوز ارزیابی‌ای تکمیل نکرده‌ای.";
+    if(fill)fill.style.width=(avg===null?0:avg)+"%";
+    if(note)note.textContent=avg===null?"با تکمیل هر بخش، برآیند ارزیابی‌های رستا در این نوار نمایش داده می‌شود.": "میانگین شاخص دشواری در "+fa(done.length)+" بخش تکمیل‌شده از ۴ بخش: "+fa(avg)+" از ۱۰۰.";
     const grid=document.getElementById("rasta-section-grid");if(!grid)return;
     grid.innerHTML=keys.map((key,index)=>{
       const s=sections[key],v=all[key],doneText=v&&v.completed?"ارزیابی تکمیل شده":"هنوز ارزیابی نشده";
