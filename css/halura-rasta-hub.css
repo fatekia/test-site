@@ -55,6 +55,7 @@
  .rasta-detail-card{margin:18px auto;padding:20px;border-radius:19px}
 }
 
+@media(min-width:651px){
 /* Desktop and large-screen contrast refinement: keep Rasta visibly soft, not washed out */
 .rasta-overall{background:#e8f0e5;border-color:#cbd9c5}
 .rasta-overall-top b,.rasta-section-card h3,.rasta-hub-head h2,.rasta-detail-card h2{color:#354d35}
@@ -66,3 +67,4 @@
 .rasta-detail-steps>div{border-color:#d0ddca;background:#fbfdf9}
 .rasta-toolkit-preview{background:#eaf1e6;border-color:#cbd9c5}
 .rasta-toolkit-mini article{border-color:#d0ddca}
+}
