@@ -54,3 +54,15 @@
  .rasta-toolkit-mini{grid-template-columns:1fr}
  .rasta-detail-card{margin:18px auto;padding:20px;border-radius:19px}
 }
+
+/* Desktop and large-screen contrast refinement: keep Rasta visibly soft, not washed out */
+.rasta-overall{background:#e8f0e5;border-color:#cbd9c5}
+.rasta-overall-top b,.rasta-section-card h3,.rasta-hub-head h2,.rasta-detail-card h2{color:#354d35}
+.rasta-section-card{background:linear-gradient(150deg,#f7fbf4 0%,#e7efe3 100%);border-color:#c8d8c2;box-shadow:0 7px 20px rgba(67,89,61,.09)}
+.rasta-section-icon{background:#d5e4d0;color:#456641}
+.rasta-section-enter,.rasta-detail-start{background:#617e5b}
+.rasta-section-enter:hover,.rasta-detail-start:hover{background:#4f6b49}
+.rasta-detail-card{background:linear-gradient(150deg,#f7fbf4 0%,#e7efe3 100%);border-color:#c8d8c2}
+.rasta-detail-steps>div{border-color:#d0ddca;background:#fbfdf9}
+.rasta-toolkit-preview{background:#eaf1e6;border-color:#cbd9c5}
+.rasta-toolkit-mini article{border-color:#d0ddca}
