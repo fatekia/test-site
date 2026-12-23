@@ -1164,7 +1164,7 @@ function updateJourneyXp(){
   const xp = $('journey-xp');
   if(xp) xp.textContent = fa(started.length*25) + ' امتیاز تجربه';
 }
-function openPathTests(){ startPathAssessment(activePath); }
+function openPathTests(){ if(activePath==="calm"){ if(typeof window.openRastaHub==="function"){window.openRastaHub();}else{go("rasta");} return; } startPathAssessment(activePath); }
 function awardPathProgress(){
   const key = activePath;
   const started = JSON.parse(localStorage.getItem('halura_started_paths')||'[]');
