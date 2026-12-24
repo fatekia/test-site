@@ -75,7 +75,44 @@
   ]);
   let activeSection="balance";
   function readResults(){try{return JSON.parse(localStorage.getItem("halura_rasta_section_results")||"{}")||{};}catch(e){return {};}}
-  function saveResult(key,pct){const all=readResults();all[key]={pct:Math.max(0,Math.min(100,Number(pct)||0)),completed:true,updatedAt:new Date().toISOString()};try{localStorage.setItem("halura_rasta_section_results",JSON.stringify(all));}catch(e){}}
+  function persistResults(all){try{localStorage.setItem("halura_rasta_section_results",JSON.stringify(all));}catch(e){}}
+  async function syncResultsFromAccount(){
+    const db=window.haluraSupabase;if(!db)return;
+    try{
+      const {data:{session}}=await db.auth.getSession();if(!session?.user)return;
+      const {data,error}=await db.from("user_activity_progress").select("activity_key,progress_data,status,updated_at").eq("user_id",session.user.id).like("activity_key","rasta:%");
+      if(error){console.warn("Halura Rasta progress load:",error.message);return;}
+      const all=readResults();
+      (data||[]).forEach(row=>{
+        const key=row.activity_key.slice(6),p=row.progress_data||{};
+        if(sections[key]&&row.status==="completed"&&(!all[key]||!all[key].completed||new Date(row.updated_at||0)>new Date(all[key].updatedAt||0))){
+          all[key]={pct:Math.max(0,Math.min(100,Number(p.pct)||0)),answers:Array.isArray(p.answers)?p.answers:[],completed:true,updatedAt:row.updated_at||new Date().toISOString()};
+        }
+      });
+      persistResults(all);
+    }catch(e){console.warn("Halura Rasta account sync:",e.message);}
+  }
+  function saveResult(key,pct){
+    const all=readResults(),now=new Date().toISOString();
+    all[key]={pct:Math.max(0,Math.min(100,Number(pct)||0)),answers:Array.isArray(answers)?answers.slice():[],completed:true,updatedAt:now};
+    persistResults(all);
+    const db=window.haluraSupabase;
+    if(db)db.auth.getSession().then(async ({data})=>{
+      const user=data?.session?.user;if(!user)return;
+      const payload={user_id:user.id,path_key:"calm",domain_key:key,activity_key:"rasta:"+key,activity_type:"assessment",status:"completed",progress_data:{pct:all[key].pct,answers:all[key].answers},completed_at:now,updated_at:now};
+      const {error}=await db.from("user_activity_progress").upsert(payload,{onConflict:"user_id,activity_key"});
+      if(error)console.warn("Halura Rasta progress save:",error.message);
+      await db.from("path_progress").upsert({user_id:user.id,path_key:"calm",status:"in_progress",current_stage:"rasta:"+key,last_activity_at:now,updated_at:now},{onConflict:"user_id,path_key"});
+    }).catch(e=>console.warn("Halura Rasta save:",e.message));
+  }
+  function continueSection(key){
+    const s=sections[key],v=readResults()[key];if(!s||!v?.completed)return startAssessment();
+    activeSection=key;cur=s.id;
+    answers=Array.isArray(v.answers)?v.answers.slice():[];
+    if(answers.length!==TESTS[cur].questions.length||answers.some(x=>x===null||x===undefined)){startAssessment();return;}
+    window.showResult();
+    go("result");
+  }
   function renderHub(){
     const all=readResults(),keys=Object.keys(sections),done=keys.filter(k=>all[k]&&all[k].completed);
     const avg=done.length?Math.round(done.reduce((sum,k)=>sum+all[k].pct,0)/done.length):null;
@@ -90,11 +127,11 @@
       return '<article class="rasta-section-card'+(index===0?' rasta-section-card-featured':'')+'" data-section="'+key+'"><div class="rasta-section-card-top"><span class="rasta-section-icon">'+s.icon+'</span><span class="rasta-section-number">بُعد '+fa(index+1)+' از ۴</span></div><h3>'+s.title+'</h3><span class="rasta-section-subtitle">'+s.subtitle+'</span><div class="rasta-section-card-foot"><span>'+doneText+'</span>'+(v&&v.completed?'<b>شاخص دشواری: '+fa(v.pct)+' از ۱۰۰</b>':'')+'</div><button type="button" class="rasta-section-enter" onclick="openRastaSection(\''+key+'\')">'+(v&&v.completed?'مرور و ادامه مسیر':'ورود به این بخش')+' <span>←</span></button></article>';
     }).join("");
   }
-  function openHub(){renderHub();go("rasta");}
+  function openHub(){renderHub();go("rasta");syncResultsFromAccount().then(renderHub);}
   function openSection(key){
     const s=sections[key];if(!s)return;activeSection=key;try{sessionStorage.setItem("halura_rasta_active_section",key);}catch(e){}
     const v=readResults()[key],root=document.getElementById("rasta-detail-content");
-    root.innerHTML='<article class="rasta-detail-card" data-section="'+key+'"><span class="rasta-hub-kicker">رستا · بخش '+fa(Object.keys(sections).indexOf(key)+1)+' از ۴</span><h2>'+s.title+'</h2><p class="rasta-detail-lead">'+s.desc+'</p><div class="rasta-detail-steps"><div><span>۱</span><b>ارزیابی اولیه</b><small>پرسش‌های اختصاصی همین موضوع</small></div><div><span>۲</span><b>شناخت نتیجه</b><small>برداشت روشن از پاسخ‌ها و نقطه شروع</small></div><div><span>۳</span><b>جعبه ابزار رشد</b><small>تمرین، پیشنهاد و منابع مرتبط</small></div><div><span>۴</span><b>پیگیری پیشرفت</b><small>مرور تجربه و ارزیابی دوباره</small></div></div>'+(v&&v.completed?'<div class="rasta-last-result">آخرین ارزیابی تو: شاخص دشواری '+fa(v.pct)+' از ۱۰۰. می‌توانی ارزیابی را دوباره انجام بدهی یا تمرین‌هایت را ادامه بدهی.</div>':'')+'<button type="button" class="rasta-detail-start" onclick="startRastaSectionAssessment()">شروع ارزیابی اولیه <span>←</span></button><p class="rasta-detail-note">پاسخ‌ها برای شناخت و انتخاب تمرین طراحی شده‌اند؛ نتیجه تشخیص تخصصی یا قضاوت درباره تو نیست.</p></article>';
+    root.innerHTML='<article class="rasta-detail-card" data-section="'+key+'"><span class="rasta-hub-kicker">رستا · بخش '+fa(Object.keys(sections).indexOf(key)+1)+' از ۴</span><h2>'+s.title+'</h2><p class="rasta-detail-lead">'+s.desc+'</p><div class="rasta-detail-steps"><div><span>۱</span><b>ارزیابی اولیه</b><small>پرسش‌های اختصاصی همین موضوع</small></div><div><span>۲</span><b>شناخت نتیجه</b><small>برداشت روشن از پاسخ‌ها و نقطه شروع</small></div><div><span>۳</span><b>جعبه ابزار رشد</b><small>تمرین، پیشنهاد و منابع مرتبط</small></div><div><span>۴</span><b>پیگیری پیشرفت</b><small>مرور تجربه و ارزیابی دوباره</small></div></div>'+(v&&v.completed?'<div class="rasta-last-result">ارزیابی این بخش تکمیل شده · شاخص دشواری '+fa(v.pct)+' از ۱۰۰</div>':'')+'<button type="button" class="rasta-detail-start" onclick="continueRastaSection(\''+key+'\')">'+(v&&v.completed?'ادامه مسیر رشد':'شروع ارزیابی اولیه')+' <span>←</span></button><p class="rasta-detail-note">پاسخ‌ها برای شناخت و انتخاب تمرین طراحی شده‌اند؛ نتیجه تشخیص تخصصی یا قضاوت درباره تو نیست.</p></article>';
     go("rasta-detail");
   }
   function startAssessment(){const s=sections[activeSection];if(s&&TESTS[s.id])window.startTest(s.id);}
@@ -124,6 +161,7 @@
   window.startPathAssessment=function(key){if(key==="calm"){openHub();return;}if(oldStartPath)oldStartPath(key);};
   window.openPathTests=function(){if(activePath==="calm")openHub();else window.startPathAssessment(activePath);};
   window.openRastaHub=openHub;
+  window.continueRastaSection=continueSection;
   window.renderRastaHub=renderHub;
   window.openRastaSection=openSection;
   window.startRastaSectionAssessment=startAssessment;
