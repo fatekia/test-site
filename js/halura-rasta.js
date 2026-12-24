@@ -152,10 +152,14 @@
   window.haluraResultMarkup = function(config){
     const esc=v=>String(v??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
     const pct=Math.max(0,Math.min(100,Math.round(Number(config.pct)||0)));
+    const pathName=config.pathName||"رستا", pathKey=config.pathKey||"calm";
+    const packageName=config.packageName||("بسته رشد "+pathName);
+    const packageSlug=config.packageSlug||(pathKey==="calm"?"rasta-growth-plan":"halura-growth-toolkit");
+    const treasureName="گنجینه "+pathName;
     const advice=pct>=67
-      ?"با توجه به پاسخ‌هایت، بسته رشد رستا می‌تواند انتخاب مناسبی باشد؛ چون برای این بخش به تمرین‌های منظم و برنامه‌ای متناسب با نیازهایت دسترسی پیدا می‌کنی."
+      ?"با توجه به پاسخ‌هایت، بسته رشد "+pathName+" می‌تواند انتخاب مناسبی باشد؛ چون تمرین‌ها و برنامه‌ای متناسب با این مسیر را در اختیارت می‌گذارد."
       :pct>=34
-      ?"خرید بسته برایت ضروری نیست؛ اما اگر دوست داری این موضوع را با تمرین‌های هدایت‌شده و پیگیری منظم‌تر پیش ببری، گنجینه رستا می‌تواند کمک‌کننده باشد."
+      ?"خرید بسته برایت ضروری نیست؛ اما اگر بخواهی این موضوع را با تمرین‌های هدایت‌شده و پیگیری منظم‌تر پیش ببری، "+treasureName+" می‌تواند کمک‌کننده باشد."
       :"در حال حاضر خرید بسته برای این بخش ضروری به نظر نمی‌رسد. می‌توانی پیشنهادهای کوتاه همین نتیجه را اجرا کنی و هر زمان نیاز داشتی دوباره ارزیابی کنی.";
     const status=pct>=67?"نیاز به توجه بیشتر":pct>=34?"نیاز به بازبینی گاه‌به‌گاه":"وضعیت همراه‌تر";
     return '<div class="rasta-result-top"><button type="button" class="rasta-result-back" onclick="'+esc(config.backAction||"openRastaHub()")+'">→ '+esc(config.backLabel||"بازگشت به نقشه رشد")+'</button></div>'+
@@ -163,10 +167,10 @@
       '<div class="rasta-spectrum-track"><div class="rasta-spectrum-marker" style="left:'+pct+'%"></div></div>'+
       '<div class="rasta-spectrum-labels"><span>۰ · دشواری کمتر</span><span>۵۰ · میانه طیف</span><span>۱۰۰ · دشواری بیشتر</span></div></section>'+
       '<section class="rasta-result-summary"><span class="rasta-eyebrow">نتیجه · '+esc(config.sectionTitle||"")+'</span><h3>'+status+'</h3><p>'+esc(config.interpretation||"")+'</p></section>'+
-      '<section class="rasta-recommendation"><span class="rasta-eyebrow">پیشنهاد متناسب با پاسخ‌هایت</span><h4>آیا خرید گنجینه رستا لازم است؟</h4><p>'+advice+'</p></section>'+
-      '<section class="rasta-treasure halura-treasure"><span class="rasta-treasure-kicker">در صورت انتخاب بسته</span><h4>بعد از خرید گنجینه رشد رستا چه می‌گیری؟</h4><p class="rasta-treasure-intro">محتوا و تمرین‌ها بر اساس بخش‌هایی که در ارزیابی به توجه بیشتری نیاز دارند، اولویت‌بندی می‌شوند.</p>'+
+      '<section class="rasta-recommendation"><span class="rasta-eyebrow">پیشنهاد متناسب با پاسخ‌هایت</span><h4>آیا بسته رشد '+esc(pathName)+' برایت لازم است؟</h4><p>'+advice+'</p></section>'+
+      '<section class="rasta-treasure halura-treasure"><span class="rasta-treasure-kicker">در صورت انتخاب بسته</span><h4>در '+esc(treasureName)+' چه چیزهایی در انتظارت است؟</h4><p class="rasta-treasure-intro">محتوا و تمرین‌ها بر اساس بخش‌هایی که در ارزیابی به توجه بیشتری نیاز دارند، اولویت‌بندی می‌شوند.</p>'+
       '<div class="rasta-treasure-grid"><article><b>تمرین‌های کاربردی</b><p>قدم‌های کوچک و مرتبط با نتیجه ارزیابی‌ات</p></article><article><b>یادداشت و ثبت پیشرفت</b><p>ثبت تجربه‌ها و دنبال‌کردن تغییرات</p></article><article><b>منابع منتخب</b><p>مطالب و کتاب‌های مرتبط با نیازت</p></article><article><b>برنامه رشد شخصی</b><p>پیشنهاد مسیر و ترتیب انجام تمرین‌ها</p></article><article class="rasta-treasure-ai"><b>همراه هوشمند رشد</b><p>قابلیت برنامه‌ریزی و همراهی هوشمند؛ پس از فعال‌شدن این سرویس</p></article></div>'+
-      '<div class="rasta-treasure-price"><div><b>بسته رشد رستا</b><small>جزئیات قیمت و شرایط خرید در مرحله خرید نمایش داده می‌شود.</small></div><button type="button" class="rasta-test-buy" data-halura-package-button="rasta-growth-plan" onclick="window.haluraStartTestPurchase(\'rasta-growth-plan\')">'+(pct>=67?"بررسی و خرید آزمایشی":pct>=34?"مشاهده بسته و خرید آزمایشی":"مشاهده بسته (اختیاری)")+'</button></div>'+
+      '<div class="rasta-treasure-price"><div><b>'+esc(packageName)+'</b><small>جزئیات قیمت و شرایط خرید در مرحله خرید نمایش داده می‌شود.</small></div><button type="button" class="rasta-test-buy" data-halura-package-button="'+esc(packageSlug)+'" onclick="window.haluraStartTestPurchase(&quot;'+esc(packageSlug)+'&quot;,&quot;'+esc(pathKey)+'&quot;)">'+(pct>=67?"بررسی و خرید آزمایشی":pct>=34?"مشاهده بسته و خرید آزمایشی":"مشاهده بسته (اختیاری)")+'</button></div>'+
       '<p class="rasta-test-note">خرید آزمایشی فقط برای بررسی مسیر سایت است؛ پرداخت واقعی انجام نمی‌شود.</p></section>'+
       '<div class="rasta-result-actions"><button type="button" class="rasta-result-retake" onclick="retake()">ارزیابی دوباره</button></div>';
   };
@@ -179,7 +183,7 @@
       energy:r.pct<34?"پاسخ‌هایت نشان می‌دهد در شناخت و مدیریت انرژی و بازیابی، نقطه قوت‌هایی داری. مراقب باش برای حفظ آن‌ها به استراحت هم بها بدهی.":"به نیازهای خودت فرصت شنیده‌شدن بده؛ استراحت هم بخشی از مسیر رشد است.",
       care:r.pct<34?"پاسخ‌هایت نشان می‌دهد توجه به نیازهای خودت و مراقبت روزمره، از توانایی‌های فعلی توست.":"مراقبت از خود با توجه به نیازهای کوچک روزمره شروع می‌شود؛ برای خودت هم به‌اندازه دیگران جا باز کن."
     };
-    return window.haluraResultMarkup({pct:r.pct,sectionTitle:s?s.title:t.name,status,interpretation:notes[sectionKey]||tier.text,tips:tier.tips,backLabel:"بازگشت به نقشه رستا",backAction:"openRastaHub()"});
+    return window.haluraResultMarkup({pct:r.pct,sectionTitle:s?s.title:t.name,status,interpretation:notes[sectionKey]||tier.text,tips:tier.tips,pathName:"رستا",pathKey:"calm",packageName:"بسته رشد رستا",packageSlug:"rasta-growth-plan",backLabel:"بازگشت به نقشه رستا",backAction:"openRastaHub()"});
   }
   const oldShow=window.showResult;
   window.showResult=function(){
