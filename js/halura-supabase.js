@@ -310,7 +310,7 @@
       if (pendingProtectedRoute && protectedScreens.has(pendingProtectedRoute) && originalGo) {
         const requested = pendingProtectedRoute;
         clearPendingRoute();
-        originalGo(requested, true);
+        originalGo(requested);
       }
     } else if (pendingProtectedRoute) {
       originalGo?.("signup", true);
