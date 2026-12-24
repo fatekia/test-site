@@ -2,9 +2,9 @@
 (function(){
   "use strict";
   const PATH_META = {
-    self:{name:"ژرفا",subtitle:"خودشناسی و کشف",description:"چهار بُعد برای شناخت ارزش‌ها، توانایی‌ها، الگوهای ذهنی و جهت شخصی.",kicker:"مسیر رشد · ژرفا",title:"لایه‌های عمیق‌تر خودت را کشف کن",lead:"ژرفا کمک می‌کند خودت را از زاویه‌های مختلف بشناسی؛ نه برای برچسب زدن، بلکه برای انتخاب‌های آگاهانه‌تر.",icon:"✧",tagline:"آرام‌تر به درونت نگاه کن و خودت را دقیق‌تر بشناس."},
-    rel:{name:"مهرانا",subtitle:"روابط و ارتباط انسانی",description:"چهار بُعد برای پرورش گفت‌وگو، همدلی، مرزهای سالم و مدیریت اختلاف.",kicker:"مسیر رشد · مهرانا",title:"رابطه‌ها را آگاهانه‌تر و انسانی‌تر بساز",lead:"مهرانا به کیفیت ارتباط‌ها نگاه می‌کند؛ از شنیدن و فهم متقابل تا احترام، مرزبندی و ترمیم رابطه.",icon:"♡",tagline:"با گفت‌وگو، درک متقابل و احترام، پیوندهای سالم‌تری بساز."},
-    work:{name:"فردا",subtitle:"مهارت، توانمندی و آینده",description:"چهار بُعد برای کشف علاقه‌ها، یادگیری، اقدام هدفمند و آمادگی برای آینده.",kicker:"مسیر رشد · فردا",title:"توانمندی‌هایت را به قدم‌های آینده تبدیل کن",lead:"فردا کمک می‌کند علاقه و توانایی را به یادگیری، مهارت و اقدام‌های کوچک و قابل پیگیری پیوند بدهی.",icon:"⌁",tagline:"توانایی‌هایت را پرورش بده و قدم بعدی آینده‌ات را بساز."}
+    self:{name:"ژرفا",subtitle:"خودشناسی و کشف",description:"چهار بُعد برای شناخت ارزش‌ها، توانایی‌ها، الگوهای ذهنی و جهت شخصی.",kicker:"مسیر رشد ژرفا",title:"خودشناسی و کشف",lead:"",icon:"✧",tagline:"با شناخت ارزش‌ها، توانایی‌ها و الگوهای فکری‌ات، تصویر روشن‌تری از خودت بساز."},
+    rel:{name:"مهرانا",subtitle:"روابط و ارتباط انسانی",description:"چهار بُعد برای پرورش گفت‌وگو، همدلی، مرزهای سالم و مدیریت اختلاف.",kicker:"مسیر رشد مهرانا",title:"روابط و ارتباط انسانی",lead:"",icon:"♡",tagline:"با گفت‌وگو، همدلی و مرزبندی، رابطه‌هایی آگاهانه‌تر و سالم‌تر بساز."},
+    work:{name:"فردا",subtitle:"مهارت، توانمندی و آینده",description:"چهار بُعد برای کشف علاقه‌ها، یادگیری، اقدام هدفمند و آمادگی برای آینده.",kicker:"مسیر رشد فردا",title:"مهارت، توانمندی و آینده",lead:"",icon:"⌁",tagline:"علاقه‌ها و توانایی‌هایت را به مهارت و قدم‌های روشن برای آینده پیوند بده."}
   };
   const DATA = {
     self:[
@@ -246,7 +246,7 @@
         work:'<svg viewBox="0 0 80 80" fill="none" aria-hidden="true"><circle cx="40" cy="40" r="34" stroke="currentColor" stroke-width="1.5" opacity=".28"/><path d="M14 56 31 34l9 11 11-16 15 27H14Z" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"/><path d="M52 16v13m-6-6h12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="31" cy="34" r="3" fill="currentColor"/></svg>'
       };
       head.dataset.path=activePathKey;
-      head.innerHTML='<div class="rasta-brand-mark hl-brand-mark" role="img" aria-label="نشان مسیر '+meta.name+'">'+marks[activePathKey]+'</div><span class="rasta-hub-kicker">'+meta.kicker+'</span><h2 class="hl-path-main-title">'+meta.title+'</h2>';
+      head.innerHTML='<div class="rasta-brand-mark hl-brand-mark" role="img" aria-label="نشان مسیر '+meta.name+'">'+marks[activePathKey]+'</div><span class="rasta-hub-kicker">'+meta.kicker+'</span><h2 class="hl-path-main-title">'+meta.title+'</h2><p class="hl-path-tagline">'+meta.tagline+'</p>';
     }
     const grid=document.getElementById("hl-section-grid");if(!grid)return;
     grid.innerHTML=sections.map((s,index)=>{
