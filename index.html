@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="css/halura-path-colors.css?v=3">
 <link rel="stylesheet" href="css/halura-rasta-result.css?v=13">
 <link rel="stylesheet" href="css/halura-rasta-hub.css?v=9">
-<link rel="stylesheet" href="css/halura-pathways.css?v=5">
+<link rel="stylesheet" href="css/halura-pathways.css?v=6">
 </head>
 <body>
 
@@ -1038,6 +1038,16 @@ function saveHaluraRouteState(screen){
 }
 function go(screen, fromPopState = false){
   const target = $("screen-" + screen);
+  if(screen === "rasta" || screen === "rasta-detail"){
+    document.body.setAttribute("data-halura-path","calm");
+  }else if(screen === "pathway" || screen === "pathway-detail"){
+    let routePath=window.haluraPathwayActivePath;
+    try{routePath=routePath||localStorage.getItem("halura_active_pathway");}catch(e){}
+    if(["self","rel","work","calm"].includes(routePath)) document.body.setAttribute("data-halura-path",routePath);
+  }else if(fromPopState && ["test","result","locked"].includes(screen)){
+    const routePath=history.state&&history.state.haluraPath;
+    if(["self","rel","work","calm"].includes(routePath)) document.body.setAttribute("data-halura-path",routePath);
+  }
   if(!target){ console.error("Halura: screen not found:", screen); return; }
   if (!fromPopState) {
     const current = history.state && history.state.haluraScreen;
@@ -1068,6 +1078,8 @@ if (!history.state || !history.state.haluraScreen) {
 }
 window.addEventListener("popstate", event => {
   const state = event.state || {};
+  const routePath=state.haluraPath;
+  if(["calm","self","rel","work"].includes(routePath)) document.body.setAttribute("data-halura-path",routePath);
   go(state.haluraScreen || "home", true);
   if ((state.haluraScreen || "home") === "home" && state.haluraPath && typeof window.selectPathTab === "function") {
     window.selectPathTab(state.haluraPath, true);
@@ -1727,7 +1739,7 @@ initParallax();
 <script src="js/halura-supabase.js?v=5"></script>
 <script src="js/halura-dashboard.js?v=9"></script>
 <script src="js/halura-rasta.js?v=14"></script>
-<script src="js/halura-pathways.js?v=9"></script>
+<script src="js/halura-pathways.js?v=10"></script>
  <!-- جعبه ابزار رستا اکنون مستقیماً در صفحه نتیجه ارزیابی نمایش داده می‌شود. -->
 <script>
 (function(){
