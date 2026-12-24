@@ -1027,6 +1027,14 @@ const paidKey = id => "ty_paid_" + id;
 let cur = null, qi = 0, answers = [], pendingTest = null;
 
 /* ═══════════ ناوبری ═══════════ */
+function saveHaluraRouteState(screen){
+  try{
+    sessionStorage.setItem("halura_route_state",JSON.stringify({
+      screen:screen, test:cur, qi:qi, answers:answers,
+      path:activePath || "calm"
+    }));
+  }catch(e){}
+}
 function go(screen, fromPopState = false){
   const target = $("screen-" + screen);
   if(!target){ console.error("Halura: screen not found:", screen); return; }
@@ -1036,9 +1044,10 @@ function go(screen, fromPopState = false){
       const routeUrl = screen === "home"
         ? location.pathname + location.search
         : location.pathname + location.search + "#view-" + screen;
-      history.pushState({haluraScreen:screen}, "", routeUrl);
+      history.pushState({haluraScreen:screen,haluraPath:activePath || "calm"}, "", routeUrl);
     }
   }
+  saveHaluraRouteState(screen);
   document.querySelectorAll(".screen").forEach(s => {
     const active = s === target;
     s.classList.toggle("active", active);
@@ -1214,6 +1223,7 @@ function startTest(id){
   const catToPath = {psych:'calm',self:'self',rel:'rel',career:'work'};
   if(catToPath[TESTS[id].cat]) selectPathTab(catToPath[TESTS[id].cat]);
   answers = new Array(TESTS[id].questions.length).fill(null);
+  saveHaluraRouteState("test");
   $("t-name").textContent = TESTS[cur].icon + " " + TESTS[cur].name;
   renderQ();
   go("test");
@@ -1229,16 +1239,16 @@ function renderQ(){
     const b = document.createElement("button");
     b.className = "opt" + (answers[qi] === i ? " sel" : "");
     b.innerHTML = `<span class="k">${keys[i]}</span><span>${opt[0]}</span>`;
-    b.onclick = () => { answers[qi] = i; renderQ(); };
+    b.onclick = () => { answers[qi] = i; saveHaluraRouteState("test"); renderQ(); };
     box.appendChild(b);
   });
   $("btn-prev").style.visibility = qi === 0 ? "hidden" : "visible";
   $("btn-next").textContent = qi === t.questions.length - 1 ? "دیدن نتیجه " : "بعدی";
 }
-function prevQ(){ if(qi > 0){ qi--; renderQ(); } }
+function prevQ(){ if(qi > 0){ qi--; saveHaluraRouteState("test"); renderQ(); } }
 function nextQ(){
   if(answers[qi] === null){ alert("لطفاً یکی از گزینه‌ها رو انتخاب کن"); return; }
-  if(qi < TESTS[cur].questions.length - 1){ qi++; renderQ(); }
+  if(qi < TESTS[cur].questions.length - 1){ qi++; saveHaluraRouteState("test"); renderQ(); }
   else finish();
 }
 
