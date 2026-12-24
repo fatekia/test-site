@@ -1,0 +1,391 @@
+/* Halura Treasure — content library, private notes and growth tracking. */
+(() => {
+  "use strict";
+  const db = window.haluraSupabase;
+  if (!db) { console.error("Halura Treasure: Supabase client unavailable."); return; }
+
+  const PATHS = {
+    calm:{name:"رستا",subtitle:"تعادل و زندگی"},
+    self:{name:"ژرفا",subtitle:"خودشناسی و کشف"},
+    rel:{name:"مهرانا",subtitle:"روابط و ارتباط انسانی"},
+    work:{name:"فردا",subtitle:"مهارت، توانمندی و آینده"}
+  };
+  const TYPE_NAMES = {
+    book:"کتاب", exercise:"تمرین", breathing:"تنفس و آرام‌سازی",
+    movement:"فعالیت", audio:"محتوای صوتی", course:"برنامه رشد", article:"آموزش"
+  };
+  const state = {
+    user:null, isAdmin:false, tab:"library", path:"calm", category:"",
+    query:"", categories:[], catalog:[], full:[], notes:[], progress:[],
+    saved:[], recommendations:[], categoryLinks:[], resources:[],
+    busy:false
+  };
+  const root = () => document.getElementById("treasureContent");
+  const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[ch]));
+  const fa = value => Number(value || 0).toLocaleString("fa-IR");
+  const dateFa = value => value ? new Date(value).toLocaleDateString("fa-IR") : "";
+  const fullById = () => Object.fromEntries(state.full.map(item => [item.id,item]));
+  const contentProgress = () => Object.fromEntries(state.progress.filter(row => row.content_id).map(row => [row.content_id,row]));
+  const savedSet = () => new Set(state.saved.map(row => row.content_id));
+  const safeUrl = value => {
+    try { const u = new URL(value); return ["https:","http:"].includes(u.protocol) ? u.href : ""; }
+    catch (_) { return ""; }
+  };
+
+  async function getUser() {
+    const {data,error} = await db.auth.getSession();
+    if (error) throw error;
+    return data.session?.user || null;
+  }
+
+  window.openHaluraTreasure = function(pathKey) {
+    if (PATHS[pathKey]) state.path = pathKey;
+    window.go("treasure");
+    loadTreasure();
+  };
+
+  async function loadTreasure() {
+    const el = root();
+    if (!el) return;
+    el.innerHTML = '<div class="ht-loading">در حال آماده‌سازی گنجینه رشد هالورا…</div>';
+    try {
+      const user = await getUser();
+      state.user = user;
+      if (!user) {
+        el.innerHTML = '<div class="ht-empty"><span class="ht-kicker">گنجینه رشد هالورا</span><h2>برای ورود به فضای شخصی گنجینه، وارد حساب کاربری‌ات شو.</h2><p>یادداشت‌ها و پیشرفت‌ها فقط در حساب خودت ذخیره می‌شوند.</p><button class="btn btn-primary" type="button" id="ht-login">ورود به حساب</button></div>';
+        el.querySelector("#ht-login")?.addEventListener("click", () => { window.authTab("login"); window.go("signup"); });
+        return;
+      }
+
+      const results = await Promise.all([
+        db.from("treasure_categories").select("id,category_key,path_key,slug,title,description,content_type,sort_order").eq("is_active",true).order("sort_order"),
+        db.from("growth_content_catalog").select("id,slug,content_type,title,path_keys,tags,duration_minutes,difficulty,access_level,package_slug").eq("is_published",true).order("title"),
+        db.from("growth_content").select("id,slug,content_type,title,creator,summary,instructions,duration_minutes,difficulty,path_keys,tags,source_name,source_url,safety_note,access_level,package_slug,learning_objective,expected_outcome,recommended_when,audience_notes,steps,review_status,ai_eligible,is_published,updated_at"),
+        db.from("user_notes").select("id,path_key,title,body,note_type,is_ai_share_allowed,created_at,updated_at").is("archived_at",null).order("updated_at",{ascending:false}).limit(80),
+        db.from("user_activity_progress").select("id,path_key,activity_key,activity_type,status,content_id,completed_at,updated_at").order("updated_at",{ascending:false}).limit(150),
+        db.from("user_saved_contents").select("content_id,created_at").order("created_at",{ascending:false}),
+        db.from("ai_recommendations").select("id,path_key,content_id,title,reason,status,created_at").order("created_at",{ascending:false}).limit(12),
+        db.from("halura_admins").select("user_id").eq("user_id",user.id).maybeSingle(),
+        db.from("growth_content_categories").select("content_id,category_id")
+      ]);
+      const required = results.slice(0,7);
+      for (const result of required) if (result.error) throw result.error;
+      state.categories = results[0].data || [];
+      state.catalog = results[1].data || [];
+      state.full = results[2].data || [];
+      state.notes = results[3].data || [];
+      state.progress = results[4].data || [];
+      state.saved = results[5].data || [];
+      state.recommendations = results[6].data || [];
+      state.isAdmin = !results[7].error && !!results[7].data;
+      state.categoryLinks = results[8].error ? [] : (results[8].data || []);
+
+      const ids = state.full.map(item => item.id);
+      if (ids.length) {
+        const res = await db.from("content_resources").select("id,content_id,resource_type,title,url,description,sort_order").in("content_id",ids).order("sort_order");
+        state.resources = res.error ? [] : (res.data || []);
+      } else state.resources = [];
+      if (!PATHS[state.path]) state.path = "calm";
+      render();
+    } catch (error) {
+      console.error("Halura Treasure:",error);
+      el.innerHTML = '<div class="ht-empty"><h2>بارگذاری گنجینه کامل نشد.</h2><p>اتصال حساب یا دسترسی پایگاه داده را بررسی کن و دوباره تلاش کن.</p><button type="button" class="btn btn-line" id="ht-retry">تلاش دوباره</button></div>';
+      el.querySelector("#ht-retry")?.addEventListener("click",loadTreasure);
+    }
+  }
+
+  function render() {
+    const el = root();
+    if (!el) return;
+    const tabs = [
+      ["library","کتابخانه گنجینه","library"],
+      ["notes","یادداشت‌های من","notebook-pen"],
+      ["progress","دفتر پیشرفت","chart-no-axes-combined"]
+    ];
+    if (state.isAdmin) tabs.push(["admin","مدیریت محتوا","settings"]);
+    el.innerHTML =
+      '<div class="ht-header"><div><span class="ht-kicker">مرکز محتوایی هالورا</span><h2>گنجینه رشد هالورا</h2><p>منابع، تمرین‌ها و برنامه‌هایی برای ادامه مسیر تو؛ با امکان ثبت تجربه و پیگیری قدم‌ها.</p></div><div class="ht-header-mark" aria-hidden="true">✧</div></div>' +
+      '<div class="ht-tabs" role="tablist">' + tabs.map(t =>
+        '<button type="button" role="tab" aria-selected="' + (state.tab===t[0]?'true':'false') + '" class="' + (state.tab===t[0]?'active':'') + '" data-ht-tab="' + t[0] + '">' + esc(t[1]) + '</button>'
+      ).join("") + '</div>' +
+      '<div class="ht-privacy">یادداشت‌ها و اطلاعات پیشرفت خصوصی‌اند. استفاده از یادداشت‌ها برای پیشنهادهای هوشمند، بدون اجازه جداگانه انجام نمی‌شود.</div>' +
+      '<div id="ht-tab-content">' + renderTab() + '</div>';
+  }
+
+  function renderTab() {
+    if (state.tab==="notes") return renderNotes();
+    if (state.tab==="progress") return renderProgress();
+    if (state.tab==="admin" && state.isAdmin) return renderAdmin();
+    return renderLibrary();
+  }
+
+  function renderLibrary() {
+    const pathCategories = state.categories.filter(c => c.path_key===state.path);
+    const categoryOptions = pathCategories.map(c =>
+      '<option value="' + esc(c.id) + '" ' + (state.category===c.id?'selected':'') + '>' + esc(c.title) + '</option>'
+    ).join("");
+    const full = fullById();
+    const filtered = state.catalog.filter(item => {
+      if (!(item.path_keys || []).includes(state.path)) return false;
+      if (state.category) {
+        const selected = pathCategories.find(c => c.id===state.category);
+        if (selected?.content_type && item.content_type!==selected.content_type) return false;
+        if (selected && !selected.content_type && selected.slug!=="resources") return false;
+      }
+      const q = state.query.trim().toLocaleLowerCase("fa");
+      if (q) {
+        const hay = [item.title,...(item.tags||[]),full[item.id]?.summary||""].join(" ").toLocaleLowerCase("fa");
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+    const pathCards = Object.keys(PATHS).map(key =>
+      '<button type="button" class="ht-path-chip ' + (state.path===key?'active':'') + '" data-ht-path="' + key + '"><b>' + PATHS[key].name + '</b><small>' + PATHS[key].subtitle + '</small></button>'
+    ).join("");
+    return '<section class="ht-library">' +
+      '<div class="ht-path-switch">' + pathCards + '</div>' +
+      '<div class="ht-filters"><label>دسته‌بندی<select id="ht-category"><option value="">همه دسته‌ها</option>' + categoryOptions + '</select></label><label class="ht-search">جست‌وجو<input id="ht-search" type="search" value="' + esc(state.query) + '" placeholder="نام کتاب، تمرین یا موضوع…"></label><button type="button" class="ht-search-btn" data-ht-action="search">جست‌وجو</button></div>' +
+      '<div class="ht-section-title"><div><span class="ht-kicker">' + PATHS[state.path].name + '</span><h3>محتوای این مسیر</h3></div><span class="ht-count">' + fa(filtered.length) + ' عنوان</span></div>' +
+      (filtered.length ? '<div class="ht-content-grid">' + filtered.map(item => renderContentCard(item,full[item.id])).join("") + '</div>' : '<div class="ht-empty"><h3>هنوز محتوایی در این دسته ثبت نشده.</h3><p>محتوای چهار مسیر به‌تدریج در گنجینه تکمیل می‌شود.</p></div>') +
+      '<p class="ht-footnote">عنوان محتواها قابل مشاهده است؛ متن کامل و مراحل اجرا بر اساس دسترسی بسته رشد نمایش داده می‌شوند.</p>' +
+      '</section>';
+  }
+
+  function renderContentCard(item, full) {
+    const saved = savedSet().has(item.id);
+    const progress = contentProgress()[item.id];
+    const resources = state.resources.filter(r => r.content_id===item.id);
+    const steps = full && Array.isArray(full.steps) ? full.steps : [];
+    const detail = full
+      ? '<div class="ht-content-detail">' +
+          (full.learning_objective ? '<p><b>هدف یادگیری:</b> ' + esc(full.learning_objective) + '</p>' : '') +
+          (full.summary ? '<p>' + esc(full.summary) + '</p>' : '') +
+          (full.instructions ? '<p><b>روش اجرا:</b><br>' + esc(full.instructions) + '</p>' : '') +
+          (steps.length ? '<ol>' + steps.map(step => '<li>' + esc(step) + '</li>').join("") + '</ol>' : '') +
+          (full.expected_outcome ? '<p><b>نتیجه مورد انتظار:</b> ' + esc(full.expected_outcome) + '</p>' : '') +
+          (full.recommended_when ? '<p><b>زمان مناسب:</b> ' + esc(full.recommended_when) + '</p>' : '') +
+          (full.safety_note ? '<p class="ht-safety"><b>نکته:</b> ' + esc(full.safety_note) + '</p>' : '') +
+          (resources.length ? '<div class="ht-resources">' + resources.map(r => {
+            const url = safeUrl(r.url);
+            return url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(r.title) + ' ↗</a>' : '<span>' + esc(r.title) + '</span>';
+          }).join("") + '</div>' : '') +
+        '</div>'
+      : '<div class="ht-locked-copy"><span>محتوای کامل در بسته رشد مرتبط قرار دارد.</span><small>پس از فعال‌شدن دسترسی، توضیحات و مراحل اجرا اینجا نمایش داده می‌شود.</small></div>';
+    return '<article class="ht-content-card">' +
+      '<div class="ht-content-top"><span class="ht-type">' + esc(TYPE_NAMES[item.content_type] || "منبع") + '</span><span class="ht-access">' + (full?'قابل مشاهده':'عنوان') + '</span></div>' +
+      '<h4>' + esc(item.title) + '</h4>' +
+      (full && full.creator ? '<p class="ht-creator">' + esc(full.creator) + '</p>' : '') +
+      '<div class="ht-meta">' + (item.duration_minutes ? '<span>' + fa(item.duration_minutes) + ' دقیقه</span>' : '') + '<span>' + (item.difficulty==="beginner"?"مقدماتی":item.difficulty==="intermediate"?"متوسط":"پیشرفته") + '</span></div>' +
+      detail +
+      '<div class="ht-card-actions">' +
+        '<button type="button" class="ht-secondary-btn" data-ht-action="save" data-id="' + item.id + '">' + (saved?'حذف از ذخیره‌ها':'ذخیره برای بعد') + '</button>' +
+        (full ? '<button type="button" class="ht-primary-btn" data-ht-action="complete" data-id="' + item.id + '">' + (progress?.status==="completed"?'انجام‌شده ✓':'ثبت انجام تمرین') + '</button>' : '') +
+      '</div>' +
+      '</article>';
+  }
+
+  function renderNotes() {
+    const noteCards = state.notes.map(note =>
+      '<article class="ht-note-card"><div class="ht-note-head"><div><b>' + esc(note.title) + '</b><small>' + dateFa(note.updated_at) + (note.path_key?' · '+esc(PATHS[note.path_key]?.name||""):"") + '</small></div><button type="button" class="ht-delete-note" data-ht-action="delete-note" data-id="' + note.id + '" aria-label="حذف یادداشت">حذف</button></div><p>' + esc(note.body) + '</p>' +
+      (note.is_ai_share_allowed?'<span class="ht-note-consent">اجازه استفاده در پیشنهادهای شخصی هوشمند فعال است</span>':'<span class="ht-note-private">فقط برای خودت</span>') + '</article>'
+    ).join("");
+    return '<section class="ht-notes"><div class="ht-section-title"><div><span class="ht-kicker">فضای خصوصی تو</span><h3>یادداشت‌های من</h3></div><span class="ht-count">' + fa(state.notes.length) + ' یادداشت</span></div>' +
+      '<form id="ht-note-form" class="ht-note-form"><label>عنوان یادداشت<input name="title" maxlength="90" placeholder="مثلاً چیزی که امروز فهمیدم"></label><label>مسیر مرتبط<select name="path_key"><option value="">بدون مسیر مشخص</option>' + Object.keys(PATHS).map(k=>'<option value="'+k+'">'+PATHS[k].name+'</option>').join("") + '</select></label><label>یادداشت<textarea name="body" rows="5" maxlength="6000" required placeholder="ایده، تجربه یا آموخته‌ات را اینجا بنویس…"></textarea></label><label class="ht-consent"><input type="checkbox" name="ai_consent"> اجازه می‌دهم دستیار هوشمند در پیشنهادهای شخصی بعدی از این یادداشت استفاده کند.</label><button class="ht-primary-btn" type="submit">ذخیره یادداشت</button></form>' +
+      '<div class="ht-notes-list">' + (noteCards || '<div class="ht-empty"><h3>هنوز یادداشتی ثبت نکرده‌ای.</h3><p>هر ایده یا آموخته‌ای را می‌توانی اینجا نگه داری.</p></div>') + '</div></section>';
+  }
+
+  function renderProgress() {
+    const completed = state.progress.filter(row => row.status==="completed").length;
+    const inProgress = state.progress.filter(row => row.status==="in_progress").length;
+    const recommendations = state.recommendations.map(rec =>
+      '<article class="ht-recommendation"><span>' + esc(PATHS[rec.path_key]?.name || "پیشنهاد هالورا") + '</span><b>' + esc(rec.title) + '</b><p>' + esc(rec.reason) + '</p><small>وضعیت: ' + (rec.status==="accepted"?"پذیرفته‌شده":rec.status==="completed"?"تکمیل‌شده":rec.status==="dismissed"?"کنارگذاشته‌شده":"پیشنهادی") + '</small></article>'
+    ).join("");
+    const saved = savedSet();
+    return '<section class="ht-progress"><div class="ht-section-title"><div><span class="ht-kicker">قدم‌های تو</span><h3>دفتر ثبت پیشرفت</h3></div></div>' +
+      '<div class="ht-stats"><div><span>فعالیت‌های تکمیل‌شده</span><b>' + fa(completed) + '</b></div><div><span>فعالیت‌های در حال انجام</span><b>' + fa(inProgress) + '</b></div><div><span>محتوای ذخیره‌شده</span><b>' + fa(saved.size) + '</b></div></div>' +
+      '<div class="ht-section-title"><div><span class="ht-kicker">مرور مسیر</span><h3>آخرین فعالیت‌ها</h3></div></div>' +
+      (state.progress.length ? '<div class="ht-activity-list">' + state.progress.slice(0,12).map(row => '<div><span>' + esc(PATHS[row.path_key]?.name || "هالورا") + '</span><b>' + esc(row.activity_key.replace(/^treasure:/,"")) + '</b><small>' + (row.status==="completed"?"تکمیل‌شده":row.status==="in_progress"?"در حال انجام":"شروع‌نشده") + ' · ' + dateFa(row.updated_at) + '</small></div>').join("") + '</div>' : '<div class="ht-empty"><p>با انجام اولین فعالیت، سابقه پیشرفتت اینجا ثبت می‌شود.</p></div>') +
+      '<div class="ht-section-title"><div><span class="ht-kicker">پیشنهادهای هوشمند</span><h3>پیشنهادهای من</h3></div></div>' +
+      (recommendations ? '<div class="ht-recommendations">' + recommendations + '</div>' : '<div class="ht-empty"><p>پس از تأیید محتوای گنجینه و اتصال دستیار هوشمند، پیشنهادهای متناسب با مسیرت اینجا نمایش داده می‌شوند.</p></div>') +
+      '</section>';
+  }
+
+  function renderAdmin() {
+    const rows = state.full.slice().sort((a,b)=>String(b.updated_at||"").localeCompare(String(a.updated_at||"")));
+    const options = state.categories.filter(c=>c.path_key==="calm");
+    return '<section class="ht-admin"><div class="ht-section-title"><div><span class="ht-kicker">فضای مدیریت</span><h3>افزودن محتوای تازه</h3></div><span class="ht-admin-mark">مدیر</span></div>' +
+      '<p class="ht-admin-note">محتوای تازه ابتدا پیش‌نویس می‌ماند. پس از بررسی می‌توانی آن را منتشر کنی و در صورت تأیید کیفیت، برای استفاده دستیار هم مجاز کنی.</p>' +
+      '<form id="ht-admin-form" class="ht-admin-form">' +
+        '<label>عنوان محتوا<input name="title" required maxlength="160"></label>' +
+        '<label>نوع محتوا<select name="content_type"><option value="book">کتاب</option><option value="exercise">تمرین</option><option value="article">آموزش</option><option value="course">برنامه رشد</option><option value="movement">فعالیت</option><option value="breathing">تنفس</option><option value="audio">صوت</option></select></label>' +
+        '<label>مسیر<select name="path_key">' + Object.keys(PATHS).map(k=>'<option value="'+k+'">'+PATHS[k].name+'</option>').join("") + '</select></label>' +
+        '<label>دسته‌بندی<select name="category_id">' + state.categories.map(c=>'<option value="'+c.id+'">'+esc(PATHS[c.path_key]?.name||"")+' · '+esc(c.title)+'</option>').join("") + '</select></label>' +
+        '<label>نویسنده / پدیدآورنده<input name="creator" maxlength="160"></label>' +
+        '<label>مدت زمان (دقیقه)<input name="duration" type="number" min="1" max="240"></label>' +
+        '<label>سطح<select name="difficulty"><option value="beginner">مقدماتی</option><option value="intermediate">متوسط</option><option value="advanced">پیشرفته</option></select></label>' +
+        '<label>دسترسی<select name="access_level"><option value="paid">بسته پولی</option><option value="free">رایگان</option></select></label>' +
+        '<label class="ht-wide">خلاصه محتوا<textarea name="summary" rows="3" required maxlength="3000"></textarea></label>' +
+        '<label class="ht-wide">هدف یادگیری<textarea name="learning_objective" rows="2"></textarea></label>' +
+        '<label class="ht-wide">روش اجرا / توضیحات<textarea name="instructions" rows="4"></textarea></label>' +
+        '<label class="ht-wide">مراحل (هر مرحله در یک خط)<textarea name="steps" rows="4"></textarea></label>' +
+        '<label class="ht-wide">نتیجه مورد انتظار<input name="expected_outcome"></label>' +
+        '<label class="ht-wide">زمان مناسب پیشنهاد<textarea name="recommended_when" rows="2"></textarea></label>' +
+        '<label class="ht-wide">کلیدواژه‌ها (با ویرگول جدا کن)<input name="tags" placeholder="تمرکز، عادت، یادگیری"></label>' +
+        '<label>نام منبع<input name="source_name"></label><label>پیوند منبع<input name="source_url" type="url" placeholder="https://…"></label>' +
+        '<label class="ht-wide">نکته ایمنی / محدودیت کاربرد<textarea name="safety_note" rows="2"></textarea></label>' +
+        '<button class="ht-primary-btn ht-wide" type="submit">ذخیره به‌عنوان پیش‌نویس</button>' +
+      '</form>' +
+      '<div class="ht-section-title"><div><span class="ht-kicker">بازبینی محتوا</span><h3>محتواهای ثبت‌شده (' + fa(rows.length) + ')</h3></div></div>' +
+      '<div class="ht-admin-list">' + rows.map(item =>
+        '<article class="ht-admin-row"><div><b>' + esc(item.title) + '</b><small>' + esc((item.path_keys||[]).map(k=>PATHS[k]?.name||k).join("، ")) + ' · ' + esc(item.review_status) + '</small></div><label class="ht-ai-toggle"><input type="checkbox" data-ht-ai="' + item.id + '" ' + (item.ai_eligible?'checked':'') + '> اجازه استفاده دستیار</label><div class="ht-admin-actions"><button type="button" data-ht-action="approve" data-id="' + item.id + '">تأیید و انتشار</button><button type="button" data-ht-action="archive" data-id="' + item.id + '">بایگانی</button></div></article>'
+      ).join("") + '</div></section>';
+  }
+
+  async function saveNote(form) {
+    const body = form.elements.body.value.trim();
+    if (!body) return;
+    const payload = {
+      user_id:state.user.id,
+      title:form.elements.title.value.trim() || "یادداشت من",
+      body,
+      path_key:form.elements.path_key.value || null,
+      note_type:"personal",
+      is_ai_share_allowed:!!form.elements.ai_consent.checked,
+      updated_at:new Date().toISOString()
+    };
+    const {error} = await db.from("user_notes").insert(payload);
+    if (error) { alert("ذخیره یادداشت انجام نشد. دوباره تلاش کن."); console.error(error); return; }
+    await loadTreasure();
+    state.tab="notes"; render();
+  }
+
+  async function createContent(form) {
+    const title = form.elements.title.value.trim();
+    const pathKey = form.elements.path_key.value;
+    const type = form.elements.content_type.value;
+    const duration = form.elements.duration.value;
+    const steps = form.elements.steps.value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+    const slug = "content-" + (window.crypto?.randomUUID ? window.crypto.randomUUID().slice(0,12) : Date.now().toString(36));
+    const packageSlug = pathKey==="calm" ? "rasta-growth-plan" : "halura-growth-toolkit";
+    const payload = {
+      slug, content_type:type, title, creator:form.elements.creator.value.trim() || null,
+      summary:form.elements.summary.value.trim(),
+      instructions:form.elements.instructions.value.trim() || null,
+      duration_minutes:duration ? Number(duration) : null,
+      difficulty:form.elements.difficulty.value, path_keys:[pathKey],
+      tags:form.elements.tags.value.split(/[،,]/).map(x=>x.trim()).filter(Boolean),
+      source_name:form.elements.source_name.value.trim() || null,
+      source_url:safeUrl(form.elements.source_url.value) || null,
+      safety_note:form.elements.safety_note.value.trim() || null,
+      is_published:false, access_level:form.elements.access_level.value, package_slug:packageSlug,
+      learning_objective:form.elements.learning_objective.value.trim() || null,
+      expected_outcome:form.elements.expected_outcome.value.trim() || null,
+      recommended_when:form.elements.recommended_when.value.trim() || null,
+      steps, review_status:"draft", ai_eligible:false
+    };
+    const {data,error} = await db.from("growth_content").insert(payload).select("id").single();
+    if (error) { alert("ثبت محتوا انجام نشد؛ دسترسی مدیریت را بررسی کن."); console.error(error); return; }
+    const categoryId = form.elements.category_id.value;
+    if (categoryId) {
+      const link = await db.from("growth_content_categories").insert({content_id:data.id,category_id:categoryId});
+      if (link.error) console.warn("Content category link:",link.error.message);
+    }
+    await loadTreasure();
+    state.tab="admin"; render();
+  }
+
+  async function markComplete(id) {
+    const item = state.full.find(row=>row.id===id);
+    if (!item) return;
+    const pathKey = (item.path_keys||[]).find(k=>PATHS[k]) || state.path;
+    const activityKey = "treasure:" + item.slug;
+    const now = new Date().toISOString();
+    const existing = state.progress.find(row=>row.activity_key===activityKey);
+    const payload = {
+      user_id:state.user.id, path_key:pathKey, domain_key:"treasure",
+      activity_key:activityKey,
+      activity_type:["book","course","article","audio"].includes(item.content_type)?"lesson":"exercise",
+      status:"completed", content_id:id,
+      progress_data:{content_title:item.title},
+      started_at:existing?.updated_at || now, completed_at:now, updated_at:now
+    };
+    const {error} = await db.from("user_activity_progress").upsert(payload,{onConflict:"user_id,activity_key"});
+    if (error) { alert("ثبت پیشرفت انجام نشد."); console.error(error); return; }
+    await loadTreasure();
+    state.tab="library"; render();
+  }
+
+  async function toggleSaved(id) {
+    const exists = savedSet().has(id);
+    const query = exists
+      ? db.from("user_saved_contents").delete().eq("user_id",state.user.id).eq("content_id",id)
+      : db.from("user_saved_contents").insert({user_id:state.user.id,content_id:id});
+    const {error} = await query;
+    if (error) { alert("ذخیره محتوا انجام نشد."); console.error(error); return; }
+    await loadTreasure();
+    state.tab="library"; render();
+  }
+
+  async function adminAction(action,id,button) {
+    if (!state.isAdmin) return;
+    if (action==="approve") {
+      const toggle = root().querySelector('[data-ht-ai="' + id + '"]');
+      const payload = {
+        review_status:"approved",is_published:true,
+        ai_eligible:!!toggle?.checked,reviewed_by:state.user.id,
+        reviewed_at:new Date().toISOString(),updated_at:new Date().toISOString()
+      };
+      const {error} = await db.from("growth_content").update(payload).eq("id",id);
+      if (error) { alert("تأیید محتوا انجام نشد."); console.error(error); return; }
+    } else if (action==="archive") {
+      const {error} = await db.from("growth_content").update({
+        review_status:"archived",is_published:false,ai_eligible:false,updated_at:new Date().toISOString()
+      }).eq("id",id);
+      if (error) { alert("بایگانی محتوا انجام نشد."); console.error(error); return; }
+    } else if (action==="delete-note") {
+      const {error} = await db.from("user_notes").delete().eq("id",id).eq("user_id",state.user.id);
+      if (error) { alert("حذف یادداشت انجام نشد."); console.error(error); return; }
+      await loadTreasure(); state.tab="notes"; render(); return;
+    }
+    await loadTreasure(); state.tab="admin"; render();
+  }
+
+  function bindEvents() {
+    const el = root();
+    if (!el || el.dataset.bound==="true") return;
+    el.dataset.bound="true";
+    el.addEventListener("click", async event => {
+      const tab = event.target.closest("[data-ht-tab]");
+      if (tab) { state.tab=tab.dataset.htTab; render(); return; }
+      const path = event.target.closest("[data-ht-path]");
+      if (path) { state.path=path.dataset.htPath; state.category=""; render(); return; }
+      const action = event.target.closest("[data-ht-action]");
+      if (!action) return;
+      if (action.dataset.htAction==="search") {
+        state.query = el.querySelector("#ht-search")?.value || "";
+        render(); return;
+      }
+      if (action.dataset.htAction==="save") return toggleSaved(action.dataset.id);
+      if (action.dataset.htAction==="complete") return markComplete(action.dataset.id);
+      if (["approve","archive","delete-note"].includes(action.dataset.htAction)) return adminAction(action.dataset.htAction,action.dataset.id,action);
+    });
+    el.addEventListener("change", event => {
+      if (event.target.id==="ht-category") { state.category=event.target.value; render(); }
+    });
+    el.addEventListener("submit", async event => {
+      if (event.target.id==="ht-note-form") { event.preventDefault(); await saveNote(event.target); }
+      if (event.target.id==="ht-admin-form") { event.preventDefault(); await createContent(event.target); }
+    });
+  }
+
+  const originalRender = render;
+  render = function() { originalRender(); bindEvents(); };
+
+  if (document.readyState==="loading") document.addEventListener("DOMContentLoaded",bindEvents);
+  else bindEvents();
+  window.addEventListener("popstate",() => {
+    if (document.getElementById("screen-treasure")?.classList.contains("active")) loadTreasure();
+  });
+})();
