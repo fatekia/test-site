@@ -123,6 +123,7 @@
             </article>`;
           }).join("")}
         </div>
+        <div class="hd-treasure-entry"><div><span class="hd-kicker">منابع و ابزارهای رشد</span><h3>گنجینه رشد هالورا</h3><p>کتاب‌ها، تمرین‌ها، آموزش‌ها و برنامه‌های متناسب با چهار مسیر؛ همراه با یادداشت‌ها و ثبت پیشرفت.</p></div><button type="button" class="btn btn-primary" onclick="window.openHaluraTreasure()">ورود به گنجینه ←</button></div>
         <div class="hd-lower-grid">
           <section class="hd-panel"><div class="hd-section-head"><div><span class="hd-kicker">ادامه از آخرین نقطه</span><h3>آخرین فعالیت من</h3></div></div>
             ${recent ? `<p class="hd-recent-title">${esc(recent.activity_key.replace(/^(assessment:)/,"آزمون: "))}</p><p class="hd-muted">وضعیت: ${recent.status === "completed" ? "تکمیل‌شده" : "در حال انجام"}</p><button class="hd-link-btn" onclick="window.openGrowthPath('${recent.path_key}')">بازگشت به این مسیر ←</button>` : '<p class="hd-muted">هنوز فعالیتی ثبت نکرده‌ای. می‌توانی از هرکدام از چهار مسیر شروع کنی.</p>'}
