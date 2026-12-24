@@ -152,12 +152,12 @@
   }
   function resultHtml(t,r){
     const tier=getTier(t,r.pct),sectionKey=Object.keys(sections).find(k=>sections[k].id===cur),s=sections[sectionKey];
-    const status=r.pct<34?"در این بخش، شرایطت متعادل‌تر است":r.pct<67?"در این بخش، فرصت‌هایی برای بهبود وجود دارد":"این بخش می‌تواند نقطه شروع تغییرهای مثبت باشد";
+    const status=r.pct<34?"این بخش یکی از نقطه‌قوت‌های فعلی توست":r.pct<67?"در این بخش توانایی‌هایی داری که می‌توانی بیشتر تقویتشان کنی":"این بخش می‌تواند اولویت رشد تو در ادامه مسیر باشد";
     const notes={
-      balance:"قرار نیست همه‌چیز را یک‌باره تغییر بدهی؛ گاهی یک انتخاب کوچک می‌تواند شروع یک روز متعادل‌تر باشد",
-      habits:"تغییرهای ماندگار، از قدم‌های کوچکی شروع می‌شوند که تکرارشان می‌کنی",
-      energy:"به نیازهای خودت فرصت شنیده‌شدن بده؛ استراحت هم بخشی از مسیر رشد است",
-      care:"مراقبت از خود با توجه به نیازهای کوچک روزمره شروع می‌شود؛ برای خودت هم به‌اندازه دیگران جا باز کن"
+      balance:r.pct<34?"پاسخ‌هایت نشان می‌دهد در ایجاد تعادل روزمره، وضعیت نسبتاً خوبی داری. این توانایی را حفظ کن و از آن در روزهای شلوغ هم کمک بگیر":"قرار نیست همه‌چیز را یک‌باره تغییر بدهی؛ گاهی یک انتخاب کوچک می‌تواند شروع یک روز متعادل‌تر باشد",
+      habits:r.pct<34?"پاسخ‌هایت نشان می‌دهد عادت‌های روزانه‌ات در حال حاضر از نقاط قوت تو هستند. تداوم همین انتخاب‌های مفید ارزشمند است":"تغییرهای ماندگار، از قدم‌های کوچکی شروع می‌شوند که تکرارشان می‌کنی",
+      energy:r.pct<34?"پاسخ‌هایت نشان می‌دهد در شناخت و مدیریت انرژی و بازیابی، نقطه قوت‌هایی داری. مراقب باش برای حفظ آن‌ها به استراحت هم بها بدهی":"به نیازهای خودت فرصت شنیده‌شدن بده؛ استراحت هم بخشی از مسیر رشد است",
+      care:r.pct<34?"پاسخ‌هایت نشان می‌دهد توجه به نیازهای خودت و مراقبت روزمره، از توانایی‌های فعلی توست. این توجه را در برنامه‌ات حفظ کن":"مراقبت از خود با توجه به نیازهای کوچک روزمره شروع می‌شود؛ برای خودت هم به‌اندازه دیگران جا باز کن"
     };
     const note=notes[sectionKey]||"هر قدم کوچک و پیوسته می‌تواند راه را برای تغییرهای ماندگار هموار کند";
     return '<section class="rasta-overview"><span class="rasta-eyebrow">نتیجه ارزیابی · '+s.title+'</span><h3>'+status+'</h3><p class="rasta-overview-note">'+note+'</p></section><section class="rasta-spectrum" aria-label="طیف پاسخ‌ها"><div class="rasta-spectrum-head"><b>جایگاه پاسخ‌هایت در طیف</b></div><div class="rasta-spectrum-track"><div class="rasta-spectrum-marker" style="left:'+r.pct+'%"></div></div><div class="rasta-spectrum-labels"><span>دشواری کمتر</span><span>گاهی نیاز به توجه</span><span>دشواری بیشتر</span></div></section><section class="rasta-treasure"><span class="rasta-treasure-kicker">ادامه مسیر · گنجینه رشد هالورا</span><h4>امکانات گنجینه این بخش</h4><p class="rasta-treasure-intro">محتوای اختصاصی این بخش پس از تهیه بسته آن در دسترس قرار می‌گیرد.</p><div class="rasta-treasure-grid rasta-treasure-locked"><article><b>تمرین‌های اختصاصی</b></article><article><b>دفترچه مشاهده</b></article><article><b>منابع یادگیری</b></article><article><b>برنامه رشد شخصی</b></article><article class="rasta-treasure-ai"><b>دستیار هوشمند رشد</b></article></div><div class="rasta-treasure-price"><div><b>بسته رشد · '+s.title+'</b><strong>۵۰۰٬۰۰۰ تومان</strong></div><button class="rasta-buy-soon" type="button" disabled>به‌زودی</button></div><div class="rasta-coming-soon">بسته این بخش و پرداخت آنلاین هنوز فعال نشده‌اند. ارزیابی و مشاهده نتیجه رایگان است و می‌توانی بدون خرید، ارزیابی بخش‌های دیگر را هم انجام بدهی.</div></section><div class="rasta-next-tests"><button class="btn btn-primary" type="button" onclick="openRastaHub()">بازگشت به نقشه رشد من <span>←</span></button></div>'
