@@ -87,7 +87,7 @@
     const grid=document.getElementById("rasta-section-grid");if(!grid)return;
     grid.innerHTML=keys.map((key,index)=>{
       const s=sections[key],v=all[key],doneText=v&&v.completed?"ارزیابی تکمیل شده":"هنوز ارزیابی نشده";
-      return '<article class="rasta-section-card'+(index===0?' rasta-section-card-featured':'')+'" data-section="'+key+'"><div class="rasta-section-card-top"><span class="rasta-section-icon">'+s.icon+'</span><span class="rasta-section-number">'+fa(index+1)+' / ۴</span></div><h3>'+s.title+'</h3><span class="rasta-section-subtitle">'+s.subtitle+'</span><div class="rasta-section-card-foot"><span>'+doneText+'</span>'+(v&&v.completed?'<b>شاخص دشواری: '+fa(v.pct)+' از ۱۰۰</b>':'')+'</div><button type="button" class="rasta-section-enter" onclick="openRastaSection(\''+key+'\')">'+(v&&v.completed?'مرور و ادامه مسیر':'ورود به این بخش')+' <span>←</span></button></article>';
+      return '<article class="rasta-section-card'+(index===0?' rasta-section-card-featured':'')+'" data-section="'+key+'"><div class="rasta-section-card-top"><span class="rasta-section-icon">'+s.icon+'</span><span class="rasta-section-number">بُعد '+fa(index+1)+' از ۴</span></div><h3>'+s.title+'</h3><span class="rasta-section-subtitle">'+s.subtitle+'</span><div class="rasta-section-card-foot"><span>'+doneText+'</span>'+(v&&v.completed?'<b>شاخص دشواری: '+fa(v.pct)+' از ۱۰۰</b>':'')+'</div><button type="button" class="rasta-section-enter" onclick="openRastaSection(\''+key+'\')">'+(v&&v.completed?'مرور و ادامه مسیر':'ورود به این بخش')+' <span>←</span></button></article>';
     }).join("");
   }
   function openHub(){renderHub();go("rasta");}
