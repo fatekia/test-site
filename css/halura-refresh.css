@@ -1097,3 +1097,31 @@ h1,h2.section,.cat-head h2,.logo-txt b,.journey-flow-step b,.flow-number,
 .journey-cta{min-height:54px;padding:15px 26px;font-size:.98rem;gap:24px;border-radius:18px;box-shadow:0 7px 18px rgba(48,66,49,.16)}
 .journey-cta span{font-size:1.25rem}
 @media(max-width:600px){.journey-cta{width:100%;justify-content:center;min-height:56px;padding:16px 22px;font-size:1rem}}
+
+/* Audit pass: navigation, catalog entry points, accessible assessment controls */
+.site-links{display:flex!important;align-items:center;gap:clamp(14px,2.4vw,28px)!important;white-space:nowrap}
+.site-links a{display:inline-flex!important;align-items:center;line-height:1.6}
+.hero-actions{display:flex;align-items:center;justify-content:center;gap:13px;flex-wrap:wrap;margin:22px auto 0}
+.hero-start-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:12px 22px;border:0;border-radius:13px;background:#e8eadf;color:#455640;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(31,43,29,.12)}
+.hero-path-link{color:#f2e6c9;font-size:.88rem;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.journey-intro-copy{max-width:760px;margin:0 auto 17px;text-align:center}
+.journey-select-prompt{margin:0 0 6px;font-weight:800}
+.journey-name-guide{margin:0;color:var(--muted,#827a69);font-size:.82rem;line-height:1.9}
+.halura-catalog{margin:28px 0 30px;padding:22px;border:1px solid rgba(126,112,86,.15);border-radius:20px;background:rgba(250,247,239,.72)}
+.catalog-head{margin-bottom:15px}.catalog-head h2{margin:0 0 5px;color:var(--text,#514b3d);font-family:var(--font-display)!important;font-size:1.2rem}.catalog-head p{margin:0;color:var(--muted,#827a69);font-size:.84rem;line-height:1.8}
+.catalog-category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.catalog-category-grid .drop-row{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid rgba(126,112,86,.15);border-radius:12px;background:#fffdf8;cursor:pointer}
+.catalog-category-grid .drop-row .dr-txt{flex:1}.catalog-category-grid .drop-row .dr-txt b{font-size:.86rem;color:var(--text,#514b3d)}.catalog-category-grid .dr-arrow{color:#8b9b7d}
+.catalog-featured-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+#screen-test .q-card #q-opts{display:grid;gap:10px}
+#screen-test .opt{display:flex!important;align-items:center;gap:12px!important;text-align:right;line-height:1.85}
+#screen-test .opt .k{flex:0 0 auto;min-width:28px;text-align:center}#screen-test .opt .opt-label{display:block;min-width:0;white-space:normal}
+#screen-test .btn:disabled{opacity:.45;cursor:not-allowed;filter:saturate(.5)}
+.q-validation{min-height:1.6em;margin:10px 2px 0;color:#7a765f;font-size:.76rem;line-height:1.7}
+#screen-result:has(.rasta-result-back) .result-actions{display:none!important}
+#screen-result .rasta-spectrum-head strong{font-size:.9rem;color:#4e5745;white-space:nowrap}
+#screen-result .rasta-spectrum-labels{direction:ltr}#screen-result .rasta-spectrum-labels span{direction:rtl}
+#screen-result .rasta-spectrum>p{display:block!important}
+.halura-result-tips{margin:12px 0 0;padding-inline-start:22px;color:#625e52;font-size:.87rem;line-height:2}.halura-result-tips li{margin:6px 0}
+#screen-result .rasta-treasure-grid article::before{content:none!important;display:none!important}
+@media(max-width:680px){.site-links{gap:11px!important;font-size:.78rem}.halura-catalog{padding:16px;margin:20px 0}.catalog-category-grid,.catalog-featured-grid{grid-template-columns:1fr}.journey-name-guide{font-size:.76rem}.hero-actions{gap:10px}.hero-start-btn{padding:11px 18px}}
