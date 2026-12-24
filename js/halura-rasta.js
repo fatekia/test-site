@@ -120,15 +120,14 @@
   function renderHub(){
     const all=readResults(),keys=Object.keys(sections),done=keys.filter(k=>all[k]&&all[k].completed);
     const avg=done.length?Math.round(done.reduce((sum,k)=>sum+all[k].pct,0)/done.length):null;
-    const score=document.getElementById("rasta-overall-score"),caption=document.getElementById("rasta-overall-caption"),fill=document.getElementById("rasta-overall-fill"),note=document.getElementById("rasta-overall-note");
+    const score=document.getElementById("rasta-overall-score"),caption=document.getElementById("rasta-overall-caption"),fill=document.getElementById("rasta-overall-fill");
     if(score)score.textContent=avg===null?"—":fa(avg)+" از ۱۰۰";
     if(caption)caption.textContent=done.length?fa(done.length)+" از ۴ بخش ارزیابی شده":"هنوز ارزیابی‌ای تکمیل نکرده‌ای.";
     if(fill)fill.style.width=(avg===null?0:avg)+"%";
-    if(note)note.textContent=avg===null?"با تکمیل هر بخش، برآیند ارزیابی‌های رستا در این نوار نمایش داده می‌شود.": "میانگین دشواری گزارش‌شده در "+fa(done.length)+" بخش تکمیل‌شده از ۴ بخش: "+fa(avg)+" از ۱۰۰. این عدد فقط یک نمای کلی توصیفی است.";
     const grid=document.getElementById("rasta-section-grid");if(!grid)return;
     grid.innerHTML=keys.map((key,index)=>{
       const s=sections[key],v=all[key],done=!!(v&&v.completed),doneText=done?"ارزیابی تکمیل شده":"هنوز ارزیابی نشده",level=done?(v.pct<34?"دشواری کمتر":v.pct<67?"نیازمند توجه گاه‌به‌گاه":"دشواری بیشتر"):"پس از ارزیابی نمایش داده می‌شود";
-      return '<article class="rasta-section-card rasta-map-card'+(index===0?' rasta-section-card-featured':'')+'" data-section="'+key+'"><div class="rasta-section-card-top"><span class="rasta-section-icon">'+s.icon+'</span><span class="rasta-section-number">ارزیابی مستقل</span></div><h3>'+s.title+'</h3><span class="rasta-section-subtitle">'+s.subtitle+'</span><div class="rasta-map-status"><div><span>وضعیت ارزیابی</span><b>'+doneText+'</b></div><div><span>نتیجه فعلی</span><b>'+level+'</b></div><div><span>گنجینه رشد</span><b>بسته این بخش هنوز فعال نشده</b></div></div>'+(done?'<div class="rasta-map-score">شاخص دشواری گزارش‌شده: '+fa(v.pct)+' از ۱۰۰</div>':'')+'<button type="button" class="rasta-section-enter" onclick="openRastaSection(\''+key+'\')">'+(done?'مرور نتیجه و ادامه مسیر':'شروع ارزیابی این بخش')+' <span>←</span></button></article>';
+      return '<article class="rasta-section-card rasta-map-card'+(index===0?' rasta-section-card-featured':'')+'" data-section="'+key+'"><div class="rasta-section-card-top"><span class="rasta-section-icon">'+s.icon+'</span><span class="rasta-section-number">ارزیابی مستقل</span></div><h3>'+s.title+'</h3><span class="rasta-section-subtitle">'+s.subtitle+'</span>+'<button type="button" class="rasta-section-enter" onclick="openRastaSection(\''+key+'\')">'+(done?'مرور نتیجه و ادامه مسیر':'شروع ارزیابی این بخش')+' <span>←</span></button></article>';
     }).join("");
   }
   function openHub(){document.body.setAttribute("data-halura-path","calm");renderHub();go("rasta");syncResultsFromAccount().then(renderHub);}
