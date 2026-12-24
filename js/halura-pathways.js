@@ -230,13 +230,13 @@
       document.body.appendChild(hub);
     }
     if(!document.getElementById("screen-pathway-detail")){
-      const detail=document.createElement("section");detail.id="screen-pathway-detail";detail.className="screen";detail.innerHTML='<div class="wrap rasta-detail-wrap hl-pathway-detail-wrap"><button class="back-link" type="button" onclick="window.openHaluraPathHub(activePathKey)">→ بازگشت به چهار بُعد مسیر</button><div id="hl-detail-content"></div></div>';
+      const detail=document.createElement("section");detail.id="screen-pathway-detail";detail.className="screen";detail.innerHTML='<div class="wrap rasta-detail-wrap hl-pathway-detail-wrap"><button class="back-link" type="button" onclick="window.openHaluraPathHub(window.haluraPathwayActivePath)">→ بازگشت به چهار بُعد مسیر</button><div id="hl-detail-content"></div></div>';
       document.body.appendChild(detail);
     }
   }
   function openHub(pathKey){
     if(!PATH_META[pathKey])return;
-    activePathKey=pathKey;activeSectionKey=null;
+    activePathKey=pathKey;activeSectionKey=null;window.haluraPathwayActivePath=pathKey;
     try{localStorage.setItem("halura_active_pathway",pathKey);}catch(e){}
     if(typeof window.selectPathTab==="function")window.selectPathTab(pathKey);
     ensureScreens();renderHub();window.go("pathway");
@@ -244,7 +244,7 @@
   }
   function openSection(pathKey,key){
     const s=sectionFor(pathKey,key);if(!s)return;
-    activePathKey=pathKey;activeSectionKey=key;
+    activePathKey=pathKey;activeSectionKey=key;window.haluraPathwayActivePath=pathKey;
     try{localStorage.setItem("halura_active_pathway",pathKey);localStorage.setItem("halura_active_section",key);}catch(e){}
     const v=readAll()[pathKey+"_"+key],root=document.getElementById("hl-detail-content");
     root.innerHTML='<article class="rasta-detail-card hl-detail-card" data-path="'+pathKey+'"><span class="rasta-hub-kicker">'+PATH_META[pathKey].name+' · بُعد '+fa(s.index+1)+' از ۴</span><h2>'+esc(s.title)+'</h2><p class="rasta-detail-lead">'+esc(s.desc)+'</p><div class="hl-focus"><b>در این بخش چه چیزی را بررسی می‌کنی؟</b><p>'+esc(s.focus)+'</p></div><button type="button" class="rasta-detail-start rasta-detail-path-button" onclick="window.continueHaluraPathSection(\''+pathKey+'\',\''+key+'\')">'+(v&&v.completed?"مرور نتیجه و ادامه مسیر":"شروع مسیر رشد این بُعد")+' <span>←</span></button>'+(v&&v.completed?'<div class="rasta-last-result">ارزیابی تکمیل شده · شاخص دشواری '+fa(v.pct)+' از ۱۰۰</div><button type="button" class="rasta-detail-retake" onclick="window.retakeHaluraPathSection(\''+pathKey+'\',\''+key+'\')">ارزیابی دوباره</button>':'')+'</article>';
@@ -333,7 +333,7 @@
   ensureScreens();
   const oldUpdate=window.selectPathTab;
   if(oldUpdate)window.selectPathTab=function(key,fromRoute){oldUpdate(key,fromRoute);if(PATH_META[key]){const btn=document.getElementById("path-cta");if(btn)btn.innerHTML="ورود به مسیر "+PATH_META[key].name+" <span>←</span>";}};
-  const requested=(location.hash.match(/^#view-pathway$/)||[])[0];
+  const requested=(location.hash.match(/^#view-pathway(?:-detail)?$/)||[])[0];
   let saved="self";try{saved=localStorage.getItem("halura_active_pathway")||"self";}catch(e){}
-  if(requested&&PATH_META[saved]){activePathKey=saved;renderHub();window.go("pathway",true);}
+  if(requested&&PATH_META[saved]){activePathKey=saved;window.haluraPathwayActivePath=saved;if(location.hash==="#view-pathway-detail"){let section="";try{section=localStorage.getItem("halura_active_section")||"";}catch(e){}renderHub();if(sectionFor(saved,section))openSection(saved,section);else window.go("pathway",true);}else{renderHub();window.go("pathway",true);}}
 })();
