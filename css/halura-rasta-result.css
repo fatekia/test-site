@@ -137,3 +137,6 @@
 .rasta-result-top{display:flex;justify-content:flex-start;align-items:center;margin:0 0 16px;padding:0 2px}
 .rasta-result-back{display:inline-flex;align-items:center;gap:7px;padding:7px 0;border:0;background:transparent;color:#76533e;font:inherit;font-size:.92rem;font-weight:700;cursor:pointer}
 .rasta-result-back:hover{color:#40523b}
+
+/* Remove the outer white panel around Rasta results; keep individual result cards intact. */
+#screen-result .result-card.rasta-result-card{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0 auto 18px!important;border-radius:0!important}
