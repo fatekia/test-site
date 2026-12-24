@@ -242,3 +242,8 @@ body[data-halura-path="calm"] #screen-rasta-detail .rasta-detail-card{
   text-align:center!important;font-size:.77rem!important;line-height:1.9!important;
 }
 #screen-pathway .hl-pathway-wrap{display:block!important;flex-direction:initial!important}
+
+
+/* The main-site footer belongs only to the bottom of the homepage. */
+body .halura-footer{display:none!important}
+body #screen-home.active ~ .halura-footer{display:block!important}
