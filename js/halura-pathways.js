@@ -223,6 +223,18 @@
       const level=complete?(v.pct<34?"دشواری کمتر":v.pct<67?"گاهی نیازمند توجه":"دشواری بیشتر"):"پس از ارزیابی نمایش داده می‌شود";
       return '<article class="rasta-section-card hl-section-card" data-path="'+activePathKey+'"><div class="rasta-section-card-top"><span class="rasta-section-icon">'+(index+1)+'</span><span class="rasta-section-number">بُعد '+fa(index+1)+' از ۴</span></div><h3>'+esc(s.title)+'</h3><span class="rasta-section-subtitle">'+esc(s.subtitle)+'</span><div class="rasta-map-status"><div><span>وضعیت ارزیابی</span><b>'+(complete?"ارزیابی تکمیل شده":"هنوز ارزیابی نشده")+'</b></div><div><span>نتیجه فعلی</span><b>'+level+'</b></div><div><span>گنجینه رشد</span><b>محتوای اختصاصی این بُعد</b></div></div>'+(complete?'<div class="rasta-map-score">شاخص دشواری گزارش‌شده: '+fa(v.pct)+' از ۱۰۰</div>':'')+'<button type="button" class="rasta-section-enter" onclick="window.openHaluraPathSection(\''+activePathKey+'\',\''+s.key+'\')">'+(complete?"مرور نتیجه و ادامه مسیر":"شروع ارزیابی این بُعد")+' <span>←</span></button></article>';
     }).join("");
+    const hub=document.getElementById("screen-pathway");
+    if(hub){
+      hub.querySelectorAll(".hl-hub-note,.rasta-hub-note").forEach(el=>el.remove());
+      let footerNote=hub.querySelector("#hl-pathway-footer-note");
+      if(!footerNote){
+        footerNote=document.createElement("p");
+        footerNote.id="hl-pathway-footer-note";
+        footerNote.className="rasta-hub-note";
+        footerNote.textContent="این ارزیابی‌ها برای خودشناسی و یادگیری طراحی شده‌اند و ابزار تشخیص تخصصی یا پیش‌بینی قطعی آینده نیستند.";
+      }
+      grid.insertAdjacentElement("afterend",footerNote);
+    }
   }
   function ensureScreens(){
     if(!document.getElementById("screen-pathway")){
