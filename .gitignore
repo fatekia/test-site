@@ -1,3 +1,5 @@
 Unselected files/
 .cache/
 uploads/
+
+.local/share/pki/nssdb/
