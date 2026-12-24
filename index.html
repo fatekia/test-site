@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Estedad:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=34">
-<link rel="stylesheet" href="css/halura-refresh.css?v=21">
+<link rel="stylesheet" href="css/halura-refresh.css?v=22">
 <link rel="stylesheet" href="css/halura-dashboard.css?v=5">
 <link rel="stylesheet" href="css/halura-treasure.css?v=1">
 <link rel="stylesheet" href="css/halura-path-colors.css?v=3">
@@ -485,10 +485,9 @@ function introNext(){
  try{localStorage.setItem('halura_intro_answers',JSON.stringify(introAnswers));localStorage.setItem('halura_suggested_path',suggestedPath);}catch(e){}
  go('intro-result');
 }
-const PATH_START_TESTS={calm:'calm_start',self:'self_start',rel:'rel_start',work:'career_start'};
 function chooseIntroPath(key){if(!PATHS[key])return;suggestedPath=key;try{localStorage.setItem('halura_suggested_path',key);}catch(e){}openSuggestedPath();}
-function openSuggestedPath(){startPathAssessment(suggestedPath);}
-function startPathAssessment(key){if(!PATH_START_TESTS[key]||!TESTS[PATH_START_TESTS[key]])return;selectPathTab(key);startTest(PATH_START_TESTS[key]);}
+function openSuggestedPath(){selectPathTab(suggestedPath);if(suggestedPath==="calm"&&window.openRastaHub)window.openRastaHub();else if(window.openHaluraPathHub)window.openHaluraPathHub(suggestedPath);}
+function startPathAssessment(key){if(key==="calm"&&window.openRastaHub)return window.openRastaHub();if(window.openHaluraPathHub)return window.openHaluraPathHub(key);}
 const PATHS = {
   calm:{cat:'psych', kicker:'رستا · تعادل و زندگی', title:'زندگی روزمره‌ات را آگاهانه‌تر و متعادل‌تر پیش ببر', desc:'به ریتم روزمره‌ات نگاه کن؛ از انرژی و استراحت تا عادت‌ها و سبک زندگی. قدم‌های کوچک و واقع‌بینانه‌ای پیدا کن که به تعادل بیشتر کمک می‌کنند.'},
   self:{cat:'self', kicker:'ژرفا · خودشناسی و کشف', title:'لایه‌های عمیق‌تر خودت را کشف کن.', desc:'ارزش‌ها، علاقه‌ها، ویژگی‌ها و توانمندی‌هایت را کشف کن و الگوهای فکری و رفتاری‌ات را بهتر بشناس. شناخت خود، نقطه شروع انتخاب‌های آگاهانه‌تر است.'},
@@ -705,227 +704,11 @@ function ringHTML(num, lbl, color, isCode, dataV){
     <div class="num${isCode ? " code" : ""}"${dv}>${num}</div><div class="lbl">${lbl}</div></div>`;
 }
 function showResult(){
-  const t = TESTS[cur], r = calc();
-  let html = "";
-
-  if(r.engine === "dims"){
-    const ty = t.types[r.code];
-    let bars = "";
-    for(const k in AXES){
-      const a = AXES[k], p = r.pct[k];
-      bars += `<div class="bar-wrap">
-        <div class="bar-title"><span>${a.n1} ${fa(p)}٪</span><span>${a.n0}</span></div>
-        <div class="bar"><div style="width:${p}%; background:${ty.color}"></div></div>
-      </div>`;
-    }
-    html = `
-      <div class="score-ring">
-        ${ringHTML(r.code, "تیپ تو", ty.color, true)}
-        <div><h3>${ty.name}</h3><p>نتیجه ${fa(t.questions.length)} پرسش تو در چهار محور شخصیتی</p></div>
-      </div>
-      ${bars}
-      <h4>تحلیل تیپ تو</h4>
-      <p>${ty.text}</p>
-      <h4>نکته مهم</h4>
-      <p style="font-size:.85rem; color:var(--muted)">تیپ شخصیتی یک جهت‌گیری طبیعی است، نه برچسب؛ همه افراد می‌توانند در موقعیت‌های مختلف از محورهای مقابل استفاده کنند.</p>`;
-  }
-  else if(r.engine === "type"){
-    const ty = t.types[r.type];
-    html = `
-      <div class="score-ring">
-        ${ringHTML(fa(r.pct) + "٪", "همخوانی", ty.color, false, r.pct)}
-        <div><h3>${ty.name}</h3><p>بر اساس ${fa(t.questions.length)} پرسش تو</p></div>
-      </div>
-      <div class="bar"><div style="width:${r.pct}%; background:${ty.color}"></div></div>
-      <div class="bar-labels"><span>کمتر</span><span>بیشتر</span></div>
-      <h4>تحلیل نتیجه</h4>
-      <p>${ty.text}</p>`;
-  }
-  else if(r.engine === "quiz"){
-    const tier = getTier(t, r.pct);
-    const list = t.questions.map((q, i) => {
-      const ok = q.o[answers[i]][1] === 1;
-      const right = q.o.find(x => x[1] === 1)[0];
-      return `<li><span class="${ok ? "ok" : "no"}">${ok ? "" : ""}</span>
-        <span><b>${q.q}</b>${ok ? "" : `<br><span style="color:var(--muted)">پاسخ درست: ${right}</span>`}</span></li>`;
-    }).join("");
-    html = `
-      <div class="score-ring">
-        ${ringHTML(fa(r.pct) + "٪", "پاسخ درست", "#5b5bd6", false, r.pct)}
-        <div><h3>${tier.title}</h3><p>${fa(r.correct)} پاسخ درست از ${fa(t.questions.length)} سؤال</p></div>
-      </div>
-      <div class="bar"><div style="width:${r.pct}%; background:#5b5bd6"></div></div>
-      <div class="bar-labels"><span>۰٪</span><span>۱۰۰٪</span></div>
-      <h4>تحلیل نتیجه</h4>
-      <p>${tier.text}</p>
-      <h4>پاسخ‌ها</h4>
-      <ul class="qlist">${list}</ul>`;
-  }
-  else {
-    const tier = getTier(t, r.pct);
-    const goodness = t.betterHigh ? r.pct : 100 - r.pct;
-    const color = goodness >= 66 ? "#28a745" : goodness >= 34 ? "#f59e0b" : "#e5484d";
-    if(cur === "calm_start"){
-      html = `
-        <section class="rasta-overview">
-          <span class="rasta-eyebrow">نتیجه ارزیابی اولیه رستا</span>
-          <h3>${r.pct < 34 ? "دشواری کمتر" : r.pct < 67 ? "نیاز به توجه در چند زمینه" : "دشواری پررنگ‌تر در زندگی روزمره"}</h3>
-          <p>این جمع‌بندی از پاسخ‌هایت به ${fa(t.questions.length)} پرسش درباره دو هفته اخیر به دست آمده است.</p>
-          <p class="rasta-overview-note">${r.pct < 34 ? "در مجموع، در این موضوع‌ها دشواری کمتری گزارش کرده‌ای. می‌توانی عادت‌هایی را که به حفظ این وضعیت کمک می‌کنند، بشناسی." : r.pct < 67 ? "پاسخ‌هایت نشان می‌دهد بعضی بخش‌های زندگی روزمره گاهی به توجه بیشتری نیاز دارند. لازم نیست همه را هم‌زمان تغییر بدهی." : "در پاسخ‌هایت چند دشواری پررنگ‌تر دیده می‌شود. بهتر است از یک بخش کوچک و قابل‌تغییر شروع کنی."}</p>
-        </section>
-        <section class="rasta-spectrum" aria-label="طیف پاسخ‌ها">
-          <div class="rasta-spectrum-head"><b>جایگاه پاسخ‌هایت در طیف</b></div>
-          <div class="rasta-spectrum-track"><div class="rasta-spectrum-marker" style="left:${r.pct}%"></div></div>
-          <div class="rasta-spectrum-labels"><span>دشواری کمتر</span><span>گاهی نیاز به توجه</span><span>دشواری بیشتر</span></div>
-          <p>نشانگر فقط جایگاه کلی پاسخ‌هایت را در این ارزیابی نشان می‌دهد؛ هرچه به سمت راست باشد، دشواری بیشتری در موضوع‌های بررسی‌شده گزارش کرده‌ای.</p>
-        </section>
-        <h4>جزئیات پاسخ‌هایت</h4><p>${tier.text}</p>
-        <div id="rasta-insights"></div>`;
-    } else {
-      html = `
-        <div class="score-ring">
-          ${ringHTML(fa(r.pct) + "٪", t.betterHigh ? "امتیاز تو" : "شاخص", color, false, r.pct)}
-          <div><h3>${tier.title}</h3><p>نتیجه آزمون ${t.name}</p></div>
-        </div>
-        <div class="bar"><div style="width:${r.pct}%; background:${color}"></div></div>
-        <div class="bar-labels"><span>${t.betterHigh ? "کمتر" : "بهتر"}</span><span>${t.betterHigh ? "بهتر" : "بیشتر"}</span></div>
-        <h4>تحلیل نتیجه</h4><p>${tier.text}</p>`;
-    }
-  }
-  const paid = !!localStorage.getItem(paidKey(cur));
-  const pn = document.querySelector(".paid-note");
-  if(pn) pn.style.display = paid ? "block" : "none";
-  if(PATH_START_TESTS[cur]){
-    const tier=getTier(t,r.pct);
-    if(cur === "calm_start"){
-      const groups = [
-        {name:"انرژی و بازیابی",desc:"خستگی روزانه و کیفیت استراحت",ids:[0,1]},
-        {name:"زمان شخصی و مکث",desc:"فرصت رسیدگی به خود و توقف هنگام خستگی",ids:[2,3]},
-        {name:"عادت‌ها و تحرک",desc:"نظم خواب و فرصت فعالیت متناسب",ids:[4,5]},
-        {name:"محیط و شناخت نیازها",desc:"اثر محیط و شناخت عوامل انرژی‌بخش یا فرساینده",ids:[6,7]}
-      ].map(g=>{
-        const points=g.ids.reduce((sum,i)=>sum + (answers[i]===null?0:t.questions[i].o[answers[i]][1]),0);
-        return {...g,points};
-      });
-      const least=groups.reduce((a,b)=>a.points<=b.points?a:b);
-      const focus=groups.reduce((a,b)=>a.points>=b.points?a:b);
-      const practiceByGroup = {
-        "انرژی و بازیابی":"برای چند روز، در پایان روز فقط یک‌بار یادداشت کن چه زمانی انرژی‌ات کمتر شد و چه چیزی پیش از آن اتفاق افتاده بود.",
-        "زمان شخصی و مکث":"یک کار غیرضروری را برای یک روز سبک‌تر کن و یک بازه کوتاه و مشخص برای مکث یا استراحت در نظر بگیر.",
-        "عادت‌ها و تحرک":"فقط یک تغییر کوچک و شدنی در برنامه روزانه انتخاب کن؛ مثلاً زمان ثابتی برای خاموش‌کردن صفحه‌نمایش یا چند دقیقه حرکت ملایم.",
-        "محیط و شناخت نیازها":"در طول روز یک عامل محیطیِ حواس‌پرت‌کن یا انرژی‌گیر را پیدا کن و ببین آیا می‌توانی همان یک مورد را کمی تغییر بدهی."
-      };
-      const status = points => points <= 1 ? "دشواری کمی گزارش کرده‌ای" : points <= 4 ? "گاهی به توجه نیاز دارد" : "دشواری در پاسخ‌هایت پررنگ است";
-      const cards = groups.map(g=>`<div class="rasta-dimension">
-        <div class="rasta-dimension-top"><div><b>${g.name}</b><small>${g.desc}</small></div></div>
-        <p class="rasta-dimension-status">${status(g.points)}</p>
-      </div>`).join("");
-      const insights = `<section class="rasta-detail">
-        <h4>چهار بخش از زندگی روزمره‌ات</h4>
-        <p class="rasta-section-intro">برای هر بخش، به‌جای درصد و نمره، یک برداشت ساده از پاسخ‌هایت می‌بینی. این‌ها فقط نشانه‌ای برای انتخاب نقطه شروع‌اند.</p>
-        <div class="rasta-dimensions">${cards}</div>
-        <div class="rasta-insight-pair">
-          <div><span>بخش همراه‌تر در پاسخ‌هایت</span><b>${least.name}</b><p>در این بخش، دشواری کمتری گزارش کرده‌ای. ببین چه چیزی به حفظ این وضعیت کمک می‌کند.</p></div>
-          <div><span>بخشی که فعلاً توجه بیشتری می‌خواهد</span><b>${focus.name}</b><p>پاسخ‌هایت در این بخش دشواری بیشتری نشان می‌دهند؛ می‌توانی از همین‌جا شروع کنی.</p></div>
-        </div>
-      </section>
-      <section class="rasta-practice">
-        <span class="practice-kicker">قدم بعدی · شروع و پیگیری</span>
-        <h4>تمرین و ادامه مسیر</h4>
-        <p>${practiceByGroup[focus.name]}</p>
-        <div class="practice-foot">قرار نیست همه‌چیز را یک‌باره تغییر بدهی. همین یک قدم کوچک را در برنامه‌ات اجرا کن. پس از مدتی می‌توانی ارزیابی رستا را دوباره انجام بدهی و نتیجه تازه‌ات را با تجربه قبلی مقایسه کنی؛ مقایسه خودکار نتایج هنوز در حال توسعه است.</div>
-      </section>
-      <section class="rasta-paid">
-        <span class="rasta-paid-label">ادامه مسیر · پیشنهادهای اختصاصی هالورا</span>
-        <h4>قدم بعدی رشدت را انتخاب کن</h4>
-        <p>بعد از ارزیابی، می‌توانی با منابع کاربردی و برنامه‌ای متناسب با اولویت‌هایت مسیرت را ادامه بدهی.</p>
-        <div class="rasta-offers">
-          <article class="rasta-offer">
-            <span class="rasta-offer-kicker">منابع و تمرین‌های منتخب</span>
-            <h5>جعبه ابزار رشد</h5>
-            <p>مجموعه‌ای از کتاب‌ها، تمرین‌ها و محتوای آموزشی برای قدم‌های کوچک و پیوسته.</p>
-            <span class="rasta-offer-status">دسترسی پس از تهیه بسته</span>
-            <button class="btn btn-line" type="button" onclick="go('pay')">رفتن به بخش خرید</button>
-          </article>
-          <article class="rasta-offer rasta-offer-featured">
-            <span class="rasta-offer-kicker">برنامه شخصی و مرحله‌به‌مرحله</span>
-            <h5>بسته رشد رسا</h5>
-            <p>نقشه راه اختصاصی، پیشنهادهای متناسب با اولویت‌ها و برنامه‌ریزی و پیگیری پیشرفت.</p>
-            <span class="rasta-offer-status">دسترسی پس از تهیه بسته</span>
-            <button class="btn btn-primary" type="button" onclick="go('pay')">رفتن به بخش خرید</button>
-          </article>
-          <article class="rasta-offer">
-            <span class="rasta-offer-kicker">یکی از پیشنهادهای اختصاصی هالورا</span>
-            <h5>همراه هوشمند رشد</h5>
-            <p>درباره هدف‌ها و چالش‌هایت گفت‌وگو کن، برنامه روزانه و هفتگی بچین و برای پیگیری قدم‌هایت کمک بگیر. این خدمت پس از اتصال هوش مصنوعی فعال می‌شود.</p>
-            <span class="rasta-offer-status">به‌زودی · در حال آماده‌سازی</span>
-            <button class="btn btn-line" type="button" onclick="go('pay')">مشاهده بخش خرید</button>
-          </article>
-        </div>
-        <div class="rasta-coming-soon">برای تهیه بسته‌ها وارد بخش خرید شو. همراه هوشمند رشد پس از اتصال API فعال خواهد شد.</div>
-      </section>
-      
-      <div class="rasta-next-tests"><button class="btn btn-primary" onclick="openCat(PATHS.calm.cat)">آزمون‌های بیشتر درباره تعادل و زندگی <span>←</span></button></div>`;
-      const mount = document.createElement("div");
-      mount.innerHTML = insights;
-      const target = document.createElement("div");
-      target.innerHTML = html;
-      const placeholder = target.querySelector("#rasta-insights");
-      if(placeholder) placeholder.replaceWith(mount);
-      html = target.innerHTML;
-    } else {
-      const practice=(tier.tips&&tier.tips[0])||'امروز چند دقیقه مکث کن و یک مشاهده درباره تجربه‌ات یادداشت کن.';
-      const nextNames={calm:'آزمون‌های بیشتر درباره حال و تعادل',self:'آزمون‌های بیشتر برای شناخت ویژگی‌ها و ارزش‌ها',rel:'آزمون‌های بیشتر درباره ارتباط و رابطه',career:'آزمون‌های بیشتر درباره توانمندی و آینده'};
-      html += `<div class="path-practice">
-        <span class="practice-kicker">قدم بعدی · تمرین امروز</span>
-        <h4>یک تمرین کوچک برای شروع</h4>
-        <p>${practice}</p>
-        <div class="practice-foot">این تمرین را با توجه به شرایط خودت انجام بده؛ لازم نیست کامل یا بی‌نقص باشد.</div>
-        <button class="btn btn-primary" onclick="openCat(PATHS[activePath].cat)">${nextNames[activePath]} <span>←</span></button>
-      </div>`;
-    }
-  } else {
-    html += paid ? deepHTML(t, r) : upsellHTML(t);
-  }
-  const resultCard = $("r-card");
-  if(resultCard) resultCard.classList.toggle("rasta-result-card", cur === "calm_start" || cur.indexOf("rasta_") === 0);
-  resultCard.innerHTML = html;
-  const inlineGrowth = $("rasta-inline-growth");
-  if(inlineGrowth) {
-    inlineGrowth.style.display = (cur === "calm_start" && paid) ? "block" : "none";
-    if(cur === "calm_start" && paid) renderRastaGrowthToolkit();
-  }
+  const t=TESTS[cur],r=calc(),tier=getTier(t,r.pct),card=$("r-card");
+  if(!card)return;
+  card.classList.toggle("rasta-result-card",!!(cur&&cur.indexOf("rasta_")===0));
+  card.innerHTML='<section class="rasta-overview"><span class="rasta-eyebrow">نتیجه ارزیابی · '+String(t.name||"")+'</span><h3>'+String(tier.title||"")+'</h3><p class="rasta-overview-note">'+String(tier.text||"")+'</p></section>';
   animateNums();
-}
-function renderRastaGrowthToolkit(){
-  const mount = $("rasta-toolkit-recommendations");
-  if(!mount) return;
-  const groups = [
-    {name:"انرژی و بازیابی",ids:[0,1]},
-    {name:"زمان شخصی و مکث",ids:[2,3]},
-    {name:"عادت‌ها و تحرک",ids:[4,5]},
-    {name:"محیط و شناخت نیازها",ids:[6,7]}
-  ].map(group => ({...group, score:group.ids.reduce((sum,i)=>sum + (answers[i]===null ? 0 : TESTS.calm_start.questions[i].o[answers[i]][1]),0)}));
-  const focus = groups.reduce((a,b)=>a.score>=b.score?a:b);
-  const focusAdvice = {
-    "انرژی و بازیابی":"برای یک هفته، روزی یک‌بار انرژی‌ات را از ۱ تا ۵ ثبت کن و بنویس پیش از افت انرژی چه اتفاقی افتاده بود.",
-    "زمان شخصی و مکث":"این هفته یک بازه ۱۵ دقیقه‌ای برای مکث یا استراحت در تقویمت مشخص کن و ببین چه چیزی مانع انجامش می‌شود.",
-    "عادت‌ها و تحرک":"فقط یک عادت کوچک انتخاب کن؛ مثلاً زمان مشخصی برای خواب یا چند دقیقه قدم‌زدن آرام.",
-    "محیط و شناخت نیازها":"یک عامل محیطیِ حواس‌پرت‌کن یا انرژی‌گیر را شناسایی کن و یک تغییر کوچک برای کاهش اثرش امتحان کن."
-  };
-  const cards = [
-    {kicker:"کتاب پیشنهادی",title:"هنر استراحت",meta:"کلودیا هموند",body:"برای شناخت شکل‌های مختلف استراحت و پیدا کردن مکث‌های کوتاه و واقع‌بینانه در زندگی روزمره.",detail:"شروع پیشنهادی: روزی ۲۰ دقیقه، ۴ روز در هفته."},
-    {kicker:"تمرین متناسب با اولویت تو",title:""+focus.name,meta:"تمرین یک‌هفته‌ای",body:focusAdvice[focus.name],detail:"در پایان هفته، تجربه‌ات را مرور کن و فقط یک تغییر را نگه دار."},
-    {kicker:"تنفس و آرام‌سازی",title:"مکث با تنفس طبیعی",meta:"۱ تا ۲ دقیقه",body:"در وضعیت راحت بنشین و فقط چند لحظه به ریتم طبیعی نفس‌کشیدنت توجه کن؛ نفس را عمیق یا اجباری نکن. اگر ناراحت شدی، متوقفش کن.",detail:"هدف، ایجاد یک مکث کوتاه است؛ نه درمان یا کنترل اجباری احساسات."},
-    {kicker:"حرکت و بازیابی",title:"قدم‌زدن آرام",meta:"۵ تا ۱۰ دقیقه، در صورت تمایل",body:"زمان کوتاهی با سرعت راحت قدم بزن و به محیط اطرافت توجه کن.",detail:"مدت و شدت را با توان و شرایط خودت هماهنگ کن."}
-  ];
-  mount.innerHTML = cards.map(card => `<article style="padding:16px;border:1px solid #e3eadf;border-radius:15px;background:#fff">
-    <span style="display:block;color:#75876e;font-size:.75rem;font-weight:800;margin-bottom:6px">${card.kicker}</span>
-    <h4 style="margin:0 0 4px;color:#405640;font-size:1rem">${card.title}</h4>
-    <small style="color:#8a887c">${card.meta}</small>
-    <p style="margin:9px 0;color:#657365;font-size:.86rem;line-height:1.9">${card.body}</p>
-    <p style="margin:0;color:#7a8175;font-size:.77rem;line-height:1.8">${card.detail}</p>
-  </article>`).join("");
 }
 function retake(){ startTest(cur); }
 
