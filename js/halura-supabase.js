@@ -53,23 +53,31 @@
   }
 
   window.doSignup = async function () {
-    const username = normalizeUsername(document.getElementById("suUsername").value);
+    const identifier = String(document.getElementById("suUsername").value || "").trim();
     const password = document.getElementById("suPass").value;
-    if (!validUsername(username) || password.length < 6) {
-      showMessage("نام کاربری باید ۳ تا ۲۴ نویسه و شامل حروف، عدد، نقطه، خط تیره یا زیرخط باشد؛ رمز عبور هم حداقل ۶ نویسه باشد.");
+    const isEmail = identifier.includes("@");
+    const email = isEmail ? identifier.toLowerCase() : usernameAuthEmail(identifier);
+    const username = isEmail ? "" : normalizeUsername(identifier);
+    if ((isEmail && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) ||
+        (!isEmail && !validUsername(username)) || password.length < 6) {
+      showMessage("یک جیمیل معتبر یا نام کاربری ۳ تا ۲۴ نویسه‌ای وارد کن؛ رمز عبور هم باید حداقل ۶ نویسه باشد.");
       return;
     }
+    const displayName = isEmail ? email.split("@")[0] : username;
+    const metadata = isEmail
+      ? { full_name: displayName, signup_method: "email" }
+      : { username, full_name: username, signup_method: "username" };
     const { data, error } = await db.auth.signUp({
-      email: usernameAuthEmail(username),
+      email,
       password,
-      options: { data: { username, full_name: username } }
+      options: { data: metadata }
     });
     if (error) {
       showMessage("ثبت‌نام انجام نشد: " + error.message);
       return;
     }
     if (!data.session) {
-      showMessage("ورود بدون تأیید ایمیل هنوز در تنظیمات احراز هویت سوپابیس فعال نشده است. تا فعال‌شدن آن، حساب جدید قابل استفاده نیست.");
+      showMessage("حساب ساخته شد، اما ورود خودکار انجام نشد. تنظیم تأیید ایمیل سوپابیس را بررسی کن و سپس با همان جیمیل یا نام کاربری وارد شو.");
       return;
     }
     currentSession = data.session;
@@ -107,7 +115,7 @@
       showMessage("ارسال لینک بازیابی انجام نشد: " + error.message);
       return;
     }
-    showMessage("اگر این جیمیل به حساب متصل باشد، لینک بازیابی رمز برای آن ارسال می‌شود. پوشه هرزنامه را هم بررسی کن.");
+    showMessage("اگر این جیمیل همان ایمیل ثبت‌شده برای حساب باشد، لینک بازیابی ارسال می‌شود. توجه: حساب‌های قدیمی‌ای که فقط با نام کاربری ساخته شده‌اند و ایمیل واقعی ندارند، از این روش قابل بازیابی نیستند.");
   };
 
   window.logout = async function () {
