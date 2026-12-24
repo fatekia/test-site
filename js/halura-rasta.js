@@ -139,6 +139,16 @@
     go("rasta-detail");
   }
   function startAssessment(){const s=sections[activeSection];if(s&&TESTS[s.id])window.startTest(s.id);}
+  function restoreSavedResult(key){
+    const s=sections[key],v=readResults()[key];
+    if(!s||!v||!v.completed)return false;
+    activeSection=key;cur=s.id;
+    answers=Array.isArray(v.answers)?v.answers.slice():[];
+    const card=document.getElementById("r-card");
+    if(!card)return false;
+    card.innerHTML=resultHtml(TESTS[cur],{pct:Number(v.pct)||0});
+    return true;
+  }
   function resultHtml(t,r){
     const tier=getTier(t,r.pct),sectionKey=Object.keys(sections).find(k=>sections[k].id===cur),s=sections[sectionKey];
     const status=r.pct<34?"این بخش، نقطه قوت توست 🌱":r.pct<67?"این بخش، جای رشد بیشتری دارد":"اینجا می‌تواند نقطه شروع رشد تو باشد";
@@ -173,6 +183,7 @@
   window.openPathTests=function(){if(activePath==="calm")openHub();else window.startPathAssessment(activePath);};
   window.openRastaHub=openHub;
   window.continueRastaSection=continueSection;
+  window.restoreRastaSavedResult=restoreSavedResult;
   window.renderRastaHub=renderHub;
   window.openRastaSection=openSection;
   window.startRastaSectionAssessment=startAssessment;
