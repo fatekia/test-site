@@ -95,9 +95,16 @@
         return;
       }
 
-      const results = await Promise.all([
+      // Fetch the essential catalog independently. Keeping this out of Promise.all
+      // avoids a thenable/iterability failure from one query preventing the main library.
+      const catalogResult = await db.from("growth_content_catalog")
+        .select("id,slug,content_type,title,path_keys,tags,duration_minutes,difficulty,access_level,package_slug")
+        .eq("is_published",true).order("title");
+      if (catalogResult.error) throw new Error("فهرست محتوای گنجینه: " + catalogResult.error.message);
+      if (!Array.isArray(catalogResult.data)) throw new Error("پاسخ فهرست محتوای گنجینه آرایه معتبر نیست.");
+
+      const optionalResults = await Promise.all([
         db.from("treasure_categories").select("id,category_key,path_key,slug,title,description,content_type,sort_order").eq("is_active",true).order("sort_order"),
-        db.from("growth_content_catalog").select("id,slug,content_type,title,path_keys,tags,duration_minutes,difficulty,access_level,package_slug").eq("is_published",true).order("title"),
         db.from("growth_content").select("id,slug,content_type,title,creator,summary,instructions,duration_minutes,difficulty,path_keys,tags,source_name,source_url,safety_note,access_level,package_slug,learning_objective,expected_outcome,recommended_when,audience_notes,steps,review_status,ai_eligible,is_published,updated_at"),
         db.from("user_notes").select("id,path_key,title,body,note_type,is_ai_share_allowed,created_at,updated_at").is("archived_at",null).order("updated_at",{ascending:false}).limit(80),
         db.from("user_activity_progress").select("id,path_key,activity_key,activity_type,status,progress_data,content_id,completed_at,updated_at").eq("user_id",user.id).order("updated_at",{ascending:false}).limit(300),
@@ -108,6 +115,10 @@
         db.from("growth_packages").select("id,slug,title,subtitle,description,path_keys,price_amount,currency,is_active").eq("is_active",true).order("title"),
         db.from("user_entitlements").select("package_id,status,starts_at,expires_at").eq("user_id",user.id)
       ]);
+      // Preserve the established result indexes: catalog remains at index 1.
+      const results = [
+        optionalResults[0], catalogResult, ...optionalResults.slice(1)
+      ];
       // Only the published catalog is essential to opening the treasure.
       // Personal panels and full-detail records may be unavailable under a user's RLS policies;
       // keep the library usable and report optional failures without blocking the whole screen.
