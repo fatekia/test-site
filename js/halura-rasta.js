@@ -152,7 +152,6 @@
   window.haluraResultMarkup = function(config){
     const esc=v=>String(v??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
     const pct=Math.max(0,Math.min(100,Math.round(Number(config.pct)||0)));
-    const need=pct>=67?"زیاد":pct>=34?"متوسط":"کم";
     const advice=pct>=67
       ?"با توجه به پاسخ‌هایت، بسته رشد رستا می‌تواند انتخاب مناسبی باشد؛ چون برای این بخش به تمرین‌های منظم و برنامه‌ای متناسب با نیازهایت دسترسی پیدا می‌کنی."
       :pct>=34
