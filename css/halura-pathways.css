@@ -351,3 +351,24 @@ body[data-halura-path="work"] #screen-result .rasta-spectrum-marker{background:v
 body[data-halura-path="self"] #screen-result .rasta-spectrum-track{background:linear-gradient(90deg,#d9cbe7,#b69bcf,#9673b8)!important}
 body[data-halura-path="rel"] #screen-result .rasta-spectrum-track{background:linear-gradient(90deg,#f3cbd8,#e8a4bb,#d77e9b)!important}
 body[data-halura-path="work"] #screen-result .rasta-spectrum-track{background:linear-gradient(90deg,#c7e0ef,#8dbbd7,#5794bd)!important}
+
+
+/* Rasta result: concise hierarchy, with orange retained as a restrained accent. */
+body[data-halura-path="calm"] #screen-result .rasta-result-summary{
+  margin:16px 2px 18px;padding:0 14px 0 0;border-right:3px solid #d98245;background:transparent;
+}
+body[data-halura-path="calm"] #screen-result .rasta-result-summary .rasta-eyebrow{display:block;color:#b87438;font-size:.78rem;font-weight:800}
+body[data-halura-path="calm"] #screen-result .rasta-result-summary h3{margin:5px 0;color:#405c49;font-size:1.05rem}
+body[data-halura-path="calm"] #screen-result .rasta-result-summary p{margin:0;color:#625d52;font-size:.86rem;line-height:1.85}
+body[data-halura-path="calm"] #screen-result .rasta-recommendation{
+  background:#fbf4e9!important;border:1px solid #ead8bd!important;border-right:4px solid #d98245!important;
+}
+body[data-halura-path="calm"] #screen-result .rasta-recommendation .rasta-eyebrow{color:#b87438!important}
+body[data-halura-path="calm"] #screen-result .rasta-recommendation h4{color:#795438!important}
+body[data-halura-path="calm"] #screen-result .rasta-treasure{
+  background:linear-gradient(145deg,#fffaf4 0%,#f7f1e8 100%)!important;
+  border-color:#ead5bf!important;
+}
+body[data-halura-path="calm"] #screen-result .rasta-treasure-kicker{color:#b87438!important}
+body[data-halura-path="calm"] #screen-result .rasta-treasure h4{color:#795438!important}
+body[data-halura-path="calm"] #screen-result .rasta-treasure-grid article b{color:#795438!important}
