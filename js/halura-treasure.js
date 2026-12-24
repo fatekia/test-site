@@ -86,7 +86,9 @@
     const el = root();
     if (!el) return;
     el.innerHTML = '<div class="ht-loading">در حال آماده‌سازی گنجینه رشد هالورا…</div>';
+    let stage = "شروع بارگذاری";
     try {
+      stage = "بررسی نشست کاربر";
       const user = await getUser();
       state.user = user;
       if (!user) {
@@ -95,6 +97,7 @@
         return;
       }
 
+      stage = "دریافت اطلاعات گنجینه از پایگاه داده";
       const results = await Promise.all([
         db.from("treasure_categories").select("id,category_key,path_key,slug,title,description,content_type,sort_order").eq("is_active",true).order("sort_order"),
         db.from("growth_content_catalog").select("id,slug,content_type,title,path_keys,tags,duration_minutes,difficulty,access_level,package_slug").eq("is_published",true).order("title"),
@@ -108,6 +111,7 @@
         db.from("growth_packages").select("id,slug,title,subtitle,description,path_keys,price_amount,currency,is_active").eq("is_active",true).order("title"),
         db.from("user_entitlements").select("package_id,status,starts_at,expires_at").eq("user_id",user.id)
       ]);
+      stage = "بررسی پاسخ‌های پایگاه داده";
       const required = results.slice(0,7);
       for (const result of required) if (result.error) throw result.error;
       state.categories = results[0].data || [];
@@ -126,17 +130,20 @@
       state.packages = results[9].error ? [] : (results[9].data || []);
       state.entitlements = results[10].error ? [] : (results[10].data || []);
 
+      stage = "آماده‌سازی محتوای گنجینه";
       const ids = state.full.map(item => item.id);
       if (ids.length) {
         const res = await db.from("content_resources").select("id,content_id,resource_type,title,url,description,sort_order").in("content_id",ids).order("sort_order");
         state.resources = res.error ? [] : (res.data || []);
       } else state.resources = [];
       if (!PATHS[state.path]) state.path = "calm";
+      stage = "ساخت نمای گنجینه";
       render();
     } catch (error) {
       console.error("Halura Treasure:",error);
       const detail = esc(error?.message || error?.details || error?.hint || "خطای نامشخص");
-      el.innerHTML = '<div class="ht-empty"><h2>بارگذاری گنجینه کامل نشد.</h2><p>اتصال حساب یا دسترسی پایگاه داده را بررسی کن. جزئیات: ' + detail + '</p><button type="button" class="btn btn-line" id="ht-retry">تلاش دوباره</button></div>';
+      const trace = esc(String(error?.stack || "").split("\\n").slice(0,4).join(" | "));
+      el.innerHTML = '<div class="ht-empty"><h2>بارگذاری گنجینه کامل نشد.</h2><p>مرحله: ' + esc(stage) + '</p><p>جزئیات: ' + detail + '</p><small style="display:block;direction:ltr;text-align:left;overflow-wrap:anywhere">' + trace + '</small><button type="button" class="btn btn-line" id="ht-retry">تلاش دوباره</button></div>';
       el.querySelector("#ht-retry")?.addEventListener("click",loadTreasure);
     }
   }
