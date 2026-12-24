@@ -149,3 +149,23 @@
 
 .rasta-start-hint{display:block!important;max-width:560px;color:#8a765e!important;font-size:.8rem!important;line-height:1.9;margin-top:3px}
 .rasta-overall-top>div{gap:7px!important}
+
+
+/* Rasta identity refinement: a distinct botanical mark with restrained orange accents */
+.rasta-hub-head{position:relative;overflow:hidden}
+.rasta-brand-mark{display:grid;place-items:center;width:76px;height:76px;margin:0 auto 9px;border-radius:50%;color:#66835f;background:linear-gradient(145deg,#f8fbf5,#e5eee0);border:1px solid #d5e2cf;box-shadow:0 7px 18px rgba(67,89,61,.09),inset 0 1px 0 #fff}
+.rasta-brand-mark svg{display:block;width:68px;height:68px}
+.rasta-hub-kicker{position:relative;color:#728b68}
+.rasta-hub-kicker:after{content:"";display:inline-block;width:17px;height:3px;margin:0 8px 3px 0;border-radius:8px;background:#d58a4d;vertical-align:middle}
+.rasta-hub-tagline{margin:0 auto;color:#75816f;font-size:.84rem;line-height:1.9}
+.rasta-section-icon{position:relative;overflow:visible}
+.rasta-section-icon:after{content:"";position:absolute;top:5px;right:5px;width:6px;height:6px;border-radius:50%;background:#d58a4d;box-shadow:0 0 0 2px #f7faf4}
+.rasta-overall-top b{position:relative}
+.rasta-overall-top b:after{content:"";display:inline-block;width:6px;height:6px;margin-right:8px;border-radius:50%;background:#d58a4d;vertical-align:middle}
+.rasta-detail-card{box-shadow:0 10px 26px rgba(67,89,61,.07)}
+.rasta-detail-focus{border-right:3px solid #d58a4d}
+@media(max-width:650px){
+ .rasta-brand-mark{width:68px;height:68px;margin-bottom:7px}
+ .rasta-brand-mark svg{width:61px;height:61px}
+ .rasta-hub-tagline{font-size:.8rem}
+}
