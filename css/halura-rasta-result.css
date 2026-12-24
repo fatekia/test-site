@@ -103,3 +103,23 @@
  .rasta-treasure-items{grid-template-columns:1fr;gap:8px;margin:13px 0}
  .rasta-treasure-items>div{padding:11px}
 }
+
+
+/* Unified Rasta result treasure: free starter exercise, tools, plan and AI companion */
+.rasta-treasure{margin-top:22px;padding:22px;border:1px solid #ead5bf;border-radius:22px;background:linear-gradient(145deg,#fffaf4 0%,#f8f0e5 100%)}
+.rasta-treasure-kicker{display:block;margin-bottom:7px;color:#b87438;font-size:.8rem;font-weight:800}
+.rasta-treasure h4{margin:0 0 8px;color:#9e6335;font-size:1.18rem}
+.rasta-treasure-intro{margin:0;color:#6d6255;font-size:.86rem;line-height:1.9}
+.rasta-treasure-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:16px}
+.rasta-treasure-grid article{padding:15px;border:1px solid #eadcc9;border-radius:15px;background:rgba(255,255,255,.82)}
+.rasta-treasure-grid article b{display:block;color:#9e6335;font-size:.9rem}
+.rasta-treasure-grid article p{margin:7px 0;color:#665d52;font-size:.82rem;line-height:1.85}
+.rasta-treasure-grid article span{display:block;color:#a17e5b;font-size:.72rem;line-height:1.7}
+.rasta-treasure-grid .rasta-treasure-ai{background:#f4eadf;border-color:#dfc5a9}
+.rasta-treasure-price{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:17px 0 10px;padding:14px 15px;border-radius:14px;background:#efe1cf}
+.rasta-treasure-price>div{display:flex;flex-direction:column;gap:5px}
+.rasta-treasure-price b{color:#765336;font-size:.84rem}
+.rasta-treasure-price strong{color:#945c2e;font-size:1.05rem}
+.rasta-treasure-price .rasta-buy-soon{border:0;border-radius:10px;padding:9px 14px;background:#d7c1a8;color:#72563c;font:inherit;font-size:.8rem;font-weight:700}
+.rasta-treasure .rasta-coming-soon{background:#f1e8dc;color:#7a6a57}
+@media(max-width:600px){.rasta-treasure{padding:17px;border-radius:18px}.rasta-treasure-grid{grid-template-columns:1fr}.rasta-treasure-price{align-items:flex-start;flex-direction:column}}
