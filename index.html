@@ -306,12 +306,12 @@
         <button id="tabLogin" class="at" onclick="authTab('login')">ورود</button>
       </div>
       <div id="formSignup" class="auth-form">
-        <input id="suUsername" placeholder="نام کاربری" autocomplete="username" maxlength="24">
+        <input id="suUsername" placeholder="نام کاربری یا جیمیل" autocomplete="username" maxlength="254">
         <input id="suPass" placeholder="رمز عبور (حداقل ۶ حرف)" type="password" autocomplete="new-password" dir="ltr">
         <button class="btn btn-primary" onclick="doSignup()">ساخت حساب رایگان</button>
       </div>
       <div id="formLogin" class="auth-form" style="display:none">
-        <input id="liUsername" placeholder="نام کاربری" type="text" autocomplete="username">
+        <input id="liUsername" placeholder="نام کاربری یا جیمیل" type="text" autocomplete="username">
         <input id="liPass" placeholder="رمز عبور" type="password" autocomplete="current-password" dir="ltr">
         <button class="btn btn-primary" onclick="doLogin()">ورود</button>
         <button type="button" class="back-link" onclick="doPasswordRecovery()" style="margin-top:12px">فراموشی رمز عبور؟</button>
@@ -792,7 +792,7 @@ initParallax();
 </script>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script>
-<script src="js/halura-supabase.js?v=9"></script>
+<script src="js/halura-supabase.js?v=10"></script>
 <script src="js/halura-dashboard.js?v=10"></script>
 <script src="js/halura-treasure.js?v=2"></script>
 <script src="js/halura-rasta.js?v=16"></script>
