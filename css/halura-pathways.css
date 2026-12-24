@@ -282,3 +282,72 @@ body[data-halura-path] #screen-result .halura-treasure{
   border:1px solid #ead9ae!important;
   box-shadow:0 12px 30px rgba(151,116,43,.10)!important;
 }
+
+/* Pathway accent colors: keep each soft base palette, add one clearer warm accent. */
+body[data-halura-path="calm"]{--hl-accent:#d98245;--hl-accent-soft:#fbe9da;--hl-accent-deep:#a95f2d}
+body[data-halura-path="self"]{--hl-accent:#9673b8;--hl-accent-soft:#eee4f6;--hl-accent-deep:#70518f}
+body[data-halura-path="rel"]{--hl-accent:#d77e9b;--hl-accent-soft:#f9e5ec;--hl-accent-deep:#a94e70}
+body[data-halura-path="work"]{--hl-accent:#5794bd;--hl-accent-soft:#e2f0f8;--hl-accent-deep:#356d96}
+
+/* Rasta hub and detail: orange titles, icons, and action controls. */
+body[data-halura-path="calm"] #screen-rasta .rasta-hub-kicker,
+body[data-halura-path="calm"] #screen-rasta .rasta-section-card h3,
+body[data-halura-path="calm"] #screen-rasta-detail .rasta-hub-kicker,
+body[data-halura-path="calm"] #screen-rasta-detail .rasta-detail-card h2{
+  color:var(--hl-accent-deep)!important;
+}
+body[data-halura-path="calm"] #screen-rasta .rasta-section-icon{
+  color:var(--hl-accent-deep)!important;background:var(--hl-accent-soft)!important;
+}
+body[data-halura-path="calm"] #screen-rasta .rasta-section-enter,
+body[data-halura-path="calm"] #screen-rasta-detail .rasta-detail-start{
+  background:var(--hl-accent)!important;
+}
+body[data-halura-path="calm"] #screen-rasta .rasta-section-enter:hover,
+body[data-halura-path="calm"] #screen-rasta-detail .rasta-detail-start:hover{
+  background:var(--hl-accent-deep)!important;
+}
+body[data-halura-path="calm"] #screen-result .rasta-spectrum-track{
+  background:linear-gradient(90deg,#9bb38f 0%,#c6c28a 38%,#e6a45e 72%,#d98245 100%)!important;
+}
+body[data-halura-path="calm"] #screen-result .rasta-spectrum-marker{
+  background:var(--hl-accent)!important;
+}
+
+/* The other pathways use a stronger accent drawn from their own color family. */
+body[data-halura-path="self"] #screen-pathway .rasta-hub-kicker,
+body[data-halura-path="self"] #screen-pathway .rasta-section-card h3,
+body[data-halura-path="self"] #screen-pathway-detail .rasta-hub-kicker,
+body[data-halura-path="self"] #screen-pathway-detail .rasta-detail-card h2,
+body[data-halura-path="self"] #screen-result .rasta-overview h3{color:var(--hl-accent-deep)!important}
+body[data-halura-path="rel"] #screen-pathway .rasta-hub-kicker,
+body[data-halura-path="rel"] #screen-pathway .rasta-section-card h3,
+body[data-halura-path="rel"] #screen-pathway-detail .rasta-hub-kicker,
+body[data-halura-path="rel"] #screen-pathway-detail .rasta-detail-card h2,
+body[data-halura-path="rel"] #screen-result .rasta-overview h3{color:var(--hl-accent-deep)!important}
+body[data-halura-path="work"] #screen-pathway .rasta-hub-kicker,
+body[data-halura-path="work"] #screen-pathway .rasta-section-card h3,
+body[data-halura-path="work"] #screen-pathway-detail .rasta-hub-kicker,
+body[data-halura-path="work"] #screen-pathway-detail .rasta-detail-card h2,
+body[data-halura-path="work"] #screen-result .rasta-overview h3{color:var(--hl-accent-deep)!important}
+
+body[data-halura-path="self"] #screen-pathway .rasta-section-icon,
+body[data-halura-path="self"] #screen-pathway-detail .hl-focus{color:var(--hl-accent-deep)!important;background:var(--hl-accent-soft)!important}
+body[data-halura-path="rel"] #screen-pathway .rasta-section-icon,
+body[data-halura-path="rel"] #screen-pathway-detail .hl-focus{color:var(--hl-accent-deep)!important;background:var(--hl-accent-soft)!important}
+body[data-halura-path="work"] #screen-pathway .rasta-section-icon,
+body[data-halura-path="work"] #screen-pathway-detail .hl-focus{color:var(--hl-accent-deep)!important;background:var(--hl-accent-soft)!important}
+
+body[data-halura-path="self"] #screen-pathway .rasta-section-enter,
+body[data-halura-path="self"] #screen-pathway-detail .rasta-detail-start{background:var(--hl-accent)!important}
+body[data-halura-path="rel"] #screen-pathway .rasta-section-enter,
+body[data-halura-path="rel"] #screen-pathway-detail .rasta-detail-start{background:var(--hl-accent)!important}
+body[data-halura-path="work"] #screen-pathway .rasta-section-enter,
+body[data-halura-path="work"] #screen-pathway-detail .rasta-detail-start{background:var(--hl-accent)!important}
+
+body[data-halura-path="self"] #screen-result .rasta-spectrum-marker,
+body[data-halura-path="rel"] #screen-result .rasta-spectrum-marker,
+body[data-halura-path="work"] #screen-result .rasta-spectrum-marker{background:var(--hl-accent)!important}
+body[data-halura-path="self"] #screen-result .rasta-spectrum-track{background:linear-gradient(90deg,#d9cbe7,#b69bcf,#9673b8)!important}
+body[data-halura-path="rel"] #screen-result .rasta-spectrum-track{background:linear-gradient(90deg,#f3cbd8,#e8a4bb,#d77e9b)!important}
+body[data-halura-path="work"] #screen-result .rasta-spectrum-track{background:linear-gradient(90deg,#c7e0ef,#8dbbd7,#5794bd)!important}
