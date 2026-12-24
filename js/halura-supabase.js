@@ -235,16 +235,98 @@
     };
   }
 
+  // Client-side route guard for account-only areas. Database RLS remains the
+  // security boundary for user data; this guard controls page navigation/UI.
+  const protectedScreens = new Set(["dashboard", "growth-path", "treasure"]);
+  const originalGo = typeof window.go === "function" ? window.go.bind(window) : null;
+  let authReady = false;
+  let pendingProtectedRoute = null;
+
+  function rememberPendingRoute(screen) {
+    pendingProtectedRoute = screen;
+    try { sessionStorage.setItem("halura_pending_protected_route", screen); } catch (_) {}
+  }
+  function clearPendingRoute() {
+    pendingProtectedRoute = null;
+    try { sessionStorage.removeItem("halura_pending_protected_route"); } catch (_) {}
+  }
+  try {
+    const savedRoute = sessionStorage.getItem("halura_pending_protected_route");
+    if (protectedScreens.has(savedRoute)) pendingProtectedRoute = savedRoute;
+  } catch (_) {}
+
+  if (originalGo) {
+    window.go = function (screen, fromPopState = false) {
+      if (protectedScreens.has(screen)) {
+        if (!authReady) {
+          rememberPendingRoute(screen);
+          originalGo("signup");
+          if (typeof window.authTab === "function") window.authTab("login");
+          return;
+        }
+        if (!currentSession?.user) {
+          rememberPendingRoute(screen);
+          originalGo("signup");
+          if (typeof window.authTab === "function") window.authTab("login");
+          const note = document.getElementById("gateNote");
+          if (note) {
+            note.textContent = "برای مشاهده این بخش، ابتدا وارد حساب کاربری‌ات شو.";
+            note.style.display = "block";
+          }
+          return;
+        }
+      }
+      return originalGo(screen, fromPopState);
+    };
+  }
+
+  // After a successful login, restore the protected page the user originally
+  // requested instead of always dropping them on the dashboard.
+  const originalAfterAuth = window.afterAuth;
+  if (typeof originalAfterAuth === "function") {
+    window.afterAuth = function () {
+      const requested = pendingProtectedRoute;
+      clearPendingRoute();
+      originalAfterAuth();
+      if (requested && protectedScreens.has(requested)) {
+        setTimeout(() => {
+          if (currentSession?.user && originalGo) originalGo(requested);
+        }, 0);
+      }
+    };
+  }
+
+  window.haluraAuthReady = new Promise(resolve => {
+    window.__resolveHaluraAuthReady = resolve;
+  });
+
   db.auth.getSession().then(async ({ data, error }) => {
     if (error) console.warn("Halura auth session:", error.message);
     currentSession = data?.session || null;
+    authReady = true;
     window.updateAuth();
-    if (currentSession) await loadProgress();
+    if (currentSession) {
+      await loadProgress();
+      if (pendingProtectedRoute && protectedScreens.has(pendingProtectedRoute) && originalGo) {
+        const requested = pendingProtectedRoute;
+        clearPendingRoute();
+        originalGo(requested, true);
+      }
+    } else if (pendingProtectedRoute) {
+      originalGo?.("signup", true);
+      if (typeof window.authTab === "function") window.authTab("login");
+    }
+    if (window.__resolveHaluraAuthReady) window.__resolveHaluraAuthReady({ user: currentSession?.user || null });
+    delete window.__resolveHaluraAuthReady;
   });
 
-  db.auth.onAuthStateChange(async (event, session) => {
+  db.auth.onAuthStateChange((event, session) => {
     currentSession = session;
     window.updateAuth();
+    if (event === "SIGNED_OUT" && protectedScreens.has(history.state?.haluraScreen)) {
+      clearPendingRoute();
+      originalGo?.("home");
+    }
     if (event === "PASSWORD_RECOVERY" && session) {
       const newPassword = window.prompt("رمز عبور جدید را وارد کن (حداقل ۶ نویسه):");
       if (newPassword && newPassword.length >= 6) {
