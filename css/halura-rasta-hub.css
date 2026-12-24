@@ -79,20 +79,20 @@
 @media(max-width:650px){.rasta-hub-head{padding:20px 15px 18px;border-radius:19px}.rasta-hub-intro{gap:2px}.rasta-hub-intro p{font-size:.86rem}.rasta-section-icon{width:52px;height:52px}}
 
 
-/* Visual sample: add a little more depth to the first Rasta section only */
+/* Visual sample: stronger mobile depth on the first Rasta section only */
 .rasta-section-grid > .rasta-section-card:first-child{
   position:relative;
-  transform:translateY(-2px);
-  border-color:#c3d4bc;
-  background:linear-gradient(145deg,#ffffff 0%,#f3f8ef 58%,#e8f0e3 100%);
-  box-shadow:
-    0 15px 30px rgba(58,79,52,.13),
-    0 4px 9px rgba(58,79,52,.07),
-    inset 0 1px 0 rgba(255,255,255,.95);
+  transform:translateY(-3px);
+  border:1px solid #b8cdb0;
+  border-bottom:4px solid #c5d6bd;
+  background:linear-gradient(145deg,#ffffff 0%,#f5f9f1 48%,#e6efe1 100%);
+  box-shadow:0 18px 34px rgba(48,72,43,.19),0 7px 13px rgba(48,72,43,.11),inset 0 1px 0 rgba(255,255,255,.98);
 }
 @media(max-width:650px){
   .rasta-section-grid > .rasta-section-card:first-child{
-    transform:translateY(0);
-    box-shadow:0 10px 23px rgba(58,79,52,.12),0 3px 7px rgba(58,79,52,.06),inset 0 1px 0 rgba(255,255,255,.95);
+    transform:translateY(-2px);
+    border-color:#b6cbae;
+    border-bottom-width:4px;
+    box-shadow:0 16px 30px rgba(48,72,43,.2),0 6px 12px rgba(48,72,43,.12),inset 0 1px 0 rgba(255,255,255,.98);
   }
 }
