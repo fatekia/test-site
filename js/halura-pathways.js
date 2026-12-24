@@ -264,7 +264,8 @@
   }
   function startSection(pathKey,key){
     const s=sectionFor(pathKey,key);if(!s)return;
-    activePathKey=pathKey;activeSectionKey=key;
+    activePathKey=pathKey;activeSectionKey=key;window.haluraPathwayActivePath=pathKey;document.body.setAttribute("data-halura-path",pathKey);
+    try{localStorage.setItem("halura_active_pathway",pathKey);localStorage.setItem("halura_active_section",key);}catch(e){}
     window.startTest(s.id);
   }
   function continueSection(pathKey,key){
@@ -350,5 +351,5 @@
   if(oldUpdate)window.selectPathTab=function(key,fromRoute){oldUpdate(key,fromRoute);if(PATH_META[key]){const btn=document.getElementById("path-cta");if(btn)btn.innerHTML="ورود به مسیر "+PATH_META[key].name+" <span>←</span>";}};
   const requested=(location.hash.match(/^#view-pathway(?:-detail)?$/)||[])[0];
   let saved="self";try{saved=localStorage.getItem("halura_active_pathway")||"self";}catch(e){}
-  if(requested&&PATH_META[saved]){activePathKey=saved;window.haluraPathwayActivePath=saved;if(location.hash==="#view-pathway-detail"){let section="";try{section=localStorage.getItem("halura_active_section")||"";}catch(e){}renderHub();if(sectionFor(saved,section))openSection(saved,section);else window.go("pathway",true);}else{renderHub();window.go("pathway",true);}}
+  if(requested&&PATH_META[saved]){activePathKey=saved;window.haluraPathwayActivePath=saved;document.body.setAttribute("data-halura-path",saved);if(location.hash==="#view-pathway-detail"){let section="";try{section=localStorage.getItem("halura_active_section")||"";}catch(e){}renderHub();if(sectionFor(saved,section))openSection(saved,section);else window.go("pathway",true);}else{renderHub();window.go("pathway",true);}}
 })();
