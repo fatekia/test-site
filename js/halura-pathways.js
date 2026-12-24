@@ -195,9 +195,16 @@
   function continueSection(pathKey,key){
     const s=sectionFor(pathKey,key),v=readAll()[pathKey+"_"+key];
     if(!s)return;
-    if(v&&v.completed&&Array.isArray(v.answers)&&v.answers.length===5){
-      activePathKey=pathKey;activeSectionKey=key;document.body.setAttribute("data-halura-path",pathKey);cur=s.id;answers=v.answers.slice();
-      window.showResult();window.go("result");
+    if(v&&v.completed){
+      activePathKey=pathKey;activeSectionKey=key;document.body.setAttribute("data-halura-path",pathKey);cur=s.id;
+      answers=Array.isArray(v.answers)?v.answers.slice():[];
+      if(answers.length===5&&answers.every(x=>x!==null&&x!==undefined)){
+        window.showResult();
+      }else{
+        const card=document.getElementById("r-card");
+        if(card)card.innerHTML=resultHtml(pathKey,key,v.pct);
+      }
+      window.go("result");
     }else startSection(pathKey,key);
   }
   function saveResult(pathKey,key,pct){
