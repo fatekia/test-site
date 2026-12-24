@@ -10,12 +10,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Estedad:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=34">
-<link rel="stylesheet" href="css/halura-refresh.css?v=26">
+<link rel="stylesheet" href="css/halura-refresh.css?v=27">
 <link rel="stylesheet" href="css/halura-dashboard.css?v=5">
 <link rel="stylesheet" href="css/halura-treasure.css?v=4">
 <link rel="stylesheet" href="css/halura-path-colors.css?v=3">
 <link rel="stylesheet" href="css/halura-rasta-result.css?v=15">
-<link rel="stylesheet" href="css/halura-rasta-hub.css?v=12">
+<link rel="stylesheet" href="css/halura-rasta-hub.css?v=13">
 <link rel="stylesheet" href="css/halura-pathways.css?v=14">
 </head>
 <body>
@@ -57,10 +57,10 @@
     <div class="path-inner">
       <div class="journey-intro-copy"><p class="journey-guiding-line">خودت را بشناس، مسیرت را پیدا کن و با قدم‌هایی کوچک، رشد کن.</p><p class="journey-select-prompt">چهار مسیر رشد هالورا</p></div>
       <div class="journey-tabs" role="tablist" aria-label="مسیرهای هالورا">
-        <button class="journey-tab active" role="tab" aria-selected="true" data-path="calm" onclick="selectPathTab('calm')"><span class="tab-symbol">☼</span><span><b>رستا</b><small>تعادل و زندگی</small></span></button>
-        <button class="journey-tab" role="tab" aria-selected="false" data-path="self" onclick="selectPathTab('self')"><span class="tab-symbol">✧</span><span><b>ژرفا</b><small>خودشناسی و کشف</small></span></button>
-        <button class="journey-tab" role="tab" aria-selected="false" data-path="rel" onclick="selectPathTab('rel')"><span class="tab-symbol">♡</span><span><b>مهرانا</b><small>روابط و ارتباط انسانی</small></span></button>
-        <button class="journey-tab" role="tab" aria-selected="false" data-path="work" onclick="selectPathTab('work')"><span class="tab-symbol">⌁</span><span><b>فردا</b><small>مهارت، توانمندی و آینده</small></span></button>
+        <button class="journey-tab active" role="tab" aria-selected="true" data-path="calm" onclick="selectPathTab('calm')"><span class="tab-symbol" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 37V19M24 27C15 27 11 21 11 14c8 0 13 5 13 13ZM24 23c0-9 5-14 13-14 0 8-5 14-13 14Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 37h-8M24 37h8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="36" cy="34" r="3" fill="#D99A55"/></svg></span><span><b>رستا</b><small>تعادل و زندگی</small></span></button>
+        <button class="journey-tab" role="tab" aria-selected="false" data-path="self" onclick="selectPathTab('self')"><span class="tab-symbol" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M5 24s7-12 19-12 19 12 19 12-7 12-19 12S5 24 5 24Z" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/><circle cx="24" cy="24" r="6" fill="none" stroke="currentColor" stroke-width="2.3"/><circle cx="35" cy="11" r="3" fill="#D99A55"/></svg></span><span><b>ژرفا</b><small>خودشناسی و کشف</small></span></button>
+        <button class="journey-tab" role="tab" aria-selected="false" data-path="rel" onclick="selectPathTab('rel')"><span class="tab-symbol" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 37 10 24C1 15 13 5 22 14l2 2 2-2c9-9 21 1 12 10L24 37Z" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 24h6l3-5 4 10 3-5h4" fill="none" stroke="#D99A55" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>مهرانا</b><small>روابط و ارتباط انسانی</small></span></button>
+        <button class="journey-tab" role="tab" aria-selected="false" data-path="work" onclick="selectPathTab('work')"><span class="tab-symbol" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M7 37 18 24l7 7 8-12 8 18H7Z" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 9v8M27 13h8" stroke="#D99A55" stroke-width="2.3" stroke-linecap="round"/><circle cx="18" cy="24" r="2" fill="#D99A55"/></svg></span><span><b>فردا</b><small>مهارت، توانمندی و آینده</small></span></button>
       </div>
       <div class="journey-panel" id="journey-panel" data-path="calm">
         <div class="journey-panel-copy"><span class="panel-kicker" id="path-kicker">رستا · تعادل و زندگی</span><h3 id="path-panel-title">زندگی روزمره‌ات را آگاهانه‌تر و متعادل‌تر پیش ببر</h3><p id="path-panel-desc">به ریتم روزمره‌ات نگاه کن؛ از انرژی و استراحت تا عادت‌ها و سبک زندگی. قدم‌های کوچک و واقع‌بینانه‌ای پیدا کن که به تعادل بیشتر کمک می‌کنند.</p><button class="journey-cta" id="path-cta" onclick="openPathTests()">ورود به مسیر رستا <span>←</span></button></div>
@@ -166,7 +166,7 @@
 </section>
 
 <!-- ═══════════ صفحه سؤالات ═══════════ -->
-<section id="screen-rasta" class="screen"><div class="wrap rasta-hub-wrap"><button class="back-link" onclick="go('home')">→ بازگشت به مسیرهای هالورا</button><header class="rasta-hub-head"><span class="rasta-hub-kicker">مسیر رشد رستا</span><h2>تعادل و زندگی</h2></header><section class="rasta-overall"><div class="rasta-overall-top"><div><b>نقشه رشد من در رستا</b><small id="rasta-overall-caption">هنوز ارزیابی‌ای تکمیل نکرده‌ای.</small></div><strong id="rasta-overall-score">—</strong></div><div class="rasta-overall-track"><span id="rasta-overall-fill"></span></div></section><div class="rasta-section-grid" id="rasta-section-grid"></div><p class="rasta-hub-note">نتیجه هر بخش برای انتخاب تمرین و ابزار مناسب استفاده می‌شود. این ارزیابی‌ها برای خودشناسی و یادگیری‌اند و ابزار تشخیص تخصصی نیستند.</p></div></section><section id="screen-rasta-detail" class="screen"><div class="wrap rasta-detail-wrap"><button class="back-link" onclick="openRastaHub()">→ بازگشت به چهار بخش رستا</button><div id="rasta-detail-content"></div></div></section>
+<section id="screen-rasta" class="screen"><div class="wrap rasta-hub-wrap"><button class="back-link" onclick="go('home')">→ بازگشت به مسیرهای هالورا</button><header class="rasta-hub-head"><span class="rasta-hub-kicker">مسیر رشد رستا</span><h2>تعادل و زندگی</h2></header><section class="rasta-overall"><div class="rasta-overall-top"><div><b>نقشه رشد من در رستا</b><small class="rasta-start-hint">به سؤال‌های ارزیابی‌ها پاسخ بده تا نقطه شروع مسیرت مشخص شود.</small><small id="rasta-overall-caption">هنوز ارزیابی‌ای تکمیل نکرده‌ای.</small></div><strong id="rasta-overall-score">—</strong></div><div class="rasta-overall-track"><span id="rasta-overall-fill"></span></div></section><div class="rasta-section-grid" id="rasta-section-grid"></div><p class="rasta-hub-note">نتیجه هر بخش برای انتخاب تمرین و ابزار مناسب استفاده می‌شود. این ارزیابی‌ها برای خودشناسی و یادگیری‌اند و ابزار تشخیص تخصصی نیستند.</p></div></section><section id="screen-rasta-detail" class="screen"><div class="wrap rasta-detail-wrap"><button class="back-link" onclick="openRastaHub()">→ بازگشت به چهار بخش رستا</button><div id="rasta-detail-content"></div></div></section>
 <section id="screen-test" class="screen">
   <div class="wrap">
     <button class="back-link" onclick="go('home')">→ بازگشت به صفحه اصلی</button>
