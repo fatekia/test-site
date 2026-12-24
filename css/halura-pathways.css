@@ -443,27 +443,34 @@ body[data-halura-path="work"] #r-card .rasta-test-buy{background:#6f8da7;border-
 body[data-halura-path="work"] #r-card .rasta-result-summary h3,body[data-halura-path="work"] #r-card .rasta-recommendation h4,body[data-halura-path="work"] #r-card .rasta-treasure h4{color:#49647c}
 
 
-/* Global horizontal alignment guard: keep every Halura screen centered in the viewport. */
-html,body{
-  width:100%!important;
-  max-width:100%!important;
-  margin-left:auto!important;
-  margin-right:auto!important;
+/* Global viewport alignment: prevent page-wide horizontal drift and keep content centered. */
+html{
+  width:100%;
+  max-width:100%;
+  overflow-x:hidden!important;
+  scroll-padding-inline:16px;
 }
 body{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  margin:0!important;
+  padding:0!important;
   position:relative!important;
-  left:auto!important;
-  right:auto!important;
+  inset-inline:0!important;
+  overflow-x:hidden!important;
 }
 body>header,
 body>.screen{
+  display:block;
+  position:relative;
+  inset-inline:0!important;
   width:100%!important;
-  max-width:100%!important;
-  margin-left:auto!important;
-  margin-right:auto!important;
-}
-body>.screen{
   min-width:0!important;
+  max-width:100%!important;
+  margin-inline:0!important;
+  box-sizing:border-box!important;
 }
 body>.screen .wrap,
 body>.screen .hl-pathway-wrap,
@@ -473,10 +480,18 @@ body>.screen .rasta-detail-wrap,
 body>.screen .intro-shell,
 body>.screen .intro-result-shell,
 body>header .nav{
-  margin-left:auto!important;
-  margin-right:auto!important;
+  width:min(100%,1120px)!important;
+  max-width:1120px!important;
+  margin-inline:auto!important;
+  box-sizing:border-box!important;
 }
-body>.screen .wrap{
-  width:100%;
-  max-width:1120px;
-}
+body>.screen .hl-pathway-wrap,
+body>.screen .hl-pathway-detail-wrap{max-width:980px!important}
+
+/* Pathway section cards use the same icon-led hierarchy as Rasta. */
+#screen-pathway .hl-section-card{min-height:0!important;display:flex!important;flex-direction:column!important;align-items:stretch!important}
+#screen-pathway .hl-section-card .rasta-section-card-top{display:flex!important;justify-content:flex-start!important;min-height:48px!important}
+#screen-pathway .hl-section-card .rasta-section-icon{width:42px!important;height:42px!important;display:grid!important;place-items:center!important;border-radius:14px!important}
+#screen-pathway .hl-section-card .rasta-section-icon svg{display:block!important;width:25px!important;height:25px!important}
+#screen-pathway .hl-section-card .rasta-section-subtitle{display:block!important;margin:5px 0 18px!important}
+#screen-pathway .hl-section-card .rasta-section-enter{margin-top:auto!important}
