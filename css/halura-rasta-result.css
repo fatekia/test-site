@@ -123,3 +123,11 @@
 .rasta-treasure-price .rasta-buy-soon{border:0;border-radius:10px;padding:9px 14px;background:#d7c1a8;color:#72563c;font:inherit;font-size:.8rem;font-weight:700}
 .rasta-treasure .rasta-coming-soon{background:#f1e8dc;color:#7a6a57}
 @media(max-width:600px){.rasta-treasure{padding:17px;border-radius:18px}.rasta-treasure-grid{grid-template-columns:1fr}.rasta-treasure-price{align-items:flex-start;flex-direction:column}}
+
+
+/* Personalized next-step recommendation */
+.rasta-recommendation{margin:18px 0;padding:20px 22px;border:1px solid #e8d8c5;border-radius:20px;background:#f8f1e8}
+.rasta-recommendation .rasta-eyebrow{display:block;margin-bottom:7px;color:#a86b3d;font-size:.8rem;font-weight:800}
+.rasta-recommendation h4{margin:0 0 8px;color:#795438;font-size:1.05rem}
+.rasta-recommendation p{margin:0;color:#62584d;font-size:.88rem;line-height:2}
+@media(max-width:600px){.rasta-recommendation{padding:17px;border-radius:17px}}
