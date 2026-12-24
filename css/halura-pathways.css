@@ -117,3 +117,59 @@ body[data-halura-path="calm"] #screen-result .rasta-treasure{background:linear-g
 
 /* Put the short assessment note immediately below the pathway introduction. */
 .hl-pathway-wrap .hl-hub-note{margin:10px 0 13px;padding:10px 13px;border-radius:12px;background:rgba(255,255,255,.52);color:#77736a;font-size:.76rem;line-height:1.8}
+
+
+/* Keep each pathway color as a quiet background glow, not the page identity. */
+body[data-halura-path="self"] #screen-pathway,
+body[data-halura-path="self"] #screen-pathway-detail,
+body[data-halura-path="self"] #screen-result{
+  background:radial-gradient(ellipse at 50% 0%,rgba(164,139,190,.16),transparent 58%),var(--bg,#faf9f6)!important;
+}
+body[data-halura-path="rel"] #screen-pathway,
+body[data-halura-path="rel"] #screen-pathway-detail,
+body[data-halura-path="rel"] #screen-result{
+  background:radial-gradient(ellipse at 50% 0%,rgba(207,145,166,.16),transparent 58%),var(--bg,#faf9f6)!important;
+}
+body[data-halura-path="work"] #screen-pathway,
+body[data-halura-path="work"] #screen-pathway-detail,
+body[data-halura-path="work"] #screen-result{
+  background:radial-gradient(ellipse at 50% 0%,rgba(130,166,194,.17),transparent 58%),var(--bg,#faf9f6)!important;
+}
+body[data-halura-path="calm"] #screen-rasta,
+body[data-halura-path="calm"] #screen-rasta-detail,
+body[data-halura-path="calm"] #screen-result{
+  background:radial-gradient(ellipse at 50% 0%,rgba(139,171,126,.17),transparent 58%),var(--bg,#faf9f6)!important;
+}
+/* Neutral surfaces remain in the foreground; pathway hues stay behind them. */
+body[data-halura-path="self"] #screen-pathway .rasta-hub-head,
+body[data-halura-path="self"] #screen-pathway .rasta-section-card,
+body[data-halura-path="self"] #screen-pathway-detail .rasta-detail-card,
+body[data-halura-path="rel"] #screen-pathway .rasta-hub-head,
+body[data-halura-path="rel"] #screen-pathway .rasta-section-card,
+body[data-halura-path="rel"] #screen-pathway-detail .rasta-detail-card,
+body[data-halura-path="work"] #screen-pathway .rasta-hub-head,
+body[data-halura-path="work"] #screen-pathway .rasta-section-card,
+body[data-halura-path="work"] #screen-pathway-detail .rasta-detail-card{
+  background:rgba(255,255,255,.88)!important;
+  box-shadow:0 8px 24px rgba(55,48,40,.045)!important;
+}
+body[data-halura-path="self"] #screen-result .rasta-spectrum,
+body[data-halura-path="self"] #screen-result .rasta-overview,
+body[data-halura-path="self"] #screen-result .rasta-recommendation,
+body[data-halura-path="self"] #screen-result .rasta-treasure,
+body[data-halura-path="rel"] #screen-result .rasta-spectrum,
+body[data-halura-path="rel"] #screen-result .rasta-overview,
+body[data-halura-path="rel"] #screen-result .rasta-recommendation,
+body[data-halura-path="rel"] #screen-result .rasta-treasure,
+body[data-halura-path="work"] #screen-result .rasta-spectrum,
+body[data-halura-path="work"] #screen-result .rasta-overview,
+body[data-halura-path="work"] #screen-result .rasta-recommendation,
+body[data-halura-path="work"] #screen-result .rasta-treasure{
+  background:rgba(255,250,242,.88)!important;
+  border-color:rgba(110,100,82,.15)!important;
+}
+body[data-halura-path="calm"] #screen-rasta .rasta-hub-head,
+body[data-halura-path="calm"] #screen-rasta .rasta-section-card,
+body[data-halura-path="calm"] #screen-rasta-detail .rasta-detail-card{
+  background:rgba(255,255,255,.88)!important;
+}
