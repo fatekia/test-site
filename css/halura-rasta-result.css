@@ -131,3 +131,9 @@
 .rasta-recommendation h4{margin:0 0 8px;color:#795438;font-size:1.05rem}
 .rasta-recommendation p{margin:0;color:#62584d;font-size:.88rem;line-height:2}
 @media(max-width:600px){.rasta-recommendation{padding:17px;border-radius:17px}}
+
+
+/* Top return link on mobile-friendly Rasta result page */
+.rasta-result-top{display:flex;justify-content:flex-start;align-items:center;margin:0 0 16px;padding:0 2px}
+.rasta-result-back{display:inline-flex;align-items:center;gap:7px;padding:7px 0;border:0;background:transparent;color:#76533e;font:inherit;font-size:.92rem;font-weight:700;cursor:pointer}
+.rasta-result-back:hover{color:#40523b}
