@@ -17,7 +17,7 @@
   const state = {
     user:null, isAdmin:false, tab:"library", path:"calm", category:"",
     query:"", categories:[], catalog:[], full:[], notes:[], progress:[],
-    saved:[], recommendations:[], categoryLinks:[], resources:[],
+    saved:[], recommendations:[], categoryLinks:[], resources:[], packages:[],
     busy:false
   };
   const root = () => document.getElementById("treasureContent");
@@ -46,6 +46,32 @@
     loadTreasure();
   };
 
+  function packageTestKey(slug) { return "halura_test_package_access_" + slug; }
+  function packageTestActive(slug) { try { return localStorage.getItem(packageTestKey(slug)) === "1"; } catch (_) { return false; } }
+  window.haluraStartTestPurchase = async function(slug) {
+    let pkg = state.packages.find(item => item.slug === slug);
+    if (!pkg) {
+      const lookup = await db.from("growth_packages").select("id,slug,title,subtitle,description,path_keys,price_amount,currency,is_active").eq("slug",slug).eq("is_active",true).maybeSingle();
+      if (lookup.error || !lookup.data) { alert("اطلاعات بسته در دسترس نیست. بارگذاری گنجینه را دوباره امتحان کن."); return; }
+      pkg = lookup.data; state.packages.push(pkg);
+    }
+    const {data,error} = await db.auth.getSession();
+    if (error || !data.session?.user) {
+      alert("برای ادامه، ابتدا وارد حساب کاربری‌ات شو.");
+      if (typeof window.authTab === "function") window.authTab("login");
+      window.go("signup");
+      return;
+    }
+    if (packageTestActive(slug)) { window.openHaluraTreasure((pkg.path_keys || []).includes("calm") ? "calm" : "self"); return; }
+    const accepted = confirm("این فقط شبیه‌سازی خرید برای آزمایش مسیر سایت است؛ هیچ پرداختی انجام نمی‌شود و دسترسی واقعی حساب یا پایگاه داده تغییر نمی‌کند. ادامه می‌دهی؟");
+    if (!accepted) return;
+    try { localStorage.setItem(packageTestKey(slug), "1"); } catch (_) { alert("مرورگر اجازه ذخیره وضعیت آزمایشی را نداد."); return; }
+    document.querySelectorAll('[data-halura-package-state="'+slug+'"]').forEach(el => { el.textContent = "فعال در حالت آزمایشی"; });
+    document.querySelectorAll('[data-halura-package-button="'+slug+'"]').forEach(el => { el.textContent = "ورود به گنجینه"; });
+    if (root()) render();
+    alert("خرید آزمایشی ثبت شد. این وضعیت فقط روی همین مرورگر ذخیره شده و خرید یا دسترسی واقعی محسوب نمی‌شود.");
+  };
+
   async function loadTreasure() {
     const el = root();
     if (!el) return;
@@ -68,7 +94,8 @@
         db.from("user_saved_contents").select("content_id,created_at").order("created_at",{ascending:false}),
         db.from("ai_recommendations").select("id,path_key,content_id,title,reason,status,created_at").order("created_at",{ascending:false}).limit(12),
         db.from("halura_admins").select("user_id").eq("user_id",user.id).maybeSingle(),
-        db.from("growth_content_categories").select("content_id,category_id")
+        db.from("growth_content_categories").select("content_id,category_id"),
+        db.from("growth_packages").select("id,slug,title,subtitle,description,path_keys,price_amount,currency,is_active").eq("is_active",true).order("title")
       ]);
       const required = results.slice(0,7);
       for (const result of required) if (result.error) throw result.error;
@@ -81,6 +108,7 @@
       state.recommendations = results[6].data || [];
       state.isAdmin = !results[7].error && !!results[7].data;
       state.categoryLinks = results[8].error ? [] : (results[8].data || []);
+      state.packages = results[9].error ? [] : (results[9].data || []);
 
       const ids = state.full.map(item => item.id);
       if (ids.length) {
@@ -112,7 +140,18 @@
         '<button type="button" role="tab" aria-selected="' + (state.tab===t[0]?'true':'false') + '" class="' + (state.tab===t[0]?'active':'') + '" data-ht-tab="' + t[0] + '">' + esc(t[1]) + '</button>'
       ).join("") + '</div>' +
       '<div class="ht-privacy">یادداشت‌ها و اطلاعات پیشرفت خصوصی‌اند. استفاده از یادداشت‌ها برای پیشنهادهای هوشمند، بدون اجازه جداگانه انجام نمی‌شود.</div>' +
+      renderPackageOffers() +
       '<div id="ht-tab-content">' + renderTab() + '</div>';
+  }
+
+  function renderPackageOffers() {
+    if (!state.packages.length) return '';
+    return '<section class="ht-package-offers"><div class="ht-section-title"><div><span class="ht-kicker">دسترسی به برنامه‌ها</span><h3>بسته‌های رشد هالورا</h3></div></div>' +
+      '<div class="ht-package-grid">' + state.packages.map(pkg => {
+        const active = packageTestActive(pkg.slug);
+        const price = pkg.price_amount == null ? 'قیمت هنوز تنظیم نشده' : fa(pkg.price_amount) + (pkg.currency === 'IRR' ? ' ریال' : '');
+        return '<article class="ht-package-card"><span class="ht-package-state" data-halura-package-state="'+esc(pkg.slug)+'">'+(active?'فعال در حالت آزمایشی':'آماده خرید')+'</span><h4>'+esc(pkg.title)+'</h4><p>'+esc(pkg.subtitle || pkg.description || '')+'</p><div class="ht-package-price">'+price+'</div><small>آزمایش خرید بدون پرداخت واقعی و بدون ثبت دسترسی در حساب</small><button type="button" class="ht-primary-btn" data-halura-package-button="'+esc(pkg.slug)+'" data-ht-action="package" data-slug="'+esc(pkg.slug)+'">'+(active?'ورود به گنجینه':'شروع خرید آزمایشی')+'</button></article>';
+      }).join('') + '</div></section>';
   }
 
   function renderTab() {
@@ -402,6 +441,7 @@
       if (path) { state.path=path.dataset.htPath; state.category=""; render(); return; }
       const action = event.target.closest("[data-ht-action]");
       if (!action) return;
+      if (action.dataset.htAction==="package") return window.haluraStartTestPurchase(action.dataset.slug);
       if (action.dataset.htAction==="search") {
         state.query = el.querySelector("#ht-search")?.value || "";
         render(); return;
