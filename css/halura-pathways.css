@@ -418,3 +418,26 @@ body[data-halura-path="self"] #screen-pathway .hl-card-desc{color:#756786}
 body[data-halura-path="rel"] #screen-pathway .hl-card-desc{color:#896a78}
 body[data-halura-path="work"] #screen-pathway .hl-card-desc{color:#617b91}
 @media(max-width:650px){.hl-pathway-wrap .hl-brand-mark{width:66px;height:66px}.hl-pathway-wrap .hl-brand-mark svg{width:62px;height:62px}.hl-path-tagline{font-size:.82rem!important}}
+
+/* Same assessment-result structure, with the selected pathway palette. */
+body[data-halura-path="self"] #r-card .rasta-spectrum{background:#f0eaf6;border-color:#e0d7ea}
+body[data-halura-path="self"] #r-card .rasta-spectrum-track{background:linear-gradient(90deg,#d9cde6,#b7a5cd,#8873a3)}
+body[data-halura-path="self"] #r-card .rasta-result-summary{background:#f7f2fa;border-color:#e4d9ed}
+body[data-halura-path="self"] #r-card .rasta-recommendation{background:#f3eef8;border-color:#ded2e9}
+body[data-halura-path="self"] #r-card .rasta-treasure{background:#f8f5fb;border-color:#e1d8ec}
+body[data-halura-path="self"] #r-card .rasta-test-buy{background:#8873a3;border-color:#8873a3}
+body[data-halura-path="self"] #r-card .rasta-result-summary h3,body[data-halura-path="self"] #r-card .rasta-recommendation h4,body[data-halura-path="self"] #r-card .rasta-treasure h4{color:#594b70}
+body[data-halura-path="rel"] #r-card .rasta-spectrum{background:#faedf1;border-color:#efd9e1}
+body[data-halura-path="rel"] #r-card .rasta-spectrum-track{background:linear-gradient(90deg,#f1dce4,#d8aabb,#aa788b)}
+body[data-halura-path="rel"] #r-card .rasta-result-summary{background:#fff7f9;border-color:#efd9e1}
+body[data-halura-path="rel"] #r-card .rasta-recommendation{background:#faedf1;border-color:#efd9e1}
+body[data-halura-path="rel"] #r-card .rasta-treasure{background:#fff8fa;border-color:#efd9e1}
+body[data-halura-path="rel"] #r-card .rasta-test-buy{background:#aa788b;border-color:#aa788b}
+body[data-halura-path="rel"] #r-card .rasta-result-summary h3,body[data-halura-path="rel"] #r-card .rasta-recommendation h4,body[data-halura-path="rel"] #r-card .rasta-treasure h4{color:#805568}
+body[data-halura-path="work"] #r-card .rasta-spectrum{background:#edf4f9;border-color:#d8e4ef}
+body[data-halura-path="work"] #r-card .rasta-spectrum-track{background:linear-gradient(90deg,#d7e6f0,#9dbbd0,#6689a6)}
+body[data-halura-path="work"] #r-card .rasta-result-summary{background:#f6fafd;border-color:#d8e4ef}
+body[data-halura-path="work"] #r-card .rasta-recommendation{background:#edf4f9;border-color:#d8e4ef}
+body[data-halura-path="work"] #r-card .rasta-treasure{background:#f7fbfe;border-color:#d8e4ef}
+body[data-halura-path="work"] #r-card .rasta-test-buy{background:#6f8da7;border-color:#6f8da7}
+body[data-halura-path="work"] #r-card .rasta-result-summary h3,body[data-halura-path="work"] #r-card .rasta-recommendation h4,body[data-halura-path="work"] #r-card .rasta-treasure h4{color:#49647c}
