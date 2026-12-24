@@ -1048,15 +1048,20 @@ function go(screen, fromPopState = false){
   if(screen === "home") renderHome();
 }
 
-// نگهداری صفحه فعلی در نشانی مرورگر تا با رفرش، همان صفحه باز شود
+// نگهداری صفحه و مسیر انتخاب‌شده در نشانی مرورگر تا با رفرش همان وضعیت باز شود
 const routeMatch = location.hash.match(/^#view-([a-z0-9-]+)$/i);
+const pathMatch = location.hash.match(/^#path-(calm|self|rel|work)$/i);
 const initialScreen = routeMatch ? routeMatch[1] : "home";
+const initialPath = pathMatch ? pathMatch[1] : "calm";
 if (!history.state || !history.state.haluraScreen) {
-  history.replaceState({haluraScreen:initialScreen}, "", location.href);
+  history.replaceState({haluraScreen:initialScreen, haluraPath:pathMatch ? initialPath : null}, "", location.href);
 }
 window.addEventListener("popstate", event => {
-  const previousScreen = event.state && event.state.haluraScreen;
-  go(previousScreen || "home", true);
+  const state = event.state || {};
+  go(state.haluraScreen || "home", true);
+  if ((state.haluraScreen || "home") === "home" && state.haluraPath && typeof window.selectPathTab === "function") {
+    window.selectPathTab(state.haluraPath, true);
+  }
 });
 function scrollToCats(e){ e.preventDefault(); $("cats").scrollIntoView({behavior:"smooth"}); }
 
@@ -1141,9 +1146,15 @@ const PATHS = {
   work:{cat:'career', kicker:'فردا · مهارت و آینده', title:'آینده را با قدم‌های کوچک بساز.', desc:'علایق و توانمندی‌هایت را به مسیر یادگیری و مهارت‌آموزی پیوند بده؛ هدف‌های معنادار انتخاب کن و برای تحصیل، کار و آینده قدم‌های عملی بردار.'}
 };
 let activePath = 'calm';
-function selectPathTab(key){
+function selectPathTab(key, fromRoute = false){
   if(!PATHS[key]) return;
   activePath = key;
+  if (!fromRoute) {
+    const current = history.state || {};
+    if (current.haluraScreen === "home" && current.haluraPath !== key) {
+      history.pushState({haluraScreen:"home", haluraPath:key}, "", location.pathname + location.search + "#path-" + key);
+    }
+  }
   document.body.dataset.haluraPath = key;
   $('journey-panel').dataset.path = key;
   document.querySelectorAll('.journey-tab').forEach(el=>{
@@ -1629,6 +1640,7 @@ function doLogin(){
 function logout(){ localStorage.removeItem("ty_user"); updateAuth(); go("home"); }
 updateAuth();
 renderHome();
+if (pathMatch) selectPathTab(initialPath, true);
 
 /* ═══════════ reveal، شمارنده، کاغذپاره، پارالاکس ═══════════ */
 function initReveal(){
