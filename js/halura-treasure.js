@@ -132,6 +132,7 @@
       if (state.category) {
         const selected = pathCategories.find(c => c.id===state.category);
         if (selected?.content_type && item.content_type!==selected.content_type) return false;
+        if (selected?.slug==="resources" && !state.resources.some(r => r.content_id===item.id)) return false;
         if (selected && !selected.content_type && selected.slug!=="resources") return false;
       }
       const q = state.query.trim().toLocaleLowerCase("fa");
@@ -221,7 +222,7 @@
         '<label>عنوان محتوا<input name="title" required maxlength="160"></label>' +
         '<label>نوع محتوا<select name="content_type"><option value="book">کتاب</option><option value="exercise">تمرین</option><option value="article">آموزش</option><option value="course">برنامه رشد</option><option value="movement">فعالیت</option><option value="breathing">تنفس</option><option value="audio">صوت</option></select></label>' +
         '<label>مسیر<select name="path_key">' + Object.keys(PATHS).map(k=>'<option value="'+k+'">'+PATHS[k].name+'</option>').join("") + '</select></label>' +
-        '<label>دسته‌بندی<select name="category_id">' + state.categories.map(c=>'<option value="'+c.id+'">'+esc(PATHS[c.path_key]?.name||"")+' · '+esc(c.title)+'</option>').join("") + '</select></label>' +
+        '<label>دسته‌بندی<select name="category_id">' + state.categories.map(c=>'<option data-path="'+c.path_key+'" value="'+c.id+'">'+esc(PATHS[c.path_key]?.name||"")+' · '+esc(c.title)+'</option>').join("") + '</select></label>' +
         '<label>نویسنده / پدیدآورنده<input name="creator" maxlength="160"></label>' +
         '<label>مدت زمان (دقیقه)<input name="duration" type="number" min="1" max="240"></label>' +
         '<label>سطح<select name="difficulty"><option value="beginner">مقدماتی</option><option value="intermediate">متوسط</option><option value="advanced">پیشرفته</option></select></label>' +
