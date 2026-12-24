@@ -164,6 +164,7 @@
       '<p>این شاخص، میانگین پاسخ‌ها را به مقیاس ۰ تا ۱۰۰ تبدیل می‌کند. بازه‌های سه‌گانه فقط برای توضیح ساده‌تر نتیجه‌اند و نقطه‌برش علمی یا تشخیصی محسوب نمی‌شوند.</p></section>'+
       '<section class="rasta-overview"><span class="rasta-eyebrow">نتیجه ارزیابی · '+esc(config.sectionTitle||"")+'</span><h3>'+esc(config.status||band)+'</h3><p class="rasta-overview-note">'+esc(config.interpretation||"")+'</p></section>'+
       tipsHtml+
+      '<div class="rasta-result-actions"><button type="button" class="rasta-result-retake" onclick="retake()">ارزیابی دوباره</button></div>'+
       '<section class="rasta-treasure halura-treasure"><h4>گنجینه رشد هالورا</h4><p class="rasta-treasure-intro">محتوای اختصاصی این موضوع در گنجینه رشد قرار می‌گیرد و پس از آماده‌سازی و فعال شدن بسته در دسترس خواهد بود.</p><div class="rasta-treasure-grid"><article><b>تمرین‌های کاربردی</b></article><article><b>یادداشت و ثبت پیشرفت</b></article><article><b>منابع یادگیری منتخب</b></article><article><b>برنامه رشد شخصی</b></article><article class="rasta-treasure-ai"><b>همراه هوشمند رشد</b></article></div></section>';
   };
   function resultHtml(t,r){
