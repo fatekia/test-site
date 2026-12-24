@@ -155,10 +155,12 @@
     const pkg = state.packages.find(item => (item.path_keys || []).includes(state.path));
     if (!pkg) return '';
     const now = Date.now();
-    const active = packageTestActive(pkg.slug) || state.entitlements.some(row => row.package_id===pkg.id && row.status==="active" && (!row.starts_at || new Date(row.starts_at).getTime()<=now) && (!row.expires_at || new Date(row.expires_at).getTime()>now));
+    const testActive = packageTestActive(pkg.slug);
+    const entitled = state.entitlements.some(row => row.package_id===pkg.id && row.status==="active" && (!row.starts_at || new Date(row.starts_at).getTime()<=now) && (!row.expires_at || new Date(row.expires_at).getTime()>now));
+    const active = testActive || entitled;
     const price = pkg.price_amount == null ? "قیمت هنوز تنظیم نشده" : fa(pkg.price_amount) + (pkg.currency === "IRR" ? " ریال" : "");
     return '<section class="ht-package-offers"><div class="ht-section-title"><div><span class="ht-kicker">بسته اختصاصی مسیر '+esc(PATHS[state.path].name)+'</span><h3>'+esc(pkg.title)+'</h3></div></div>' +
-      '<div class="ht-package-grid"><article class="ht-package-card"><span class="ht-package-state" data-halura-package-state="'+esc(pkg.slug)+'">'+(active?"دسترسی فعال":"آماده خرید آزمایشی")+'</span><p>'+esc(pkg.subtitle || pkg.description || "")+'</p><div class="ht-package-price">'+price+'</div><small>تمام امکانات این گنجینه در همین بسته قرار دارد؛ خرید جداگانه جعبه ابزار وجود ندارد. حالت فعلی فقط برای آزمایش مسیر خرید است.</small><button type="button" class="ht-primary-btn" data-halura-package-button="'+esc(pkg.slug)+'" data-ht-action="package" data-slug="'+esc(pkg.slug)+'">'+(active?"ورود به گنجینه":"شروع خرید آزمایشی")+'</button></article></div></section>';
+      '<div class="ht-package-grid"><article class="ht-package-card"><span class="ht-package-state" data-halura-package-state="'+esc(pkg.slug)+'">'+(testActive?"فعال در حالت آزمایشی":entitled?"دسترسی فعال":"آماده خرید آزمایشی")+'</span><p>'+esc(pkg.subtitle || pkg.description || "")+'</p><div class="ht-package-price">'+price+'</div><small>تمام امکانات این گنجینه در همین بسته قرار دارد؛ خرید جداگانه جعبه ابزار وجود ندارد. شبیه‌سازی خرید فقط مسیر ورود را آزمایش می‌کند؛ نمایش محتوای کامل به دسترسی حساب نیاز دارد.</small><button type="button" class="ht-primary-btn" data-halura-package-button="'+esc(pkg.slug)+'" data-ht-action="package" data-slug="'+esc(pkg.slug)+'">'+(active?"ورود به گنجینه":"شروع خرید آزمایشی")+'</button></article></div></section>';
   }
 
   function canAccessContent(item) {
