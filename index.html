@@ -1041,7 +1041,7 @@ function go(screen, fromPopState = false){
   if(screen === "rasta" || screen === "rasta-detail"){
     document.body.setAttribute("data-halura-path","calm");
   }else if(screen === "pathway" || screen === "pathway-detail"){
-    let routePath=window.haluraPathwayActivePath;
+    let routePath=fromPopState&&history.state?history.state.haluraPath:window.haluraPathwayActivePath;
     try{routePath=routePath||localStorage.getItem("halura_active_pathway");}catch(e){}
     if(["self","rel","work","calm"].includes(routePath)) document.body.setAttribute("data-halura-path",routePath);
   }else if(fromPopState && ["test","result","locked"].includes(screen)){
