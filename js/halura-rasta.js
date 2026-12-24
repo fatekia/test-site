@@ -2,10 +2,10 @@
 (function(){
   "use strict";
   const sections = {
-    balance:{id:"rasta_balance",title:"تعادل در زندگی روزمره",subtitle:"زمان، مسئولیت‌ها و اولویت‌ها",desc:"ببین میان کارها، مسئولیت‌ها، استراحت و خواسته‌های شخصی‌ات چه تعادلی برقرار است.",focus:"شناخت ریتم روزانه و پیدا کردن جا برای اولویت‌های مهم",icon:"◷"},
-    habits:{id:"rasta_habits",title:"عادت‌ها و سبک زندگی",subtitle:"روتین‌ها و انتخاب‌های روزانه",desc:"عادت‌های کوچک و تکرارشونده‌ات را مرور کن و ببین کدام‌یک به زندگی دلخواهت نزدیک‌ترت می‌کنند.",focus:"ساختن عادت‌های کوچک، واقع‌بینانه و پایدار",icon:"↻"},
-    energy:{id:"rasta_energy",title:"انرژی، استراحت و بازیابی",subtitle:"شناخت انرژی و فرصت تجدید قوا",desc:"به کیفیت استراحت، نشانه‌های خستگی و چیزهایی که انرژی‌ات را کم یا زیاد می‌کنند توجه کن.",focus:"شناخت الگوی انرژی و بهتر کردن فرصت‌های بازیابی",icon:"☼"},
-    care:{id:"rasta_care",title:"مراقبت از خود و مدیریت فشار",subtitle:"نیازها، مکث و حمایت",desc:"بررسی کن هنگام شلوغی و فشار روزمره چقدر نیازهایت را می‌شناسی و برای مراقبت از خودت جا باز می‌کنی.",focus:"شناخت نیازها و انتخاب راه‌های امن و شدنی برای مراقبت",icon:"♡"}
+    balance:{id:"rasta_balance",title:"تعادل در زندگی روزمره",subtitle:"زمان، مسئولیت‌ها و اولویت‌ها",desc:"ببین میان کارها، مسئولیت‌ها، استراحت و خواسته‌های شخصی‌ات چه تعادلی برقرار است.",focus:"شناخت ریتم روزانه و پیدا کردن جا برای اولویت‌های مهم",icon:`<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="16"/><path d="M24 14v11l8 5"/><path d="M9 10l4 3M39 10l-4 3"/></svg>`},
+    habits:{id:"rasta_habits",title:"عادت‌ها و سبک زندگی",subtitle:"روتین‌ها و انتخاب‌های روزانه",desc:"عادت‌های کوچک و تکرارشونده‌ات را مرور کن و ببین کدام‌یک به زندگی دلخواهت نزدیک‌ترت می‌کنند.",focus:"ساختن عادت‌های کوچک، واقع‌بینانه و پایدار",icon:`<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M37 20a14 14 0 0 0-25-6l-3 4"/><path d="M9 10v8h8"/><path d="M11 28a14 14 0 0 0 25 6l3-4"/><path d="M39 38v-8h-8"/></svg>`},
+    energy:{id:"rasta_energy",title:"انرژی، استراحت و بازیابی",subtitle:"شناخت انرژی و فرصت تجدید قوا",desc:"به کیفیت استراحت، نشانه‌های خستگی و چیزهایی که انرژی‌ات را کم یا زیاد می‌کنند توجه کن.",focus:"شناخت الگوی انرژی و بهتر کردن فرصت‌های بازیابی",icon:`<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="23" r="8"/><path d="M24 5v5M24 36v7M6 23h5M37 23h5M11 10l4 4M33 32l4 4M37 10l-4 4M15 32l-4 4"/></svg>`},
+    care:{id:"rasta_care",title:"مراقبت از خود و مدیریت فشار",subtitle:"نیازها، مکث و حمایت",desc:"بررسی کن هنگام شلوغی و فشار روزمره چقدر نیازهایت را می‌شناسی و برای مراقبت از خودت جا باز می‌کنی.",focus:"شناخت نیازها و انتخاب راه‌های امن و شدنی برای مراقبت",icon:`<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 39S8 29 8 18a9 9 0 0 1 16-6 9 9 0 0 1 16 6c0 11-16 21-16 21Z"/><path d="M16 24h5l3-6 4 12 3-6h2"/></svg>`}
   };
   const opts=[["تقریباً هرگز",0],["به‌ندرت",1],["گاهی",2],["بیشتر روزها",3]];
   const ease=[["به‌خوبی",0],["معمولاً",1],["گاهی دشوار است",2],["اغلب دشوار است",3]];
@@ -83,7 +83,7 @@
     if(score)score.textContent=avg===null?"—":fa(avg)+" از ۱۰۰";
     if(caption)caption.textContent=done.length?fa(done.length)+" از ۴ بخش ارزیابی شده":"هنوز ارزیابی‌ای تکمیل نکرده‌ای.";
     if(fill)fill.style.width=(avg===null?0:avg)+"%";
-    if(note)note.textContent=avg===null?"با تکمیل هر بخش، برآیند ارزیابی‌های رستا در این نوار نمایش داده می‌شود.": "میانگین شاخص دشواری در "+fa(done.length)+" بخش تکمیل‌شده از ۴ بخش: "+fa(avg)+" از ۱۰۰.";
+    if(note)note.textContent=avg===null?"با تکمیل هر بخش، برآیند ارزیابی‌های رستا در این نوار نمایش داده می‌شود.": "میانگین دشواری گزارش‌شده در "+fa(done.length)+" بخش تکمیل‌شده از ۴ بخش: "+fa(avg)+" از ۱۰۰. این عدد فقط یک نمای کلی توصیفی است.";
     const grid=document.getElementById("rasta-section-grid");if(!grid)return;
     grid.innerHTML=keys.map((key,index)=>{
       const s=sections[key],v=all[key],doneText=v&&v.completed?"ارزیابی تکمیل شده":"هنوز ارزیابی نشده";
