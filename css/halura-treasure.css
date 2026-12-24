@@ -104,3 +104,20 @@
  #screen-treasure .ht-admin-actions>*{flex:1}
  #screen-treasure .ht-header-mark{width:43px;height:43px}
 }
+
+
+/* Draft content review: readable expandable previews in the admin area */
+#screen-treasure .ht-admin-row{grid-template-columns:minmax(0,1fr) auto auto;align-items:start}
+#screen-treasure .ht-admin-row-main{grid-column:1/-1}
+#screen-treasure .ht-admin-preview{grid-column:1/-1;min-width:0;padding:10px 12px;border:1px solid rgba(126,112,86,.14);border-radius:10px;background:#fffdf8;color:var(--text,#514b3d);font-size:.82rem;line-height:1.9}
+#screen-treasure .ht-admin-preview summary{cursor:pointer;color:#8b6948;font-weight:700;list-style-position:inside}
+#screen-treasure .ht-admin-preview p{margin:9px 0;color:var(--muted,#756d60);overflow-wrap:anywhere}
+#screen-treasure .ht-admin-preview ol{margin:7px 0;padding-right:22px;color:var(--muted,#756d60)}
+#screen-treasure .ht-admin-preview li{margin:0 0 7px;padding-right:3px}
+#screen-treasure .ht-admin-preview a{color:#607b57;text-decoration:underline}
+#screen-treasure .ht-admin-preview .ht-safety{padding:9px 11px;border-radius:8px;background:#f8f0e6;color:#815d3f}
+@media(max-width:720px){
+ #screen-treasure .ht-admin-row{grid-template-columns:1fr}
+ #screen-treasure .ht-admin-row-main,#screen-treasure .ht-admin-preview{grid-column:1}
+ #screen-treasure .ht-admin-actions{grid-column:1}
+}
