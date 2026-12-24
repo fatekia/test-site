@@ -274,7 +274,8 @@
       const payload={user_id:user.id,path_key:pathKey,domain_key:key,activity_key:pathKey+":"+key,activity_type:"assessment",status:"completed",progress_data:{pct:all[pathKey+"_"+key].pct,answers:all[pathKey+"_"+key].answers},completed_at:now,updated_at:now};
       const {error}=await db.from("user_activity_progress").upsert(payload,{onConflict:"user_id,activity_key"});
       if(error)console.warn("Halura pathway save:",error.message);
-      const completedCount=getPathSections(pathKey).filter(section=>all[pathKey+"_"+section.key]?.completed).length;\n      await db.from("path_progress").upsert({user_id:user.id,path_key:pathKey,status:completedCount===4?"completed":"in_progress",progress_percent:completedCount*25,current_stage:pathKey+":"+key,last_activity_at:now,updated_at:now},{onConflict:"user_id,path_key"});
+      const completedCount=getPathSections(pathKey).filter(section=>all[pathKey+"_"+section.key]?.completed).length;
+      await db.from("path_progress").upsert({user_id:user.id,path_key:pathKey,status:completedCount===4?"completed":"in_progress",progress_percent:completedCount*25,current_stage:pathKey+":"+key,last_activity_at:now,updated_at:now},{onConflict:"user_id,path_key"});
     }).catch(e=>console.warn("Halura pathway save:",e.message));
   }
   async function syncFromAccount(pathKey){
