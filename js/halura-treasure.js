@@ -119,10 +119,10 @@
       state.full = results[2].data || [];
       state.notes = results[3].data || [];
       state.progress = results[4].data || [];
-      state.rastaScores = Object.fromEntries(state.progress
+      state.rastaScores = state.progress
         .filter(row => row.path_key==="calm" && row.activity_type==="assessment" && row.status==="completed" && String(row.activity_key||"").startsWith("rasta:"))
         .sort((a,b)=>new Date(b.updated_at||0)-new Date(a.updated_at||0))
-        .reduce((latest,row)=>{ const key=String(row.activity_key).slice(6); if(!latest[key]) latest[key]=Math.max(0,Math.min(100,Number(row.progress_data?.pct)||0)); return latest; },{}));
+        .reduce((latest,row)=>{ const key=String(row.activity_key).slice(6); if(!latest[key]) latest[key]=Math.max(0,Math.min(100,Number(row.progress_data?.pct)||0)); return latest; },{});
       state.saved = results[5].data || [];
       state.recommendations = results[6].data || [];
       state.isAdmin = !results[7].error && !!results[7].data;
