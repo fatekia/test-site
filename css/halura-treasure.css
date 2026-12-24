@@ -134,3 +134,21 @@
 #screen-treasure .ht-package-card small{display:block;margin-bottom:12px;color:#8b8172;font-size:.7rem;line-height:1.7}
 #screen-treasure .ht-package-card .ht-primary-btn{width:100%}
 @media(max-width:600px){#screen-treasure .ht-package-offers{padding:14px}#screen-treasure .ht-package-grid{grid-template-columns:1fr}}
+
+
+/* Path navigation is intentionally placed after the current library content. */
+#screen-treasure .ht-other-paths{margin-top:34px;padding-top:22px;border-top:1px solid rgba(126,112,86,.16)}
+#screen-treasure .ht-other-paths .ht-path-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0}
+#screen-treasure .ht-other-paths .ht-path-chip{min-height:84px;justify-content:center;gap:5px;pointer-events:auto}
+#screen-treasure .ht-other-paths .ht-path-chip span{font-size:.72rem;font-weight:800;margin-top:3px}
+#screen-treasure .ht-other-paths .ht-path-chip[data-path="calm"]{background:#f0f6ef;border-color:#dce8da;color:#405c49}
+#screen-treasure .ht-other-paths .ht-path-chip[data-path="self"]{background:#f5f1f9;border-color:#e7deef;color:#665477}
+#screen-treasure .ht-other-paths .ht-path-chip[data-path="rel"]{background:#fbf0f3;border-color:#f0dce3;color:#875767}
+#screen-treasure .ht-other-paths .ht-path-chip[data-path="work"]{background:#eff5f9;border-color:#dce8f0;color:#45657e}
+#screen-treasure .ht-other-paths .ht-path-chip[data-path="calm"]:hover{background:#e5eee5}
+#screen-treasure .ht-other-paths .ht-path-chip[data-path="self"]:hover{background:#eee8f5}
+#screen-treasure .ht-other-paths .ht-path-chip[data-path="rel"]:hover{background:#f7e6eb}
+#screen-treasure .ht-other-paths .ht-path-chip[data-path="work"]:hover{background:#e4edf5}
+#screen-treasure .ht-tabs{position:relative;z-index:2}
+#screen-treasure .ht-tabs button{pointer-events:auto;position:relative;z-index:2}
+@media(max-width:600px){#screen-treasure .ht-other-paths .ht-path-switch{grid-template-columns:1fr}}
