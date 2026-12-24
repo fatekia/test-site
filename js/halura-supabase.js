@@ -97,7 +97,7 @@
     const email = window.prompt("جیمیل اصلی متصل به حساب را وارد کن:");
     if (!email) return;
     const normalizedEmail = email.trim();
-    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(normalizedEmail)) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
       showMessage("لطفاً یک آدرس ایمیل معتبر وارد کن.");
       return;
     }
