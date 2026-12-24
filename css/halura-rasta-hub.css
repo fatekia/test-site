@@ -114,23 +114,17 @@
 }
 
 
-/* Warm orange accent to give Rasta's four dimensions a clearer visual identity */
-.rasta-hub-kicker{color:#bd7839}
-.rasta-hub-intro h3{color:#c47b3d;margin:0 auto 4px;font-size:clamp(1.02rem,2.7vw,1.2rem);font-weight:800}
-.rasta-section-number{color:#bd7839;font-weight:700}
-.rasta-section-icon{background:#f7e7d6!important;color:#bd7133!important;border:1px solid #efd2b5}
-.rasta-section-card h3{color:#a96530}
-.rasta-section-card-foot b{color:#b96f34}
-.rasta-detail-card h2{color:#a96530}
-.rasta-detail-steps>div>span{background:#f8e9d9;color:#b96f34}
-.rasta-detail-steps b{color:#9e6638}
-.rasta-detail-focus{background:#f8eadb;color:#98653a}
-.rasta-toolkit-preview h4{color:#a96530}
-@media(min-width:651px){
- .rasta-section-icon{background:#f4dfca!important;color:#a96530!important}
- .rasta-section-card h3{color:#a96530}
-}
-
+/* Restore Rasta's botanical green identity across headings, icons and actions. */
+.rasta-hub-kicker{color:#71866a}
+.rasta-section-number{color:#82917d;font-weight:700}
+.rasta-section-icon{background:#e5eee1!important;color:#526e4e!important;border:1px solid #d5e4d0}
+.rasta-section-card h3,.rasta-detail-card h2{color:#405640}
+.rasta-detail-steps>div>span{background:#e8f0e5;color:#5e7958}
+.rasta-detail-steps b{color:#50634b}
+.rasta-detail-focus{background:#e5eee1;color:#566b50}
+.rasta-toolkit-preview h4{color:#405640}
+.rasta-section-enter,.rasta-detail-start,.rasta-detail-retake,.rasta-result-retake{background:#718b6b!important;border-color:#718b6b!important;color:#fff!important}
+.rasta-section-enter:hover,.rasta-detail-start:hover,.rasta-detail-retake:hover,.rasta-result-retake:hover{background:#5f795a!important;border-color:#5f795a!important;color:#fff!important}
 
 /* Personal growth map: clear assessment, result and package states */
 .rasta-map-status{display:grid;gap:8px;margin:15px 0 12px;padding:13px;border:1px solid #e8dfd1;border-radius:14px;background:rgba(255,255,255,.72)}
