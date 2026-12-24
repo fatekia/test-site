@@ -173,3 +173,47 @@ body[data-halura-path="calm"] #screen-rasta .rasta-section-card,
 body[data-halura-path="calm"] #screen-rasta-detail .rasta-detail-card{
   background:rgba(255,255,255,.88)!important;
 }
+
+
+/* Halura Treasure identity: warm champagne gold, independent from pathway colors. */
+.halura-treasure,
+#screen-result .halura-treasure{
+  background:linear-gradient(145deg,#fffaf0 0%,#f8edcf 100%)!important;
+  border:1px solid #e8d39b!important;
+  box-shadow:0 10px 26px rgba(151,116,43,.09)!important;
+}
+.halura-treasure>h4{color:#946d24!important}
+.halura-treasure .rasta-treasure-kicker{color:#a67b27!important}
+.halura-treasure .rasta-treasure-intro{color:#756342!important}
+.halura-treasure .rasta-treasure-grid article{
+  background:rgba(255,255,255,.78)!important;
+  border-color:#eadbb5!important;
+}
+.halura-treasure .rasta-treasure-grid article b{color:#806020!important}
+.halura-treasure .rasta-treasure-grid article p{color:#75684e!important}
+.halura-treasure .rasta-treasure-grid article span{color:#9a7c43!important}
+.halura-treasure .rasta-treasure-grid .rasta-treasure-ai{
+  background:#f4e7c4!important;border-color:#e4cc8d!important;
+}
+.halura-treasure .rasta-treasure-price{
+  background:#efdfb4!important;border:1px solid #e5ce91!important;
+}
+.halura-treasure .rasta-treasure-price b{color:#74551d!important}
+.halura-treasure .rasta-treasure-price strong{color:#8e6416!important}
+.halura-treasure .rasta-treasure-price .rasta-buy-soon{
+  background:#d8bd78!important;color:#604718!important;
+}
+.halura-treasure .rasta-coming-soon{
+  background:rgba(255,255,255,.58)!important;color:#776846!important;
+  border:1px solid rgba(198,166,94,.28)!important;
+}
+.halura-treasure-card{
+  background:linear-gradient(145deg,#fffaf0 0%,#f5e8c6 100%)!important;
+  border:1px solid #e5cf96!important;
+  box-shadow:0 9px 24px rgba(151,116,43,.10)!important;
+}
+.halura-treasure-card h5{color:#8c6824!important}
+.halura-treasure-card .rasta-offer-kicker{color:#9a7b42!important}
+.halura-treasure-card .rasta-offer-status{
+  background:#efe0b7!important;color:#795d25!important;
+}
