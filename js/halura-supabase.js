@@ -93,6 +93,23 @@
     await loadProgress();
   };
 
+  window.doPasswordRecovery = async function () {
+    const email = window.prompt("جیمیل اصلی متصل به حساب را وارد کن:");
+    if (!email) return;
+    const normalizedEmail = email.trim();
+    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(normalizedEmail)) {
+      showMessage("لطفاً یک آدرس ایمیل معتبر وارد کن.");
+      return;
+    }
+    const redirectTo = window.location.origin + window.location.pathname;
+    const { error } = await db.auth.resetPasswordForEmail(normalizedEmail, { redirectTo });
+    if (error) {
+      showMessage("ارسال لینک بازیابی انجام نشد: " + error.message);
+      return;
+    }
+    showMessage("اگر این جیمیل به حساب متصل باشد، لینک بازیابی رمز برای آن ارسال می‌شود. پوشه هرزنامه را هم بررسی کن.");
+  };
+
   window.logout = async function () {
     const { error } = await db.auth.signOut();
     if (error) { showMessage("خروج انجام نشد: " + error.message); return; }
@@ -225,9 +242,19 @@
     if (currentSession) await loadProgress();
   });
 
-  db.auth.onAuthStateChange((_event, session) => {
+  db.auth.onAuthStateChange(async (event, session) => {
     currentSession = session;
     window.updateAuth();
+    if (event === "PASSWORD_RECOVERY" && session) {
+      const newPassword = window.prompt("رمز عبور جدید را وارد کن (حداقل ۶ نویسه):");
+      if (newPassword && newPassword.length >= 6) {
+        const { error } = await db.auth.updateUser({ password: newPassword });
+        if (error) showMessage("تغییر رمز انجام نشد: " + error.message);
+        else showMessage("رمز عبور حساب با موفقیت تغییر کرد.");
+      } else if (newPassword !== null) {
+        showMessage("رمز عبور باید حداقل ۶ نویسه باشد.");
+      }
+    }
     if (session) setTimeout(loadProgress, 0);
   });
 })();
