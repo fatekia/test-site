@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="css/halura-treasure.css?v=1">
 <link rel="stylesheet" href="css/halura-path-colors.css?v=3">
 <link rel="stylesheet" href="css/halura-rasta-result.css?v=14">
-<link rel="stylesheet" href="css/halura-rasta-hub.css?v=10">
+<link rel="stylesheet" href="css/halura-rasta-hub.css?v=11">
 <link rel="stylesheet" href="css/halura-pathways.css?v=11">
 </head>
 <body>
@@ -1265,7 +1265,7 @@ function renderQ(){
     const b = document.createElement("button");
     b.type = "button"; b.className = "opt" + (answers[qi] === i ? " sel" : "");
     b.setAttribute("aria-pressed",answers[qi]===i?"true":"false");
-    b.innerHTML = `<span class="k">${keys[i]}</span><span class="opt-label">${opt[0]}</span>`;
+    b.innerHTML = `<span class="k" aria-hidden="true">${keys[i]}</span><span class="opt-label">${opt[0]}</span>`;
     b.onclick = () => { answers[qi] = i; saveHaluraRouteState("test"); renderQ(); };
     box.appendChild(b);
   });
@@ -1755,8 +1755,8 @@ initParallax();
 <script src="js/halura-supabase.js?v=5"></script>
 <script src="js/halura-dashboard.js?v=10"></script>
 <script src="js/halura-treasure.js?v=2"></script>
-<script src="js/halura-rasta.js?v=15"></script>
-<script src="js/halura-pathways.js?v=11"></script>
+<script src="js/halura-rasta.js?v=16"></script>
+<script src="js/halura-pathways.js?v=12"></script>
  <!-- جعبه ابزار رستا اکنون مستقیماً در صفحه نتیجه ارزیابی نمایش داده می‌شود. -->
 <script>
 (function(){
