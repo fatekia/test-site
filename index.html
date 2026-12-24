@@ -1730,28 +1730,28 @@ initParallax();
   let saved=null;
   try{saved=JSON.parse(sessionStorage.getItem("halura_route_state")||"null");}catch(e){}
   const hash=(location.hash.match(/^#view-([a-z0-9-]+)$/i)||[])[1];
-  const screen=(hash|| (saved&&saved.screen) || "home");
-  if(saved&&saved.path&&typeof window.selectPathTab==="function")window.selectPathTab(saved.path,true);
-  if(saved&&saved.test&&window.TESTS&&window.TESTS[saved.test]){
-    window.cur=saved.test;
-    window.qi=Math.max(0,Math.min(Number(saved.qi)||0,window.TESTS[saved.test].questions.length-1));
-    window.answers=Array.isArray(saved.answers)?saved.answers.slice(0,window.TESTS[saved.test].questions.length):[];
-    while(window.answers.length<window.TESTS[saved.test].questions.length)window.answers.push(null);
+  const pathHash=(location.hash.match(/^#path-(calm|self|rel|work)$/i)||[])[1];
+  const screen=(hash||(saved&&saved.screen)||"home");
+  if(saved&&saved.path&&typeof selectPathTab==="function")selectPathTab(saved.path,true);
+  if(saved&&saved.test&&TESTS[saved.test]){
+    cur=saved.test;
+    qi=Math.max(0,Math.min(Number(saved.qi)||0,TESTS[saved.test].questions.length-1));
+    answers=Array.isArray(saved.answers)?saved.answers.slice(0,TESTS[saved.test].questions.length):[];
+    while(answers.length<TESTS[saved.test].questions.length)answers.push(null);
   }
-  if(screen==="test"&&saved&&saved.test&&window.TESTS&&window.TESTS[saved.test]){
-    window.renderQ();window.go("test",true);
-  }else if(screen==="result"&&saved&&saved.test&&window.TESTS&&window.TESTS[saved.test]&&window.answers&&window.answers.every(v=>v!==null)){
-    window.showResult();window.go("result",true);
+  if(screen==="test"&&saved&&saved.test&&TESTS[saved.test]){
+    renderQ();go("test",true);
+  }else if(screen==="result"&&saved&&saved.test&&TESTS[saved.test]&&answers.length&&answers.every(v=>v!==null)){
+    showResult();go("result",true);
   }else if(screen==="rasta-detail"){
     let key="balance";try{key=sessionStorage.getItem("halura_rasta_active_section")||key;}catch(e){}
-    if(window.openRastaSection)window.openRastaSection(key);
-  }else if(screen&&document.getElementById("screen-"+screen)){
-    window.go(screen,true);
-  }else if(hash==="path-calm"||hash==="path-self"||hash==="path-rel"||hash==="path-work"){
-    window.go("home",true);
-    if(window.selectPathTab)window.selectPathTab(hash.replace("path-",""),true);
+    if(typeof window.openRastaSection==="function")window.openRastaSection(key);
+  }else if(screen&&$("screen-"+screen)){
+    go(screen,true);
+  }else if(pathHash){
+    go("home",true);selectPathTab(pathHash,true);
   }else{
-    window.go("home",true);
+    go("home",true);
   }
 })();
 </script>
