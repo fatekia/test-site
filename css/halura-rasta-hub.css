@@ -130,3 +130,14 @@
  .rasta-section-icon{background:#f4dfca!important;color:#a96530!important}
  .rasta-section-card h3{color:#a96530}
 }
+
+
+/* Personal growth map: clear assessment, result and package states */
+.rasta-map-status{display:grid;gap:8px;margin:15px 0 12px;padding:13px;border:1px solid #e8dfd1;border-radius:14px;background:rgba(255,255,255,.72)}
+.rasta-map-status>div{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;font-size:.75rem;line-height:1.7}
+.rasta-map-status span{color:#81786a;flex:0 0 auto}
+.rasta-map-status b{color:#665b4c;text-align:left;font-weight:700}
+.rasta-map-score{margin:0 0 12px;color:#a96530;font-size:.76rem;font-weight:700}
+.rasta-treasure-locked article{min-height:54px;display:flex;align-items:center}
+.rasta-treasure-locked article b:before{content:"⌑";display:inline-block;margin-left:8px;color:#b87943;font-size:1rem}
+@media(max-width:600px){.rasta-map-status{padding:11px}.rasta-map-status>div{font-size:.73rem}}
