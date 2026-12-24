@@ -324,7 +324,9 @@
     if(originalStartPath)originalStartPath(pathKey);
   };
   window.openPathTests=function(){if(activePath==="calm"){window.openRastaHub();return;}if(PATH_META[activePath])openHub(activePath);else window.startPathAssessment(activePath);};
-  const previousOpenGrowthPath=window.openGrowthPath;\n  window.openGrowthPath=function(pathKey){if(pathKey==="calm"&&typeof window.openRastaHub==="function"){window.openRastaHub();return;}if(PATH_META[pathKey]){openHub(pathKey);return;}if(previousOpenGrowthPath)previousOpenGrowthPath(pathKey);};\n  window.openHaluraPathHub=openHub;
+  const previousOpenGrowthPath=window.openGrowthPath;
+  window.openGrowthPath=function(pathKey){if(pathKey==="calm"&&typeof window.openRastaHub==="function"){window.openRastaHub();return;}if(PATH_META[pathKey]){openHub(pathKey);return;}if(previousOpenGrowthPath)previousOpenGrowthPath(pathKey);};
+  window.openHaluraPathHub=openHub;
   window.openHaluraPathSection=openSection;
   window.continueHaluraPathSection=continueSection;
   window.retakeHaluraPathSection=startSection;
