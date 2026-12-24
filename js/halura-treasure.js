@@ -102,6 +102,7 @@
     const tabs = [
       ["library","کتابخانه گنجینه","library"],
       ["notes","یادداشت‌های من","notebook-pen"],
+      ["saved","ذخیره‌شده‌ها","bookmark"],
       ["progress","دفتر پیشرفت","chart-no-axes-combined"]
     ];
     if (state.isAdmin) tabs.push(["admin","مدیریت محتوا","settings"]);
@@ -116,6 +117,7 @@
 
   function renderTab() {
     if (state.tab==="notes") return renderNotes();
+    if (state.tab==="saved") return renderSaved();
     if (state.tab==="progress") return renderProgress();
     if (state.tab==="admin" && state.isAdmin) return renderAdmin();
     return renderLibrary();
@@ -197,6 +199,15 @@
       '<div class="ht-notes-list">' + (noteCards || '<div class="ht-empty"><h3>هنوز یادداشتی ثبت نکرده‌ای.</h3><p>هر ایده یا آموخته‌ای را می‌توانی اینجا نگه داری.</p></div>') + '</div></section>';
   }
 
+  function renderSaved() {
+    const ids = savedSet();
+    const full = fullById();
+    const items = state.catalog.filter(item => ids.has(item.id));
+    return '<section class="ht-saved"><div class="ht-section-title"><div><span class="ht-kicker">برای بعد نگه داشته‌ای</span><h3>محتوای ذخیره‌شده</h3></div><span class="ht-count">' + fa(items.length) + ' عنوان</span></div>' +
+      (items.length ? '<div class="ht-content-grid">' + items.map(item=>renderContentCard(item,full[item.id])).join("") + '</div>' : '<div class="ht-empty"><h3>هنوز محتوایی ذخیره نکرده‌ای.</h3><p>از کتابخانه گنجینه می‌توانی هر عنوانی را برای بعد نگه داری.</p></div>') +
+      '</section>';
+  }
+
   function renderProgress() {
     const completed = state.progress.filter(row => row.status==="completed").length;
     const inProgress = state.progress.filter(row => row.status==="in_progress").length;
@@ -222,7 +233,7 @@
         '<label>عنوان محتوا<input name="title" required maxlength="160"></label>' +
         '<label>نوع محتوا<select name="content_type"><option value="book">کتاب</option><option value="exercise">تمرین</option><option value="article">آموزش</option><option value="course">برنامه رشد</option><option value="movement">فعالیت</option><option value="breathing">تنفس</option><option value="audio">صوت</option></select></label>' +
         '<label>مسیر<select name="path_key">' + Object.keys(PATHS).map(k=>'<option value="'+k+'">'+PATHS[k].name+'</option>').join("") + '</select></label>' +
-        '<label>دسته‌بندی<select name="category_id">' + state.categories.map(c=>'<option data-path="'+c.path_key+'" value="'+c.id+'">'+esc(PATHS[c.path_key]?.name||"")+' · '+esc(c.title)+'</option>').join("") + '</select></label>' +
+        '<label>دسته‌بندی<select name="category_id">' + state.categories.map(c=>'<option data-path="'+c.path_key+'" data-slug="'+c.slug+'" value="'+c.id+'">'+esc(PATHS[c.path_key]?.name||"")+' · '+esc(c.title)+'</option>').join("") + '</select></label>' +
         '<label>نویسنده / پدیدآورنده<input name="creator" maxlength="160"></label>' +
         '<label>مدت زمان (دقیقه)<input name="duration" type="number" min="1" max="240"></label>' +
         '<label>سطح<select name="difficulty"><option value="beginner">مقدماتی</option><option value="intermediate">متوسط</option><option value="advanced">پیشرفته</option></select></label>' +
@@ -353,6 +364,21 @@
     await loadTreasure(); state.tab="admin"; render();
   }
 
+  function syncAdminCategoryOptions() {
+    const form = root()?.querySelector("#ht-admin-form");
+    if (!form) return;
+    const pathKey = form.elements.path_key.value;
+    const type = form.elements.content_type.value;
+    const slugByType = {book:"books",exercise:"exercises",breathing:"exercises",movement:"activities",audio:"audio",course:"programs",article:"lessons"};
+    const expected = slugByType[type];
+    const select = form.elements.category_id;
+    Array.from(select.options).forEach(option => {
+      option.disabled = option.dataset.path !== pathKey || option.dataset.slug !== expected;
+    });
+    const first = Array.from(select.options).find(option=>!option.disabled);
+    if (first && select.selectedOptions[0]?.disabled) select.value = first.value;
+  }
+
   function bindEvents() {
     const el = root();
     if (!el || el.dataset.bound==="true") return;
@@ -374,6 +400,7 @@
     });
     el.addEventListener("change", event => {
       if (event.target.id==="ht-category") { state.category=event.target.value; render(); }
+      if (event.target.closest("#ht-admin-form") && ["path_key","content_type"].includes(event.target.name)) syncAdminCategoryOptions();
     });
     el.addEventListener("submit", async event => {
       if (event.target.id==="ht-note-form") { event.preventDefault(); await saveNote(event.target); }
@@ -382,7 +409,7 @@
   }
 
   const originalRender = render;
-  render = function() { originalRender(); bindEvents(); };
+  render = function() { originalRender(); bindEvents(); syncAdminCategoryOptions(); };
 
   if (document.readyState==="loading") document.addEventListener("DOMContentLoaded",bindEvents);
   else bindEvents();
