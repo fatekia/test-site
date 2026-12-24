@@ -307,11 +307,11 @@
       </div>
       <div id="formSignup" class="auth-form">
         <input id="suUsername" placeholder="نام کاربری یا جیمیل" autocomplete="username" maxlength="254">
-        <input id="suPass" placeholder="رمز عبور (حداقل ۶ حرف)" type="password" autocomplete="new-password" dir="ltr">
+        <input id="suPass" placeholder="رمز عبور (حداقل ۸ نویسه)" type="password" autocomplete="new-password" dir="ltr">
         <button class="btn btn-primary" onclick="doSignup()">ساخت حساب رایگان</button>
       </div>
       <div id="formLogin" class="auth-form" style="display:none">
-        <input id="liUsername" placeholder="نام کاربری یا جیمیل" type="text" autocomplete="username">
+        <input id="liUsername" placeholder="جیمیل یا نام کاربری حساب قدیمی" type="text" autocomplete="username">
         <input id="liPass" placeholder="رمز عبور" type="password" autocomplete="current-password" dir="ltr">
         <button class="btn btn-primary" onclick="doLogin()">ورود</button>
         <button type="button" class="back-link" onclick="doPasswordRecovery()" style="margin-top:12px">فراموشی رمز عبور؟</button>
@@ -341,6 +341,7 @@
 <footer class="halura-footer">
   <div class="footer-inner">
     <div class="footer-brand"><b>هالورا</b><span>Halura</span><p>هالورا همراه رشد همه‌جانبه توست؛ از شناخت خودت تا پرورش ذهن، سلامت، روابط و توانمندی‌هایت.</p></div>
+    <div class="footer-contact"><b>ارتباط با ما</b><a href="mailto:Fatekia10@gmail.com" dir="ltr">Fatekia10@gmail.com</a></div>
     <p class="footer-note">محتوای هالورا برای خودآگاهی و یادگیری است و جایگزین تشخیص، درمان یا مشاوره تخصصی نیست.</p>
     <div class="footer-copy">© هالورا</div>
   </div>
@@ -792,7 +793,7 @@ initParallax();
 </script>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script>
-<script src="js/halura-supabase.js?v=10"></script>
+<script src="js/halura-supabase.js?v=11"></script>
 <script src="js/halura-dashboard.js?v=10"></script>
 <script src="js/halura-treasure.js?v=2"></script>
 <script src="js/halura-rasta.js?v=16"></script>
