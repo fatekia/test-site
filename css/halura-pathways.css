@@ -495,3 +495,205 @@ body>.screen .hl-pathway-detail-wrap{max-width:980px!important}
 #screen-pathway .hl-section-card .rasta-section-icon svg{display:block!important;width:25px!important;height:25px!important}
 #screen-pathway .hl-section-card .rasta-section-subtitle{display:block!important;margin:5px 0 18px!important}
 #screen-pathway .hl-section-card .rasta-section-enter{margin-top:auto!important}
+
+
+/* Complete pathway-specific accent system: apply each path's second color
+   to its detail, assessment, result and treasure UI. Rasta remains unchanged. */
+body[data-halura-path="self"]{
+  --hl-accent:#9673b8;
+  --hl-accent-soft:#eee4f6;
+  --hl-accent-deep:#70518f;
+  --hl-accent-border:#d9c9e8;
+  --hl-accent-wash:#f7f2fa;
+}
+body[data-halura-path="rel"]{
+  --hl-accent:#d77e9b;
+  --hl-accent-soft:#f9e5ec;
+  --hl-accent-deep:#a94e70;
+  --hl-accent-border:#edcbd8;
+  --hl-accent-wash:#fff6f9;
+}
+body[data-halura-path="work"]{
+  --hl-accent:#5794bd;
+  --hl-accent-soft:#e2f0f8;
+  --hl-accent-deep:#356d96;
+  --hl-accent-border:#c9deeb;
+  --hl-accent-wash:#f4f9fc;
+}
+
+/* Assessment-detail cards and focus panels */
+body[data-halura-path="self"] #screen-pathway-detail .rasta-detail-card,
+body[data-halura-path="rel"] #screen-pathway-detail .rasta-detail-card,
+body[data-halura-path="work"] #screen-pathway-detail .rasta-detail-card{
+  border-color:var(--hl-accent-border)!important;
+  background:linear-gradient(150deg,#fff,var(--hl-accent-wash))!important;
+}
+body[data-halura-path="self"] #screen-pathway-detail .rasta-detail-card h2,
+body[data-halura-path="rel"] #screen-pathway-detail .rasta-detail-card h2,
+body[data-halura-path="work"] #screen-pathway-detail .rasta-detail-card h2{
+  color:var(--hl-accent-deep)!important;
+}
+body[data-halura-path="self"] #screen-pathway-detail .rasta-detail-focus,
+body[data-halura-path="self"] #screen-pathway-detail .hl-focus,
+body[data-halura-path="rel"] #screen-pathway-detail .rasta-detail-focus,
+body[data-halura-path="rel"] #screen-pathway-detail .hl-focus,
+body[data-halura-path="work"] #screen-pathway-detail .rasta-detail-focus,
+body[data-halura-path="work"] #screen-pathway-detail .hl-focus{
+  border-color:var(--hl-accent)!important;
+  background:var(--hl-accent-soft)!important;
+  color:var(--hl-accent-deep)!important;
+}
+body[data-halura-path="self"] #screen-pathway-detail .rasta-detail-start,
+body[data-halura-path="rel"] #screen-pathway-detail .rasta-detail-start,
+body[data-halura-path="work"] #screen-pathway-detail .rasta-detail-start{
+  background:var(--hl-accent)!important;
+  border-color:var(--hl-accent)!important;
+}
+body[data-halura-path="self"] #screen-pathway-detail .rasta-detail-start:hover,
+body[data-halura-path="rel"] #screen-pathway-detail .rasta-detail-start:hover,
+body[data-halura-path="work"] #screen-pathway-detail .rasta-detail-start:hover{
+  background:var(--hl-accent-deep)!important;
+}
+
+/* Actual questionnaire screen: card frame, progress and navigation controls */
+body[data-halura-path="self"] #screen-test .test-box,
+body[data-halura-path="rel"] #screen-test .test-box,
+body[data-halura-path="work"] #screen-test .test-box{
+  border-color:var(--hl-accent-border)!important;
+  background:linear-gradient(155deg,#fff 0%,var(--hl-accent-wash) 100%)!important;
+  box-shadow:0 10px 28px rgba(70,60,80,.055)!important;
+}
+body[data-halura-path="self"] #screen-test .progress,
+body[data-halura-path="rel"] #screen-test .progress,
+body[data-halura-path="work"] #screen-test .progress{
+  background:var(--hl-accent-soft)!important;
+}
+body[data-halura-path="self"] #screen-test .progress span,
+body[data-halura-path="rel"] #screen-test .progress span,
+body[data-halura-path="work"] #screen-test .progress span{
+  background:var(--hl-accent)!important;
+}
+body[data-halura-path="self"] #screen-test .q-card,
+body[data-halura-path="rel"] #screen-test .q-card,
+body[data-halura-path="work"] #screen-test .q-card{
+  border-color:var(--hl-accent-border)!important;
+  background:rgba(255,255,255,.92)!important;
+}
+body[data-halura-path="self"] #screen-test .q-card h3,
+body[data-halura-path="rel"] #screen-test .q-card h3,
+body[data-halura-path="work"] #screen-test .q-card h3{
+  color:var(--hl-accent-deep)!important;
+}
+body[data-halura-path="self"] #screen-test .test-nav .btn,
+body[data-halura-path="rel"] #screen-test .test-nav .btn,
+body[data-halura-path="work"] #screen-test .test-nav .btn{
+  background:var(--hl-accent)!important;
+  border-color:var(--hl-accent)!important;
+}
+body[data-halura-path="self"] #screen-test .test-nav .btn:hover,
+body[data-halura-path="rel"] #screen-test .test-nav .btn:hover,
+body[data-halura-path="work"] #screen-test .test-nav .btn:hover{
+  background:var(--hl-accent-deep)!important;
+}
+
+/* Result spectrum, summary, recommendation and treasure panels */
+body[data-halura-path="self"] #screen-result #r-card .rasta-spectrum,
+body[data-halura-path="rel"] #screen-result #r-card .rasta-spectrum,
+body[data-halura-path="work"] #screen-result #r-card .rasta-spectrum{
+  background:var(--hl-accent-wash)!important;
+  border-color:var(--hl-accent-border)!important;
+}
+body[data-halura-path="self"] #screen-result #r-card .rasta-spectrum-track,
+body[data-halura-path="rel"] #screen-result #r-card .rasta-spectrum-track,
+body[data-halura-path="work"] #screen-result #r-card .rasta-spectrum-track{
+  background:linear-gradient(90deg,var(--hl-accent-soft),var(--hl-accent))!important;
+}
+body[data-halura-path="self"] #screen-result #r-card .rasta-spectrum-marker,
+body[data-halura-path="rel"] #screen-result #r-card .rasta-spectrum-marker,
+body[data-halura-path="work"] #screen-result #r-card .rasta-spectrum-marker{
+  background:var(--hl-accent-deep)!important;
+  box-shadow:0 0 0 3px var(--hl-accent-soft)!important;
+}
+body[data-halura-path="self"] #screen-result #r-card .rasta-result-summary,
+body[data-halura-path="rel"] #screen-result #r-card .rasta-result-summary,
+body[data-halura-path="work"] #screen-result #r-card .rasta-result-summary{
+  border-right:3px solid var(--hl-accent)!important;
+  background:transparent!important;
+}
+body[data-halura-path="self"] #screen-result #r-card .rasta-result-summary .rasta-eyebrow,
+body[data-halura-path="self"] #screen-result #r-card .rasta-recommendation .rasta-eyebrow,
+body[data-halura-path="self"] #screen-result #r-card .rasta-treasure-kicker,
+body[data-halura-path="rel"] #screen-result #r-card .rasta-result-summary .rasta-eyebrow,
+body[data-halura-path="rel"] #screen-result #r-card .rasta-recommendation .rasta-eyebrow,
+body[data-halura-path="rel"] #screen-result #r-card .rasta-treasure-kicker,
+body[data-halura-path="work"] #screen-result #r-card .rasta-result-summary .rasta-eyebrow,
+body[data-halura-path="work"] #screen-result #r-card .rasta-recommendation .rasta-eyebrow,
+body[data-halura-path="work"] #screen-result #r-card .rasta-treasure-kicker{
+  color:var(--hl-accent-deep)!important;
+}
+body[data-halura-path="self"] #screen-result #r-card .rasta-result-summary h3,
+body[data-halura-path="self"] #screen-result #r-card .rasta-recommendation h4,
+body[data-halura-path="self"] #screen-result #r-card .rasta-treasure h4,
+body[data-halura-path="rel"] #screen-result #r-card .rasta-result-summary h3,
+body[data-halura-path="rel"] #screen-result #r-card .rasta-recommendation h4,
+body[data-halura-path="rel"] #screen-result #r-card .rasta-treasure h4,
+body[data-halura-path="work"] #screen-result #r-card .rasta-result-summary h3,
+body[data-halura-path="work"] #screen-result #r-card .rasta-recommendation h4,
+body[data-halura-path="work"] #screen-result #r-card .rasta-treasure h4{
+  color:var(--hl-accent-deep)!important;
+}
+body[data-halura-path="self"] #screen-result #r-card .rasta-recommendation,
+body[data-halura-path="self"] #screen-result #r-card .rasta-treasure,
+body[data-halura-path="rel"] #screen-result #r-card .rasta-recommendation,
+body[data-halura-path="rel"] #screen-result #r-card .rasta-treasure,
+body[data-halura-path="work"] #screen-result #r-card .rasta-recommendation,
+body[data-halura-path="work"] #screen-result #r-card .rasta-treasure{
+  background:linear-gradient(145deg,#fff,var(--hl-accent-wash))!important;
+  border:1px solid var(--hl-accent-border)!important;
+  box-shadow:0 9px 24px rgba(70,60,80,.045)!important;
+}
+body[data-halura-path="self"] #screen-result #r-card .rasta-treasure-grid article,
+body[data-halura-path="rel"] #screen-result #r-card .rasta-treasure-grid article,
+body[data-halura-path="work"] #screen-result #r-card .rasta-treasure-grid article{
+  background:rgba(255,255,255,.82)!important;
+  border-color:var(--hl-accent-border)!important;
+}
+body[data-halura-path="self"] #screen-result #r-card .rasta-treasure-grid article b,
+body[data-halura-path="rel"] #screen-result #r-card .rasta-treasure-grid article b,
+body[data-halura-path="work"] #screen-result #r-card .rasta-treasure-grid article b{
+  color:var(--hl-accent-deep)!important;
+}
+body[data-halura-path="self"] #screen-result #r-card .rasta-treasure-grid .rasta-treasure-ai,
+body[data-halura-path="rel"] #screen-result #r-card .rasta-treasure-grid .rasta-treasure-ai,
+body[data-halura-path="work"] #screen-result #r-card .rasta-treasure-grid .rasta-treasure-ai{
+  background:var(--hl-accent-soft)!important;
+  border-color:var(--hl-accent-border)!important;
+}
+body[data-halura-path="self"] #screen-result #r-card .rasta-treasure-price,
+body[data-halura-path="rel"] #screen-result #r-card .rasta-treasure-price,
+body[data-halura-path="work"] #screen-result #r-card .rasta-treasure-price{
+  background:var(--hl-accent-soft)!important;
+  border-color:var(--hl-accent-border)!important;
+}
+body[data-halura-path="self"] #screen-result #r-card .rasta-test-buy,
+body[data-halura-path="rel"] #screen-result #r-card .rasta-test-buy,
+body[data-halura-path="work"] #screen-result #r-card .rasta-test-buy{
+  background:var(--hl-accent)!important;
+  border-color:var(--hl-accent)!important;
+  color:#fff!important;
+}
+body[data-halura-path="self"] #screen-result #r-card .rasta-test-buy:hover,
+body[data-halura-path="rel"] #screen-result #r-card .rasta-test-buy:hover,
+body[data-halura-path="work"] #screen-result #r-card .rasta-test-buy:hover{
+  background:var(--hl-accent-deep)!important;
+  border-color:var(--hl-accent-deep)!important;
+}
+body[data-halura-path="self"] #screen-result #r-card .rasta-result-retake,
+body[data-halura-path="rel"] #screen-result #r-card .rasta-result-retake,
+body[data-halura-path="work"] #screen-result #r-card .rasta-result-retake{
+  color:var(--hl-accent-deep)!important;
+  border-color:var(--hl-accent-border)!important;
+  background:var(--hl-accent-wash)!important;
+}
+
+/* Keep the Rasta orange/green palette untouched. */
