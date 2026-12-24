@@ -145,3 +145,7 @@
 .rasta-result-actions{display:flex;justify-content:flex-end;margin:18px 0 4px}
 .rasta-result-retake{min-height:44px;padding:10px 20px;border:1px solid #d8c6b5;border-radius:13px;background:#fffaf5;color:#8b6245;font:inherit;font-weight:700;cursor:pointer}
 .rasta-result-retake:hover{background:#f8eee5}
+
+
+.rasta-start-hint{display:block!important;max-width:560px;color:#8a765e!important;font-size:.8rem!important;line-height:1.9;margin-top:3px}
+.rasta-overall-top>div{gap:7px!important}
