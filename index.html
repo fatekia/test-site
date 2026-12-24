@@ -1725,5 +1725,35 @@ initParallax();
 <script src="js/halura-dashboard.js?v=9"></script>
 <script src="js/halura-rasta.js?v=8"></script>
  <!-- جعبه ابزار رستا اکنون مستقیماً در صفحه نتیجه ارزیابی نمایش داده می‌شود. -->
+<script>
+(function(){
+  let saved=null;
+  try{saved=JSON.parse(sessionStorage.getItem("halura_route_state")||"null");}catch(e){}
+  const hash=(location.hash.match(/^#view-([a-z0-9-]+)$/i)||[])[1];
+  const screen=(hash|| (saved&&saved.screen) || "home");
+  if(saved&&saved.path&&typeof window.selectPathTab==="function")window.selectPathTab(saved.path,true);
+  if(saved&&saved.test&&window.TESTS&&window.TESTS[saved.test]){
+    window.cur=saved.test;
+    window.qi=Math.max(0,Math.min(Number(saved.qi)||0,window.TESTS[saved.test].questions.length-1));
+    window.answers=Array.isArray(saved.answers)?saved.answers.slice(0,window.TESTS[saved.test].questions.length):[];
+    while(window.answers.length<window.TESTS[saved.test].questions.length)window.answers.push(null);
+  }
+  if(screen==="test"&&saved&&saved.test&&window.TESTS&&window.TESTS[saved.test]){
+    window.renderQ();window.go("test",true);
+  }else if(screen==="result"&&saved&&saved.test&&window.TESTS&&window.TESTS[saved.test]&&window.answers&&window.answers.every(v=>v!==null)){
+    window.showResult();window.go("result",true);
+  }else if(screen==="rasta-detail"){
+    let key="balance";try{key=sessionStorage.getItem("halura_rasta_active_section")||key;}catch(e){}
+    if(window.openRastaSection)window.openRastaSection(key);
+  }else if(screen&&document.getElementById("screen-"+screen)){
+    window.go(screen,true);
+  }else if(hash==="path-calm"||hash==="path-self"||hash==="path-rel"||hash==="path-work"){
+    window.go("home",true);
+    if(window.selectPathTab)window.selectPathTab(hash.replace("path-",""),true);
+  }else{
+    window.go("home",true);
+  }
+})();
+</script>
 </body>
 </html>
