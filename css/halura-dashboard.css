@@ -116,3 +116,9 @@
 .hgt-plan-summary{padding:11px;border-radius:10px;background:#e8ecdf;color:#4e5c45;font-weight:800}
 .hgt-note{margin:16px 0 0;color:#827a69;font-size:.74rem;line-height:1.9}
 @media(max-width:620px){.hgt-grid,.hgt-plan-fields{grid-template-columns:1fr}.hgt-toolkit{padding:16px}.hgt-card{padding:15px}}
+
+/* Treasure entry in the personal dashboard */
+.hd-treasure-entry{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 0 25px;padding:20px 22px;border:1px solid rgba(151,132,91,.24);border-radius:17px;background:linear-gradient(115deg,rgba(244,239,224,.92),rgba(250,247,239,.9))}
+.hd-treasure-entry h3{margin:0 0 5px;color:var(--text,#514b3d);font-family:var(--font-display)!important;font-size:1.15rem}
+.hd-treasure-entry p{margin:0;color:var(--muted,#827a69);font-size:.84rem;line-height:1.85}
+@media(max-width:680px){.hd-treasure-entry{display:block;padding:17px}.hd-treasure-entry .btn{width:100%;margin-top:13px}}
