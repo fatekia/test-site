@@ -1129,3 +1129,13 @@ h1,h2.section,.cat-head h2,.logo-txt b,.journey-flow-step b,.flow-number,
 /* Remove the unsupported decorative glyph from locked package tiles */
 #screen-result .rasta-treasure-locked article b:before{content:none!important;display:none!important}
 
+
+
+/* Custom pathway marks: warm amber details complement each pathway color. */
+.tab-symbol svg{display:block;width:27px;height:27px;overflow:visible}
+.journey-tab.active .tab-symbol svg{filter:drop-shadow(0 1px 1px rgba(0,0,0,.08))}
+.tab-symbol{background:#f0eadc;color:#60745b}
+.journey-tab[data-path="self"] .tab-symbol{background:#eee7f2;color:#8b70a4}
+.journey-tab[data-path="rel"] .tab-symbol{background:#f6e8eb;color:#bd7d91}
+.journey-tab[data-path="work"] .tab-symbol{background:#e6eff3;color:#648ba4}
+.journey-tab.active .tab-symbol{background:rgba(255,255,255,.16);color:#f5e9d1}
