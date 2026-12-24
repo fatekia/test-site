@@ -195,6 +195,12 @@
   // Rasta recommendations are driven by completed assessment scores.
   // Scores below 34 do not trigger exercises; 34-66 show foundational items; 67+ prioritize additional support.
   const RASTA_CONTENT_RULES = {
+    "program-calm-five-day-rhythm": [{section:"balance",min:34,reason:"برای بازبینی ریتم روزانه و انتخاب یک تغییر کوچک"},{section:"habits",min:34,reason:"برای ساخت عادت‌های کوچک و قابل‌تداوم"}],
+    "rasta-care-pressure-map": [{section:"balance",min:34,reason:"برای شناسایی سرچشمه‌های فشار در زندگی روزمره"}],
+    "rasta-care-thoughts-reality": [{section:"care",min:34,reason:"برای بررسی منصفانه‌تر افکار درگیرکننده"}],
+    "rasta-care-emotion-pause": [{section:"care",min:34,reason:"برای شناخت احساس و نیاز پیش از واکنش"}],
+    "rasta-care-boundaries": [{section:"balance",min:67,reason:"برای تنظیم درخواست‌ها متناسب با ظرفیت روزانه"}],
+    "rasta-care-stepwise-problem-solving": [{section:"balance",min:67,reason:"برای تبدیل فشارهای پراکنده به یک اقدام روشن"}],
     "article-habit-basics": [{section:"habits",min:34,reason:"برای ساخت و تثبیت عادت‌های کوچک"}],
     "exercise-energy-log": [{section:"habits",min:67,reason:"برای مشاهده و پیگیری الگوی عادت‌ها"},{section:"energy",min:34,reason:"برای شناخت تغییرات انرژی روزانه"}],
     "book-rest-art": [{section:"energy",min:34,reason:"برای شناخت روش‌های استراحت و بازیابی"}],
