@@ -92,7 +92,7 @@
   }
   function openHub(){renderHub();go("rasta");}
   function openSection(key){
-    const s=sections[key];if(!s)return;activeSection=key;
+    const s=sections[key];if(!s)return;activeSection=key;try{sessionStorage.setItem("halura_rasta_active_section",key);}catch(e){}
     const v=readResults()[key],root=document.getElementById("rasta-detail-content");
     root.innerHTML='<article class="rasta-detail-card" data-section="'+key+'"><span class="rasta-hub-kicker">رستا · بخش '+fa(Object.keys(sections).indexOf(key)+1)+' از ۴</span><h2>'+s.title+'</h2><p class="rasta-detail-lead">'+s.desc+'</p><div class="rasta-detail-steps"><div><span>۱</span><b>ارزیابی اولیه</b><small>پرسش‌های اختصاصی همین موضوع</small></div><div><span>۲</span><b>شناخت نتیجه</b><small>برداشت روشن از پاسخ‌ها و نقطه شروع</small></div><div><span>۳</span><b>جعبه ابزار رشد</b><small>تمرین، پیشنهاد و منابع مرتبط</small></div><div><span>۴</span><b>پیگیری پیشرفت</b><small>مرور تجربه و ارزیابی دوباره</small></div></div>'+(v&&v.completed?'<div class="rasta-last-result">آخرین ارزیابی تو: شاخص دشواری '+fa(v.pct)+' از ۱۰۰. می‌توانی ارزیابی را دوباره انجام بدهی یا تمرین‌هایت را ادامه بدهی.</div>':'')+'<button type="button" class="rasta-detail-start" onclick="startRastaSectionAssessment()">شروع ارزیابی اولیه <span>←</span></button><p class="rasta-detail-note">پاسخ‌ها برای شناخت و انتخاب تمرین طراحی شده‌اند؛ نتیجه تشخیص تخصصی یا قضاوت درباره تو نیست.</p></article>';
     go("rasta-detail");
