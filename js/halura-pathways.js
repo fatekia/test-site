@@ -246,7 +246,7 @@
         work:'<svg viewBox="0 0 80 80" fill="none" aria-hidden="true"><circle cx="40" cy="40" r="34" stroke="currentColor" stroke-width="1.5" opacity=".28"/><path d="M14 56 31 34l9 11 11-16 15 27H14Z" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"/><path d="M52 16v13m-6-6h12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="31" cy="34" r="3" fill="currentColor"/></svg>'
       };
       head.dataset.path=activePathKey;
-      head.innerHTML='<div class="rasta-brand-mark hl-brand-mark" role="img" aria-label="نشان مسیر '+meta.name+'">'+marks[activePathKey]+'</div><span class="rasta-hub-kicker">'+meta.kicker+'</span><h2>'+meta.subtitle+'</h2><p class="hl-path-tagline">'+meta.tagline+'</p><div class="rasta-hub-intro"><h3>'+meta.title+'</h3><p>'+meta.lead+'</p></div>';
+      head.innerHTML='<div class="rasta-brand-mark hl-brand-mark" role="img" aria-label="نشان مسیر '+meta.name+'">'+marks[activePathKey]+'</div><span class="rasta-hub-kicker">'+meta.kicker+'</span><h2 class="hl-path-main-title">'+meta.title+'</h2>';
     }
     const grid=document.getElementById("hl-section-grid");if(!grid)return;
     grid.innerHTML=sections.map((s,index)=>{
