@@ -1,6 +1,6 @@
 /* Rasta four-section hub — same soft botanical green as the existing path */
 .rasta-hub-wrap,.rasta-detail-wrap{max-width:980px}
-.rasta-hub-head{padding:24px 0 18px;text-align:center}
+.rasta-hub-head{padding:25px 22px 22px;text-align:center;background:linear-gradient(145deg,#f7f3e9 0%,#edf1e7 100%);border:1px solid #e4e6d8;border-radius:24px;box-shadow:0 8px 22px rgba(74,86,61,.045)}
 .rasta-hub-kicker{display:inline-block;color:#71866a;font-size:.8rem;font-weight:800;letter-spacing:.02em}
 .rasta-hub-head h2{margin:8px 0;color:#405640;font-size:clamp(1.7rem,4vw,2.25rem)}
 .rasta-hub-head p{max-width:650px;margin:0 auto;color:#687365;line-height:2;font-size:.92rem}
@@ -68,3 +68,12 @@
 .rasta-toolkit-preview{background:#eaf1e6;border-color:#cbd9c5}
 .rasta-toolkit-mini article{border-color:#d0ddca}
 }
+
+/* Clearer introduction, summary and section pictograms */
+.rasta-hub-intro{display:grid;gap:3px;margin:9px auto 0;max-width:620px}
+.rasta-hub-intro p{margin:0;color:#687365;line-height:1.9;font-size:.92rem}
+.rasta-overall{background:#f8f6ef;border-color:#e4e1d4}
+.rasta-overall-track{background:#e8e4d8}
+.rasta-section-icon{width:54px;height:54px;border-radius:17px;background:#e5eee1;color:#526e4e}
+.rasta-section-icon svg{display:block;width:34px;height:34px}
+@media(max-width:650px){.rasta-hub-head{padding:20px 15px 18px;border-radius:19px}.rasta-hub-intro{gap:2px}.rasta-hub-intro p{font-size:.86rem}.rasta-section-icon{width:52px;height:52px}}
