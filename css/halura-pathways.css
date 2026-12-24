@@ -222,3 +222,8 @@ body[data-halura-path="calm"] #screen-rasta-detail .rasta-detail-card{
 /* The Halura explanatory note belongs after all pathway cards, never in the header. */
 #screen-pathway #hl-pathway-footer-note{display:block!important;position:static!important;order:99!important;margin:22px 0 8px!important;padding:0!important;background:transparent!important;border:0!important;color:#7c8578!important;text-align:center!important;font-size:.77rem!important;line-height:1.9!important}
 #screen-pathway .hl-hub-note{display:none!important}
+
+
+/* Keep the explanatory note at the bottom of every non-Rasta pathway hub. */
+#screen-pathway .hl-pathway-wrap{display:flex!important;flex-direction:column!important;align-items:stretch!important}
+#screen-pathway .hl-pathway-wrap > #hl-pathway-footer-note{display:block!important;position:static!important;order:10!important;clear:both!important;flex:0 0 auto!important;width:100%!important;box-sizing:border-box!important;margin:22px 0 8px!important;padding:0!important;background:transparent!important;border:0!important;color:#7c8578!important;text-align:center!important;font-size:.77rem!important;line-height:1.9!important}
