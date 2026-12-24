@@ -1126,3 +1126,7 @@ h1,h2.section,.cat-head h2,.logo-txt b,.journey-flow-step b,.flow-number,
 
 /* Remove the unsupported decorative glyph from locked package tiles */
 #screen-result .rasta-treasure-locked article b:before{content:none!important;display:none!important}
+
+
+/* Privacy notice in the site footer */
+.footer-privacy{grid-column:1/-1;margin:0;color:#d4cbb5;font-size:.72rem;line-height:1.9}
