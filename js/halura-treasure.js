@@ -65,7 +65,9 @@
       return;
     }
     const targetPath = (pkg.path_keys || []).find(key => PATHS[key]) || state.path;
-    if (packageTestActive(slug)) { window.openHaluraTreasure(targetPath); return; }
+    const now = Date.now();
+    const entitlementActive = state.entitlements.some(row => row.package_id===pkg.id && row.status==="active" && (!row.starts_at || new Date(row.starts_at).getTime()<=now) && (!row.expires_at || new Date(row.expires_at).getTime()>now));
+    if (packageTestActive(slug) || entitlementActive) { window.openHaluraTreasure(targetPath); return; }
     const accepted = confirm("این فقط شبیه‌سازی خرید برای آزمایش مسیر سایت است؛ هیچ پرداختی انجام نمی‌شود و دسترسی واقعی حساب یا پایگاه داده تغییر نمی‌کند. ادامه می‌دهی؟");
     if (!accepted) return;
     try { localStorage.setItem(packageTestKey(slug), "1"); } catch (_) { alert("مرورگر اجازه ذخیره وضعیت آزمایشی را نداد."); return; }
