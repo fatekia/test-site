@@ -251,7 +251,19 @@
       '</form>' +
       '<div class="ht-section-title"><div><span class="ht-kicker">بازبینی محتوا</span><h3>محتواهای ثبت‌شده (' + fa(rows.length) + ')</h3></div></div>' +
       '<div class="ht-admin-list">' + rows.map(item =>
-        '<article class="ht-admin-row"><div><b>' + esc(item.title) + '</b><small>' + esc((item.path_keys||[]).map(k=>PATHS[k]?.name||k).join("، ")) + ' · ' + esc(item.review_status) + '</small></div><label class="ht-ai-toggle"><input type="checkbox" data-ht-ai="' + item.id + '" ' + (item.ai_eligible?'checked':'') + '> اجازه استفاده دستیار</label><div class="ht-admin-actions"><button type="button" data-ht-action="approve" data-id="' + item.id + '">تأیید و انتشار</button><button type="button" data-ht-action="archive" data-id="' + item.id + '">بایگانی</button></div></article>'
+        '<article class="ht-admin-row"><div class="ht-admin-row-main"><b>' + esc(item.title) + '</b><small>' + esc((item.path_keys||[]).map(k=>PATHS[k]?.name||k).join("، ")) + ' · ' + esc(item.review_status) + '</small></div>' +
+        '<details class="ht-admin-preview"><summary>مشاهده پیش‌نویس و جزئیات</summary>' +
+        (item.summary ? '<p><b>خلاصه:</b> ' + esc(item.summary) + '</p>' : '') +
+        (item.learning_objective ? '<p><b>هدف یادگیری:</b> ' + esc(item.learning_objective) + '</p>' : '') +
+        (item.instructions ? '<p><b>روش اجرا:</b> ' + esc(item.instructions) + '</p>' : '') +
+        ((item.steps||[]).length ? '<b>نگاه تخصصی و مراحل:</b><ol>' + item.steps.map(step=>'<li>' + esc(step) + '</li>').join("") + '</ol>' : '') +
+        (item.expected_outcome ? '<p><b>نتیجه مورد انتظار:</b> ' + esc(item.expected_outcome) + '</p>' : '') +
+        (item.recommended_when ? '<p><b>زمان پیشنهاد:</b> ' + esc(item.recommended_when) + '</p>' : '') +
+        (item.safety_note ? '<p class="ht-safety"><b>نکته ایمنی:</b> ' + esc(item.safety_note) + '</p>' : '') +
+        (item.source_name ? '<p><b>منبع:</b> ' + esc(item.source_name) + (safeUrl(item.source_url) ? ' · <a href="' + esc(safeUrl(item.source_url)) + '" target="_blank" rel="noopener noreferrer">مشاهده مرجع</a>' : '') + '</p>' : '') +
+        '</details>' +
+        '<label class="ht-ai-toggle"><input type="checkbox" data-ht-ai="' + item.id + '" ' + (item.ai_eligible?'checked':'') + '> اجازه استفاده دستیار</label>' +
+        '<div class="ht-admin-actions"><button type="button" data-ht-action="approve" data-id="' + item.id + '">تأیید و انتشار</button><button type="button" data-ht-action="archive" data-id="' + item.id + '">بایگانی</button></div></article>'
       ).join("") + '</div></section>';
   }
 
