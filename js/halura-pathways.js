@@ -2,9 +2,9 @@
 (function(){
   "use strict";
   const PATH_META = {
-    self:{name:"ژرفا",subtitle:"خودشناسی و کشف",description:"چهار بُعد برای شناخت ارزش‌ها، توانایی‌ها، الگوهای ذهنی و جهت شخصی.",kicker:"مسیر رشد · ژرفا",title:"لایه‌های عمیق‌تر خودت را کشف کن",lead:"ژرفا کمک می‌کند خودت را از زاویه‌های مختلف بشناسی؛ نه برای برچسب زدن، بلکه برای انتخاب‌های آگاهانه‌تر.",icon:"✧"},
-    rel:{name:"مهرانا",subtitle:"روابط و ارتباط انسانی",description:"چهار بُعد برای پرورش گفت‌وگو، همدلی، مرزهای سالم و مدیریت اختلاف.",kicker:"مسیر رشد · مهرانا",title:"رابطه‌ها را آگاهانه‌تر و انسانی‌تر بساز",lead:"مهرانا به کیفیت ارتباط‌ها نگاه می‌کند؛ از شنیدن و فهم متقابل تا احترام، مرزبندی و ترمیم رابطه.",icon:"♡"},
-    work:{name:"فردا",subtitle:"مهارت، توانمندی و آینده",description:"چهار بُعد برای کشف علاقه‌ها، یادگیری، اقدام هدفمند و آمادگی برای آینده.",kicker:"مسیر رشد · فردا",title:"توانمندی‌هایت را به قدم‌های آینده تبدیل کن",lead:"فردا کمک می‌کند علاقه و توانایی را به یادگیری، مهارت و اقدام‌های کوچک و قابل پیگیری پیوند بدهی.",icon:"⌁"}
+    self:{name:"ژرفا",subtitle:"خودشناسی و کشف",description:"چهار بُعد برای شناخت ارزش‌ها، توانایی‌ها، الگوهای ذهنی و جهت شخصی.",kicker:"مسیر رشد · ژرفا",title:"لایه‌های عمیق‌تر خودت را کشف کن",lead:"ژرفا کمک می‌کند خودت را از زاویه‌های مختلف بشناسی؛ نه برای برچسب زدن، بلکه برای انتخاب‌های آگاهانه‌تر.",icon:"✧",tagline:"آرام‌تر به درونت نگاه کن و خودت را دقیق‌تر بشناس."},
+    rel:{name:"مهرانا",subtitle:"روابط و ارتباط انسانی",description:"چهار بُعد برای پرورش گفت‌وگو، همدلی، مرزهای سالم و مدیریت اختلاف.",kicker:"مسیر رشد · مهرانا",title:"رابطه‌ها را آگاهانه‌تر و انسانی‌تر بساز",lead:"مهرانا به کیفیت ارتباط‌ها نگاه می‌کند؛ از شنیدن و فهم متقابل تا احترام، مرزبندی و ترمیم رابطه.",icon:"♡",tagline:"با گفت‌وگو، درک متقابل و احترام، پیوندهای سالم‌تری بساز."},
+    work:{name:"فردا",subtitle:"مهارت، توانمندی و آینده",description:"چهار بُعد برای کشف علاقه‌ها، یادگیری، اقدام هدفمند و آمادگی برای آینده.",kicker:"مسیر رشد · فردا",title:"توانمندی‌هایت را به قدم‌های آینده تبدیل کن",lead:"فردا کمک می‌کند علاقه و توانایی را به یادگیری، مهارت و اقدام‌های کوچک و قابل پیگیری پیوند بدهی.",icon:"⌁",tagline:"توانایی‌هایت را پرورش بده و قدم بعدی آینده‌ات را بساز."}
   };
   const DATA = {
     self:[
@@ -216,12 +216,20 @@
     if(fill)fill.style.width=(avg===null?0:avg)+"%";
     if(note)note.textContent=avg===null?"با تکمیل هر بُعد، میانگین دشواری گزارش‌شده در ارزیابی‌های تکمیل‌شده نمایش داده می‌شود.":"میانگین دشواری گزارش‌شده در "+fa(done.length)+" بُعد تکمیل‌شده: "+fa(avg)+" از ۱۰۰؛ این عدد فقط یک نمای کلی توصیفی است.";
     const head=document.getElementById("hl-hub-head");
-    if(head)head.innerHTML='<span class="rasta-hub-kicker">'+meta.kicker+'</span><h2>'+meta.subtitle+'</h2><div class="rasta-hub-intro"><h3>'+meta.title+'</h3><p>'+meta.lead+'</p></div>';
+    if(head){
+      const marks={
+        self:'<svg viewBox="0 0 80 80" fill="none" aria-hidden="true"><circle cx="40" cy="40" r="34" stroke="currentColor" stroke-width="1.5" opacity=".28"/><path d="M12 40Q40 12 68 40Q40 68 12 40Z" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><circle cx="40" cy="40" r="10" stroke="currentColor" stroke-width="2.6"/><path d="M55 19l3-7 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z" fill="currentColor" opacity=".8"/></svg>',
+        rel:'<svg viewBox="0 0 80 80" fill="none" aria-hidden="true"><circle cx="40" cy="40" r="34" stroke="currentColor" stroke-width="1.5" opacity=".28"/><path d="M40 57 20 39C9 28 24 15 36 27l4 4 4-4c12-12 27 1 16 12L40 57Z" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/><path d="M23 45h11l5-8 7 15 5-7h7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/></svg>',
+        work:'<svg viewBox="0 0 80 80" fill="none" aria-hidden="true"><circle cx="40" cy="40" r="34" stroke="currentColor" stroke-width="1.5" opacity=".28"/><path d="M14 56 31 34l9 11 11-16 15 27H14Z" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"/><path d="M52 16v13m-6-6h12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="31" cy="34" r="3" fill="currentColor"/></svg>'
+      };
+      head.dataset.path=activePathKey;
+      head.innerHTML='<div class="rasta-brand-mark hl-brand-mark" role="img" aria-label="نشان مسیر '+meta.name+'">'+marks[activePathKey]+'</div><span class="rasta-hub-kicker">'+meta.kicker+'</span><h2>'+meta.subtitle+'</h2><p class="hl-path-tagline">'+meta.tagline+'</p><div class="rasta-hub-intro"><h3>'+meta.title+'</h3><p>'+meta.lead+'</p></div>';
+    }
     const grid=document.getElementById("hl-section-grid");if(!grid)return;
     grid.innerHTML=sections.map((s,index)=>{
       const v=all[activePathKey+"_"+s.key],complete=!!(v&&v.completed);
       const level=complete?(v.pct<34?"دشواری کمتر":v.pct<67?"گاهی نیازمند توجه":"دشواری بیشتر"):"پس از ارزیابی نمایش داده می‌شود";
-      return '<article class="rasta-section-card hl-section-card" data-path="'+activePathKey+'"><div class="rasta-section-card-top"><span class="rasta-section-icon">'+(index+1)+'</span><span class="rasta-section-number">ارزیابی مستقل</span></div><h3>'+esc(s.title)+'</h3><span class="rasta-section-subtitle">'+esc(s.subtitle)+'</span><div class="rasta-map-status"><div><span>وضعیت ارزیابی</span><b>'+(complete?"ارزیابی تکمیل شده":"هنوز ارزیابی نشده")+'</b></div><div><span>نتیجه فعلی</span><b>'+level+'</b></div><div><span>گنجینه رشد</span><b>محتوای اختصاصی این بُعد</b></div></div>'+(complete?'<div class="rasta-map-score">شاخص دشواری گزارش‌شده: '+fa(v.pct)+' از ۱۰۰</div>':'')+'<button type="button" class="rasta-section-enter" onclick="window.openHaluraPathSection(\''+activePathKey+'\',\''+s.key+'\')">'+(complete?"مرور نتیجه و ادامه مسیر":"شروع ارزیابی این بُعد")+' <span>←</span></button></article>';
+      return '<article class="rasta-section-card hl-section-card" data-path="'+activePathKey+'"><div class="rasta-section-card-top"><span class="rasta-section-icon">'+(index+1)+'</span><span class="rasta-section-number">'+fa(index+1)+' از ۴</span></div><h3>'+esc(s.title)+'</h3><span class="rasta-section-subtitle">'+esc(s.subtitle)+'</span><p class="hl-card-desc">'+esc(s.desc)+'</p><div class="rasta-map-status"><div><span>وضعیت ارزیابی</span><b>'+(complete?"ارزیابی تکمیل شده":"هنوز ارزیابی نشده")+'</b></div><div><span>نتیجه فعلی</span><b>'+level+'</b></div><div><span>گنجینه رشد</span><b>محتوای اختصاصی این بُعد</b></div></div>'+(complete?'<div class="rasta-map-score">شاخص دشواری گزارش‌شده: '+fa(v.pct)+' از ۱۰۰</div>':'')+'<button type="button" class="rasta-section-enter" onclick="window.openHaluraPathSection(\''+activePathKey+'\',\''+s.key+'\')">'+(complete?"مرور نتیجه و ادامه مسیر":"شروع ارزیابی این بُعد")+' <span>←</span></button></article>';
     }).join("");
     const hub=document.getElementById("screen-pathway");
     if(hub){
