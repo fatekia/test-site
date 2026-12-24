@@ -195,7 +195,7 @@
   function continueSection(pathKey,key){
     const s=sectionFor(pathKey,key),v=readAll()[pathKey+"_"+key];
     if(!s)return;
-    if(v&&v.completed&&Array.isArray(v.answers)&&v.answers.length===8){
+    if(v&&v.completed&&Array.isArray(v.answers)&&v.answers.length===5){
       activePathKey=pathKey;activeSectionKey=key;document.body.setAttribute("data-halura-path",pathKey);cur=s.id;answers=v.answers.slice();
       window.showResult();window.go("result");
     }else startSection(pathKey,key);
