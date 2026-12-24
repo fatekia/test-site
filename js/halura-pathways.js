@@ -225,14 +225,16 @@
     }).join("");
     const hub=document.getElementById("screen-pathway");
     if(hub){
-      hub.querySelectorAll(".hl-hub-note,.rasta-hub-note").forEach(el=>el.remove());
+      hub.querySelectorAll(".hl-hub-note,.rasta-hub-note,.hl-pathway-footer-wrap").forEach(el=>el.remove());
       const wrap=hub.querySelector(".hl-pathway-wrap");
       if(wrap){
+        const footerWrap=document.createElement("div");
+        footerWrap.className="hl-pathway-footer-wrap";
         const footerNote=document.createElement("p");
         footerNote.id="hl-pathway-footer-note";
-        footerNote.className="rasta-hub-note";
         footerNote.textContent="این ارزیابی‌ها برای خودشناسی و یادگیری طراحی شده‌اند و ابزار تشخیص تخصصی یا پیش‌بینی قطعی آینده نیستند.";
-        wrap.appendChild(footerNote);
+        footerWrap.appendChild(footerNote);
+        wrap.insertAdjacentElement("afterend",footerWrap);
       }
     }
   }
