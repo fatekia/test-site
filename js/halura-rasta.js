@@ -131,4 +131,5 @@
   const oldSelect=window.selectPathTab;
   window.selectPathTab=function(key){oldSelect(key);const c=document.getElementById("path-cta");if(c)c.innerHTML=(key==="calm"?"ورود به مسیر رستا":"ورود به مسیر "+({self:"ژرفا",rel:"مهرانا",work:"فردا"}[key]))+' <span>←</span>';};
   renderHub();
+  if(location.hash === "#view-rasta") openHub();
 })();
