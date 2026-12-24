@@ -156,3 +156,5 @@
 
 /* Assessment-driven Rasta recommendations */
 .ht-recommendation-note{margin:0 0 18px;padding:12px 14px;border-radius:14px;background:rgba(120,160,130,.09);color:var(--text-secondary,#53645a);font-size:.92rem;line-height:1.9}
+
+.ht-recommendation-reason{margin:6px 0 10px;color:var(--text-secondary,#64736a);font-size:.84rem;line-height:1.7}
