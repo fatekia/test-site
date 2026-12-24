@@ -147,26 +147,13 @@
     ];
     if (state.isAdmin) tabs.push(["admin","مدیریت محتوا","settings"]);
     el.innerHTML =
-      '<div class="ht-header"><div><span class="ht-kicker">گنجینه اختصاصی مسیر '+esc(PATHS[state.path].name)+'</span><h2>گنجینه رشد '+esc(PATHS[state.path].name)+'</h2><p>تمرین‌ها، منابع یادگیری، برنامه رشد شخصی، یادداشت‌ها و ثبت پیشرفت در یک فضای یکپارچه.</p></div><div class="ht-header-mark" aria-hidden="true">✧</div></div>' +
+      '<div class="ht-header"><div><span class="ht-kicker">گنجینه اختصاصی مسیر '+esc(PATHS[state.path].name)+'</span><h2>گنجینه رشد '+esc(PATHS[state.path].name)+'</h2></div><div class="ht-header-mark" aria-hidden="true">✧</div></div>' +
       '<div class="ht-tabs" role="tablist">' + tabs.map(t =>
         '<button type="button" role="tab" aria-selected="' + (state.tab===t[0]?'true':'false') + '" class="' + (state.tab===t[0]?'active':'') + '" data-ht-tab="' + t[0] + '">' + esc(t[1]) + '</button>'
       ).join("") + '</div>' +
-      '<div class="ht-privacy">یادداشت‌ها و اطلاعات پیشرفت خصوصی‌اند. استفاده از یادداشت‌ها برای پیشنهادهای هوشمند، بدون اجازه جداگانه انجام نمی‌شود.</div>' +
-      renderPackageOffers() +
       '<div id="ht-tab-content">' + renderTab() + '</div>';
   }
 
-  function renderPackageOffers() {
-    const pkg = state.packages.find(item => (item.path_keys || []).includes(state.path));
-    if (!pkg) return '';
-    const now = Date.now();
-    const testActive = packageTestActive(pkg.slug);
-    const entitled = state.entitlements.some(row => row.package_id===pkg.id && row.status==="active" && (!row.starts_at || new Date(row.starts_at).getTime()<=now) && (!row.expires_at || new Date(row.expires_at).getTime()>now));
-    const active = testActive || entitled;
-    const price = pkg.price_amount == null ? "قیمت هنوز تنظیم نشده" : fa(pkg.price_amount) + (pkg.currency === "IRR" ? " ریال" : "");
-    return '<section class="ht-package-offers"><div class="ht-section-title"><div><span class="ht-kicker">بسته اختصاصی مسیر '+esc(PATHS[state.path].name)+'</span><h3>'+esc(pkg.title)+'</h3></div></div>' +
-      '<div class="ht-package-grid"><article class="ht-package-card"><span class="ht-package-state" data-halura-package-state="'+esc(pkg.slug)+'">'+(testActive?"فعال در حالت آزمایشی":entitled?"دسترسی فعال":"آماده خرید آزمایشی")+'</span><p>'+esc(pkg.subtitle || pkg.description || "")+'</p><div class="ht-package-price">'+price+'</div><small>تمام امکانات این گنجینه در همین بسته قرار دارد؛ خرید جداگانه جعبه ابزار وجود ندارد. شبیه‌سازی خرید فقط مسیر ورود را آزمایش می‌کند؛ نمایش محتوای کامل به دسترسی حساب نیاز دارد.</small><button type="button" class="ht-primary-btn" data-halura-package-button="'+esc(pkg.slug)+'" data-ht-action="package" data-slug="'+esc(pkg.slug)+'">'+(active?"ورود به گنجینه":"شروع خرید آزمایشی")+'</button></article></div></section>';
-  }
 
   function canAccessContent(item) {
     if (item.access_level !== "paid") return true;
@@ -186,36 +173,16 @@
   }
 
   function renderLibrary() {
-    const pathCategories = state.categories.filter(c => c.path_key===state.path);
-    const categoryOptions = pathCategories.map(c =>
-      '<option value="' + esc(c.id) + '" ' + (state.category===c.id?'selected':'') + '>' + esc(c.title) + '</option>'
-    ).join("");
     const allFull = fullById();
     const full = Object.fromEntries(state.catalog.filter(item => (item.path_keys || []).includes(state.path) && canAccessContent(item)).map(item => [item.id,allFull[item.id]]).filter(entry => !!entry[1]));
-    const filtered = state.catalog.filter(item => {
-      if (!(item.path_keys || []).includes(state.path)) return false;
-      if (state.category) {
-        const selected = pathCategories.find(c => c.id===state.category);
-        if (selected?.content_type && item.content_type!==selected.content_type) return false;
-        if (selected?.slug==="resources" && !state.resources.some(r => r.content_id===item.id)) return false;
-        if (selected && !selected.content_type && selected.slug!=="resources") return false;
-      }
-      const q = state.query.trim().toLocaleLowerCase("fa");
-      if (q) {
-        const hay = [item.title,...(item.tags||[]),full[item.id]?.summary||""].join(" ").toLocaleLowerCase("fa");
-        if (!hay.includes(q)) return false;
-      }
-      return true;
-    });
-    const pathCards = Object.keys(PATHS).map(key =>
-      '<button type="button" class="ht-path-chip ' + (state.path===key?'active':'') + '" data-ht-path="' + key + '"><b>' + PATHS[key].name + '</b><small>' + PATHS[key].subtitle + '</small></button>'
+    const filtered = state.catalog.filter(item => (item.path_keys || []).includes(state.path));
+    const otherPaths = Object.keys(PATHS).filter(key => key !== state.path).map(key =>
+      '<button type="button" class="ht-path-chip" data-ht-path="' + key + '" data-path="' + key + '"><b>' + PATHS[key].name + '</b><small>' + PATHS[key].subtitle + '</small><span>ورود به گنجینه</span></button>'
     ).join("");
     return '<section class="ht-library">' +
-      '<div class="ht-path-switch">' + pathCards + '</div>' +
-      '<div class="ht-filters"><label>دسته‌بندی<select id="ht-category"><option value="">همه دسته‌ها</option>' + categoryOptions + '</select></label><label class="ht-search">جست‌وجو<input id="ht-search" type="search" value="' + esc(state.query) + '" placeholder="نام کتاب، تمرین یا موضوع…"></label><button type="button" class="ht-search-btn" data-ht-action="search">جست‌وجو</button></div>' +
       '<div class="ht-section-title"><div><span class="ht-kicker">' + PATHS[state.path].name + '</span><h3>محتوای این مسیر</h3></div><span class="ht-count">' + fa(filtered.length) + ' عنوان</span></div>' +
-      (filtered.length ? '<div class="ht-content-grid">' + filtered.map(item => renderContentCard(item,full[item.id])).join("") + '</div>' : '<div class="ht-empty"><h3>هنوز محتوایی در این دسته ثبت نشده.</h3><p>محتوای چهار مسیر به‌تدریج در گنجینه تکمیل می‌شود.</p></div>') +
-      '<p class="ht-footnote">عنوان محتواها قابل مشاهده است؛ متن کامل و مراحل اجرا بر اساس دسترسی بسته رشد نمایش داده می‌شوند.</p>' +
+      (filtered.length ? '<div class="ht-content-grid">' + filtered.map(item => renderContentCard(item,full[item.id])).join("") + '</div>' : '<div class="ht-empty"><h3>هنوز محتوایی در این مسیر ثبت نشده.</h3></div>') +
+      '<section class="ht-other-paths"><div class="ht-section-title"><div><span class="ht-kicker">ادامه مسیر رشد</span><h3>گنجینه‌های دیگر هالورا</h3></div></div><div class="ht-path-switch">' + otherPaths + '</div></section>' +
       '</section>';
   }
 
