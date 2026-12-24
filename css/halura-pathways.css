@@ -283,13 +283,13 @@ body[data-halura-path] #screen-result .halura-treasure{
   box-shadow:0 12px 30px rgba(151,116,43,.10)!important;
 }
 
-/* Pathway accent colors: keep each soft base palette, add one clearer warm accent. */
-body[data-halura-path="calm"]{--hl-accent:#d98245;--hl-accent-soft:#fbe9da;--hl-accent-deep:#a95f2d}
+/* Pathway accent colors: Rasta keeps its botanical green identity. */
+body[data-halura-path="calm"]{--hl-accent:#718b6b;--hl-accent-soft:#e5eee1;--hl-accent-deep:#405c49}
 body[data-halura-path="self"]{--hl-accent:#9673b8;--hl-accent-soft:#eee4f6;--hl-accent-deep:#70518f}
 body[data-halura-path="rel"]{--hl-accent:#d77e9b;--hl-accent-soft:#f9e5ec;--hl-accent-deep:#a94e70}
 body[data-halura-path="work"]{--hl-accent:#5794bd;--hl-accent-soft:#e2f0f8;--hl-accent-deep:#356d96}
 
-/* Rasta hub and detail: orange titles, icons, and action controls. */
+/* Rasta hub and detail: green titles, icons, and action controls. */
 body[data-halura-path="calm"] #screen-rasta .rasta-hub-kicker,
 body[data-halura-path="calm"] #screen-rasta .rasta-section-card h3,
 body[data-halura-path="calm"] #screen-rasta-detail .rasta-hub-kicker,
