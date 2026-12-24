@@ -320,7 +320,7 @@
     delete window.__resolveHaluraAuthReady;
   });
 
-  db.auth.onAuthStateChange((event, session) => {
+  db.auth.onAuthStateChange(async (event, session) => {
     currentSession = session;
     window.updateAuth();
     if (event === "SIGNED_OUT" && protectedScreens.has(history.state?.haluraScreen)) {
