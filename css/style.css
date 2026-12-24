@@ -579,3 +579,7 @@ h2.section, .back-link, .cat-head h2, .cat-head p, .empty .big{
 @media(max-width:560px){
   .hero .hero-eyebrow{font-size:1.28rem;margin-bottom:16px;padding-bottom:9px}
 }
+
+
+/* Rasta result: remove the extra outer card so each result panel sits directly on the page background, like the pathway detail screen. */
+#screen-result .result-card:has(.rasta-spectrum){background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin-bottom:18px!important}
