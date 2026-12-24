@@ -171,7 +171,9 @@ footer{background:#3F5142;color:#E8DCC0}
 .footer-contact b{color:#F5EEDC;font-size:.84rem;white-space:nowrap}
 .footer-contact a{display:inline-block;margin-right:2px;color:#d4cbb5!important;text-decoration:none;direction:ltr;font-size:.82rem;transition:color .18s ease}
 .footer-contact a:hover{color:#F5EEDC!important;text-decoration:underline}
-.footer-copy{grid-column:1/-1;color:#b9b49f;font-size:.68rem}
+.footer-copy{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;color:#b9b49f;font-size:.68rem}
+.footer-privacy{color:#d4cbb5;font-size:.68rem;white-space:nowrap}
+.journey-guiding-line{margin:0 0 7px;color:#6b7563;font-size:.92rem;line-height:1.8;text-align:center}
 @media(max-width:760px){
  .journey-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
  .about-inner{grid-template-columns:1fr;gap:20px}
@@ -1127,6 +1129,3 @@ h1,h2.section,.cat-head h2,.logo-txt b,.journey-flow-step b,.flow-number,
 /* Remove the unsupported decorative glyph from locked package tiles */
 #screen-result .rasta-treasure-locked article b:before{content:none!important;display:none!important}
 
-
-/* Privacy notice in the site footer */
-.footer-privacy{grid-column:1/-1;margin:0;color:#d4cbb5;font-size:.72rem;line-height:1.9}
