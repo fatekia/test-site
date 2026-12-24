@@ -17,7 +17,7 @@
   const state = {
     user:null, isAdmin:false, tab:"library", path:"calm", category:"",
     query:"", categories:[], catalog:[], full:[], notes:[], progress:[],
-    saved:[], recommendations:[], categoryLinks:[], resources:[], packages:[],
+    saved:[], recommendations:[], categoryLinks:[], resources:[], packages:[], entitlements:[],
     busy:false
   };
   const root = () => document.getElementById("treasureContent");
@@ -42,6 +42,8 @@
 
   window.openHaluraTreasure = function(pathKey) {
     if (PATHS[pathKey]) state.path = pathKey;
+    state.tab = "library";
+    state.category = "";
     window.go("treasure");
     loadTreasure();
   };
@@ -62,14 +64,15 @@
       window.go("signup");
       return;
     }
-    if (packageTestActive(slug)) { window.openHaluraTreasure((pkg.path_keys || []).includes("calm") ? "calm" : "self"); return; }
+    const targetPath = (pkg.path_keys || []).find(key => PATHS[key]) || state.path;
+    if (packageTestActive(slug)) { window.openHaluraTreasure(targetPath); return; }
     const accepted = confirm("این فقط شبیه‌سازی خرید برای آزمایش مسیر سایت است؛ هیچ پرداختی انجام نمی‌شود و دسترسی واقعی حساب یا پایگاه داده تغییر نمی‌کند. ادامه می‌دهی؟");
     if (!accepted) return;
     try { localStorage.setItem(packageTestKey(slug), "1"); } catch (_) { alert("مرورگر اجازه ذخیره وضعیت آزمایشی را نداد."); return; }
-    document.querySelectorAll('[data-halura-package-state="'+slug+'"]').forEach(el => { el.textContent = "فعال در حالت آزمایشی"; });
-    document.querySelectorAll('[data-halura-package-button="'+slug+'"]').forEach(el => { el.textContent = "ورود به گنجینه"; });
-    if (root()) render();
-    alert("خرید آزمایشی ثبت شد. این وضعیت فقط روی همین مرورگر ذخیره شده و خرید یا دسترسی واقعی محسوب نمی‌شود.");
+    state.path = targetPath;
+    state.tab = "library";
+    alert("خرید آزمایشی ثبت شد. اکنون وارد گنجینه همان مسیر می‌شوی. این وضعیت فقط روی همین مرورگر ذخیره شده و خرید یا دسترسی واقعی حساب محسوب نمی‌شود.");
+    window.openHaluraTreasure(targetPath);
   };
 
   async function loadTreasure() {
@@ -95,7 +98,8 @@
         db.from("ai_recommendations").select("id,path_key,content_id,title,reason,status,created_at").order("created_at",{ascending:false}).limit(12),
         db.from("halura_admins").select("user_id").eq("user_id",user.id).maybeSingle(),
         db.from("growth_content_categories").select("content_id,category_id"),
-        db.from("growth_packages").select("id,slug,title,subtitle,description,path_keys,price_amount,currency,is_active").eq("is_active",true).order("title")
+        db.from("growth_packages").select("id,slug,title,subtitle,description,path_keys,price_amount,currency,is_active").eq("is_active",true).order("title"),
+        db.from("user_entitlements").select("package_id,status,starts_at,expires_at").eq("user_id",user.id)
       ]);
       const required = results.slice(0,7);
       for (const result of required) if (result.error) throw result.error;
@@ -109,6 +113,7 @@
       state.isAdmin = !results[7].error && !!results[7].data;
       state.categoryLinks = results[8].error ? [] : (results[8].data || []);
       state.packages = results[9].error ? [] : (results[9].data || []);
+      state.entitlements = results[10].error ? [] : (results[10].data || []);
 
       const ids = state.full.map(item => item.id);
       if (ids.length) {
@@ -135,7 +140,7 @@
     ];
     if (state.isAdmin) tabs.push(["admin","مدیریت محتوا","settings"]);
     el.innerHTML =
-      '<div class="ht-header"><div><span class="ht-kicker">مرکز محتوایی هالورا</span><h2>گنجینه رشد هالورا</h2><p>منابع، تمرین‌ها و برنامه‌هایی برای ادامه مسیر تو؛ با امکان ثبت تجربه و پیگیری قدم‌ها.</p></div><div class="ht-header-mark" aria-hidden="true">✧</div></div>' +
+      '<div class="ht-header"><div><span class="ht-kicker">گنجینه اختصاصی مسیر '+esc(PATHS[state.path].name)+'</span><h2>گنجینه رشد '+esc(PATHS[state.path].name)+'</h2><p>تمرین‌ها، منابع یادگیری، برنامه رشد شخصی، یادداشت‌ها و ثبت پیشرفت در یک فضای یکپارچه.</p></div><div class="ht-header-mark" aria-hidden="true">✧</div></div>' +
       '<div class="ht-tabs" role="tablist">' + tabs.map(t =>
         '<button type="button" role="tab" aria-selected="' + (state.tab===t[0]?'true':'false') + '" class="' + (state.tab===t[0]?'active':'') + '" data-ht-tab="' + t[0] + '">' + esc(t[1]) + '</button>'
       ).join("") + '</div>' +
@@ -145,13 +150,22 @@
   }
 
   function renderPackageOffers() {
-    if (!state.packages.length) return '';
-    return '<section class="ht-package-offers"><div class="ht-section-title"><div><span class="ht-kicker">دسترسی به برنامه‌ها</span><h3>بسته‌های رشد هالورا</h3></div></div>' +
-      '<div class="ht-package-grid">' + state.packages.map(pkg => {
-        const active = packageTestActive(pkg.slug);
-        const price = pkg.price_amount == null ? 'قیمت هنوز تنظیم نشده' : fa(pkg.price_amount) + (pkg.currency === 'IRR' ? ' ریال' : '');
-        return '<article class="ht-package-card"><span class="ht-package-state" data-halura-package-state="'+esc(pkg.slug)+'">'+(active?'فعال در حالت آزمایشی':'آماده خرید')+'</span><h4>'+esc(pkg.title)+'</h4><p>'+esc(pkg.subtitle || pkg.description || '')+'</p><div class="ht-package-price">'+price+'</div><small>آزمایش خرید بدون پرداخت واقعی و بدون ثبت دسترسی در حساب</small><button type="button" class="ht-primary-btn" data-halura-package-button="'+esc(pkg.slug)+'" data-ht-action="package" data-slug="'+esc(pkg.slug)+'">'+(active?'ورود به گنجینه':'شروع خرید آزمایشی')+'</button></article>';
-      }).join('') + '</div></section>';
+    const pkg = state.packages.find(item => (item.path_keys || []).includes(state.path));
+    if (!pkg) return '';
+    const now = Date.now();
+    const active = packageTestActive(pkg.slug) || state.entitlements.some(row => row.package_id===pkg.id && row.status==="active" && (!row.starts_at || new Date(row.starts_at).getTime()<=now) && (!row.expires_at || new Date(row.expires_at).getTime()>now));
+    const price = pkg.price_amount == null ? "قیمت هنوز تنظیم نشده" : fa(pkg.price_amount) + (pkg.currency === "IRR" ? " ریال" : "");
+    return '<section class="ht-package-offers"><div class="ht-section-title"><div><span class="ht-kicker">بسته اختصاصی مسیر '+esc(PATHS[state.path].name)+'</span><h3>'+esc(pkg.title)+'</h3></div></div>' +
+      '<div class="ht-package-grid"><article class="ht-package-card"><span class="ht-package-state" data-halura-package-state="'+esc(pkg.slug)+'">'+(active?"دسترسی فعال":"آماده خرید آزمایشی")+'</span><p>'+esc(pkg.subtitle || pkg.description || "")+'</p><div class="ht-package-price">'+price+'</div><small>تمام امکانات این گنجینه در همین بسته قرار دارد؛ خرید جداگانه جعبه ابزار وجود ندارد. حالت فعلی فقط برای آزمایش مسیر خرید است.</small><button type="button" class="ht-primary-btn" data-halura-package-button="'+esc(pkg.slug)+'" data-ht-action="package" data-slug="'+esc(pkg.slug)+'">'+(active?"ورود به گنجینه":"شروع خرید آزمایشی")+'</button></article></div></section>';
+  }
+
+  function canAccessContent(item) {
+    if (item.access_level !== "paid") return true;
+    const pkg = state.packages.find(entry => entry.slug===item.package_slug);
+    if (!pkg) return false;
+    if (packageTestActive(pkg.slug)) return true;
+    const now = Date.now();
+    return state.entitlements.some(row => row.package_id===pkg.id && row.status==="active" && (!row.starts_at || new Date(row.starts_at).getTime()<=now) && (!row.expires_at || new Date(row.expires_at).getTime()>now));
   }
 
   function renderTab() {
@@ -167,7 +181,8 @@
     const categoryOptions = pathCategories.map(c =>
       '<option value="' + esc(c.id) + '" ' + (state.category===c.id?'selected':'') + '>' + esc(c.title) + '</option>'
     ).join("");
-    const full = fullById();
+    const allFull = fullById();
+    const full = Object.fromEntries(state.catalog.filter(item => (item.path_keys || []).includes(state.path) && canAccessContent(item)).map(item => [item.id,allFull[item.id]]).filter(entry => !!entry[1]));
     const filtered = state.catalog.filter(item => {
       if (!(item.path_keys || []).includes(state.path)) return false;
       if (state.category) {
@@ -240,7 +255,8 @@
 
   function renderSaved() {
     const ids = savedSet();
-    const full = fullById();
+    const allFull = fullById();
+    const full = Object.fromEntries(state.catalog.filter(item => ids.has(item.id) && canAccessContent(item)).map(item => [item.id,allFull[item.id]]).filter(entry => !!entry[1]));
     const items = state.catalog.filter(item => ids.has(item.id));
     return '<section class="ht-saved"><div class="ht-section-title"><div><span class="ht-kicker">برای بعد نگه داشته‌ای</span><h3>محتوای ذخیره‌شده</h3></div><span class="ht-count">' + fa(items.length) + ' عنوان</span></div>' +
       (items.length ? '<div class="ht-content-grid">' + items.map(item=>renderContentCard(item,full[item.id])).join("") + '</div>' : '<div class="ht-empty"><h3>هنوز محتوایی ذخیره نکرده‌ای.</h3><p>از کتابخانه گنجینه می‌توانی هر عنوانی را برای بعد نگه داری.</p></div>') +
