@@ -168,3 +168,9 @@
  .rasta-brand-mark svg{width:61px;height:61px}
  .rasta-hub-tagline{font-size:.8rem}
 }
+
+
+/* Non-Rasta pathways: remove the inherited orange decorative dot from section icons. */
+body[data-halura-path="self"] #screen-pathway .rasta-section-icon::after,
+body[data-halura-path="rel"] #screen-pathway .rasta-section-icon::after,
+body[data-halura-path="work"] #screen-pathway .rasta-section-icon::after{display:none!important;content:none!important}
