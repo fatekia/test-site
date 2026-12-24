@@ -109,8 +109,12 @@
     const s=sections[key],v=readResults()[key];if(!s||!v?.completed)return startAssessment();
     activeSection=key;cur=s.id;
     answers=Array.isArray(v.answers)?v.answers.slice():[];
-    if(answers.length!==TESTS[cur].questions.length||answers.some(x=>x===null||x===undefined)){startAssessment();return;}
-    window.showResult();
+    if(answers.length===TESTS[cur].questions.length&&answers.every(x=>x!==null&&x!==undefined)){
+      window.showResult();
+    }else{
+      const card=document.getElementById("r-card");
+      if(card)card.innerHTML=resultHtml(TESTS[cur],{pct:v.pct});
+    }
     go("result");
   }
   function renderHub(){
