@@ -247,3 +247,26 @@ body[data-halura-path="calm"] #screen-rasta-detail .rasta-detail-card{
 /* The main-site footer belongs only to the bottom of the homepage. */
 body .halura-footer{display:none!important}
 body #screen-home.active ~ .halura-footer{display:block!important}
+
+
+/* Match the clean Rasta result layout across all four pathway assessments. */
+body[data-halura-path="self"] #screen-result .result-box,
+body[data-halura-path="self"] #screen-result .result-card.rasta-result-card,
+body[data-halura-path="self"] #screen-result .wrap,
+body[data-halura-path="rel"] #screen-result .result-box,
+body[data-halura-path="rel"] #screen-result .result-card.rasta-result-card,
+body[data-halura-path="rel"] #screen-result .wrap,
+body[data-halura-path="work"] #screen-result .result-box,
+body[data-halura-path="work"] #screen-result .result-card.rasta-result-card,
+body[data-halura-path="work"] #screen-result .wrap{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+body[data-halura-path="self"] #screen-result .result-card.rasta-result-card,
+body[data-halura-path="rel"] #screen-result .result-card.rasta-result-card,
+body[data-halura-path="work"] #screen-result .result-card.rasta-result-card{
+  padding:0!important;
+  margin:0 auto 18px!important;
+  border-radius:0!important;
+}
