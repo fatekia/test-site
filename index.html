@@ -1570,7 +1570,9 @@ function showResult(){
   } else {
     html += paid ? deepHTML(t, r) : upsellHTML(t);
   }
-  $("r-card").innerHTML = html;
+  const resultCard = $("r-card");
+  if(resultCard) resultCard.classList.toggle("rasta-result-card", cur === "calm_start" || cur.indexOf("rasta_") === 0);
+  resultCard.innerHTML = html;
   const inlineGrowth = $("rasta-inline-growth");
   if(inlineGrowth) {
     inlineGrowth.style.display = (cur === "calm_start" && paid) ? "block" : "none";
