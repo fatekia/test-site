@@ -101,7 +101,7 @@
       showMessage("لطفاً یک آدرس ایمیل معتبر وارد کن.");
       return;
     }
-    const redirectTo = window.location.origin + window.location.pathname;
+    const redirectTo = "https://fatekia.github.io/test-site/";
     const { error } = await db.auth.resetPasswordForEmail(normalizedEmail, { redirectTo });
     if (error) {
       showMessage("ارسال لینک بازیابی انجام نشد: " + error.message);
