@@ -441,3 +441,42 @@ body[data-halura-path="work"] #r-card .rasta-recommendation{background:#edf4f9;b
 body[data-halura-path="work"] #r-card .rasta-treasure{background:#f7fbfe;border-color:#d8e4ef}
 body[data-halura-path="work"] #r-card .rasta-test-buy{background:#6f8da7;border-color:#6f8da7}
 body[data-halura-path="work"] #r-card .rasta-result-summary h3,body[data-halura-path="work"] #r-card .rasta-recommendation h4,body[data-halura-path="work"] #r-card .rasta-treasure h4{color:#49647c}
+
+
+/* Global horizontal alignment guard: keep every Halura screen centered in the viewport. */
+html,body{
+  width:100%!important;
+  max-width:100%!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+body{
+  position:relative!important;
+  left:auto!important;
+  right:auto!important;
+}
+body>header,
+body>.screen{
+  width:100%!important;
+  max-width:100%!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+body>.screen{
+  min-width:0!important;
+}
+body>.screen .wrap,
+body>.screen .hl-pathway-wrap,
+body>.screen .hl-pathway-detail-wrap,
+body>.screen .rasta-hub-wrap,
+body>.screen .rasta-detail-wrap,
+body>.screen .intro-shell,
+body>.screen .intro-result-shell,
+body>header .nav{
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+body>.screen .wrap{
+  width:100%;
+  max-width:1120px;
+}
