@@ -1723,7 +1723,7 @@ initParallax();
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/halura-supabase.js?v=5"></script>
 <script src="js/halura-dashboard.js?v=9"></script>
-<script src="js/halura-rasta.js?v=9"></script>
+<script src="js/halura-rasta.js?v=10"></script>
  <!-- جعبه ابزار رستا اکنون مستقیماً در صفحه نتیجه ارزیابی نمایش داده می‌شود. -->
 <script>
 (function(){
@@ -1741,8 +1741,13 @@ initParallax();
   }
   if(screen==="test"&&saved&&saved.test&&TESTS[saved.test]){
     renderQ();go("test",true);
-  }else if(screen==="result"&&saved&&saved.test&&TESTS[saved.test]&&answers.length&&answers.every(v=>v!==null)){
-    showResult();go("result",true);
+  }else if(screen==="result"&&saved&&saved.test&&TESTS[saved.test]&&answers.length&&answers.every(v=>v!==null&&v!==undefined)){
+    if(saved.test.indexOf("rasta_")===0&&typeof window.restoreRastaSavedResult==="function"){
+      const restored=window.restoreRastaSavedResult(saved.test.slice(6));
+      if(restored)go("result",true);else{showResult();go("result",true);}
+    }else{
+      showResult();go("result",true);
+    }
   }else if(screen==="rasta-detail"){
     let key="balance";try{key=sessionStorage.getItem("halura_rasta_active_section")||key;}catch(e){}
     if(typeof window.openRastaSection==="function")window.openRastaSection(key);
