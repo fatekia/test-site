@@ -245,6 +245,7 @@
     return '<article class="ht-content-card">' +
       '<div class="ht-content-top"><span class="ht-type">' + esc(TYPE_NAMES[item.content_type] || "منبع") + '</span><span class="ht-access">' + (full?'قابل مشاهده':'عنوان') + '</span></div>' +
       '<h4>' + esc(item.title) + '</h4>' +
+      (item._rastaReason ? '<p class="ht-recommendation-reason">پیشنهاد بر اساس ارزیابی: ' + esc(item._rastaReason) + '</p>' : '') +
       (full && full.creator ? '<p class="ht-creator">' + esc(full.creator) + '</p>' : '') +
       '<div class="ht-meta">' + (item.duration_minutes ? '<span>' + fa(item.duration_minutes) + ' دقیقه</span>' : '') + '<span>' + (item.difficulty==="beginner"?"مقدماتی":item.difficulty==="intermediate"?"متوسط":"پیشرفته") + '</span></div>' +
       detail +
