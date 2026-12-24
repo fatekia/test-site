@@ -53,31 +53,24 @@
   }
 
   window.doSignup = async function () {
-    const identifier = String(document.getElementById("suUsername").value || "").trim();
+    const email = String(document.getElementById("suUsername").value || "").trim().toLowerCase();
     const password = document.getElementById("suPass").value;
-    const isEmail = identifier.includes("@");
-    const email = isEmail ? identifier.toLowerCase() : usernameAuthEmail(identifier);
-    const username = isEmail ? "" : normalizeUsername(identifier);
-    if ((isEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) ||
-        (!isEmail && !validUsername(username)) || password.length < 6) {
-      showMessage("یک جیمیل معتبر یا نام کاربری ۳ تا ۲۴ نویسه‌ای وارد کن؛ رمز عبور هم باید حداقل ۶ نویسه باشد.");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || password.length < 8) {
+      showMessage("برای ساخت حساب، جیمیل معتبر و رمز عبور حداقل ۸ نویسه‌ای وارد کن.");
       return;
     }
-    const displayName = isEmail ? email.split("@")[0] : username;
-    const metadata = isEmail
-      ? { full_name: displayName, signup_method: "email" }
-      : { username, full_name: username, signup_method: "username" };
+    const displayName = email.split("@")[0];
     const { data, error } = await db.auth.signUp({
       email,
       password,
-      options: { data: metadata }
+      options: { data: { full_name: displayName, signup_method: "email" } }
     });
     if (error) {
       showMessage("ثبت‌نام انجام نشد: " + error.message);
       return;
     }
     if (!data.session) {
-      showMessage("حساب ساخته شد، اما ورود خودکار انجام نشد. تنظیم تأیید ایمیل سوپابیس را بررسی کن و سپس با همان جیمیل یا نام کاربری وارد شو.");
+      showMessage("حساب ایجاد شد، اما ورود خودکار انجام نشد. تنظیم تأیید ایمیل سوپابیس را بررسی کن و سپس با همین جیمیل وارد شو.");
       return;
     }
     currentSession = data.session;
