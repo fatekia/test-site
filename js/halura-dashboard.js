@@ -124,14 +124,6 @@
           }).join("")}
         </div>
         <div class="hd-treasure-entry"><div><span class="hd-kicker">منابع و ابزارهای رشد</span><h3>گنجینه رشد هالورا</h3><p>کتاب‌ها، تمرین‌ها، آموزش‌ها و برنامه‌های متناسب با چهار مسیر؛ همراه با یادداشت‌ها و ثبت پیشرفت.</p></div><button type="button" class="btn btn-primary" onclick="window.openHaluraTreasure()">ورود به گنجینه ←</button></div>
-        <div class="hd-lower-grid">
-          <section class="hd-panel"><div class="hd-section-head"><div><span class="hd-kicker">ادامه از آخرین نقطه</span><h3>آخرین فعالیت من</h3></div></div>
-            ${recent ? `<p class="hd-recent-title">${esc(recent.activity_key.replace(/^(assessment:)/,"آزمون: "))}</p><p class="hd-muted">وضعیت: ${recent.status === "completed" ? "تکمیل‌شده" : "در حال انجام"}</p><button class="hd-link-btn" onclick="window.openGrowthPath('${recent.path_key}')">بازگشت به این مسیر ←</button>` : '<p class="hd-muted">هنوز فعالیتی ثبت نکرده‌ای. می‌توانی از هرکدام از چهار مسیر شروع کنی.</p>'}
-          </section>
-          <section class="hd-panel"><div class="hd-section-head"><div><span class="hd-kicker">قدم‌های کوچک</span><h3>هدف‌های من</h3></div></div>
-            ${goals.length ? goals.map(goal=>`<div class="hd-goal-row"><span>◇</span><span>${esc(goal.title)}</span></div>`).join("") : '<p class="hd-muted">بخش هدف‌گذاری آماده ثبت اطلاعات است؛ می‌توانیم در مرحله بعد ابزار ساخت و پیگیری هدف را به آن اضافه کنیم.</p>'}
-          </section>
-        </div>
         <p class="hd-private-note">اطلاعات و پیشرفت این صفحه به حساب کاربری تو متصل است.</p>`;
     } catch (error) {
       root.innerHTML = '<div class="hd-error"><p>بارگذاری اطلاعات کامل نشد. اطلاعات حساب در پایگاه داده محفوظ است؛ می‌توانی دوباره تلاش کنی.</p><button type="button" class="btn btn-line" onclick="window.renderHaluraDashboard()">تلاش دوباره</button></div>';
