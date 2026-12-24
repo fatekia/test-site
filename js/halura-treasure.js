@@ -50,7 +50,7 @@
 
   function packageTestKey(slug) { return "halura_test_package_access_" + slug; }
   function packageTestActive(slug) { try { return localStorage.getItem(packageTestKey(slug)) === "1"; } catch (_) { return false; } }
-  window.haluraStartTestPurchase = async function(slug) {
+  window.haluraStartTestPurchase = async function(slug, preferredPath) {
     let pkg = state.packages.find(item => item.slug === slug);
     if (!pkg) {
       const lookup = await db.from("growth_packages").select("id,slug,title,subtitle,description,path_keys,price_amount,currency,is_active").eq("slug",slug).eq("is_active",true).maybeSingle();
@@ -64,7 +64,8 @@
       window.go("signup");
       return;
     }
-    const targetPath = (pkg.path_keys || []).find(key => PATHS[key]) || state.path;
+    const allowedPaths = (pkg.path_keys || []).filter(key => PATHS[key]);
+    const targetPath = preferredPath && allowedPaths.includes(preferredPath) ? preferredPath : (allowedPaths[0] || state.path);
     const now = Date.now();
     let entitlementActive = state.entitlements.some(row => row.package_id===pkg.id && row.status==="active" && (!row.starts_at || new Date(row.starts_at).getTime()<=now) && (!row.expires_at || new Date(row.expires_at).getTime()>now));
     if (!entitlementActive) {
