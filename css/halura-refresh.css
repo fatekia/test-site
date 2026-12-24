@@ -167,6 +167,10 @@ footer{background:#3F5142;color:#E8DCC0}
 .footer-links a{color:#F5EEDC;text-decoration:none;font-size:.8rem}
 .footer-links a:hover{text-decoration:underline}
 .footer-note{grid-column:1/-1;margin:4px 0 0;padding-top:12px;border-top:1px solid rgba(232,220,192,.2);color:#d4cbb5;font-size:.72rem}
+.footer-contact{display:flex;align-items:center;justify-content:flex-start;gap:14px;min-width:0}
+.footer-contact b{color:#F5EEDC;font-size:.84rem;white-space:nowrap}
+.footer-contact a{display:inline-block;margin-right:2px;color:#d4cbb5!important;text-decoration:none;direction:ltr;font-size:.82rem;transition:color .18s ease}
+.footer-contact a:hover{color:#F5EEDC!important;text-decoration:underline}
 .footer-copy{grid-column:1/-1;color:#b9b49f;font-size:.68rem}
 @media(max-width:760px){
  .journey-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
