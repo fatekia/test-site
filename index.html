@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="css/style.css?v=33">
 <link rel="stylesheet" href="css/halura-refresh.css?v=18">
 <link rel="stylesheet" href="css/halura-dashboard.css?v=4">
+<link rel="stylesheet" href="css/halura-treasure.css?v=1">
 <link rel="stylesheet" href="css/halura-path-colors.css?v=3">
 <link rel="stylesheet" href="css/halura-rasta-result.css?v=13">
 <link rel="stylesheet" href="css/halura-rasta-hub.css?v=9">
@@ -248,6 +249,7 @@
             <div><b>همراه هوشمند رشد</b><span>گفت‌وگو درباره هدف‌ها و چالش‌ها، تنظیم برنامه روزانه و هفتگی، هماهنگی برنامه‌ها و مرور قدم‌های بعدی؛ پس از اتصال API هوش مصنوعی.</span></div>
           </div>
           <span class="rasta-offer-status">بخش‌هایی در حال آماده‌سازی و توسعه</span>
+          <button type="button" class="btn btn-line" onclick="window.openHaluraTreasure()">ورود به گنجینه رشد هالورا ←</button>
         </article>
       </div>
       <div class="rasta-coming-soon">گنجینه رشد هالورا، منابع، تمرین‌ها، برنامه شخصی و همراه هوشمند را در یک مجموعه گرد هم می‌آورد. قابلیت دستیار پس از اتصال و آزمایش سرویس هوش مصنوعی فعال می‌شود. پرداخت واقعی نیز تا اتصال و تأیید زیبال فعال نیست.</div>
@@ -340,6 +342,12 @@
   <div class="wrap hd-shell">
     <button class="back-link" onclick="window.openDashboard()">→ بازگشت به صفحه شخصی</button>
     <div id="growthPathContent"></div>
+  </div>
+</section>
+<section id="screen-treasure" class="screen">
+  <div class="wrap hd-shell ht-shell">
+    <div class="hd-screen-top"><button class="back-link" onclick="window.openDashboard()">→ بازگشت به فضای شخصی</button><button class="hd-refresh" onclick="window.openHaluraTreasure()">به‌روزرسانی</button></div>
+    <div id="treasureContent"><div class="ht-loading">در حال بارگذاری گنجینه…</div></div>
   </div>
 </section>
 
@@ -1737,7 +1745,8 @@ initParallax();
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/halura-supabase.js?v=5"></script>
-<script src="js/halura-dashboard.js?v=9"></script>
+<script src="js/halura-dashboard.js?v=10"></script>
+<script src="js/halura-treasure.js?v=1"></script>
 <script src="js/halura-rasta.js?v=14"></script>
 <script src="js/halura-pathways.js?v=10"></script>
  <!-- جعبه ابزار رستا اکنون مستقیماً در صفحه نتیجه ارزیابی نمایش داده می‌شود. -->
