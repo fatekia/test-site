@@ -58,7 +58,7 @@
     const isEmail = identifier.includes("@");
     const email = isEmail ? identifier.toLowerCase() : usernameAuthEmail(identifier);
     const username = isEmail ? "" : normalizeUsername(identifier);
-    if ((isEmail && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) ||
+    if ((isEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) ||
         (!isEmail && !validUsername(username)) || password.length < 6) {
       showMessage("یک جیمیل معتبر یا نام کاربری ۳ تا ۲۴ نویسه‌ای وارد کن؛ رمز عبور هم باید حداقل ۶ نویسه باشد.");
       return;
