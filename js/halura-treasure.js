@@ -66,7 +66,12 @@
     }
     const targetPath = (pkg.path_keys || []).find(key => PATHS[key]) || state.path;
     const now = Date.now();
-    const entitlementActive = state.entitlements.some(row => row.package_id===pkg.id && row.status==="active" && (!row.starts_at || new Date(row.starts_at).getTime()<=now) && (!row.expires_at || new Date(row.expires_at).getTime()>now));
+    let entitlementActive = state.entitlements.some(row => row.package_id===pkg.id && row.status==="active" && (!row.starts_at || new Date(row.starts_at).getTime()<=now) && (!row.expires_at || new Date(row.expires_at).getTime()>now));
+    if (!entitlementActive) {
+      const entitlement = await db.from("user_entitlements").select("package_id,status,starts_at,expires_at").eq("user_id",data.session.user.id).eq("package_id",pkg.id).eq("status","active").maybeSingle();
+      const row = entitlement.data;
+      entitlementActive = !!row && (!row.starts_at || new Date(row.starts_at).getTime()<=now) && (!row.expires_at || new Date(row.expires_at).getTime()>now);
+    }
     if (packageTestActive(slug) || entitlementActive) { window.openHaluraTreasure(targetPath); return; }
     const accepted = confirm("این فقط شبیه‌سازی خرید برای آزمایش مسیر سایت است؛ هیچ پرداختی انجام نمی‌شود و دسترسی واقعی حساب یا پایگاه داده تغییر نمی‌کند. ادامه می‌دهی؟");
     if (!accepted) return;
