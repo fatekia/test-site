@@ -324,7 +324,7 @@ body>*{position:relative;z-index:1}
 
 
 
-/* Halora leaf pattern — painted directly into backgrounds to avoid stacking bugs */
+/* Halura leaf pattern — painted directly into backgrounds to avoid stacking bugs */
 body{
   background-color:#e8dcc0!important;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 300'%3E%3Cg fill='none' stroke='%23765548' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round' opacity='.46'%3E%3Cpath d='M-18 280C58 230 83 152 108 42M38 234C2 202 -2 163 16 132C55 148 67 185 54 218M66 180C69 132 108 96 151 100C145 143 111 173 66 180M94 111C95 66 131 25 176 18C180 64 148 98 94 111M126 280C183 232 210 174 229 102M158 238C124 211 125 178 145 153C182 170 188 207 158 238M195 180C202 135 241 106 280 111C270 151 239 177 195 180M226 112C234 69 271 39 314 44C308 83 274 111 226 112M238 294C281 255 306 207 323 160M273 249C246 225 248 196 266 175C299 189 305 221 273 249'/%3E%3C/g%3E%3C/svg%3E")!important;
