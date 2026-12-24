@@ -206,6 +206,29 @@
   function writeAll(v){try{localStorage.setItem(STORAGE,JSON.stringify(v));}catch(e){}}
   function sectionFor(pathKey,key){return allSections[pathKey+"_"+key]||null;}
   function getPathSections(pathKey){return DATA[pathKey]||[];}
+  function pathSectionIcon(pathKey,index){
+    const paths={
+      self:[
+        '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="15"/><circle cx="24" cy="24" r="6"/><path d="M24 3v6M24 39v6M3 24h6M39 24h6"/></svg>',
+        '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m24 5 5.2 11 12 1.7-8.7 8.4 2.1 12L24 32.5l-10.6 5.6 2-12L6.8 17.7l12-1.7L24 5Z"/></svg>',
+        '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 24s6-11 17-11 17 11 17 11-6 11-17 11S7 24 7 24Z"/><circle cx="24" cy="24" r="5"/></svg>',
+        '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5c-9 0-16 7-16 16 0 10 8 18 16 22 8-4 16-12 16-22C40 12 33 5 24 5Z"/><path d="M24 13c-5 0-9 4-9 9s4 9 9 13c5-4 9-8 9-13s-4-9-9-9Z"/></svg>'
+      ],
+      rel:[
+        '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9h25a6 6 0 0 1 6 6v11a6 6 0 0 1-6 6H18l-9 7v-7a6 6 0 0 1-3-6V15a6 6 0 0 1 6-6Z"/><path d="M16 19h12M16 25h8"/></svg>',
+        '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 40 9 26C-1 16 12 5 22 15l2 2 2-2C36 5 49 16 39 26L24 40Z"/></svg>',
+        '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 24s6-10 17-10 17 10 17 10-6 10-17 10S7 24 7 24Z"/><circle cx="24" cy="24" r="4"/><path d="M12 9 8 5M36 9l4-4"/></svg>',
+        '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 36V12m34 24V12M7 17h34M7 31h34"/><path d="M15 17c0 8 18 6 18 14"/></svg>'
+      ],
+      work:[
+        '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="9"/><circle cx="24" cy="24" r="2"/></svg>',
+        '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8h25a6 6 0 0 1 6 6v26H14a6 6 0 0 1-6-6V8Z"/><path d="M14 16h17M14 23h17M14 30h11"/></svg>',
+        '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 39h32M12 39V27h8v12M24 39V17h8v22M36 39V8h4v31"/></svg>',
+        '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 41V7"/><path d="M10 9h27l-6 9 6 9H10"/></svg>'
+      ]
+    };
+    return (paths[pathKey]||paths.self)[index]||paths.self[index];
+  }
   function renderHub(){
     const meta=PATH_META[activePathKey];if(!meta)return;
     const all=readAll(),sections=getPathSections(activePathKey),done=sections.filter(s=>all[activePathKey+"_"+s.key]?.completed);
@@ -229,7 +252,8 @@
     grid.innerHTML=sections.map((s,index)=>{
       const v=all[activePathKey+"_"+s.key],complete=!!(v&&v.completed);
       const level=complete?(v.pct<34?"دشواری کمتر":v.pct<67?"گاهی نیازمند توجه":"دشواری بیشتر"):"پس از ارزیابی نمایش داده می‌شود";
-      return '<article class="rasta-section-card hl-section-card" data-path="'+activePathKey+'"><div class="rasta-section-card-top"><span class="rasta-section-icon">'+(index+1)+'</span><span class="rasta-section-number">'+fa(index+1)+' از ۴</span></div><h3>'+esc(s.title)+'</h3><span class="rasta-section-subtitle">'+esc(s.subtitle)+'</span><p class="hl-card-desc">'+esc(s.desc)+'</p><div class="rasta-map-status"><div><span>وضعیت ارزیابی</span><b>'+(complete?"ارزیابی تکمیل شده":"هنوز ارزیابی نشده")+'</b></div><div><span>نتیجه فعلی</span><b>'+level+'</b></div><div><span>گنجینه رشد</span><b>محتوای اختصاصی این بُعد</b></div></div>'+(complete?'<div class="rasta-map-score">شاخص دشواری گزارش‌شده: '+fa(v.pct)+' از ۱۰۰</div>':'')+'<button type="button" class="rasta-section-enter" onclick="window.openHaluraPathSection(\''+activePathKey+'\',\''+s.key+'\')">'+(complete?"مرور نتیجه و ادامه مسیر":"شروع ارزیابی این بُعد")+' <span>←</span></button></article>';
+      const icon=pathSectionIcon(activePathKey,index);
+      return '<article class="rasta-section-card hl-section-card" data-path="'+activePathKey+'"><div class="rasta-section-card-top"><span class="rasta-section-icon" aria-hidden="true">'+icon+'</span></div><h3>'+esc(s.title)+'</h3><span class="rasta-section-subtitle">'+esc(s.subtitle)+'</span><button type="button" class="rasta-section-enter" onclick="window.openHaluraPathSection(\''+activePathKey+'\',\''+s.key+'\')">'+(complete?"مشاهده نتیجه":"شروع ارزیابی این بخش")+' <span>←</span></button></article>';
     }).join("");
     const hub=document.getElementById("screen-pathway");
     if(hub){
