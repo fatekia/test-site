@@ -258,12 +258,9 @@
   }
   function openSection(pathKey,key){
     const s=sectionFor(pathKey,key);if(!s)return;
-    continueSection(pathKey,key);return;
     activePathKey=pathKey;activeSectionKey=key;window.haluraPathwayActivePath=pathKey;document.body.setAttribute("data-halura-path",pathKey);
     try{localStorage.setItem("halura_active_pathway",pathKey);localStorage.setItem("halura_active_section",key);}catch(e){}
-    const v=readAll()[pathKey+"_"+key],root=document.getElementById("hl-detail-content");
-    root.innerHTML='<article class="rasta-detail-card hl-detail-card" data-path="'+pathKey+'"><span class="rasta-hub-kicker">مسیر '+PATH_META[pathKey].name+'</span><h2>'+esc(s.title)+'</h2><p class="rasta-detail-lead">'+esc(s.desc)+'</p><button type="button" class="rasta-detail-start rasta-detail-path-button" onclick="window.continueHaluraPathSection(\''+pathKey+'\',\''+key+'\')">'+(v&&v.completed?"مرور نتیجه و ادامه مسیر":"شروع مسیر رشد این بُعد")+' <span>←</span></button>'+(v&&v.completed?'<div class="rasta-last-result">ارزیابی تکمیل شده · شاخص دشواری '+fa(v.pct)+' از ۱۰۰</div><button type="button" class="rasta-detail-retake" onclick="window.retakeHaluraPathSection(\''+pathKey+'\',\''+key+'\')">ارزیابی دوباره</button>':'')+'</article>';
-    window.go("pathway-detail");
+    continueSection(pathKey,key);
   }
   function startSection(pathKey,key){
     const s=sectionFor(pathKey,key);if(!s)return;
