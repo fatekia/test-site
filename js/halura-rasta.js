@@ -128,14 +128,15 @@
     const grid=document.getElementById("rasta-section-grid");if(!grid)return;
     grid.innerHTML=keys.map((key,index)=>{
       const s=sections[key],v=all[key],done=!!(v&&v.completed),doneText=done?"ارزیابی تکمیل شده":"هنوز ارزیابی نشده",level=done?(v.pct<34?"دشواری کمتر":v.pct<67?"نیازمند توجه گاه‌به‌گاه":"دشواری بیشتر"):"پس از ارزیابی نمایش داده می‌شود";
-      return '<article class="rasta-section-card rasta-map-card'+(index===0?' rasta-section-card-featured':'')+'" data-section="'+key+'"><div class="rasta-section-card-top"><span class="rasta-section-icon">'+s.icon+'</span><span class="rasta-section-number">بُعد '+fa(index+1)+' از ۴</span></div><h3>'+s.title+'</h3><span class="rasta-section-subtitle">'+s.subtitle+'</span><div class="rasta-map-status"><div><span>وضعیت ارزیابی</span><b>'+doneText+'</b></div><div><span>نتیجه فعلی</span><b>'+level+'</b></div><div><span>گنجینه رشد</span><b>بسته این بخش هنوز فعال نشده</b></div></div>'+(done?'<div class="rasta-map-score">شاخص دشواری گزارش‌شده: '+fa(v.pct)+' از ۱۰۰</div>':'')+'<button type="button" class="rasta-section-enter" onclick="openRastaSection(\''+key+'\')">'+(done?'مرور نتیجه و ادامه مسیر':'شروع ارزیابی این بخش')+' <span>←</span></button></article>';
+      return '<article class="rasta-section-card rasta-map-card'+(index===0?' rasta-section-card-featured':'')+'" data-section="'+key+'"><div class="rasta-section-card-top"><span class="rasta-section-icon">'+s.icon+'</span><span class="rasta-section-number">ارزیابی مستقل</span></div><h3>'+s.title+'</h3><span class="rasta-section-subtitle">'+s.subtitle+'</span><div class="rasta-map-status"><div><span>وضعیت ارزیابی</span><b>'+doneText+'</b></div><div><span>نتیجه فعلی</span><b>'+level+'</b></div><div><span>گنجینه رشد</span><b>بسته این بخش هنوز فعال نشده</b></div></div>'+(done?'<div class="rasta-map-score">شاخص دشواری گزارش‌شده: '+fa(v.pct)+' از ۱۰۰</div>':'')+'<button type="button" class="rasta-section-enter" onclick="openRastaSection(\''+key+'\')">'+(done?'مرور نتیجه و ادامه مسیر':'شروع ارزیابی این بخش')+' <span>←</span></button></article>';
     }).join("");
   }
   function openHub(){document.body.setAttribute("data-halura-path","calm");renderHub();go("rasta");syncResultsFromAccount().then(renderHub);}
   function openSection(key){
     const s=sections[key];if(!s)return;activeSection=key;document.body.setAttribute("data-halura-path","calm");try{sessionStorage.setItem("halura_rasta_active_section",key);}catch(e){}
+    continueSection(key);return;
     const v=readResults()[key],root=document.getElementById("rasta-detail-content");
-    root.innerHTML='<article class="rasta-detail-card" data-section="'+key+'"><span class="rasta-hub-kicker">رستا · بخش '+fa(Object.keys(sections).indexOf(key)+1)+' از ۴</span><h2>'+s.title+'</h2><p class="rasta-detail-lead">'+s.desc+'</p><button type="button" class="rasta-detail-start rasta-detail-path-button" onclick="continueRastaSection(\''+key+'\')">'+(v&&v.completed?'ادامه مسیر رشد':'شروع مسیر رشد این بخش')+' <span>←</span></button>'+(v&&v.completed?'<div class="rasta-last-result">ارزیابی این بخش تکمیل شده · شاخص دشواری '+fa(v.pct)+' از ۱۰۰</div>':'')+(v&&v.completed?'<button type="button" class="rasta-detail-retake" onclick="retakeRastaAssessment(\''+key+'\')">ارزیابی دوباره</button>':'')+'</article>';
+    root.innerHTML='<article class="rasta-detail-card" data-section="'+key+'"><span class="rasta-hub-kicker">مسیر رستا</span><h2>'+s.title+'</h2><p class="rasta-detail-lead">'+s.desc+'</p><button type="button" class="rasta-detail-start rasta-detail-path-button" onclick="continueRastaSection(\''+key+'\')">'+(v&&v.completed?'ادامه مسیر رشد':'شروع مسیر رشد این بخش')+' <span>←</span></button>'+(v&&v.completed?'<div class="rasta-last-result">ارزیابی این بخش تکمیل شده · شاخص دشواری '+fa(v.pct)+' از ۱۰۰</div>':'')+(v&&v.completed?'<button type="button" class="rasta-detail-retake" onclick="retakeRastaAssessment(\''+key+'\')">ارزیابی دوباره</button>':'')+'</article>';
     go("rasta-detail");
   }
   function startAssessment(){const s=sections[activeSection];if(s&&TESTS[s.id])window.startTest(s.id);}
@@ -150,22 +151,31 @@
     card.classList.add("rasta-result-card");card.innerHTML=resultHtml(TESTS[cur],{pct:Number(v.pct)||0});
     return true;
   }
+  window.haluraResultMarkup = function(config){
+    const esc=v=>String(v??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+    const pct=Math.max(0,Math.min(100,Math.round(Number(config.pct)||0)));
+    const band=pct<=33?"دشواری کمتر":pct<=66?"گاهی نیازمند توجه":"دشواری بیشتر";
+    const tips=(Array.isArray(config.tips)?config.tips:[]).filter(Boolean).slice(0,4);
+    const tipsHtml=tips.length?'<section class="rasta-recommendation"><span class="rasta-eyebrow">پیشنهادهای عملی</span><h4>چند قدم برای ادامه</h4><ul class="halura-result-tips">'+tips.map(t=>'<li>'+esc(t)+'</li>').join("")+'</ul></section>':'';
+    return '<div class="rasta-result-top"><button type="button" class="rasta-result-back" onclick="'+esc(config.backAction||"openRastaHub()")+'">→ '+esc(config.backLabel||"بازگشت به نقشه رشد")+'</button></div>'+
+      '<section class="rasta-spectrum" aria-label="شاخص توصیفی دشواری پاسخ‌ها"><div class="rasta-spectrum-head"><b>جایگاه پاسخ‌هایت در طیف</b><strong>'+fa(pct)+' از ۱۰۰</strong></div>'+
+      '<div class="rasta-spectrum-track"><div class="rasta-spectrum-marker" style="left:'+pct+'%"></div></div>'+
+      '<div class="rasta-spectrum-labels"><span>۰ · دشواری کمتر</span><span>۵۰ · میانه طیف</span><span>۱۰۰ · دشواری بیشتر</span></div>'+
+      '<p>این شاخص، میانگین پاسخ‌ها را به مقیاس ۰ تا ۱۰۰ تبدیل می‌کند. بازه‌های سه‌گانه فقط برای توضیح ساده‌تر نتیجه‌اند و نقطه‌برش علمی یا تشخیصی محسوب نمی‌شوند.</p></section>'+
+      '<section class="rasta-overview"><span class="rasta-eyebrow">نتیجه ارزیابی · '+esc(config.sectionTitle||"")+'</span><h3>'+esc(config.status||band)+'</h3><p class="rasta-overview-note">'+esc(config.interpretation||"")+'</p></section>'+
+      tipsHtml+
+      '<section class="rasta-treasure halura-treasure"><h4>گنجینه رشد هالورا</h4><p class="rasta-treasure-intro">محتوای اختصاصی این موضوع در گنجینه رشد قرار می‌گیرد و پس از آماده‌سازی و فعال شدن بسته در دسترس خواهد بود.</p><div class="rasta-treasure-grid"><article><b>تمرین‌های کاربردی</b></article><article><b>یادداشت و ثبت پیشرفت</b></article><article><b>منابع یادگیری منتخب</b></article><article><b>برنامه رشد شخصی</b></article><article class="rasta-treasure-ai"><b>همراه هوشمند رشد</b></article></div></section>';
+  };
   function resultHtml(t,r){
     const tier=getTier(t,r.pct),sectionKey=Object.keys(sections).find(k=>sections[k].id===cur),s=sections[sectionKey];
-    const status=r.pct<34?"این بخش یکی از نقطه‌قوت‌های فعلی توست":r.pct<67?"در این بخش توانایی‌هایی داری که می‌توانی بیشتر تقویتشان کنی":"این بخش می‌تواند اولویت رشد تو در ادامه مسیر باشد";
+    const status=r.pct<34?"این بخش در پاسخ‌هایت همراه‌تر به نظر می‌رسد":r.pct<67?"این بخش گاهی به توجه و بازبینی نیاز دارد":"این بخش در پاسخ‌هایت دشوارتر بوده است";
     const notes={
-      balance:r.pct<34?"پاسخ‌هایت نشان می‌دهد در ایجاد تعادل روزمره، وضعیت نسبتاً خوبی داری. این توانایی را حفظ کن و از آن در روزهای شلوغ هم کمک بگیر":"قرار نیست همه‌چیز را یک‌باره تغییر بدهی؛ گاهی یک انتخاب کوچک می‌تواند شروع یک روز متعادل‌تر باشد",
-      habits:r.pct<34?"پاسخ‌هایت نشان می‌دهد عادت‌های روزانه‌ات در حال حاضر از نقاط قوت تو هستند. تداوم همین انتخاب‌های مفید ارزشمند است":"تغییرهای ماندگار، از قدم‌های کوچکی شروع می‌شوند که تکرارشان می‌کنی",
-      energy:r.pct<34?"پاسخ‌هایت نشان می‌دهد در شناخت و مدیریت انرژی و بازیابی، نقطه قوت‌هایی داری. مراقب باش برای حفظ آن‌ها به استراحت هم بها بدهی":"به نیازهای خودت فرصت شنیده‌شدن بده؛ استراحت هم بخشی از مسیر رشد است",
-      care:r.pct<34?"پاسخ‌هایت نشان می‌دهد توجه به نیازهای خودت و مراقبت روزمره، از توانایی‌های فعلی توست. این توجه را در برنامه‌ات حفظ کن":"مراقبت از خود با توجه به نیازهای کوچک روزمره شروع می‌شود؛ برای خودت هم به‌اندازه دیگران جا باز کن"
+      balance:r.pct<34?"پاسخ‌هایت نشان می‌دهد در ایجاد تعادل روزمره، وضعیت نسبتاً خوبی داری. عوامل کمک‌کننده را بشناس و حفظ کن.":"قرار نیست همه‌چیز را یک‌باره تغییر بدهی؛ گاهی یک انتخاب کوچک می‌تواند شروع یک روز متعادل‌تر باشد.",
+      habits:r.pct<34?"پاسخ‌هایت نشان می‌دهد عادت‌های روزانه‌ات در حال حاضر از نقاط قوت تو هستند. تداوم همین انتخاب‌های مفید ارزشمند است.":"تغییرهای ماندگار، از قدم‌های کوچکی شروع می‌شوند که تکرارشان می‌کنی.",
+      energy:r.pct<34?"پاسخ‌هایت نشان می‌دهد در شناخت و مدیریت انرژی و بازیابی، نقطه قوت‌هایی داری. مراقب باش برای حفظ آن‌ها به استراحت هم بها بدهی.":"به نیازهای خودت فرصت شنیده‌شدن بده؛ استراحت هم بخشی از مسیر رشد است.",
+      care:r.pct<34?"پاسخ‌هایت نشان می‌دهد توجه به نیازهای خودت و مراقبت روزمره، از توانایی‌های فعلی توست.":"مراقبت از خود با توجه به نیازهای کوچک روزمره شروع می‌شود؛ برای خودت هم به‌اندازه دیگران جا باز کن."
     };
-    const note=notes[sectionKey]||"هر قدم کوچک و پیوسته می‌تواند راه را برای تغییرهای ماندگار هموار کند";
-    const recommendation=r.pct<34
-      ? 'نتیجه این ارزیابی نشان می‌دهد این بخش در حال حاضر از نقطه‌قوت‌های توست. پیشنهاد می‌کنیم فعلاً ارزیابی بخش‌های دیگر رستا را هم انجام بدهی و بعد درباره انتخاب بسته تصمیم بگیری.'
-      : r.pct<67
-        ? 'بر اساس پاسخ‌هایت، پرداختن بیشتر به این بخش می‌تواند برایت مفید باشد. بسته رشد «'+s.title+'» یکی از مسیرهای پیشنهادی هالوراست؛ می‌توانی جزئیات گنجینه آن را ببینی و در صورت تمایل تهیه‌اش کنی.'
-        : 'بر اساس پاسخ‌هایت، این بخش می‌تواند اولویت رشد تو باشد. پیشنهاد هالورا شروع از بسته رشد «'+s.title+'» است تا با تمرین‌ها و برنامه اختصاصی، این مسیر را قدم‌به‌قدم پیش ببری.';
-    return '<div class="rasta-result-top"><button type="button" class="rasta-result-back" onclick="returnToRastaDetail()">→ بازگشت به بخش رستا</button></div><section class="rasta-spectrum" aria-label="طیف پاسخ‌ها"><div class="rasta-spectrum-head"><b>جایگاه پاسخ‌هایت در طیف</b></div><div class="rasta-spectrum-track"><div class="rasta-spectrum-marker" style="left:'+r.pct+'%"></div></div><div class="rasta-spectrum-labels"><span>دشواری کمتر</span><span>گاهی نیاز به توجه</span><span>دشواری بیشتر</span></div></section><section class="rasta-overview"><span class="rasta-eyebrow">نتیجه ارزیابی · '+s.title+'</span><h3>'+status+'</h3><p class="rasta-overview-note">'+note+'</p></section><section class="rasta-recommendation"><span class="rasta-eyebrow">ادامه مسیر پیشنهادی هالورا</span><h4>پیشنهاد ما برای قدم بعدی</h4><p>'+recommendation+'</p></section><section class="rasta-treasure halura-treasure"><h4>گنجینه رشد هالورا</h4><p class="rasta-treasure-intro">محتوای اختصاصی این بخش پس از تهیه بسته آن در دسترس قرار می‌گیرد.</p><div class="rasta-treasure-grid rasta-treasure-locked"><article><b>تمرین‌های اختصاصی</b></article><article><b>دفترچه مشاهده</b></article><article><b>منابع یادگیری</b></article><article><b>برنامه رشد شخصی</b></article><article class="rasta-treasure-ai"><b>دستیار هوشمند رشد</b></article></div><div class="rasta-treasure-price"><div><b>بسته رشد · '+s.title+'</b><strong>۵۰۰٬۰۰۰ تومان</strong></div><button class="rasta-buy-soon" type="button" disabled>به‌زودی</button></div><div class="rasta-coming-soon">بسته این بخش و پرداخت آنلاین هنوز فعال نشده‌اند. ارزیابی و مشاهده نتیجه رایگان است و می‌توانی بدون خرید، ارزیابی بخش‌های دیگر را هم انجام بدهی.</div></section><div class="rasta-next-tests"><button class="btn btn-primary" type="button" onclick="openRastaHub()">بازگشت به نقشه رشد من <span>←</span></button></div>'
+    return window.haluraResultMarkup({pct:r.pct,sectionTitle:s?s.title:t.name,status,interpretation:notes[sectionKey]||tier.text,tips:tier.tips,backLabel:"بازگشت به نقشه رستا",backAction:"openRastaHub()"});
   }
   const oldShow=window.showResult;
   window.showResult=function(){
