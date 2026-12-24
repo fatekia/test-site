@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="css/halura-dashboard.css?v=4">
 <link rel="stylesheet" href="css/halura-path-colors.css?v=3">
 <link rel="stylesheet" href="css/halura-rasta-result.css?v=8">
-<link rel="stylesheet" href="css/halura-rasta-hub.css?v=5">
+<link rel="stylesheet" href="css/halura-rasta-hub.css?v=6">
 </head>
 <body>
 
@@ -1032,7 +1032,12 @@ function go(screen, fromPopState = false){
   if(!target){ console.error("Halura: screen not found:", screen); return; }
   if (!fromPopState) {
     const current = history.state && history.state.haluraScreen;
-    if (current !== screen) history.pushState({haluraScreen:screen}, "", location.href);
+    if (current !== screen) {
+      const routeUrl = screen === "home"
+        ? location.pathname + location.search
+        : location.pathname + location.search + "#view-" + screen;
+      history.pushState({haluraScreen:screen}, "", routeUrl);
+    }
   }
   document.querySelectorAll(".screen").forEach(s => {
     const active = s === target;
@@ -1043,9 +1048,11 @@ function go(screen, fromPopState = false){
   if(screen === "home") renderHome();
 }
 
-// پشتیبانی از دکمه برگشت گوشی و مرورگر
+// نگهداری صفحه فعلی در نشانی مرورگر تا با رفرش، همان صفحه باز شود
+const routeMatch = location.hash.match(/^#view-([a-z0-9-]+)$/i);
+const initialScreen = routeMatch ? routeMatch[1] : "home";
 if (!history.state || !history.state.haluraScreen) {
-  history.replaceState({haluraScreen:"home"}, "", location.href);
+  history.replaceState({haluraScreen:initialScreen}, "", location.href);
 }
 window.addEventListener("popstate", event => {
   const previousScreen = event.state && event.state.haluraScreen;
