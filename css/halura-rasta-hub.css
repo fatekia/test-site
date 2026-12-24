@@ -160,7 +160,8 @@
 .rasta-section-icon{position:relative;overflow:visible}
 .rasta-section-icon:after{content:"";position:absolute;top:5px;right:5px;width:6px;height:6px;border-radius:50%;background:#d58a4d;box-shadow:0 0 0 2px #f7faf4}
 .rasta-overall-top b{position:relative}
-.rasta-overall-top b:after{content:"";display:inline-block;width:6px;height:6px;margin-right:8px;border-radius:50%;background:#d58a4d;vertical-align:middle}
+/* Removed the decorative orange dot beside every pathway growth-map heading. */
+.rasta-overall-top b:after{display:none!important;content:none!important}
 .rasta-detail-card{box-shadow:0 10px 26px rgba(67,89,61,.07)}
 .rasta-detail-focus{border-right:3px solid #d58a4d}
 @media(max-width:650px){
