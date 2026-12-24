@@ -127,7 +127,7 @@
     const grid=document.getElementById("rasta-section-grid");if(!grid)return;
     grid.innerHTML=keys.map((key,index)=>{
       const s=sections[key],v=all[key],done=!!(v&&v.completed),doneText=done?"ارزیابی تکمیل شده":"هنوز ارزیابی نشده",level=done?(v.pct<34?"دشواری کمتر":v.pct<67?"نیازمند توجه گاه‌به‌گاه":"دشواری بیشتر"):"پس از ارزیابی نمایش داده می‌شود";
-      return '<article class="rasta-section-card rasta-map-card'+(index===0?' rasta-section-card-featured':'')+'" data-section="'+key+'"><div class="rasta-section-card-top"><span class="rasta-section-icon">'+s.icon+'</span><span class="rasta-section-number">ارزیابی مستقل</span></div><h3>'+s.title+'</h3><span class="rasta-section-subtitle">'+s.subtitle+'</span>+'<button type="button" class="rasta-section-enter" onclick="openRastaSection(\''+key+'\')">'+(done?'مرور نتیجه و ادامه مسیر':'شروع ارزیابی این بخش')+' <span>←</span></button></article>';
+      return '<article class="rasta-section-card rasta-map-card'+(index===0?' rasta-section-card-featured':'')+'" data-section="'+key+'"><div class="rasta-section-card-top"><span class="rasta-section-icon">'+s.icon+'</span><span class="rasta-section-number">ارزیابی مستقل</span></div><h3>'+s.title+'</h3><span class="rasta-section-subtitle">'+s.subtitle+'</span><button type="button" class="rasta-section-enter" onclick="openRastaSection(\''+key+'\')">'+(done?'مرور نتیجه و ادامه مسیر':'شروع ارزیابی این بخش')+' <span>←</span></button></article>';
     }).join("");
   }
   function openHub(){document.body.setAttribute("data-halura-path","calm");renderHub();go("rasta");syncResultsFromAccount().then(renderHub);}
