@@ -270,3 +270,15 @@ body[data-halura-path="work"] #screen-result .result-card.rasta-result-card{
   margin:0 auto 18px!important;
   border-radius:0!important;
 }
+
+/* Give the result page a very soft champagne glow around the Treasure section. */
+body[data-halura-path] #screen-result:has(.halura-treasure){
+  background:
+    radial-gradient(ellipse at 50% 78%,rgba(221,190,117,.13),transparent 58%),
+    var(--bg,#faf9f6)!important;
+}
+body[data-halura-path] #screen-result .halura-treasure{
+  background:linear-gradient(145deg,#fffdf7 0%,#fbf3df 100%)!important;
+  border:1px solid #ead9ae!important;
+  box-shadow:0 12px 30px rgba(151,116,43,.10)!important;
+}
