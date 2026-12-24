@@ -101,15 +101,19 @@
         db.from("growth_content").select("id,slug,content_type,title,creator,summary,instructions,duration_minutes,difficulty,path_keys,tags,source_name,source_url,safety_note,access_level,package_slug,learning_objective,expected_outcome,recommended_when,audience_notes,steps,review_status,ai_eligible,is_published,updated_at"),
         db.from("user_notes").select("id,path_key,title,body,note_type,is_ai_share_allowed,created_at,updated_at").is("archived_at",null).order("updated_at",{ascending:false}).limit(80),
         db.from("user_activity_progress").select("id,path_key,activity_key,activity_type,status,progress_data,content_id,completed_at,updated_at").eq("user_id",user.id).order("updated_at",{ascending:false}).limit(300),
-        db.from("user_saved_contents").select("content_id,created_at").order("created_at",{ascending:false}),
-        db.from("ai_recommendations").select("id,path_key,content_id,title,reason,status,created_at").order("created_at",{ascending:false}).limit(12),
+        db.from("user_saved_contents").select("content_id,created_at").eq("user_id",user.id).order("created_at",{ascending:false}),
+        db.from("ai_recommendations").select("id,path_key,content_id,title,reason,status,created_at").eq("user_id",user.id).order("created_at",{ascending:false}).limit(12),
         db.from("halura_admins").select("user_id").eq("user_id",user.id).maybeSingle(),
         db.from("growth_content_categories").select("content_id,category_id"),
         db.from("growth_packages").select("id,slug,title,subtitle,description,path_keys,price_amount,currency,is_active").eq("is_active",true).order("title"),
         db.from("user_entitlements").select("package_id,status,starts_at,expires_at").eq("user_id",user.id)
       ]);
-      const required = results.slice(0,7);
-      for (const result of required) if (result.error) throw result.error;
+      // Only the published catalog is essential to opening the treasure.
+      // Personal panels and full-detail records may be unavailable under a user's RLS policies;
+      // keep the library usable and report optional failures without blocking the whole screen.
+      if (results[1].error) throw new Error("فهرست محتوای گنجینه: " + results[1].error.message);
+      const optionalLabels = ["دسته‌بندی‌ها","جزئیات کامل محتوا","یادداشت‌ها","پیشرفت کاربر","ذخیره‌شده‌ها","پیشنهادهای هوشمند","فهرست مدیران","اتصال دسته‌بندی محتوا","بسته‌ها","دسترسی‌های خرید"];
+      results.forEach((result,index)=>{ if(result.error) console.warn("Halura Treasure optional query failed ["+optionalLabels[index]+"]:",result.error); });
       state.categories = results[0].data || [];
       state.catalog = results[1].data || [];
       state.full = results[2].data || [];
@@ -135,7 +139,8 @@
       render();
     } catch (error) {
       console.error("Halura Treasure:",error);
-      el.innerHTML = '<div class="ht-empty"><h2>بارگذاری گنجینه کامل نشد.</h2><p>اتصال حساب یا دسترسی پایگاه داده را بررسی کن و دوباره تلاش کن.</p><button type="button" class="btn btn-line" id="ht-retry">تلاش دوباره</button></div>';
+      const detail = esc(error?.message || error?.details || error?.hint || "خطای نامشخص");
+      el.innerHTML = '<div class="ht-empty"><h2>بارگذاری گنجینه کامل نشد.</h2><p>خطای دریافت فهرست اصلی: ' + detail + '</p><button type="button" class="btn btn-line" id="ht-retry">تلاش دوباره</button></div>';
       el.querySelector("#ht-retry")?.addEventListener("click",loadTreasure);
     }
   }
