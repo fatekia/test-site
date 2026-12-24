@@ -121,3 +121,16 @@
  #screen-treasure .ht-admin-row-main,#screen-treasure .ht-admin-preview{grid-column:1}
  #screen-treasure .ht-admin-actions{grid-column:1}
 }
+
+
+/* Shared package cards and clearly labelled local-only test checkout */
+#screen-treasure .ht-package-offers{margin:18px 0 24px;padding:18px;border:1px solid #e8dfd0;border-radius:20px;background:#fbfaf6}
+#screen-treasure .ht-package-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+#screen-treasure .ht-package-card{padding:16px;border:1px solid #e7dfd2;border-radius:16px;background:#fff}
+#screen-treasure .ht-package-card h4{margin:10px 0 6px;color:#51483b;font-size:1rem}
+#screen-treasure .ht-package-card p{margin:0 0 10px;color:#756d60;font-size:.84rem;line-height:1.9}
+#screen-treasure .ht-package-state{display:inline-block;padding:4px 9px;border-radius:20px;background:#edf3e9;color:#55734e;font-size:.72rem;font-weight:700}
+#screen-treasure .ht-package-price{margin:10px 0;color:#6b5b46;font-size:.9rem;font-weight:800}
+#screen-treasure .ht-package-card small{display:block;margin-bottom:12px;color:#8b8172;font-size:.7rem;line-height:1.7}
+#screen-treasure .ht-package-card .ht-primary-btn{width:100%}
+@media(max-width:600px){#screen-treasure .ht-package-offers{padding:14px}#screen-treasure .ht-package-grid{grid-template-columns:1fr}}
