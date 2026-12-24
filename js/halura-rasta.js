@@ -147,7 +147,7 @@
     answers=Array.isArray(v.answers)?v.answers.slice():[];
     const card=document.getElementById("r-card");
     if(!card)return false;
-    card.innerHTML=resultHtml(TESTS[cur],{pct:Number(v.pct)||0});
+    card.classList.add("rasta-result-card");card.innerHTML=resultHtml(TESTS[cur],{pct:Number(v.pct)||0});
     return true;
   }
   function resultHtml(t,r){
@@ -172,7 +172,7 @@
     oldShow.apply(this,arguments);
     if(cur&&cur.indexOf("rasta_")===0){
       const t=TESTS[cur],r=calc(),card=document.getElementById("r-card");
-      if(card)card.innerHTML=resultHtml(t,r);
+      if(card){card.classList.add("rasta-result-card");card.innerHTML=resultHtml(t,r);}
     }
   };
   const oldFinish=window.finish;
