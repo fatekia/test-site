@@ -89,3 +89,17 @@
 .result-actions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;max-width:480px;margin:24px auto 18px;padding:0 12px 14px}
 .result-actions .btn{flex:0 1 auto;min-width:150px;padding:10px 17px;font-size:.86rem;line-height:1.5;border-radius:13px}
 @media(max-width:600px){.result-actions{gap:9px;margin:20px auto 14px;padding:0 8px 18px}.result-actions .btn{min-width:0;padding:9px 13px;font-size:.82rem}}
+
+
+/* Halura Treasure: one integrated growth package */
+.rasta-offers{grid-template-columns:minmax(0,1fr)!important;max-width:680px;margin:17px auto}
+.rasta-offer-featured{padding:21px}
+.rasta-treasure-items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:16px 0}
+.rasta-treasure-items>div{padding:12px;border:1px solid rgba(95,66,55,.12);border-radius:13px;background:rgba(255,250,240,.72)}
+.rasta-treasure-items b{display:block;margin-bottom:6px;color:#41483a;font-size:.82rem}
+.rasta-treasure-items span{display:block;color:#625d52;font-size:.76rem;line-height:1.85}
+@media(max-width:600px){
+ .rasta-offer-featured{padding:16px}
+ .rasta-treasure-items{grid-template-columns:1fr;gap:8px;margin:13px 0}
+ .rasta-treasure-items>div{padding:11px}
+}
