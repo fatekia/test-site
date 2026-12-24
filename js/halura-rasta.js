@@ -133,11 +133,10 @@
   }
   function openHub(){document.body.setAttribute("data-halura-path","calm");renderHub();go("rasta");syncResultsFromAccount().then(renderHub);}
   function openSection(key){
-    const s=sections[key];if(!s)return;activeSection=key;document.body.setAttribute("data-halura-path","calm");try{sessionStorage.setItem("halura_rasta_active_section",key);}catch(e){}
-    continueSection(key);return;
-    const v=readResults()[key],root=document.getElementById("rasta-detail-content");
-    root.innerHTML='<article class="rasta-detail-card" data-section="'+key+'"><span class="rasta-hub-kicker">مسیر رستا</span><h2>'+s.title+'</h2><p class="rasta-detail-lead">'+s.desc+'</p><button type="button" class="rasta-detail-start rasta-detail-path-button" onclick="continueRastaSection(\''+key+'\')">'+(v&&v.completed?'ادامه مسیر رشد':'شروع مسیر رشد این بخش')+' <span>←</span></button>'+(v&&v.completed?'<div class="rasta-last-result">ارزیابی این بخش تکمیل شده · شاخص دشواری '+fa(v.pct)+' از ۱۰۰</div>':'')+(v&&v.completed?'<button type="button" class="rasta-detail-retake" onclick="retakeRastaAssessment(\''+key+'\')">ارزیابی دوباره</button>':'')+'</article>';
-    go("rasta-detail");
+    const s=sections[key];if(!s)return;
+    activeSection=key;document.body.setAttribute("data-halura-path","calm");
+    try{sessionStorage.setItem("halura_rasta_active_section",key);}catch(e){}
+    continueSection(key);
   }
   function startAssessment(){const s=sections[activeSection];if(s&&TESTS[s.id])window.startTest(s.id);}
   function retakeAssessment(key){const s=sections[key];if(!s||!TESTS[s.id])return;activeSection=key;document.body.setAttribute("data-halura-path","calm");cur=s.id;answers=[];qi=0;window.startTest(s.id);}
