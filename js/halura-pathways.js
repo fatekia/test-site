@@ -226,7 +226,7 @@
   }
   function ensureScreens(){
     if(!document.getElementById("screen-pathway")){
-      const hub=document.createElement("section");hub.id="screen-pathway";hub.className="screen";hub.innerHTML='<div class="wrap rasta-hub-wrap hl-pathway-wrap"><button class="back-link" type="button" onclick="go(\'home\')">→ بازگشت به مسیرهای هالورا</button><header class="rasta-hub-head" id="hl-hub-head"></header><section class="rasta-overall"><div class="rasta-overall-top"><div><b id="hl-overall-title">نقشه رشد من</b><small id="hl-overall-caption">هنوز ارزیابی‌ای تکمیل نکرده‌ای.</small></div><strong id="hl-overall-score">—</strong></div><div class="rasta-overall-track"><span id="hl-overall-fill"></span></div><p id="hl-overall-note">با تکمیل هر بُعد، برآیند ارزیابی‌ها نمایش داده می‌شود.</p></section><div class="rasta-section-grid" id="hl-section-grid"></div><p class="rasta-hub-note">این ارزیابی‌ها برای خودشناسی و یادگیری طراحی شده‌اند و ابزار تشخیص تخصصی یا پیش‌بینی قطعی آینده نیستند.</p></div>';
+      const hub=document.createElement("section");hub.id="screen-pathway";hub.className="screen";hub.innerHTML='<div class="wrap rasta-hub-wrap hl-pathway-wrap"><button class="back-link" type="button" onclick="go(\'home\')">→ بازگشت به مسیرهای هالورا</button><header class="rasta-hub-head" id="hl-hub-head"></header><p class="hl-hub-note">این ارزیابی‌ها برای خودشناسی و یادگیری طراحی شده‌اند و ابزار تشخیص تخصصی یا پیش‌بینی قطعی آینده نیستند.</p><section class="rasta-overall"><div class="rasta-overall-top"><div><b id="hl-overall-title">نقشه رشد من</b><small id="hl-overall-caption">هنوز ارزیابی‌ای تکمیل نکرده‌ای.</small></div><strong id="hl-overall-score">—</strong></div><div class="rasta-overall-track"><span id="hl-overall-fill"></span></div><p id="hl-overall-note">با تکمیل هر بُعد، برآیند ارزیابی‌ها نمایش داده می‌شود.</p></section><div class="rasta-section-grid" id="hl-section-grid"></div><p class="rasta-hub-note">این ارزیابی‌ها برای خودشناسی و یادگیری طراحی شده‌اند و ابزار تشخیص تخصصی یا پیش‌بینی قطعی آینده نیستند.</p></div>';
       document.body.appendChild(hub);
     }
     if(!document.getElementById("screen-pathway-detail")){
@@ -236,7 +236,7 @@
   }
   function openHub(pathKey){
     if(!PATH_META[pathKey])return;
-    activePathKey=pathKey;activeSectionKey=null;window.haluraPathwayActivePath=pathKey;
+    activePathKey=pathKey;activeSectionKey=null;window.haluraPathwayActivePath=pathKey;document.body.setAttribute("data-halura-path",pathKey);
     try{localStorage.setItem("halura_active_pathway",pathKey);}catch(e){}
     if(typeof window.selectPathTab==="function")window.selectPathTab(pathKey);
     ensureScreens();renderHub();window.go("pathway");
@@ -244,7 +244,7 @@
   }
   function openSection(pathKey,key){
     const s=sectionFor(pathKey,key);if(!s)return;
-    activePathKey=pathKey;activeSectionKey=key;window.haluraPathwayActivePath=pathKey;
+    activePathKey=pathKey;activeSectionKey=key;window.haluraPathwayActivePath=pathKey;document.body.setAttribute("data-halura-path",pathKey);
     try{localStorage.setItem("halura_active_pathway",pathKey);localStorage.setItem("halura_active_section",key);}catch(e){}
     const v=readAll()[pathKey+"_"+key],root=document.getElementById("hl-detail-content");
     root.innerHTML='<article class="rasta-detail-card hl-detail-card" data-path="'+pathKey+'"><span class="rasta-hub-kicker">'+PATH_META[pathKey].name+' · بُعد '+fa(s.index+1)+' از ۴</span><h2>'+esc(s.title)+'</h2><p class="rasta-detail-lead">'+esc(s.desc)+'</p><button type="button" class="rasta-detail-start rasta-detail-path-button" onclick="window.continueHaluraPathSection(\''+pathKey+'\',\''+key+'\')">'+(v&&v.completed?"مرور نتیجه و ادامه مسیر":"شروع مسیر رشد این بُعد")+' <span>←</span></button>'+(v&&v.completed?'<div class="rasta-last-result">ارزیابی تکمیل شده · شاخص دشواری '+fa(v.pct)+' از ۱۰۰</div><button type="button" class="rasta-detail-retake" onclick="window.retakeHaluraPathSection(\''+pathKey+'\',\''+key+'\')">ارزیابی دوباره</button>':'')+'</article>';
@@ -259,7 +259,7 @@
     const s=sectionFor(pathKey,key),v=readAll()[pathKey+"_"+key];
     if(!s)return;
     if(v&&v.completed&&Array.isArray(v.answers)&&v.answers.length===8){
-      activePathKey=pathKey;activeSectionKey=key;cur=s.id;answers=v.answers.slice();
+      activePathKey=pathKey;activeSectionKey=key;document.body.setAttribute("data-halura-path",pathKey);cur=s.id;answers=v.answers.slice();
       window.showResult();window.go("result");
     }else startSection(pathKey,key);
   }
