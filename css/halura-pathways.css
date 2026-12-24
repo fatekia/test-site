@@ -67,3 +67,53 @@ body[data-halura-path="work"] #screen-pathway-detail .hl-focus{background:#e6eff
  .hl-section-card .hl-card-desc{font-size:.82rem}
  .hl-focus{padding:13px}
 }
+
+
+/* Full-page pathway palettes: the selected color follows the journey through every screen. */
+body[data-halura-path="self"] #screen-pathway,
+body[data-halura-path="self"] #screen-pathway-detail,
+body[data-halura-path="self"] #screen-result{background:linear-gradient(180deg,#f8f4fb 0%,#f2edf7 52%,#f8f5fa 100%)!important}
+body[data-halura-path="rel"] #screen-pathway,
+body[data-halura-path="rel"] #screen-pathway-detail,
+body[data-halura-path="rel"] #screen-result{background:linear-gradient(180deg,#fff7f9 0%,#f9edf1 52%,#fff8fa 100%)!important}
+body[data-halura-path="work"] #screen-pathway,
+body[data-halura-path="work"] #screen-pathway-detail,
+body[data-halura-path="work"] #screen-result{background:linear-gradient(180deg,#f5f9fc 0%,#eaf1f7 52%,#f7fafc 100%)!important}
+body[data-halura-path="calm"] #screen-rasta,
+body[data-halura-path="calm"] #screen-rasta-detail,
+body[data-halura-path="calm"] #screen-result{background:linear-gradient(180deg,#f6f9f2 0%,#edf3e9 52%,#f7f9f4 100%)!important}
+
+/* Keep the chosen palette visible on the whole page, not only on individual cards. */
+body[data-halura-path="self"] #screen-pathway .hl-pathway-wrap,
+body[data-halura-path="self"] #screen-pathway-detail .hl-pathway-detail-wrap,
+body[data-halura-path="rel"] #screen-pathway .hl-pathway-wrap,
+body[data-halura-path="rel"] #screen-pathway-detail .hl-pathway-detail-wrap,
+body[data-halura-path="work"] #screen-pathway .hl-pathway-wrap,
+body[data-halura-path="work"] #screen-pathway-detail .hl-pathway-detail-wrap{background:transparent!important}
+body[data-halura-path="self"] #screen-result .result-box,
+body[data-halura-path="self"] #screen-result .rasta-spectrum,
+body[data-halura-path="self"] #screen-result .rasta-overview,
+body[data-halura-path="self"] #screen-result .rasta-recommendation,
+body[data-halura-path="self"] #screen-result .rasta-treasure{--path-panel:#f0eaf6}
+body[data-halura-path="rel"] #screen-result .rasta-spectrum,
+body[data-halura-path="rel"] #screen-result .rasta-overview,
+body[data-halura-path="rel"] #screen-result .rasta-recommendation,
+body[data-halura-path="rel"] #screen-result .rasta-treasure{background:#faedf1!important;border-color:#efd9e1!important}
+body[data-halura-path="work"] #screen-result .rasta-spectrum,
+body[data-halura-path="work"] #screen-result .rasta-overview,
+body[data-halura-path="work"] #screen-result .rasta-recommendation,
+body[data-halura-path="work"] #screen-result .rasta-treasure{background:#edf4f9!important;border-color:#d8e4ef!important}
+body[data-halura-path="self"] #screen-result .rasta-spectrum,
+body[data-halura-path="self"] #screen-result .rasta-overview,
+body[data-halura-path="self"] #screen-result .rasta-recommendation,
+body[data-halura-path="self"] #screen-result .rasta-treasure{background:#f1ebf6!important;border-color:#e0d7ea!important}
+body[data-halura-path="calm"] #screen-result .result-box,
+body[data-halura-path="calm"] #screen-result .result-card.rasta-result-card{background:transparent!important;border:0!important;box-shadow:none!important}
+body[data-halura-path="calm"] #screen-result .wrap{background:transparent!important;box-shadow:none!important}
+body[data-halura-path="calm"] #screen-result .rasta-spectrum{background:#f0f5eb!important;border-color:#dce7d5!important}
+body[data-halura-path="calm"] #screen-result .rasta-overview{background:#edf3e9!important;border-color:#dce7d5!important}
+body[data-halura-path="calm"] #screen-result .rasta-recommendation{background:#f3f5ed!important;border-color:#dce7d5!important}
+body[data-halura-path="calm"] #screen-result .rasta-treasure{background:linear-gradient(145deg,#f7faf3,#edf3e9)!important;border-color:#dce7d5!important}
+
+/* Put the short assessment note immediately below the pathway introduction. */
+.hl-pathway-wrap .hl-hub-note{margin:10px 0 13px;padding:10px 13px;border-radius:12px;background:rgba(255,255,255,.52);color:#77736a;font-size:.76rem;line-height:1.8}
