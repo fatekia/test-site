@@ -68,7 +68,6 @@
     state.category = "";
     state.group = "all";
     window.go("treasure");
-    loadTreasure();
   };
 
   function packageTestKey(slug) { return "halura_test_package_access_" + slug; }
@@ -820,7 +819,7 @@
 
   if (document.readyState==="loading") document.addEventListener("DOMContentLoaded",bindEvents);
   else bindEvents();
-  window.addEventListener("popstate",() => {
-    if (document.getElementById("screen-treasure")?.classList.contains("active")) loadTreasure();
-  });
+  window.onHaluraScreenChange = function(screen) {
+    if (screen === "treasure") loadTreasure();
+  };
 })();
