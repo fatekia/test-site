@@ -119,7 +119,7 @@
     const pathName=config.pathName||"رستا", pathKey=config.pathKey||"calm";
     const packageName=config.packageName||("بسته رشد "+pathName);
     const packageSlug=config.packageSlug||(pathKey==="calm"?"rasta-growth-plan":"halura-growth-toolkit");
-    const treasureName="گنجینه رشد "+pathName;
+    const treasureName="بسته گنجینه رشد "+pathName;
     const status=config.status||(pct>=67?"این بخش به توجه بیشتری نیاز دارد":pct>=34?"در این بخش جا برای بهتر شدن هست":"این بخش از نقطه‌قوت‌های فعلی توست");
     const advice=pct>=67
       ?"پیشنهاد هالورا برای تو، گنجینه رشد "+pathName+" است. این بسته کمک می‌کند با تمرین‌های هدفمند و یک برنامه روشن، قدم‌به‌قدم روی این بخش کار کنی."
@@ -130,7 +130,7 @@
       '<section class="rasta-spectrum" aria-label="شاخص توصیفی دشواری پاسخ‌ها"><div class="rasta-spectrum-head"><b>جایگاه پاسخ‌هایت در طیف</b><strong>'+fa(pct)+' از ۱۰۰</strong></div>'+
       '<div class="rasta-spectrum-track"><div class="rasta-spectrum-marker" style="left:'+pct+'%"></div></div>'+
       '<div class="rasta-spectrum-labels"><span>۰ · دشواری کمتر</span><span>۵۰ · میانه طیف</span><span>۱۰۰ · دشواری بیشتر</span></div></section>'+
-      '<section class="rasta-result-summary"><span class="rasta-eyebrow">نتیجه ارزیابی · '+esc(config.sectionTitle||"")+'</span><h3>'+esc(status)+'</h3><p>'+esc(config.interpretation||"این جایگاه، تصویری از پاسخ‌های تو در همین بخش است و برچسب ثابتی درباره تو نیست.")+'</p></section>'+
+      '<section class="rasta-result-summary"><span class="rasta-eyebrow">نتیجه ارزیابی · '+esc(config.sectionTitle||"")+'</span><h3>'+esc(status)+'</h3><p>'+esc(pct>=67?"پاسخ‌هایت نشان می‌دهد این موضوع در حال حاضر برایت چالش‌برانگیزتر است.":pct>=34?"پاسخ‌هایت نشان می‌دهد تجربه‌ات در این موضوع، بسته به موقعیت، متفاوت است.":"پاسخ‌هایت نشان می‌دهد این موضوع در حال حاضر کمتر برایت چالش‌برانگیز است.")+'</p></section>'+
       '<section class="rasta-recommendation"><span class="rasta-eyebrow">پیشنهاد هالورا برای تو</span><h4>'+esc(treasureName)+'</h4><p>'+esc(advice)+'</p></section>'+
       '<section class="rasta-treasure halura-treasure"><span class="rasta-treasure-kicker">امکانات بسته</span><h4>با تهیه این بسته به چه چیزهایی دسترسی پیدا می‌کنی؟</h4><p class="rasta-treasure-intro">محتوای این گنجینه برای کمک به تمرین و پیگیری مسیر رشدت طراحی شده است:</p>'+
       '<div class="rasta-treasure-grid"><article><b>تمرین‌های کاربردی</b><p>قدم‌های کوچک و مرتبط با نتیجه ارزیابی‌ات</p></article><article><b>یادداشت و ثبت پیشرفت</b><p>ثبت تجربه‌ها و دنبال‌کردن تغییراتت</p></article><article><b>منابع منتخب</b><p>مطالب و کتاب‌های مرتبط با موضوع این مسیر</p></article><article><b>برنامه رشد شخصی</b><p>پیشنهاد مسیر و ترتیب انجام تمرین‌ها</p></article><article class="rasta-treasure-ai"><b>همراه هوشمند رشد</b><p>این قابلیت پس از فعال‌شدن سرویس در دسترس قرار می‌گیرد.</p></article></div>'+
