@@ -240,7 +240,7 @@
   }
   function resultHtml(pathKey,key,pct){
     const s=sectionFor(pathKey,key),meta=PATH_META[pathKey],insight=s.insights[pct<=33?0:pct<=66?1:2];
-    const status=pct<34?"این بُعد در پاسخ‌هایت همراه‌تر به نظر می‌رسد":pct<67?"این بُعد گاهی به توجه و بازبینی نیاز دارد":"این بُعد در پاسخ‌هایت دشوارتر بوده است";
+    const status=insight[0];
     return window.haluraResultMarkup({pct,sectionTitle:meta.name+" · "+s.title,status,interpretation:insight[1],tips:[insight[2]],pathName:meta.name,pathKey:pathKey,packageName:"بسته رشد "+meta.name,packageSlug:"halura-growth-toolkit",backLabel:"بازگشت به نقشه "+meta.name,backAction:"window.openHaluraPathHub('"+pathKey+"')"});
   }
   function returnToDetail(){if(activePathKey&&activeSectionKey)openSection(activePathKey,activeSectionKey);else openHub(activePathKey);}
