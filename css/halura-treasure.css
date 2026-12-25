@@ -169,3 +169,14 @@
 #screen-treasure .ht-practice-groups button.active{border-color:#9ca98f;background:#e9eee4;color:#465c43;font-weight:800}
 #screen-treasure .ht-practice-groups button small{color:#8b897a;font-size:.68rem}
 #screen-treasure .ht-content-group{display:inline-block;padding:3px 7px;border-radius:99px;background:#edf1e8;color:#607456;font-size:.67rem;font-weight:750}
+
+/* Mobile: stretch the Treasure backdrop over the full page height to prevent visible tile seams. */
+@media(max-width:720px){
+ #screen-treasure{
+  background-image:url('../images/bg-pin.jpg')!important;
+  background-position:center top!important;
+  background-size:100% 100%!important;
+  background-repeat:no-repeat!important;
+  background-attachment:scroll!important;
+ }
+}
