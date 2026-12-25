@@ -416,8 +416,7 @@
     return '<section class="ht-rasta-ai" style="margin:22px 0;padding:18px;border:1px solid #dce5d8;border-radius:18px;background:#f8faf7">' +
       '<h3 style="margin:0 0 5px">همراه هوشمند رشد</h3>' +
       '<small style="color:#667064">برای قدم بعدی مسیرت سؤال بپرس.</small>' +
-      '<label style="display:flex;gap:9px;align-items:flex-start;margin:12px 0;font-size:12px;line-height:1.7"><input id="ht-rasta-ai-consent" type="checkbox" ' + (state.rastaAiConsent ? "checked" : "") + ' style="margin-top:4px">' +
-      '<span>اجازه می‌دهم نتیجه ارزیابی و پیشرفتم برای شخصی‌سازی پاسخ‌ها ارسال شود؛ یادداشت‌های خصوصی ارسال نمی‌شوند.</span></label>' +
+      '<div style="margin:10px 0;padding:9px 11px;border-radius:10px;background:#f1f6f0;color:#52644d;font-size:11px;line-height:1.7">گفت‌وگو در هالورا ذخیره نمی‌شود و اطلاعات ارزیابی یا یادداشت‌هایت برای پاسخ‌گویی ارسال نمی‌شوند. متن پرسش برای دریافت پاسخ به سرویس هوش مصنوعی فرستاده می‌شود.</div>' +
       '<div class="ht-rasta-ai-messages" aria-live="polite">' + messages + '</div>' +
       (state.rastaAiStatus ? '<p role="status" style="color:#805b36">' + esc(state.rastaAiStatus) + '</p>' : '') +
       '<form id="ht-rasta-ai-form" style="display:grid;gap:9px;margin-top:12px">' +
@@ -432,11 +431,6 @@
       render();
       return;
     }
-    if (!state.rastaAiConsent) {
-      state.rastaAiStatus = "برای ارسال اطلاعات ارزیابی و پیشرفت، ابتدا رضایت خودت را فعال کن.";
-      render();
-      return;
-    }
     const message = String(new FormData(form).get("message") || "").trim();
     if (!message || message.length > 1600 || state.rastaAiBusy) return;
     state.rastaAiMessages.push({role:"user",content:message});
@@ -445,12 +439,9 @@
     render();
     try {
       const body = {message, test_mode: state.isAdmin && packageTestActive("rasta-growth-plan")};
-      if (state.rastaAiConversationId) body.conversation_id = state.rastaAiConversationId;
-      else body.consent_to_personalization = true;
       const {data,error} = await db.functions.invoke("halura-rasta-companion",{body});
       if (error) throw error;
       if (!data || !data.reply) throw new Error(data?.error || "پاسخ معتبری از دستیار دریافت نشد.");
-      state.rastaAiConversationId = data.conversation_id || state.rastaAiConversationId;
       state.rastaAiMessages.push({role:"assistant",content:String(data.reply)});
       state.rastaAiStatus = "پاسخ دریافت شد · " + fa(data.remaining_today) + " پیام از سهمیه امروز باقی مانده";
     } catch (error) {
@@ -459,7 +450,6 @@
       const messages = {
         active_purchase_required:"دسترسی فعال به بسته رستا پیدا نشد.",
         verified_payment_required:"پرداخت بسته هنوز تأیید نشده است.",
-        personalization_consent_required:"رضایت شخصی‌سازی لازم است.",
         daily_limit_reached:"سهمیه روزانه گفت‌وگو به پایان رسیده است.",
         assistant_not_configured:"تنظیمات دستیار کامل نیست."
       };
@@ -792,7 +782,6 @@
     });
     el.addEventListener("change", event => {
       if (event.target.id==="ht-category") { state.category=event.target.value; render(); }
-      if (event.target.id==="ht-rasta-ai-consent") { state.rastaAiConsent=!!event.target.checked; }
       if (event.target.closest("#ht-admin-form") && ["path_key","content_type"].includes(event.target.name)) syncAdminCategoryOptions();
     });
     el.addEventListener("submit", async event => {
