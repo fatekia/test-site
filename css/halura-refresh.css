@@ -53,6 +53,20 @@ footer{background:#3F5142;color:#E8DCC0}
 .hero-art svg{display:block;width:100%;height:auto;overflow:visible}
 @media(max-width:560px){.hero-art{width:178px;margin-bottom:8px}}
 
+/* Halura's tiny halo companion */
+.hero-art .halura-hero-mascot{
+  transform-box:fill-box;
+  transform-origin:center;
+  animation:haluraMascotFloat 4.8s ease-in-out infinite;
+}
+@keyframes haluraMascotFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-4px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-art .halura-hero-mascot{animation:none}
+}
+
 /* Halura roadmap — botanical, clear and compact */
 .halura-path{padding:34px 20px 10px;background:rgba(245,238,220,.58)}
 .path-inner{max-width:1120px;margin:auto}
