@@ -229,7 +229,7 @@
       const row = entitlement.data;
       entitlementActive = !!row && (!row.starts_at || new Date(row.starts_at).getTime()<=now) && (!row.expires_at || new Date(row.expires_at).getTime()>now);
     }
-    if (packageTestActive(slug) || entitlementActive) { window.openHaluraTreasure(targetPath); return; }
+    if (entitlementActive) { window.openHaluraTreasure(targetPath); return; }
     renderTestCheckout(pkg, targetPath);
   };
 
