@@ -506,6 +506,7 @@ function go(screen, fromPopState = false){
     s.classList.toggle("active", active);
     s.style.display = active ? "block" : "none";
   });
+  if (typeof window.onHaluraScreenChange === "function") window.onHaluraScreenChange(screen);
   window.scrollTo({top:0, behavior:"smooth"});
   if(screen === "home") renderHome();
 }
