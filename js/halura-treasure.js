@@ -78,45 +78,33 @@
     const style = document.createElement("style");
     style.id = "ht-test-checkout-style";
     style.textContent = `
-      .ht-checkout-backdrop{position:fixed;inset:0;z-index:10020;display:grid;place-items:center;padding:16px;background:rgba(28,35,27,.58);backdrop-filter:blur(5px);overflow:auto}
-      .ht-checkout-dialog{position:relative;width:min(100%,520px);max-height:calc(100dvh - 32px);overflow:auto;background:#fffefa;border:1px solid #e6e8df;border-radius:24px;box-shadow:0 24px 80px #15201245;color:#343b31}
-      .ht-checkout-top{padding:22px 24px 17px;background:linear-gradient(135deg,#f1f5ed,#faf6ed);border-bottom:1px solid #e8e9df}
-      .ht-checkout-brand{display:flex;align-items:center;justify-content:space-between;gap:12px}
-      .ht-checkout-brand b{font-size:1.05rem;color:#40523b}
-      .ht-checkout-brand span{font-size:.72rem;color:#66745e;border:1px solid #d5dfce;border-radius:99px;padding:5px 10px}
-      .ht-checkout-title{font-size:1.28rem;margin:20px 0 5px;color:#30392e}
-      .ht-checkout-sub{font-size:.85rem;color:#697164;line-height:1.9;margin:0}
-      .ht-checkout-body{padding:22px 24px 24px}
-      .ht-checkout-steps{display:flex;align-items:center;gap:8px;margin-bottom:20px;font-size:.73rem;color:#71806a}
-      .ht-checkout-steps i{height:1px;flex:1;background:#dce4d6}
-      .ht-checkout-order{padding:16px;border:1px solid #e5e8df;border-radius:16px;background:#fff;margin-bottom:16px}
-      .ht-checkout-order small{display:block;color:#788071;font-size:.75rem;margin-bottom:7px}
-      .ht-checkout-order b{font-size:.98rem;color:#374332}
-      .ht-checkout-order p{margin:6px 0 0;color:#7a8075;font-size:.8rem;line-height:1.8}
-      .ht-checkout-total{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:13px;border-top:1px dashed #dfe3d8}
-      .ht-checkout-total span{font-size:.84rem;color:#5e6859}
-      .ht-checkout-total strong{font-size:1.1rem;color:#405b39}
-      .ht-checkout-method{display:flex;align-items:center;gap:12px;padding:13px;border:1px solid #dce5d6;border-radius:14px;background:#f7faf4;margin:16px 0}
-      .ht-checkout-method em{font-style:normal;width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#e6eee0;color:#4f6848;font-size:1.15rem}
-      .ht-checkout-method b{display:block;font-size:.84rem}
-      .ht-checkout-method small{display:block;color:#788071;font-size:.72rem;margin-top:3px}
-      .ht-checkout-warning{padding:12px 13px;border-radius:12px;background:#fff7e8;border:1px solid #f0dfbd;color:#765c2e;font-size:.77rem;line-height:1.9;margin:14px 0}
-      .ht-checkout-consent{display:flex;align-items:flex-start;gap:9px;font-size:.78rem;line-height:1.9;color:#5e665a;margin:15px 0}
-      .ht-checkout-consent input{margin-top:5px;accent-color:#657d5d}
-      .ht-checkout-actions{display:flex;gap:10px;margin-top:18px}
-      .ht-checkout-primary,.ht-checkout-secondary{border:0;border-radius:13px;padding:13px 16px;font:inherit;font-size:.86rem;font-weight:750;cursor:pointer}
-      .ht-checkout-primary{flex:1;background:#607a58;color:#fff;box-shadow:0 5px 14px #607a5833}
-      .ht-checkout-primary:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
+      .ht-checkout-backdrop{position:fixed;inset:0;z-index:10020;display:grid;place-items:center;padding:14px;background:rgba(28,35,27,.48)}
+      .ht-checkout-dialog{position:relative;width:min(100%,390px);background:#fffefa;border:1px solid #e6e8df;border-radius:18px;box-shadow:0 18px 55px #15201235;color:#343b31;padding:20px}
+      .ht-checkout-brand{display:flex;align-items:center;justify-content:space-between}
+      .ht-checkout-brand b{font-size:1rem;color:#40523b}
+      .ht-checkout-close{border:0;background:transparent;color:#7b8276;font-size:1.35rem;cursor:pointer}
+      .ht-checkout-title{font-size:1.12rem;margin:14px 0;color:#30392e}
+      .ht-checkout-order{padding:14px;border:1px solid #e5e8df;border-radius:13px;background:#fff}
+      .ht-checkout-order small{display:block;color:#788071;font-size:.74rem;margin-bottom:5px}
+      .ht-checkout-order b{font-size:.94rem;color:#374332}
+      .ht-checkout-total{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:10px;border-top:1px solid #e9ebe5}
+      .ht-checkout-total span{font-size:.82rem;color:#5e6859}
+      .ht-checkout-total strong{font-size:1rem;color:#405b39}
+      .ht-checkout-warning{font-size:.76rem;color:#8a6a37;margin:11px 0 0}
+      .ht-checkout-consent{display:flex;align-items:center;gap:8px;font-size:.76rem;color:#5e665a;margin:14px 0}
+      .ht-checkout-consent input{accent-color:#657d5d}
+      .ht-checkout-actions{display:flex;gap:8px;margin-top:14px}
+      .ht-checkout-primary,.ht-checkout-secondary{border:0;border-radius:11px;padding:11px 13px;font:inherit;font-size:.82rem;font-weight:750;cursor:pointer}
+      .ht-checkout-primary{flex:1;background:#607a58;color:#fff}
+      .ht-checkout-primary:disabled{opacity:.42;cursor:not-allowed}
       .ht-checkout-secondary{background:#f0f1eb;color:#586151}
-      .ht-checkout-success{text-align:center;padding:32px 24px 26px}
-      .ht-checkout-success-mark{width:72px;height:72px;display:grid;place-items:center;margin:0 auto 17px;border-radius:50%;background:#e8f1e4;color:#55794d;font-size:2rem;box-shadow:0 0 0 9px #f3f7ef}
-      .ht-checkout-success h3{font-size:1.35rem;color:#3e5938;margin:0 0 9px}
-      .ht-checkout-success p{font-size:.85rem;line-height:2;color:#697164;margin:0 0 14px}
-      .ht-checkout-receipt{padding:12px;border:1px dashed #d8dfd1;border-radius:12px;background:#fafbf8;font-size:.78rem;color:#697164;margin:16px 0}
+      .ht-checkout-success{text-align:center;padding:24px 12px}
+      .ht-checkout-success-mark{width:58px;height:58px;display:grid;place-items:center;margin:0 auto 13px;border-radius:50%;background:#e8f1e4;color:#55794d;font-size:1.8rem}
+      .ht-checkout-success h3{font-size:1.15rem;color:#3e5938;margin:0 0 8px}
+      .ht-checkout-success p{font-size:.82rem;line-height:1.8;color:#697164;margin:0 0 12px}
+      .ht-checkout-receipt,.ht-checkout-success .ht-checkout-warning{font-size:.74rem;color:#697164;margin:12px 0}
       .ht-checkout-success .ht-checkout-primary{width:100%}
-      .ht-checkout-close{border:0;background:transparent;color:#7b8276;font-size:1.35rem;cursor:pointer;padding:3px 8px}
-      @media(max-width:480px){.ht-checkout-backdrop{padding:8px}.ht-checkout-dialog{border-radius:19px;max-height:calc(100dvh - 16px)}.ht-checkout-top{padding:18px 18px 14px}.ht-checkout-body{padding:18px}.ht-checkout-actions{flex-direction:column-reverse}.ht-checkout-secondary{width:100%}}
-      @media(prefers-reduced-motion:reduce){.ht-checkout-backdrop *{scroll-behavior:auto!important}}
+      @media(max-width:420px){.ht-checkout-dialog{padding:17px;border-radius:16px}}
     `;
     document.head.appendChild(style);
   }
@@ -143,17 +131,14 @@
     overlay.className = "ht-checkout-backdrop";
     overlay.innerHTML =
       '<section class="ht-checkout-dialog" role="dialog" aria-modal="true" aria-labelledby="ht-checkout-title">' +
-        '<header class="ht-checkout-top"><div class="ht-checkout-brand"><b>هالورا</b><div style="display:flex;align-items:center;gap:8px"><span>درگاه آزمایشی</span><button class="ht-checkout-close" type="button" aria-label="بستن">×</button></div></div>' +
-        '<h2 class="ht-checkout-title" id="ht-checkout-title">تکمیل سفارش</h2><p class="ht-checkout-sub">یک قدم تا شروع مسیر رشدت فاصله داری.</p></header>' +
-        '<div class="ht-checkout-body"><div class="ht-checkout-steps"><b>۱. مرور سفارش</b><i></i><b>۲. تأیید آزمایشی</b></div>' +
-        '<div class="ht-checkout-order"><small>خلاصه سفارش</small><b>' + esc(pkg.title || "بسته رشد هالورا") + '</b>' +
-        '<p>' + esc(pkg.subtitle || pkg.description || "دسترسی به محتوای اختصاصی و برنامه رشد") + '</p>' +
-        '<div class="ht-checkout-total"><span>مبلغ نمایشی سفارش</span><strong>' + testPriceLabel(pkg) + '</strong></div></div>' +
-        '<div class="ht-checkout-method"><em>▣</em><div><b>پرداخت از طریق درگاه هالورا</b><small>شبیه‌سازی‌شده · بدون اتصال بانکی</small></div></div>' +
-        '<div class="ht-checkout-warning"><b>حالت آزمایشی</b><br>این صفحه فقط برای بررسی تجربه خرید ساخته شده است. هیچ مبلغی دریافت نمی‌شود، اطلاعات کارت بانکی وارد نمی‌کنی و هیچ تراکنش یا رسید بانکی واقعی ایجاد نخواهد شد.</div>' +
-        '<label class="ht-checkout-consent"><input id="ht-checkout-confirm" type="checkbox"><span>می‌دانم این یک خرید آزمایشی است و با تأیید آن فقط دسترسی آزمایشی روی همین مرورگر فعال می‌شود.</span></label>' +
-        '<div class="ht-checkout-actions"><button type="button" class="ht-checkout-secondary" data-ht-checkout-back>بازگشت</button><button type="button" class="ht-checkout-primary" data-ht-checkout-pay disabled>پرداخت آزمایشی و تکمیل سفارش</button></div>' +
-        '</div></section>';
+        '<header class="ht-checkout-brand"><b>هالورا</b><button class="ht-checkout-close" type="button" aria-label="بستن">×</button></header>' +
+        '<h2 class="ht-checkout-title" id="ht-checkout-title">خرید بسته رشد</h2>' +
+        '<div class="ht-checkout-order"><small>بسته انتخاب‌شده</small><b>' + esc(pkg.title || "بسته رشد هالورا") + '</b>' +
+        '<div class="ht-checkout-total"><span>مبلغ</span><strong>' + testPriceLabel(pkg) + '</strong></div></div>' +
+        '<p class="ht-checkout-warning">درگاه پرداخت به‌زودی فعال می‌شود؛ فعلاً خرید واقعی انجام نمی‌شود.</p>' +
+        '<label class="ht-checkout-consent"><input id="ht-checkout-confirm" type="checkbox"><span>متوجه شدم</span></label>' +
+        '<div class="ht-checkout-actions"><button type="button" class="ht-checkout-secondary" data-ht-checkout-back>بازگشت</button><button type="button" class="ht-checkout-primary" data-ht-checkout-pay disabled>تأیید آزمایشی</button></div>' +
+        '</section>';
     document.body.appendChild(overlay);
     const checkbox = overlay.querySelector("#ht-checkout-confirm");
     const pay = overlay.querySelector("[data-ht-checkout-pay]");
@@ -163,7 +148,7 @@
     pay.addEventListener("click", () => {
       if (!checkbox.checked) return;
       if (!state.isAdmin) {
-        overlay.querySelector(".ht-checkout-warning").textContent = "خرید آزمایشی فعلاً فقط برای حساب مدیریتی هالورا فعال است.";
+        overlay.querySelector(".ht-checkout-warning").textContent = "خرید آزمایشی فقط برای حساب مدیر فعال است.";
         return;
       }
       try {
