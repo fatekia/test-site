@@ -553,8 +553,6 @@
     ).join("");
     return '<section class="ht-progress"><div class="ht-section-title"><div><span class="ht-kicker">مرور مسیر</span><h3>پیشرفت من</h3></div></div>' +
       '<div class="ht-stats"><div><span>فعالیت‌های تکمیل‌شده</span><b>' + fa(completed) + '</b></div><div><span>فعالیت‌های در حال انجام</span><b>' + fa(inProgress) + '</b></div></div>' +
-      '<div class="ht-section-title"><div><span class="ht-kicker">مرور مسیر</span><h3>آخرین فعالیت‌ها</h3></div></div>' +
-      (state.progress.length ? '<div class="ht-activity-list">' + state.progress.slice(0,12).map(row => '<div><span>' + esc(PATHS[row.path_key]?.name || "هالورا") + '</span><b>' + esc(row.activity_key.replace(/^treasure:/,"")) + '</b><small>' + (row.status==="completed"?"تکمیل‌شده":row.status==="in_progress"?"در حال انجام":"شروع‌نشده") + ' · ' + dateFa(row.updated_at) + '</small></div>').join("") + '</div>' : '<div class="ht-empty"><p>با انجام اولین فعالیت، سابقه پیشرفتت اینجا ثبت می‌شود.</p></div>') +
       '<div class="ht-section-title"><div><span class="ht-kicker">پیشنهادهای هوشمند</span><h3>پیشنهادهای من</h3></div></div>' +
       (recommendations ? '<div class="ht-recommendations">' + recommendations + '</div>' : '<div class="ht-empty"><p>پس از تأیید محتوای گنجینه و اتصال دستیار هوشمند، پیشنهادهای متناسب با مسیرت اینجا نمایش داده می‌شوند.</p></div>') +
       '</section>';
