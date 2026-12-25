@@ -36,7 +36,11 @@
   };
 
   async function getUser() {
-    const {data,error} = await db.auth.getSession();
+    // Auth session retrieval can occasionally stall on a slow first load.
+    // Bound the wait so loadTreasure can trigger its automatic retry.
+    const {data,error} = await withTreasureTimeout(
+      db.auth.getSession(),15000,"بررسی نشست کاربر"
+    );
     if (error) throw error;
     return data.session?.user || null;
   }
