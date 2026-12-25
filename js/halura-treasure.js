@@ -244,14 +244,19 @@
   };
 
 
-  async function loadTreasure() {
+  const withTreasureTimeout = (promise, ms, label) => Promise.race([
+    promise,
+    new Promise((_,reject) => setTimeout(() => reject(new Error(label + " بیش از زمان معمول طول کشید.")),ms))
+  ]);
+
+  async function loadTreasure(retryAttempt=0) {
     const el = root();
     if (!el) return;
     el.innerHTML = '<div class="ht-loading">در حال آماده‌سازی گنجینه رشد هالورا…</div>';
     let stage = "شروع بارگذاری";
     try {
       stage = "بررسی نشست کاربر";
-      const user = await getUser();
+      const user = await withTreasureTimeout(getUser(),15000,"بررسی نشست کاربر");
       state.user = user;
       if (!user) {
         el.innerHTML = '<div class="ht-empty"><span class="ht-kicker">گنجینه رشد هالورا</span><h2>برای ورود به فضای شخصی گنجینه، وارد حساب کاربری‌ات شو.</h2><p>یادداشت‌ها و پیشرفت‌ها فقط در حساب خودت ذخیره می‌شوند.</p><button class="btn btn-primary" type="button" id="ht-login">ورود به حساب</button></div>';
@@ -260,7 +265,7 @@
       }
 
       stage = "دریافت اطلاعات گنجینه از پایگاه داده";
-      const results = await Promise.all([
+      const results = await withTreasureTimeout(Promise.all([
         db.from("treasure_categories").select("id,category_key,path_key,slug,title,description,content_type,sort_order").eq("is_active",true).order("sort_order"),
         db.from("growth_content_catalog").select("id,slug,content_type,title,path_keys,tags,duration_minutes,difficulty,access_level,package_slug").eq("is_published",true).order("title"),
         db.from("growth_content").select("id,slug,content_type,title,creator,summary,instructions,duration_minutes,difficulty,path_keys,tags,source_name,source_url,safety_note,access_level,package_slug,learning_objective,expected_outcome,recommended_when,audience_notes,steps,review_status,ai_eligible,is_published,updated_at"),
@@ -273,7 +278,7 @@
         db.from("growth_packages").select("id,slug,title,subtitle,description,path_keys,price_amount,currency,is_active").eq("is_active",true).order("title"),
         db.from("user_entitlements").select("package_id,status,starts_at,expires_at").eq("user_id",user.id),
         db.from("payment_records").select("package_id,status,verified_at,created_at").eq("user_id",user.id).eq("status","paid").not("verified_at","is",null)
-      ]);
+      ]),20000,"دریافت اطلاعات گنجینه");
       stage = "بررسی پاسخ‌های پایگاه داده";
       const required = results.slice(0,7);
       for (const result of required) if (result.error) throw result.error;
@@ -297,7 +302,7 @@
       stage = "آماده‌سازی محتوای گنجینه";
       const ids = state.full.map(item => item.id);
       if (ids.length) {
-        const res = await db.from("content_resources").select("id,content_id,resource_type,title,url,description,sort_order").in("content_id",ids).order("sort_order");
+        const res = await withTreasureTimeout(db.from("content_resources").select("id,content_id,resource_type,title,url,description,sort_order").in("content_id",ids).order("sort_order"),15000,"دریافت منابع گنجینه");
         state.resources = res.error ? [] : (res.data || []);
       } else state.resources = [];
       if (!PATHS[state.path]) state.path = "calm";
@@ -305,10 +310,15 @@
       render();
     } catch (error) {
       console.error("Halura Treasure:",error);
+      if (retryAttempt < 1 && root() === el) {
+        el.innerHTML = '<div class="ht-loading">اتصال کمی طول کشید؛ گنجینه در حال تلاش دوباره است…</div>';
+        setTimeout(() => { if (root() === el) loadTreasure(retryAttempt + 1); },1200);
+        return;
+      }
       const detail = esc(error?.message || error?.details || error?.hint || "خطای نامشخص");
       const trace = esc(String(error?.stack || "").split("\\n").slice(0,4).join(" | "));
       el.innerHTML = '<div class="ht-empty"><h2>بارگذاری گنجینه کامل نشد.</h2><p>مرحله: ' + esc(stage) + '</p><p>جزئیات: ' + detail + '</p><small style="display:block;direction:ltr;text-align:left;overflow-wrap:anywhere">' + trace + '</small><button type="button" class="btn btn-line" id="ht-retry">تلاش دوباره</button></div>';
-      el.querySelector("#ht-retry")?.addEventListener("click",loadTreasure);
+      el.querySelector("#ht-retry")?.addEventListener("click",() => loadTreasure(0));
     }
   }
 
