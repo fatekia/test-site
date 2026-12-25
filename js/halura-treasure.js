@@ -36,7 +36,7 @@
     user:null, isAdmin:false, tab:"library", path:"calm", category:"", group:"all",
     query:"", categories:[], catalog:[], full:[], notes:[], progress:[],
     recommendations:[], categoryLinks:[], resources:[], packages:[], entitlements:[], paymentRecords:[], rastaScores:{},
-    rastaAiMessages:[], rastaAiBusy:false, rastaAiStatus:"",
+    rastaAiConversationId:null, rastaAiMessages:[], rastaAiBusy:false, rastaAiStatus:"",
     busy:false
   };
   const root = () => document.getElementById("treasureContent");
@@ -264,6 +264,13 @@
       stage = "بررسی نشست کاربر";
       const user = await withTreasureTimeout(getUser(),15000,"بررسی نشست کاربر");
       state.user = user;
+      state.rastaAiConversationId = null;
+      state.rastaAiMessages = [];
+      const savedChat = await db.from("ai_conversations").select("id,messages").eq("user_id",user.id).order("updated_at",{ascending:false}).limit(1).maybeSingle();
+      if (!savedChat.error && savedChat.data) {
+        state.rastaAiConversationId = savedChat.data.id;
+        state.rastaAiMessages = Array.isArray(savedChat.data.messages) ? savedChat.data.messages.filter(item => item && ["user","assistant"].includes(item.role) && typeof item.content === "string").slice(-30) : [];
+      }
       if (!user) {
         el.innerHTML = '<div class="ht-empty"><span class="ht-kicker">گنجینه رشد هالورا</span><h2>برای ورود به فضای شخصی گنجینه، وارد حساب کاربری‌ات شو.</h2><p>یادداشت‌ها و پیشرفت‌ها فقط در حساب خودت ذخیره می‌شوند.</p><button class="btn btn-primary" type="button" id="ht-login">ورود به حساب</button></div>';
         el.querySelector("#ht-login")?.addEventListener("click", () => { window.authTab("login"); window.go("signup"); });
@@ -416,7 +423,7 @@
     return '<section class="ht-rasta-ai" style="margin:22px 0;padding:18px;border:1px solid #dce5d8;border-radius:18px;background:#f8faf7">' +
       '<h3 style="margin:0 0 5px">همراه هوشمند رشد</h3>' +
       '<small style="color:#667064">برای قدم بعدی مسیرت سؤال بپرس.</small>' +
-      '<div style="margin:10px 0;padding:9px 11px;border-radius:10px;background:#f1f6f0;color:#52644d;font-size:11px;line-height:1.7">گفت‌وگو در هالورا ذخیره نمی‌شود و اطلاعات ارزیابی یا یادداشت‌هایت برای پاسخ‌گویی ارسال نمی‌شوند. متن پرسش برای دریافت پاسخ به سرویس هوش مصنوعی فرستاده می‌شود.</div>' +
+      '<div style="margin:10px 0;padding:9px 11px;border-radius:10px;background:#f1f6f0;color:#52644d;font-size:11px;line-height:1.8">برای پاسخ‌های متناسب، دستیار از نتیجه ارزیابی‌ها، پیشرفت و یادداشت‌های همین حساب استفاده می‌کند. گفت‌وگو در فضای شخصی حساب ذخیره می‌شود و در پنل مدیریت هالورا نمایش داده نمی‌شود. متن و اطلاعات لازم برای پاسخ به سرویس هوش مصنوعی هوشی ارسال می‌شود.</div>' +
       '<div class="ht-rasta-ai-messages" aria-live="polite">' + messages + '</div>' +
       (state.rastaAiStatus ? '<p role="status" style="color:#805b36">' + esc(state.rastaAiStatus) + '</p>' : '') +
       '<form id="ht-rasta-ai-form" style="display:grid;gap:9px;margin-top:12px">' +
@@ -442,7 +449,8 @@
       const {data,error} = await db.functions.invoke("halura-rasta-companion",{body});
       if (error) throw error;
       if (!data || !data.reply) throw new Error(data?.error || "پاسخ معتبری از دستیار دریافت نشد.");
-      state.rastaAiMessages.push({role:"assistant",content:String(data.reply)});
+      state.rastaAiConversationId = data.conversation_id || state.rastaAiConversationId;
+      state.rastaAiMessages = Array.isArray(data.messages) ? data.messages : [...state.rastaAiMessages,{role:"assistant",content:String(data.reply)}];
       state.rastaAiStatus = "پاسخ دریافت شد · " + fa(data.remaining_today) + " پیام از سهمیه امروز باقی مانده";
     } catch (error) {
       console.error("Halura Rasta AI:",error);
@@ -538,10 +546,10 @@
   function renderNotes() {
     const noteCards = state.notes.map(note =>
       '<article class="ht-note-card"><div class="ht-note-head"><div><b>' + esc(note.title) + '</b><small>' + dateFa(note.updated_at) + (note.path_key?' · '+esc(PATHS[note.path_key]?.name||""):"") + '</small></div><button type="button" class="ht-delete-note" data-ht-action="delete-note" data-id="' + note.id + '" aria-label="حذف یادداشت">حذف</button></div><p>' + esc(note.body) + '</p>' +
-      (note.is_ai_share_allowed?'<span class="ht-note-consent">اجازه استفاده در پیشنهادهای شخصی هوشمند فعال است</span>':'<span class="ht-note-private">فقط برای خودت</span>') + '</article>'
+      '<span class="ht-note-private">در فضای شخصی تو؛ برای همراهی هوشمند قابل استفاده است</span>' + '</article>'
     ).join("");
     return '<section class="ht-notes"><div class="ht-section-title"><div><span class="ht-kicker">ثبت تجربه‌ها</span><h3>یادداشت‌ها و آموخته‌های من</h3></div><span class="ht-count">' + fa(state.notes.length) + ' یادداشت</span></div>' +
-      '<form id="ht-note-form" class="ht-note-form"><label>عنوان یادداشت<input name="title" maxlength="90" placeholder="مثلاً چیزی که امروز فهمیدم"></label><label>مسیر مرتبط<select name="path_key"><option value="">بدون مسیر مشخص</option>' + Object.keys(PATHS).map(k=>'<option value="'+k+'">'+PATHS[k].name+'</option>').join("") + '</select></label><label>یادداشت<textarea name="body" rows="5" maxlength="6000" required placeholder="ایده، تجربه یا آموخته‌ات را اینجا بنویس…"></textarea></label><label class="ht-consent"><input type="checkbox" name="ai_consent"> اجازه می‌دهم دستیار هوشمند در پیشنهادهای شخصی بعدی از این یادداشت استفاده کند.</label><button class="ht-primary-btn" type="submit">ذخیره یادداشت</button></form>' +
+      '<form id="ht-note-form" class="ht-note-form"><label>عنوان یادداشت<input name="title" maxlength="90" placeholder="مثلاً چیزی که امروز فهمیدم"></label><label>مسیر مرتبط<select name="path_key"><option value="">بدون مسیر مشخص</option>' + Object.keys(PATHS).map(k=>'<option value="'+k+'">'+PATHS[k].name+'</option>').join("") + '</select></label><label>یادداشت<textarea name="body" rows="5" maxlength="6000" required placeholder="ایده، تجربه یا آموخته‌ات را اینجا بنویس…"></textarea></label><button class="ht-primary-btn" type="submit">ذخیره یادداشت</button></form>' +
       '<div class="ht-notes-list">' + (noteCards || '<div class="ht-empty"><h3>هنوز یادداشتی ثبت نکرده‌ای.</h3><p>هر ایده یا آموخته‌ای را می‌توانی اینجا نگه داری.</p></div>') + '</div></section>';
   }
 
@@ -651,7 +659,7 @@
       body,
       path_key:form.elements.path_key.value || null,
       note_type:"personal",
-      is_ai_share_allowed:!!form.elements.ai_consent.checked,
+      is_ai_share_allowed:true,
       updated_at:new Date().toISOString()
     };
     const {error} = await db.from("user_notes").insert(payload);
