@@ -307,10 +307,51 @@
       '</section>';
   }
 
+  async function runAdminHooshiTest(button) {
+    if (!state.isAdmin || !state.user || !button) return;
+    const status = root()?.querySelector("#ht-hooshi-test-status");
+    button.disabled = true;
+    button.textContent = "در حال آزمایش اتصال…";
+    if (status) {
+      status.textContent = "در حال ارسال درخواست آزمایشی امن به هوشی…";
+      status.dataset.state = "pending";
+    }
+    try {
+      const { data, error } = await db.functions.invoke("halura-hooshi-admin-test", { body: {} });
+      if (error) {
+        let detail = error.message || "درخواست ناموفق بود.";
+        try {
+          const context = error.context;
+          if (context && typeof context.json === "function") {
+            const payload = await context.json();
+            if (payload?.error) detail = payload.error;
+            if (payload?.provider_status) detail += " · کد سرویس: " + payload.provider_status;
+          }
+        } catch (_) {}
+        throw new Error(detail);
+      }
+      if (!data?.ok || !data?.message) throw new Error(data?.error || "پاسخ معتبر از سرویس دریافت نشد.");
+      if (status) {
+        status.textContent = "اتصال برقرار است؛ پاسخ هوشی: «" + String(data.message).slice(0,240) + "»";
+        status.dataset.state = "success";
+      }
+    } catch (error) {
+      console.error("Halura Hooshi admin test:", error);
+      if (status) {
+        status.textContent = "آزمایش اتصال انجام نشد: " + String(error?.message || "خطای نامشخص");
+        status.dataset.state = "error";
+      }
+    } finally {
+      button.disabled = false;
+      button.textContent = "آزمایش اتصال هوشی";
+    }
+  }
+
   function renderAdmin() {
     const rows = state.full.slice().sort((a,b)=>String(b.updated_at||"").localeCompare(String(a.updated_at||"")));
     const options = state.categories.filter(c=>c.path_key==="calm");
     return '<section class="ht-admin"><div class="ht-section-title"><div><span class="ht-kicker">فضای مدیریت</span><h3>افزودن محتوای تازه</h3></div><span class="ht-admin-mark">مدیر</span></div>' +
+      '<section class="ht-hooshi-test" style="margin:18px 0;padding:16px;border:1px solid #d9e3d5;border-radius:16px;background:#f7faf6"><span class="ht-kicker">بررسی فنی · فقط مدیر</span><h3 style="margin:6px 0">آزمایش اتصال دستیار هوشمند</h3><p style="margin:0 0 12px">این آزمایش فقط یک پیام ثابت به هوشی می‌فرستد؛ از نتیجه ارزیابی، اطلاعات شخصی یا سابقه گفت‌وگو استفاده نمی‌کند و خریدی هم ثبت نمی‌شود.</p><button type="button" class="ht-primary-btn" data-ht-action="hooshi-test">آزمایش اتصال هوشی</button><p id="ht-hooshi-test-status" role="status" aria-live="polite" style="margin:12px 0 0;overflow-wrap:anywhere"></p></section>' +
       '<p class="ht-admin-note">محتوای تازه ابتدا پیش‌نویس می‌ماند. پس از بررسی می‌توانی آن را منتشر کنی و در صورت تأیید کیفیت، برای استفاده دستیار هم مجاز کنی.</p>' +
       '<form id="ht-admin-form" class="ht-admin-form">' +
         '<label>عنوان محتوا<input name="title" required maxlength="160"></label>' +
@@ -486,6 +527,7 @@
       const action = event.target.closest("[data-ht-action]");
       if (!action) return;
       if (action.dataset.htAction==="package") return window.haluraStartTestPurchase(action.dataset.slug);
+      if (action.dataset.htAction==="hooshi-test") return runAdminHooshiTest(action);
       if (action.dataset.htAction==="search") {
         state.query = el.querySelector("#ht-search")?.value || "";
         render(); return;
