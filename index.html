@@ -102,7 +102,7 @@
         <span class="journey-motto">مسیر تو، با ریتم خودت</span>
         <span class="journey-footer-divider" aria-hidden="true"></span>
         <span class="level-card" aria-live="polite">
-          <span class="level-orb" aria-hidden="true">✧</span>
+          <span class="level-orb" aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false"><path d="M20 30V17" fill="none" stroke="#526D52" stroke-width="2.2" stroke-linecap="round"/><path d="M20 21C12.8 21 9.5 16.8 9.5 11.5c6.8 0 10.5 3.8 10.5 9.5Z" fill="#78936E" stroke="#526D52" stroke-width="1"/><path d="M20 17.5c0-6.2 3.9-10 10.5-10 0 5.7-3.7 10-10.5 10Z" fill="#A9B98F" stroke="#526D52" stroke-width="1"/><path d="M13 30h14" stroke="#B99A62" stroke-width="1.8" stroke-linecap="round"/><circle cx="30.5" cy="27.5" r="2" fill="#D6B77D"/></svg></span>
           <span><b>پیشرفت من</b><small id="journey-xp">۰ امتیاز تجربه</small></span>
         </span>
       </div>
@@ -598,19 +598,60 @@ function selectPathTab(key, fromRoute = false){
   updateJourneyXp();
   if(!fromRoute){ const panel=$("journey-panel"); if(panel) panel.scrollIntoView({behavior:"smooth",block:"center"}); }
 }
-function updateJourneyXp(){
-  const started = JSON.parse(localStorage.getItem('halura_started_paths')||'[]');
+let journeyXpRequest = 0;
+async function updateJourneyXp(){
   const xp = $('journey-xp');
-  if(xp) xp.textContent = fa(started.length*25) + ' امتیاز تجربه';
+  if(!xp) return;
+  const request = ++journeyXpRequest;
+  const db = window.haluraSupabase;
+  if(!db){ xp.textContent = '۰ امتیاز تجربه'; return; }
+  try{
+    const {data:{session}} = await db.auth.getSession();
+    if(request !== journeyXpRequest) return;
+    if(!session?.user){ xp.textContent = 'برای دیدن امتیازها وارد شو'; return; }
+    const {data,error} = await db.from('user_activity_progress')
+      .select('activity_type,activity_key,progress_data')
+      .eq('user_id',session.user.id).eq('status','completed').limit(500);
+    if(error) throw error;
+    if(request !== journeyXpRequest) return;
+    const weights = {daily:10,weekly:20,practical:15,reflection:10};
+    const total = (data||[]).reduce((sum,row)=>{
+      if(row.activity_type === 'assessment') return sum + 25;
+      if(row.activity_type === 'lesson') return sum + 5;
+      if(row.activity_type === 'exercise'){
+        const group = row.progress_data?.xp_group || 'daily';
+        return sum + (weights[group] || 10);
+      }
+      return sum;
+    },0);
+    xp.textContent = fa(total) + ' امتیاز تجربه';
+  }catch(error){
+    console.warn('Halura XP load:',error);
+    if(request === journeyXpRequest) xp.textContent = 'امتیازها فعلاً در دسترس نیست';
+  }
 }
+window.updateJourneyXp = updateJourneyXp;
 function openPathTests(){ if(activePath==="calm"){ if(typeof window.openRastaHub==="function"){window.openRastaHub();}else{go("rasta");} return; } startPathAssessment(activePath); }
 function awardPathProgress(){
-  const key = activePath;
-  const started = JSON.parse(localStorage.getItem('halura_started_paths')||'[]');
-  if(!started.includes(key)){ started.push(key); localStorage.setItem('halura_started_paths',JSON.stringify(started)); }
-  updateJourneyXp();
+  const db = window.haluraSupabase;
+  if(!db || !cur){ updateJourneyXp(); return; }
+  // ارزیابی‌های رستا از مسیر ذخیره‌سازی اختصاصی خودشان امتیاز می‌گیرند.
+  if(activePath === 'calm' && String(cur).startsWith('rasta_')){ updateJourneyXp(); return; }
+  db.auth.getSession().then(async ({data})=>{
+    const user = data?.session?.user;
+    if(!user) return;
+    const now = new Date().toISOString();
+    const {error} = await db.from('user_activity_progress').upsert({
+      user_id:user.id,path_key:activePath,domain_key:'assessment',
+      activity_key:'assessment:'+cur,activity_type:'assessment',
+      status:'completed',progress_data:{test_id:cur},
+      completed_at:now,updated_at:now
+    },{onConflict:'user_id,activity_key'});
+    if(error) console.warn('Halura assessment XP:',error.message);
+    await updateJourneyXp();
+  }).catch(error=>console.warn('Halura assessment XP:',error));
 }
-function renderHome(){ initReveal(); }
+function renderHome(){ initReveal(); updateJourneyXp(); }
 
 /* ═══════════ اجرای تست ═══════════ */
 function startTest(id){
