@@ -374,13 +374,13 @@
     const visibleItems = state.group==="all" ? personalized : grouped.filter(entry=>entry.group===state.group).map(entry=>entry.item);
     const groupCounts = Object.keys(PRACTICE_GROUPS).reduce((counts,key)=>{counts[key]=grouped.filter(entry=>entry.group===key).length;return counts;},{});
     const groupFilters = '<nav class="ht-practice-groups" aria-label="دسته‌بندی تمرین‌ها">' +
-      '<button type="button" data-ht-group="all" class="'+(state.group==="all"?"active":"")+'">همه <small>'+fa(personalized.length)+'</small></button>' +
-      Object.entries(PRACTICE_GROUPS).map(([key,group])=>'<button type="button" data-ht-group="'+key+'" class="'+(state.group===key?"active":"")+'">'+esc(group.title)+' <small>'+fa(groupCounts[key])+'</small></button>').join("") +
+      '<button type="button" data-ht-group="all" class="ht-group-all '+(state.group==="all"?"active":"")+'">همه <small>'+fa(personalized.length)+'</small></button>' +
+      Object.entries(PRACTICE_GROUPS).map(([key,group])=>'<button type="button" data-ht-group="'+key+'" class="ht-group-'+key+' '+(state.group===key?"active":"")+'">'+esc(group.title)+' <small>'+fa(groupCounts[key])+'</small></button>').join("") +
       '</nav>';
     const otherPaths = Object.keys(PATHS).filter(key => key !== state.path).map(key =>
       '<button type="button" class="ht-path-chip" data-ht-path="' + key + '" data-path="' + key + '"><b>' + PATHS[key].name + '</b><small>' + PATHS[key].subtitle + '</small><span>ورود به گنجینه</span></button>'
     ).join("");
-    return '<section class="ht-library">' +
+    return '<section class="ht-library" data-practice-group="'+esc(state.group)+'">' +
       '<div class="ht-section-title"><div><span class="ht-kicker">' + PATHS[state.path].name + '</span><h3>پیشنهادهای متناسب با ارزیابی تو</h3></div><span class="ht-count">' + fa(personalized.length) + ' عنوان</span></div>' +
       groupFilters +
       (visibleItems.length ? '<div class="ht-content-grid">' + visibleItems.map(item => renderContentCard(item,full[item.id])).join("") + '</div>' : '<div class="ht-empty"><h3>'+(personalized.length ? "در این دسته هنوز محتوایی منتشر نشده است." : (state.path==="calm" ? "با نمره‌های فعلی، محتوای منتشرشده و مرتبطی برای نمایش نداریم." : "هنوز محتوایی در این مسیر ثبت نشده."))+'</h3><p>'+(state.path==="calm" ? "محتوای نامرتبط جایگزین پیشنهادهای متناسب نمی‌شود." : "با انتشار محتوای این مسیر، عنوان‌های مرتبط اینجا نمایش داده می‌شوند.")+'</p></div>') +
@@ -526,7 +526,7 @@
           }).join("") + '</div>' : '') +
         '</div>'
       : '<div class="ht-locked-copy"><span>محتوای کامل در بسته رشد مرتبط قرار دارد.</span><small>پس از فعال‌شدن دسترسی، توضیحات و مراحل اجرا اینجا نمایش داده می‌شود.</small></div>';
-    return '<article class="ht-content-card">' +
+    return '<article class="ht-content-card ht-group-' + xpGroup + '">' +
       '<div class="ht-content-top"><span class="ht-type">' + esc(TYPE_NAMES[item.content_type] || "منبع") + '</span><span class="ht-content-group">' + esc(PRACTICE_GROUPS[practiceGroupFor(item)].short) + '</span><span class="ht-access">' + (full?'قابل مشاهده':'عنوان') + '</span></div>' +
       '<h4>' + esc(item.title) + '</h4>' +
       (item._rastaReason ? '<p class="ht-recommendation-reason">پیشنهاد بر اساس ارزیابی: ' + esc(item._rastaReason) + '</p>' : '') +
