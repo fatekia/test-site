@@ -170,13 +170,28 @@
 #screen-treasure .ht-practice-groups button small{color:#8b897a;font-size:.68rem}
 #screen-treasure .ht-content-group{display:inline-block;padding:3px 7px;border-radius:99px;background:#edf1e8;color:#607456;font-size:.67rem;font-weight:750}
 
-/* Keep the long Treasure page calm and seamless on mobile.
-   Continue the warm cream surface instead of stretching the artwork. */
+/* Mobile Treasure backdrop: preserve the original artwork at both ends.
+   The long middle section uses a quiet cream field with hand-drawn green curves. */
 @media(max-width:720px){
  #screen-treasure{
-  background-color:#f7f3e9!important;
-  background-image:none!important;
-  background-repeat:no-repeat!important;
-  background-attachment:scroll!important;
+  position:relative;
+  isolation:isolate;
+  background:transparent!important;
  }
+ #screen-treasure::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  pointer-events:none;
+  top:360px;
+  bottom:360px;
+  left:0;
+  right:0;
+  background-color:#f7f3e9;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='190' viewBox='0 0 420 190'%3E%3Cpath d='M-20 55 C65 5 120 105 210 58 S350 8 440 62' fill='none' stroke='%23869a78' stroke-width='2' opacity='.23'/%3E%3Cpath d='M-20 78 C65 28 120 128 210 81 S350 31 440 85' fill='none' stroke='%239bad8d' stroke-width='1.5' opacity='.2'/%3E%3Cpath d='M-20 145 C55 105 125 178 215 140 S350 105 440 145' fill='none' stroke='%237f9674' stroke-width='2' opacity='.17'/%3E%3C/svg%3E");
+  background-repeat:repeat-y;
+  background-position:center top;
+  background-size:100% 190px;
+ }
+ #screen-treasure>.wrap{position:relative;z-index:1}
 }
