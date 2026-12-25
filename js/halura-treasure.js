@@ -396,8 +396,7 @@
     ).join("");
     return '<section class="ht-library">' +
       '<div class="ht-section-title"><div><span class="ht-kicker">' + PATHS[state.path].name + '</span><h3>پیشنهادهای متناسب با ارزیابی تو</h3></div><span class="ht-count">' + fa(personalized.length) + ' عنوان</span></div>' +
-      (state.path==="calm" ? rastaRecommendationSummary(state.rastaScores,personalized.length) : '') +
-      '<div class="ht-practice-groups-intro"><b>دسته‌بندی محتوا</b><span>می‌توانی بر اساس زمانی که داری یا نوع فعالیت، یک گروه را انتخاب کنی.</span></div>' + groupFilters +
+      groupFilters +
       (visibleItems.length ? '<div class="ht-content-grid">' + visibleItems.map(item => renderContentCard(item,full[item.id])).join("") + '</div>' : '<div class="ht-empty"><h3>'+(personalized.length ? "در این دسته هنوز محتوایی منتشر نشده است." : (state.path==="calm" ? "با نمره‌های فعلی، محتوای منتشرشده و مرتبطی برای نمایش نداریم." : "هنوز محتوایی در این مسیر ثبت نشده."))+'</h3><p>'+(state.path==="calm" ? "محتوای نامرتبط جایگزین پیشنهادهای متناسب نمی‌شود." : "با انتشار محتوای این مسیر، عنوان‌های مرتبط اینجا نمایش داده می‌شوند.")+'</p></div>') +
       (state.path==="calm" ? renderRastaCompanion() : "") +
       '<section class="ht-other-paths"><div class="ht-section-title"><div><span class="ht-kicker">ادامه مسیر رشد</span><h3>گنجینه‌های دیگر هالورا</h3></div></div><div class="ht-path-switch">' + otherPaths + '</div></section>' +
