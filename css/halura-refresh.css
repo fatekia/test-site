@@ -1179,3 +1179,13 @@ h1,h2.section,.cat-head h2,.logo-txt b,.journey-flow-step b,.flow-number,
 
 
 /* Mascot motion is handled by native SVG animations for reliable rendering. */
+
+
+/* Remove any inherited decorative shadow from the four-path heading. */
+#path-finder .journey-intro-copy .journey-select-prompt,
+#path-finder p.journey-select-prompt{
+  text-shadow:none!important;
+  filter:none!important;
+  -webkit-text-stroke:0 transparent!important;
+  box-shadow:none!important;
+}
