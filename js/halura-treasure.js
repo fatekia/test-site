@@ -163,9 +163,9 @@
       '<section class="ht-checkout-dialog" role="dialog" aria-modal="true" aria-labelledby="ht-checkout-success-title">' +
         '<div class="ht-checkout-success"><div class="ht-checkout-success-mark">✓</div>' +
         '<span class="ht-kicker">پایان شبیه‌سازی خرید</span><h3 id="ht-checkout-success-title">خرید آزمایشی با موفقیت انجام شد!</h3>' +
-        '<p>دسترسی آزمایشی بسته <b>' + esc(pkg.title || "گنجینه رشد") + '</b> روی همین مرورگر فعال شد. حالا می‌توانی وارد گنجینه شوی و بخش‌های آن را بررسی کنی.</p>' +
+        '<p>دسترسی آزمایشی بسته <b>' + esc(pkg.title || "گنجینه رشد") + '</b> برای حساب مدیریتی تو روی همین مرورگر فعال شد. همراه هوشمند رستا هم برای آزمایش در دسترس خواهد بود.</p>' +
         '<div class="ht-checkout-receipt">کد پیگیری آزمایشی: <b>TEST-' + String(Date.now()).slice(-8) + '</b><br>این کد رسید بانکی یا شماره تراکنش واقعی نیست.</div>' +
-        '<div class="ht-checkout-warning">هیچ پولی کسر نشده و خرید واقعی یا دسترسی حساب در سوپابیس ثبت نشده است. همراه هوشمند خریداران واقعی نیز با این خرید آزمایشی فعال نمی‌شود.</div>' +
+        '<div class="ht-checkout-warning">هیچ پولی کسر نشده و هیچ پرداخت بانکی یا سابقه خرید واقعی در سوپابیس ثبت نشده است. این دسترسی فقط برای حساب مدیریتی و آزمایش پیش از انتشار فعال است.</div>' +
         '<button type="button" class="ht-checkout-primary" data-ht-checkout-enter>ورود به گنجینه رشد</button></div></section>';
     launchTestConfetti();
     overlay.querySelector("[data-ht-checkout-enter]").addEventListener("click", () => {
@@ -357,6 +357,7 @@
 
 
   function hasVerifiedRastaAccess() {
+    if (state.isAdmin && packageTestActive("rasta-growth-plan")) return true;
     const pkg = state.packages.find(item => item.slug === "rasta-growth-plan");
     if (!pkg) return false;
     const now = Date.now();
@@ -401,7 +402,7 @@
 
   async function sendRastaAiMessage(form) {
     if (!hasVerifiedRastaAccess()) {
-      state.rastaAiStatus = "برای استفاده از همراه هوشمند، خرید واقعی بسته رستا باید تأیید شده باشد.";
+      state.rastaAiStatus = "برای استفاده از همراه هوشمند، دسترسی بسته رستا لازم است.";
       render();
       return;
     }
@@ -417,7 +418,7 @@
     state.rastaAiStatus = "";
     render();
     try {
-      const body = {message};
+      const body = {message, test_mode: state.isAdmin && packageTestActive("rasta-growth-plan")};
       if (state.rastaAiConversationId) body.conversation_id = state.rastaAiConversationId;
       else body.consent_to_personalization = true;
       const {data,error} = await db.functions.invoke("halura-rasta-companion",{body});
