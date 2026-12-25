@@ -149,3 +149,15 @@
 .rasta-test-note{margin:7px 0 12px;color:#8a765e;font-size:.72rem;line-height:1.8}
 .rasta-open-treasure{background:#eee7dc;color:#70583f}
 @media(max-width:600px){.rasta-treasure-price{align-items:stretch}.rasta-test-buy,.rasta-open-treasure{width:100%}}
+
+
+/* Four clear practice groups shown at the end of every assessment result. */
+.rasta-practice-groups{margin:22px 0;padding:21px;border:1px solid #dfe5d8;border-radius:20px;background:#f7f8f2}
+.rasta-practice-groups-head h4{margin:4px 0 6px;color:#465440;font-size:1.08rem}
+.rasta-practice-groups-head>p{margin:0;color:#6d7467;font-size:.84rem;line-height:1.9}
+.rasta-practice-groups-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:15px 0}
+.rasta-practice-groups-grid article{padding:13px;border:1px solid #e1e6dc;border-radius:13px;background:#fffefa}
+.rasta-practice-groups-grid b{color:#52664f;font-size:.86rem}
+.rasta-practice-groups-grid p{margin:6px 0 0;color:#6b6d61;font-size:.78rem;line-height:1.85}
+.rasta-practice-groups-link{border:0;border-radius:11px;padding:11px 15px;background:#607a5b;color:#fff;font:inherit;font-size:.84rem;font-weight:800;cursor:pointer}
+@media(max-width:600px){.rasta-practice-groups{padding:16px}.rasta-practice-groups-grid{grid-template-columns:1fr;gap:8px}}
