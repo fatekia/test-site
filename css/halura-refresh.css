@@ -1169,12 +1169,12 @@ h1,h2.section,.cat-head h2,.logo-txt b,.journey-flow-step b,.flow-number,
 }
 
 
-/* Four Halura growth paths — warm embossed title for stronger legibility */
+/* Four Halura growth paths — readable olive title with a soft warm shadow */
 .journey-select-prompt{
-  color:#FFF5E3!important;
-  font-weight:800!important;
-  text-shadow:1.5px 2px 0 rgba(76,49,38,.78),0 4px 10px rgba(48,31,24,.30)!important;
-  letter-spacing:-.015em;
+  color:#52654d!important;
+  font-weight:600!important;
+  text-shadow:1px 1.5px 0 rgba(76,49,38,.28),0 3px 7px rgba(48,31,24,.14)!important;
+  letter-spacing:0!important;
 }
 
 
