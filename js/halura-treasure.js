@@ -508,6 +508,8 @@
 
   function renderContentCard(item, full) {
     const progress = contentProgress()[item.id];
+    const xpGroup = practiceGroupFor(item);
+    const xpValue = ({daily:10,weekly:20,practical:15,reflection:10})[xpGroup] || 10;
     const resources = state.resources.filter(r => r.content_id===item.id);
     const steps = full && Array.isArray(full.steps) ? full.steps : [];
     const detail = full
@@ -533,7 +535,7 @@
       '<div class="ht-meta">' + (item.duration_minutes ? '<span>' + fa(item.duration_minutes) + ' دقیقه</span>' : '') + '<span>' + (item.difficulty==="beginner"?"مقدماتی":item.difficulty==="intermediate"?"متوسط":"پیشرفته") + '</span></div>' +
       detail +
       '<div class="ht-card-actions">' +
-        (full ? '<button type="button" class="ht-primary-btn" data-ht-action="complete" data-id="' + item.id + '">' + (progress?.status==="completed"?'انجام‌شده ✓':'ثبت انجام تمرین') + '</button>' : '') +
+        (full ? '<button type="button" class="ht-primary-btn" data-ht-action="complete" data-id="' + item.id + '">' + (progress?.status==="completed"?'انجام‌شده ✓':'ثبت انجام تمرین') + '</button>' + (progress?.status==="completed" ? '<span class="ht-xp-earned">+' + fa(xpValue) + ' XP</span>' : '<span class="ht-xp-value">با انجام این فعالیت: ' + fa(xpValue) + ' XP</span>') : '') +
       '</div>' +
       '</article>';
   }
@@ -716,13 +718,14 @@
       activity_key:activityKey,
       activity_type:["book","course","article","audio"].includes(item.content_type)?"lesson":"exercise",
       status:"completed", content_id:id,
-      progress_data:{content_title:item.title},
+      progress_data:{content_title:item.title,xp_group:practiceGroupFor(item)},
       started_at:existing?.updated_at || now, completed_at:now, updated_at:now
     };
     const {error} = await db.from("user_activity_progress").upsert(payload,{onConflict:"user_id,activity_key"});
     if (error) { alert("ثبت پیشرفت انجام نشد."); console.error(error); return; }
     await loadTreasure();
     state.tab="library"; render();
+    if(typeof window.updateJourneyXp==="function") await window.updateJourneyXp();
   }
 
   async function adminAction(action,id,button) {
