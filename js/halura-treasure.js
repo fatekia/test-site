@@ -266,15 +266,15 @@
       state.user = user;
       state.rastaAiConversationId = null;
       state.rastaAiMessages = [];
-      const savedChat = await db.from("ai_conversations").select("id,messages").eq("user_id",user.id).order("updated_at",{ascending:false}).limit(1).maybeSingle();
-      if (!savedChat.error && savedChat.data) {
-        state.rastaAiConversationId = savedChat.data.id;
-        state.rastaAiMessages = Array.isArray(savedChat.data.messages) ? savedChat.data.messages.filter(item => item && ["user","assistant"].includes(item.role) && typeof item.content === "string").slice(-30) : [];
-      }
       if (!user) {
         el.innerHTML = '<div class="ht-empty"><span class="ht-kicker">گنجینه رشد هالورا</span><h2>برای ورود به فضای شخصی گنجینه، وارد حساب کاربری‌ات شو.</h2><p>یادداشت‌ها و پیشرفت‌ها فقط در حساب خودت ذخیره می‌شوند.</p><button class="btn btn-primary" type="button" id="ht-login">ورود به حساب</button></div>';
         el.querySelector("#ht-login")?.addEventListener("click", () => { window.authTab("login"); window.go("signup"); });
         return;
+      }
+      const savedChat = await db.from("ai_conversations").select("id,messages").eq("user_id",user.id).order("updated_at",{ascending:false}).limit(1).maybeSingle();
+      if (!savedChat.error && savedChat.data) {
+        state.rastaAiConversationId = savedChat.data.id;
+        state.rastaAiMessages = Array.isArray(savedChat.data.messages) ? savedChat.data.messages.filter(item => item && ["user","assistant"].includes(item.role) && typeof item.content === "string").slice(-30) : [];
       }
 
       stage = "دریافت اطلاعات گنجینه از پایگاه داده";
