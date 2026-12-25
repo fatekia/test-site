@@ -14,8 +14,26 @@
     book:"کتاب", exercise:"تمرین", breathing:"تنفس و آرام‌سازی",
     movement:"فعالیت", audio:"محتوای صوتی", course:"برنامه رشد", article:"آموزش"
   };
+  const PRACTICE_GROUPS = {
+    daily:{title:"تمرین‌های روزانه",short:"روزانه",description:"قدم‌های کوتاه و ساده برای روزمره."},
+    weekly:{title:"تمرین‌های هفتگی",short:"هفتگی",description:"مرور تجربه‌ها و پیگیری روند رشد."},
+    practical:{title:"تمرین‌های عملی",short:"عملی",description:"به‌کارگیری آموخته‌ها در موقعیت‌های واقعی."},
+    reflection:{title:"تأمل و خودشناسی",short:"تأمل و خودشناسی",description:"نوشتن و فکر کردن برای شناخت بهتر خود."}
+  };
+  function practiceGroupFor(item) {
+    const tags = Array.isArray(item.tags) ? item.tags.join(" ") : String(item.tags || "");
+    const text = (String(item.title || "") + " " + String(item.summary || "") + " " + tags).toLowerCase();
+    if (/(هفتگ|مرور هفته|پایان هفته|هفته‌ای|weekly)/i.test(text)) return "weekly";
+    if (/(تأمل|تامل|خودشناسی|یادداشت|ارزش‌ها|ارزش ها|احساس|هیجان|بازاندیش|reflection)/i.test(text)) return "reflection";
+    if (/(عملی|کاربردی|اجرا در|گفت.?وگو|مهارت|حل مسئله|تصمیم‌گیری|تصمیم گیری|practical)/i.test(text)) return "practical";
+    if (/(روزانه|هر روز|روزمره|daily)/i.test(text)) return "daily";
+    if (item.content_type === "course") return "weekly";
+    if (["movement"].includes(item.content_type)) return "practical";
+    if (["article","book","audio"].includes(item.content_type)) return "reflection";
+    return "daily";
+  }
   const state = {
-    user:null, isAdmin:false, tab:"library", path:"calm", category:"",
+    user:null, isAdmin:false, tab:"library", path:"calm", category:"", group:"all",
     query:"", categories:[], catalog:[], full:[], notes:[], progress:[],
     saved:[], recommendations:[], categoryLinks:[], resources:[], packages:[], entitlements:[], paymentRecords:[], rastaScores:{},
     rastaAiConversationId:null, rastaAiMessages:[], rastaAiConsent:false, rastaAiBusy:false, rastaAiStatus:"",
@@ -49,6 +67,7 @@
     if (PATHS[pathKey]) state.path = pathKey;
     state.tab = "library";
     state.category = "";
+    state.group = "all";
     window.go("treasure");
     loadTreasure();
   };
@@ -367,13 +386,21 @@
     const full = Object.fromEntries(state.catalog.filter(item => (item.path_keys || []).includes(state.path) && canAccessContent(item)).map(item => [item.id,allFull[item.id]]).filter(entry => !!entry[1]));
     const filtered = state.catalog.filter(item => (item.path_keys || []).includes(state.path));
     const personalized = state.path==="calm" ? recommendedRastaContent(filtered,state.rastaScores) : filtered;
+    const grouped = personalized.map(item => ({item,group:practiceGroupFor(item)}));
+    const visibleItems = state.group==="all" ? personalized : grouped.filter(entry=>entry.group===state.group).map(entry=>entry.item);
+    const groupCounts = Object.keys(PRACTICE_GROUPS).reduce((counts,key)=>{counts[key]=grouped.filter(entry=>entry.group===key).length;return counts;},{});
+    const groupFilters = '<nav class="ht-practice-groups" aria-label="دسته‌بندی تمرین‌ها">' +
+      '<button type="button" data-ht-group="all" class="'+(state.group==="all"?"active":"")+'">همه <small>'+fa(personalized.length)+'</small></button>' +
+      Object.entries(PRACTICE_GROUPS).map(([key,group])=>'<button type="button" data-ht-group="'+key+'" class="'+(state.group===key?"active":"")+'">'+esc(group.title)+' <small>'+fa(groupCounts[key])+'</small></button>').join("") +
+      '</nav>';
     const otherPaths = Object.keys(PATHS).filter(key => key !== state.path).map(key =>
       '<button type="button" class="ht-path-chip" data-ht-path="' + key + '" data-path="' + key + '"><b>' + PATHS[key].name + '</b><small>' + PATHS[key].subtitle + '</small><span>ورود به گنجینه</span></button>'
     ).join("");
     return '<section class="ht-library">' +
       '<div class="ht-section-title"><div><span class="ht-kicker">' + PATHS[state.path].name + '</span><h3>پیشنهادهای متناسب با ارزیابی تو</h3></div><span class="ht-count">' + fa(personalized.length) + ' عنوان</span></div>' +
       (state.path==="calm" ? rastaRecommendationSummary(state.rastaScores,personalized.length) : '') +
-      (personalized.length ? '<div class="ht-content-grid">' + personalized.map(item => renderContentCard(item,full[item.id])).join("") + '</div>' : '<div class="ht-empty"><h3>'+(state.path==="calm" ? "با نمره‌های فعلی، محتوای منتشرشده و مرتبطی برای نمایش نداریم." : "هنوز محتوایی در این مسیر ثبت نشده.")+'</h3><p>'+(state.path==="calm" ? "یا ارزیابی‌های رستا هنوز تکمیل نشده‌اند، یا برای بخش‌هایی که نیاز به توجه دارند باید محتوای اختصاصی بیشتری آماده و بازبینی شود. محتوای نامرتبط را جایگزین نمی‌کنیم." : "")+'</p></div>') +
+      '<div class="ht-practice-groups-intro"><b>دسته‌بندی محتوا</b><span>می‌توانی بر اساس زمانی که داری یا نوع فعالیت، یک گروه را انتخاب کنی.</span></div>' + groupFilters +
+      (visibleItems.length ? '<div class="ht-content-grid">' + visibleItems.map(item => renderContentCard(item,full[item.id])).join("") + '</div>' : '<div class="ht-empty"><h3>'+(personalized.length ? "در این دسته هنوز محتوایی منتشر نشده است." : (state.path==="calm" ? "با نمره‌های فعلی، محتوای منتشرشده و مرتبطی برای نمایش نداریم." : "هنوز محتوایی در این مسیر ثبت نشده."))+'</h3><p>'+(state.path==="calm" ? "محتوای نامرتبط جایگزین پیشنهادهای متناسب نمی‌شود." : "با انتشار محتوای این مسیر، عنوان‌های مرتبط اینجا نمایش داده می‌شوند.")+'</p></div>') +
       (state.path==="calm" ? renderRastaCompanion() : "") +
       '<section class="ht-other-paths"><div class="ht-section-title"><div><span class="ht-kicker">ادامه مسیر رشد</span><h3>گنجینه‌های دیگر هالورا</h3></div></div><div class="ht-path-switch">' + otherPaths + '</div></section>' +
       '</section>';
@@ -525,7 +552,7 @@
         '</div>'
       : '<div class="ht-locked-copy"><span>محتوای کامل در بسته رشد مرتبط قرار دارد.</span><small>پس از فعال‌شدن دسترسی، توضیحات و مراحل اجرا اینجا نمایش داده می‌شود.</small></div>';
     return '<article class="ht-content-card">' +
-      '<div class="ht-content-top"><span class="ht-type">' + esc(TYPE_NAMES[item.content_type] || "منبع") + '</span><span class="ht-access">' + (full?'قابل مشاهده':'عنوان') + '</span></div>' +
+      '<div class="ht-content-top"><span class="ht-type">' + esc(TYPE_NAMES[item.content_type] || "منبع") + '</span><span class="ht-content-group">' + esc(PRACTICE_GROUPS[practiceGroupFor(item)].short) + '</span><span class="ht-access">' + (full?'قابل مشاهده':'عنوان') + '</span></div>' +
       '<h4>' + esc(item.title) + '</h4>' +
       (item._rastaReason ? '<p class="ht-recommendation-reason">پیشنهاد بر اساس ارزیابی: ' + esc(item._rastaReason) + '</p>' : '') +
       (full && full.creator ? '<p class="ht-creator">' + esc(full.creator) + '</p>' : '') +
@@ -790,7 +817,9 @@
       const tab = event.target.closest("[data-ht-tab]");
       if (tab) { state.tab=tab.dataset.htTab; render(); return; }
       const path = event.target.closest("[data-ht-path]");
-      if (path) { state.path=path.dataset.htPath; state.category=""; render(); return; }
+      if (path) { state.path=path.dataset.htPath; state.category=""; state.group="all"; render(); return; }
+      const group = event.target.closest("[data-ht-group]");
+      if (group) { state.group=group.dataset.htGroup || "all"; render(); return; }
       const action = event.target.closest("[data-ht-action]");
       if (!action) return;
       if (action.dataset.htAction==="package") return window.haluraStartTestPurchase(action.dataset.slug);
