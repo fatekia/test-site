@@ -697,3 +697,13 @@ body[data-halura-path="work"] #screen-result #r-card .rasta-result-retake{
 }
 
 /* Keep the Rasta orange/green palette untouched. */
+
+
+/* Cleaner result hierarchy: remove the decorative orange vertical rule and keep the result explanation compact. */
+body[data-halura-path="calm"] #screen-result .rasta-result-summary{
+  margin:12px 2px 18px!important;padding:0!important;border:0!important;border-right:0!important;background:transparent!important;
+}
+body[data-halura-path="calm"] #screen-result .rasta-result-summary .rasta-eyebrow{display:block;color:#75856c;font-size:.78rem;font-weight:800}
+body[data-halura-path="calm"] #screen-result .rasta-result-summary h3{margin:5px 0;color:#405c49;font-size:1.05rem}
+body[data-halura-path="calm"] #screen-result .rasta-result-summary p{margin:0;color:#625d52;font-size:.86rem;line-height:1.85}
+body[data-halura-path="calm"] #screen-result .rasta-recommendation{border-right:1px solid #ead8bd!important}
