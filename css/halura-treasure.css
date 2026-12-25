@@ -158,3 +158,14 @@
 .ht-recommendation-note{margin:0 0 18px;padding:12px 14px;border-radius:14px;background:rgba(120,160,130,.09);color:var(--text-secondary,#53645a);font-size:.92rem;line-height:1.9}
 
 .ht-recommendation-reason{margin:6px 0 10px;color:var(--text-secondary,#64736a);font-size:.84rem;line-height:1.7}
+
+
+/* Practice-group navigation in the Treasure library. */
+#screen-treasure .ht-practice-groups-intro{display:flex;flex-direction:column;gap:4px;margin:17px 0 9px;color:#4f6049}
+#screen-treasure .ht-practice-groups-intro b{font-size:.92rem}
+#screen-treasure .ht-practice-groups-intro span{color:var(--muted,#827a69);font-size:.77rem;line-height:1.8}
+#screen-treasure .ht-practice-groups{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 17px}
+#screen-treasure .ht-practice-groups button{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(126,112,86,.2);border-radius:999px;padding:9px 13px;background:#faf8f2;color:#5d6556;font:inherit;font-size:.78rem;cursor:pointer}
+#screen-treasure .ht-practice-groups button.active{border-color:#9ca98f;background:#e9eee4;color:#465c43;font-weight:800}
+#screen-treasure .ht-practice-groups button small{color:#8b897a;font-size:.68rem}
+#screen-treasure .ht-content-group{display:inline-block;padding:3px 7px;border-radius:99px;background:#edf1e8;color:#607456;font-size:.67rem;font-weight:750}
