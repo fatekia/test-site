@@ -36,7 +36,7 @@
     user:null, isAdmin:false, tab:"library", path:"calm", category:"", group:"all",
     query:"", categories:[], catalog:[], full:[], notes:[], progress:[],
     recommendations:[], categoryLinks:[], resources:[], packages:[], entitlements:[], paymentRecords:[], rastaScores:{},
-    rastaAiConversationId:null, rastaAiMessages:[], rastaAiConsent:false, rastaAiBusy:false, rastaAiStatus:"",
+    rastaAiMessages:[], rastaAiBusy:false, rastaAiStatus:"",
     busy:false
   };
   const root = () => document.getElementById("treasureContent");
