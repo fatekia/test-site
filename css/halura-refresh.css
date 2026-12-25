@@ -1178,26 +1178,4 @@ h1,h2.section,.cat-head h2,.logo-txt b,.journey-flow-step b,.flow-number,
 }
 
 
-/* Halura mascot: gentle side-to-side movement and a soft floor shadow */
-.halura-mascot-sway{
-  transform-box:view-box;
-  transform-origin:305px 100px;
-  animation:halura-mascot-sway 4.2s ease-in-out infinite;
-}
-.halura-mascot-ground-shadow{
-  transform-box:fill-box;
-  transform-origin:center;
-  filter:blur(2.2px);
-  animation:halura-mascot-shadow 4.2s ease-in-out infinite;
-}
-@keyframes halura-mascot-sway{
-  0%,100%{transform:translate(305px 76px) scale(2) translate(-305px -76px) rotate(-7deg)}
-  50%{transform:translate(305px 76px) scale(2) translate(-305px -76px) rotate(7deg)}
-}
-@keyframes halura-mascot-shadow{
-  0%,100%{opacity:.17;transform:scaleX(.88)}
-  50%{opacity:.27;transform:scaleX(1.08)}
-}
-@media(prefers-reduced-motion:reduce){
-  .halura-mascot-sway,.halura-mascot-ground-shadow{animation:none!important}
-}
+/* Mascot motion is handled by native SVG animations for reliable rendering. */
