@@ -170,12 +170,12 @@
 #screen-treasure .ht-practice-groups button small{color:#8b897a;font-size:.68rem}
 #screen-treasure .ht-content-group{display:inline-block;padding:3px 7px;border-radius:99px;background:#edf1e8;color:#607456;font-size:.67rem;font-weight:750}
 
-/* Mobile: stretch the Treasure backdrop over the full page height to prevent visible tile seams. */
+/* Keep the long Treasure page calm and seamless on mobile.
+   Continue the warm cream surface instead of stretching the artwork. */
 @media(max-width:720px){
  #screen-treasure{
-  background-image:url('../images/bg-pin.jpg')!important;
-  background-position:center top!important;
-  background-size:100% 100%!important;
+  background-color:#f7f3e9!important;
+  background-image:none!important;
   background-repeat:no-repeat!important;
   background-attachment:scroll!important;
  }
