@@ -350,8 +350,7 @@
     if (!el) return;
     const tabs = [
       ["library","کتابخانه گنجینه","library"],
-      ["notes","دفتر من","notebook-pen"],
-      ["saved","ذخیره‌شده‌ها","bookmark"]
+      ["notes","دفتر من","notebook-pen"]
     ];
     if (state.isAdmin) tabs.push(["admin","مدیریت محتوا","settings"]);
     el.innerHTML =
@@ -374,7 +373,6 @@
 
   function renderTab() {
     if (state.tab==="notes") return renderJournal();
-    if (state.tab==="saved") return renderSaved();
     if (state.tab==="admin" && state.isAdmin) return renderAdmin();
     return renderLibrary();
   }
@@ -529,7 +527,6 @@
   }
 
   function renderContentCard(item, full) {
-    const saved = savedSet().has(item.id);
     const progress = contentProgress()[item.id];
     const resources = state.resources.filter(r => r.content_id===item.id);
     const steps = full && Array.isArray(full.steps) ? full.steps : [];
@@ -556,7 +553,6 @@
       '<div class="ht-meta">' + (item.duration_minutes ? '<span>' + fa(item.duration_minutes) + ' دقیقه</span>' : '') + '<span>' + (item.difficulty==="beginner"?"مقدماتی":item.difficulty==="intermediate"?"متوسط":"پیشرفته") + '</span></div>' +
       detail +
       '<div class="ht-card-actions">' +
-        '<button type="button" class="ht-secondary-btn" data-ht-action="save" data-id="' + item.id + '">' + (saved?'حذف از ذخیره‌ها':'ذخیره برای بعد') + '</button>' +
         (full ? '<button type="button" class="ht-primary-btn" data-ht-action="complete" data-id="' + item.id + '">' + (progress?.status==="completed"?'انجام‌شده ✓':'ثبت انجام تمرین') + '</button>' : '') +
       '</div>' +
       '</article>';
@@ -576,25 +572,14 @@
       '<div class="ht-notes-list">' + (noteCards || '<div class="ht-empty"><h3>هنوز یادداشتی ثبت نکرده‌ای.</h3><p>هر ایده یا آموخته‌ای را می‌توانی اینجا نگه داری.</p></div>') + '</div></section>';
   }
 
-  function renderSaved() {
-    const ids = savedSet();
-    const allFull = fullById();
-    const full = Object.fromEntries(state.catalog.filter(item => ids.has(item.id) && canAccessContent(item)).map(item => [item.id,allFull[item.id]]).filter(entry => !!entry[1]));
-    const items = state.catalog.filter(item => ids.has(item.id));
-    return '<section class="ht-saved"><div class="ht-section-title"><div><span class="ht-kicker">برای بعد نگه داشته‌ای</span><h3>محتوای ذخیره‌شده</h3></div><span class="ht-count">' + fa(items.length) + ' عنوان</span></div>' +
-      (items.length ? '<div class="ht-content-grid">' + items.map(item=>renderContentCard(item,full[item.id])).join("") + '</div>' : '<div class="ht-empty"><h3>هنوز محتوایی ذخیره نکرده‌ای.</h3><p>از کتابخانه گنجینه می‌توانی هر عنوانی را برای بعد نگه داری.</p></div>') +
-      '</section>';
-  }
-
   function renderProgress() {
     const completed = state.progress.filter(row => row.status==="completed").length;
     const inProgress = state.progress.filter(row => row.status==="in_progress").length;
     const recommendations = state.recommendations.map(rec =>
       '<article class="ht-recommendation"><span>' + esc(PATHS[rec.path_key]?.name || "پیشنهاد هالورا") + '</span><b>' + esc(rec.title) + '</b><p>' + esc(rec.reason) + '</p><small>وضعیت: ' + (rec.status==="accepted"?"پذیرفته‌شده":rec.status==="completed"?"تکمیل‌شده":rec.status==="dismissed"?"کنارگذاشته‌شده":"پیشنهادی") + '</small></article>'
     ).join("");
-    const saved = savedSet();
     return '<section class="ht-progress"><div class="ht-section-title"><div><span class="ht-kicker">مرور مسیر</span><h3>پیشرفت من</h3></div></div>' +
-      '<div class="ht-stats"><div><span>فعالیت‌های تکمیل‌شده</span><b>' + fa(completed) + '</b></div><div><span>فعالیت‌های در حال انجام</span><b>' + fa(inProgress) + '</b></div><div><span>محتوای ذخیره‌شده</span><b>' + fa(saved.size) + '</b></div></div>' +
+      '<div class="ht-stats"><div><span>فعالیت‌های تکمیل‌شده</span><b>' + fa(completed) + '</b></div><div><span>فعالیت‌های در حال انجام</span><b>' + fa(inProgress) + '</b></div></div>' +
       '<div class="ht-section-title"><div><span class="ht-kicker">مرور مسیر</span><h3>آخرین فعالیت‌ها</h3></div></div>' +
       (state.progress.length ? '<div class="ht-activity-list">' + state.progress.slice(0,12).map(row => '<div><span>' + esc(PATHS[row.path_key]?.name || "هالورا") + '</span><b>' + esc(row.activity_key.replace(/^treasure:/,"")) + '</b><small>' + (row.status==="completed"?"تکمیل‌شده":row.status==="in_progress"?"در حال انجام":"شروع‌نشده") + ' · ' + dateFa(row.updated_at) + '</small></div>').join("") + '</div>' : '<div class="ht-empty"><p>با انجام اولین فعالیت، سابقه پیشرفتت اینجا ثبت می‌شود.</p></div>') +
       '<div class="ht-section-title"><div><span class="ht-kicker">پیشنهادهای هوشمند</span><h3>پیشنهادهای من</h3></div></div>' +
@@ -829,7 +814,6 @@
         state.query = el.querySelector("#ht-search")?.value || "";
         render(); return;
       }
-      if (action.dataset.htAction==="save") return toggleSaved(action.dataset.id);
       if (action.dataset.htAction==="complete") return markComplete(action.dataset.id);
       if (["approve","archive","delete-note"].includes(action.dataset.htAction)) return adminAction(action.dataset.htAction,action.dataset.id,action);
     });
