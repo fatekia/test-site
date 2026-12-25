@@ -509,7 +509,8 @@
   function renderContentCard(item, full) {
     const progress = contentProgress()[item.id];
     const xpGroup = practiceGroupFor(item);
-    const xpValue = ({daily:10,weekly:20,practical:15,reflection:10})[xpGroup] || 10;
+    const xpValue = ["book","course","article","audio"].includes(item.content_type)
+      ? 5 : (({daily:10,weekly:20,practical:15,reflection:10})[xpGroup] || 10);
     const resources = state.resources.filter(r => r.content_id===item.id);
     const steps = full && Array.isArray(full.steps) ? full.steps : [];
     const detail = full
