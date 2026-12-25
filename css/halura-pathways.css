@@ -707,3 +707,15 @@ body[data-halura-path="calm"] #screen-result .rasta-result-summary .rasta-eyebro
 body[data-halura-path="calm"] #screen-result .rasta-result-summary h3{margin:5px 0;color:#405c49;font-size:1.05rem}
 body[data-halura-path="calm"] #screen-result .rasta-result-summary p{margin:0;color:#625d52;font-size:.86rem;line-height:1.85}
 body[data-halura-path="calm"] #screen-result .rasta-recommendation{border-right:1px solid #ead8bd!important}
+
+
+/* Remove the decorative vertical rule from every non-Rasta result summary. */
+body[data-halura-path="self"] #screen-result #r-card .rasta-result-summary,
+body[data-halura-path="rel"] #screen-result #r-card .rasta-result-summary,
+body[data-halura-path="work"] #screen-result #r-card .rasta-result-summary{
+  border:0!important;
+  border-right:0!important;
+  border-left:0!important;
+  background:transparent!important;
+  padding-inline:0!important;
+}
