@@ -195,3 +195,39 @@
  }
  #screen-treasure>.wrap{position:relative;z-index:1}
 }
+
+
+/* Distinct, coordinated colors for practice categories. */
+#screen-treasure .ht-practice-groups button{transition:background .18s ease,border-color .18s ease,transform .18s ease}
+#screen-treasure .ht-practice-groups button small{color:inherit;opacity:.72}
+#screen-treasure .ht-practice-groups .ht-group-all{background:#f4f1e8;border-color:#e4ddce;color:#756b59}
+#screen-treasure .ht-practice-groups .ht-group-daily{background:#e5f0e4;border-color:#cbdcc9;color:#477b50}
+#screen-treasure .ht-practice-groups .ht-group-weekly{background:#e4edf7;border-color:#cbdced;color:#4775a6}
+#screen-treasure .ht-practice-groups .ht-group-practical{background:#f9ebdd;border-color:#efd8bf;color:#a86b32}
+#screen-treasure .ht-practice-groups .ht-group-reflection{background:#eee8f6;border-color:#ddd1ec;color:#8064a8}
+#screen-treasure .ht-practice-groups .ht-group-all.active{background:#e9e3d5;border-color:#c9bda6;color:#625744}
+#screen-treasure .ht-practice-groups .ht-group-daily.active{background:#cfe3cd;border-color:#9fbe9d;color:#315f39}
+#screen-treasure .ht-practice-groups .ht-group-weekly.active{background:#cbdff1;border-color:#9ebfdf;color:#345f8d}
+#screen-treasure .ht-practice-groups .ht-group-practical.active{background:#f1d7bc;border-color:#dfb487;color:#87501f}
+#screen-treasure .ht-practice-groups .ht-group-reflection.active{background:#ddd0ee;border-color:#bca5d8;color:#64488d}
+#screen-treasure .ht-content-card{transition:background .18s ease,border-color .18s ease}
+#screen-treasure .ht-content-card.ht-group-daily{background:rgba(229,240,228,.76);border-color:#d1e2cf}
+#screen-treasure .ht-content-card.ht-group-weekly{background:rgba(228,237,247,.78);border-color:#d0dfef}
+#screen-treasure .ht-content-card.ht-group-practical{background:rgba(249,235,221,.78);border-color:#efdbc5}
+#screen-treasure .ht-content-card.ht-group-reflection{background:rgba(238,232,246,.8);border-color:#ded3ec}
+#screen-treasure .ht-content-card.ht-group-daily .ht-content-group{background:#cfe3cd;color:#315f39}
+#screen-treasure .ht-content-card.ht-group-weekly .ht-content-group{background:#cbdff1;color:#345f8d}
+#screen-treasure .ht-content-card.ht-group-practical .ht-content-group{background:#f1d7bc;color:#87501f}
+#screen-treasure .ht-content-card.ht-group-reflection .ht-content-group{background:#ddd0ee;color:#64488d}
+/* When a category is selected, tint the shared area behind all its cards. */
+#screen-treasure .ht-library[data-practice-group="daily"] .ht-content-grid,
+#screen-treasure .ht-library[data-practice-group="weekly"] .ht-content-grid,
+#screen-treasure .ht-library[data-practice-group="practical"] .ht-content-grid,
+#screen-treasure .ht-library[data-practice-group="reflection"] .ht-content-grid{padding:12px;border-radius:20px;gap:14px}
+#screen-treasure .ht-library[data-practice-group="daily"] .ht-content-grid{background:rgba(229,240,228,.55)}
+#screen-treasure .ht-library[data-practice-group="weekly"] .ht-content-grid{background:rgba(228,237,247,.58)}
+#screen-treasure .ht-library[data-practice-group="practical"] .ht-content-grid{background:rgba(249,235,221,.58)}
+#screen-treasure .ht-library[data-practice-group="reflection"] .ht-content-grid{background:rgba(238,232,246,.6)}
+@media(max-width:720px){
+ #screen-treasure .ht-library[data-practice-group] .ht-content-grid{padding:9px;gap:10px}
+}
