@@ -141,6 +141,10 @@
     overlay.querySelector("[data-ht-checkout-back]").addEventListener("click", closeTestCheckout);
     pay.addEventListener("click", () => {
       if (!checkbox.checked) return;
+      if (!state.isAdmin) {
+        overlay.querySelector(".ht-checkout-warning").textContent = "خرید آزمایشی فعلاً فقط برای حساب مدیریتی هالورا فعال است.";
+        return;
+      }
       try {
         localStorage.setItem(packageTestKey(pkg.slug), "1");
       } catch (_) {
@@ -218,6 +222,12 @@
       alert("برای ادامه، ابتدا وارد حساب کاربری‌ات شو.");
       if (typeof window.authTab === "function") window.authTab("login");
       window.go("signup");
+      return;
+    }
+    const adminCheck = await db.from("halura_admins").select("user_id").eq("user_id",data.session.user.id).maybeSingle();
+    state.isAdmin = !adminCheck.error && !!adminCheck.data;
+    if (!state.isAdmin) {
+      alert("درگاه پرداخت واقعی هنوز وصل نشده است؛ خرید آزمایشی فعلاً فقط برای حساب مدیریتی فعال است.");
       return;
     }
     const allowedPaths = (pkg.path_keys || []).filter(key => PATHS[key]);
@@ -325,7 +335,7 @@
     if (item.access_level !== "paid") return true;
     const pkg = state.packages.find(entry => entry.slug===item.package_slug);
     if (!pkg) return false;
-    if (packageTestActive(pkg.slug)) return true;
+    if (state.isAdmin && packageTestActive(pkg.slug)) return true;
     const now = Date.now();
     return state.entitlements.some(row => row.package_id===pkg.id && row.status==="active" && (!row.starts_at || new Date(row.starts_at).getTime()<=now) && (!row.expires_at || new Date(row.expires_at).getTime()>now));
   }
