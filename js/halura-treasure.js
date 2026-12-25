@@ -424,21 +424,20 @@
     ).join("");
     if (!access) {
       return '<section class="ht-rasta-ai" style="margin:22px 0;padding:18px;border:1px solid #dce5d8;border-radius:18px;background:#f8faf7">' +
-        '<span class="ht-kicker">همراه هوشمند رشد رستا</span><h3 style="margin:6px 0 8px">گفت‌وگوی شخصی با همراه رشد</h3>' +
-        '<p>این قابلیت پس از خرید واقعی بسته گنجینه رشد رستا و تأیید پرداخت فعال می‌شود. خرید آزمایشی مرورگر برای دسترسی به دستیار کافی نیست.</p>' +
+        '<h3 style="margin:0 0 5px">همراه هوشمند رشد</h3>' +
+        '<small style="color:#667064">با خرید گنجینه رستا فعال می‌شود.</small>' +
         '</section>';
     }
     return '<section class="ht-rasta-ai" style="margin:22px 0;padding:18px;border:1px solid #dce5d8;border-radius:18px;background:#f8faf7">' +
-      '<span class="ht-kicker">ویژه خریداران بسته رستا</span><h3 style="margin:6px 0 8px">همراه هوشمند رشد رستا</h3>' +
-      '<p>می‌توانی درباره نتیجه رستا، تمرین‌های تأییدشده و قدم بعدی مسیرت سؤال کنی. دستیار درمانگر یا ابزار تشخیص پزشکی و روان‌شناختی نیست.</p>' +
-      '<label style="display:flex;gap:9px;align-items:flex-start;margin:12px 0;font-size:13px;line-height:1.9"><input id="ht-rasta-ai-consent" type="checkbox" ' + (state.rastaAiConsent ? "checked" : "") + ' style="margin-top:5px">' +
-      '<span>رضایت می‌دهم نتیجه ارزیابی رستا و پیشرفت ثبت‌شده‌ام برای شخصی‌سازی پاسخ‌ها به سرویس هوش مصنوعی ارسال شود. یادداشت‌های خصوصی من ارسال نمی‌شوند.</span></label>' +
+      '<h3 style="margin:0 0 5px">همراه هوشمند رشد</h3>' +
+      '<small style="color:#667064">برای قدم بعدی مسیرت سؤال بپرس.</small>' +
+      '<label style="display:flex;gap:9px;align-items:flex-start;margin:12px 0;font-size:12px;line-height:1.7"><input id="ht-rasta-ai-consent" type="checkbox" ' + (state.rastaAiConsent ? "checked" : "") + ' style="margin-top:4px">' +
+      '<span>اجازه می‌دهم نتیجه ارزیابی و پیشرفتم برای شخصی‌سازی پاسخ‌ها ارسال شود؛ یادداشت‌های خصوصی ارسال نمی‌شوند.</span></label>' +
       '<div class="ht-rasta-ai-messages" aria-live="polite">' + messages + '</div>' +
       (state.rastaAiStatus ? '<p role="status" style="color:#805b36">' + esc(state.rastaAiStatus) + '</p>' : '') +
       '<form id="ht-rasta-ai-form" style="display:grid;gap:9px;margin-top:12px">' +
-      '<textarea name="message" rows="3" maxlength="1600" required placeholder="مثلاً از نتیجه رستا چه قدم کوچکی می‌توانم شروع کنم؟" style="width:100%;padding:12px;border:1px solid #d7dfd2;border-radius:12px;font:inherit"></textarea>' +
+      '<textarea name="message" rows="3" maxlength="1600" required placeholder="سؤالت را بنویس…" style="width:100%;padding:12px;border:1px solid #d7dfd2;border-radius:12px;font:inherit"></textarea>' +
       '<button class="ht-primary-btn" type="submit" ' + (state.rastaAiBusy ? "disabled" : "") + '>' + (state.rastaAiBusy ? "در حال دریافت پاسخ…" : "ارسال پیام") + '</button></form>' +
-      '<small style="display:block;margin-top:10px;line-height:1.8;color:#667064">هر پیام ممکن است هزینه مصرف API ایجاد کند. متن گفت‌وگو برای ادامه مکالمه در حساب تو ذخیره می‌شود.</small>' +
       '</section>';
   }
 
