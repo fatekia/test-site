@@ -67,6 +67,7 @@
       const {error}=await db.from("user_activity_progress").upsert(payload,{onConflict:"user_id,activity_key"});
       if(error)console.warn("Halura Rasta progress save:",error.message);
       await db.from("path_progress").upsert({user_id:user.id,path_key:"calm",status:"in_progress",current_stage:"rasta:"+key,last_activity_at:now,updated_at:now},{onConflict:"user_id,path_key"});
+      if(typeof window.updateJourneyXp==="function") await window.updateJourneyXp();
     }).catch(e=>console.warn("Halura Rasta save:",e.message));
   }
   function continueSection(key){
