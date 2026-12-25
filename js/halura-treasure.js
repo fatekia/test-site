@@ -17,7 +17,8 @@
   const state = {
     user:null, isAdmin:false, tab:"library", path:"calm", category:"",
     query:"", categories:[], catalog:[], full:[], notes:[], progress:[],
-    saved:[], recommendations:[], categoryLinks:[], resources:[], packages:[], entitlements:[], rastaScores:{},
+    saved:[], recommendations:[], categoryLinks:[], resources:[], packages:[], entitlements:[], paymentRecords:[], rastaScores:{},
+    rastaAiConversationId:null, rastaAiMessages:[], rastaAiConsent:false, rastaAiBusy:false, rastaAiStatus:"",
     busy:false
   };
   const root = () => document.getElementById("treasureContent");
@@ -110,7 +111,8 @@
         db.from("halura_admins").select("user_id").eq("user_id",user.id).maybeSingle(),
         db.from("growth_content_categories").select("content_id,category_id"),
         db.from("growth_packages").select("id,slug,title,subtitle,description,path_keys,price_amount,currency,is_active").eq("is_active",true).order("title"),
-        db.from("user_entitlements").select("package_id,status,starts_at,expires_at").eq("user_id",user.id)
+        db.from("user_entitlements").select("package_id,status,starts_at,expires_at").eq("user_id",user.id),
+        db.from("payment_records").select("package_id,status,verified_at,created_at").eq("user_id",user.id).eq("status","paid").not("verified_at","is",null)
       ]);
       stage = "بررسی پاسخ‌های پایگاه داده";
       const required = results.slice(0,7);
@@ -130,6 +132,7 @@
       state.categoryLinks = results[8].error ? [] : (results[8].data || []);
       state.packages = results[9].error ? [] : (results[9].data || []);
       state.entitlements = results[10].error ? [] : (results[10].data || []);
+      state.paymentRecords = results[11].error ? [] : (results[11].data || []);
 
       stage = "آماده‌سازی محتوای گنجینه";
       const ids = state.full.map(item => item.id);
@@ -196,9 +199,98 @@
     return '<section class="ht-library">' +
       '<div class="ht-section-title"><div><span class="ht-kicker">' + PATHS[state.path].name + '</span><h3>پیشنهادهای متناسب با ارزیابی تو</h3></div><span class="ht-count">' + fa(personalized.length) + ' عنوان</span></div>' +
       (state.path==="calm" ? rastaRecommendationSummary(state.rastaScores,personalized.length) : '') +
-      (personalized.length ? '<div class="ht-content-grid">' + personalized.map(item => renderContentCard(item,full[item.id])).join("") + '</div>' : '<div class="ht-empty"><h3>'+(state.path==="calm" ? "با نمره‌های فعلی، محتوای منتشرشده و مرتبطی برای نمایش نداریم." : "هنوز محتوایی در این مسیر ثبت نشده.")+'</h3><p>'+(state.path==="calm" ? "یا ارزیابی‌های رستا هنوز تکمیل نشده‌اند، یا برای بخش‌هایی که نیاز به توجه دارند باید محتوای اختصاصی بیشتری آماده و بازبینی شود. محتوای نامرتبط را به تو نشان نمی‌دهیم." : "")+'</p></div>') +
+      (personalized.length ? '<div class="ht-content-grid">' + personalized.map(item => renderContentCard(item,full[item.id])).join("") + '</div>' : '<div class="ht-empty"><h3>'+(state.path==="calm" ? "با نمره‌های فعلی، محتوای منتشرشده و مرتبطی برای نمایش نداریم." : "هنوز محتوایی در این مسیر ثبت نشده.")+'</h3><p>'+(state.path==="calm" ? "یا ارزیابی‌های رستا هنوز تکمیل نشده‌اند، یا برای بخش‌هایی که نیاز به توجه دارند باید محتوای اختصاصی بیشتری آماده و بازبینی شود. محتوای نامرتبط را جایگزین نمی‌کنیم." : "")+'</p></div>') +
+      (state.path==="calm" ? renderRastaCompanion() : "") +
       '<section class="ht-other-paths"><div class="ht-section-title"><div><span class="ht-kicker">ادامه مسیر رشد</span><h3>گنجینه‌های دیگر هالورا</h3></div></div><div class="ht-path-switch">' + otherPaths + '</div></section>' +
       '</section>';
+  }
+
+
+  function hasVerifiedRastaAccess() {
+    const pkg = state.packages.find(item => item.slug === "rasta-growth-plan");
+    if (!pkg) return false;
+    const now = Date.now();
+    const entitlement = state.entitlements.some(row =>
+      row.package_id === pkg.id && row.status === "active" &&
+      (!row.starts_at || new Date(row.starts_at).getTime() <= now) &&
+      (!row.expires_at || new Date(row.expires_at).getTime() > now)
+    );
+    const payment = state.paymentRecords.some(row =>
+      row.package_id === pkg.id && row.status === "paid" && !!row.verified_at
+    );
+    return entitlement && payment;
+  }
+
+  function renderRastaCompanion() {
+    const access = hasVerifiedRastaAccess();
+    const messages = state.rastaAiMessages.map(item =>
+      '<div style="padding:10px 12px;border-radius:12px;margin:8px 0;background:' +
+      (item.role === "assistant" ? "#f1f6f0" : "#f7f3eb") +
+      '"><b>' + (item.role === "assistant" ? "همراه رشد رستا" : "تو") +
+      '</b><p style="white-space:pre-wrap;margin:5px 0 0">' + esc(item.content) + '</p></div>'
+    ).join("");
+    if (!access) {
+      return '<section class="ht-rasta-ai" style="margin:22px 0;padding:18px;border:1px solid #dce5d8;border-radius:18px;background:#f8faf7">' +
+        '<span class="ht-kicker">همراه هوشمند رشد رستا</span><h3 style="margin:6px 0 8px">گفت‌وگوی شخصی با همراه رشد</h3>' +
+        '<p>این قابلیت پس از خرید واقعی بسته گنجینه رشد رستا و تأیید پرداخت فعال می‌شود. خرید آزمایشی مرورگر برای دسترسی به دستیار کافی نیست.</p>' +
+        '</section>';
+    }
+    return '<section class="ht-rasta-ai" style="margin:22px 0;padding:18px;border:1px solid #dce5d8;border-radius:18px;background:#f8faf7">' +
+      '<span class="ht-kicker">ویژه خریداران بسته رستا</span><h3 style="margin:6px 0 8px">همراه هوشمند رشد رستا</h3>' +
+      '<p>می‌توانی درباره نتیجه رستا، تمرین‌های تأییدشده و قدم بعدی مسیرت سؤال کنی. دستیار درمانگر یا ابزار تشخیص پزشکی و روان‌شناختی نیست.</p>' +
+      '<label style="display:flex;gap:9px;align-items:flex-start;margin:12px 0;font-size:13px;line-height:1.9"><input id="ht-rasta-ai-consent" type="checkbox" ' + (state.rastaAiConsent ? "checked" : "") + ' style="margin-top:5px">' +
+      '<span>رضایت می‌دهم نتیجه ارزیابی رستا و پیشرفت ثبت‌شده‌ام برای شخصی‌سازی پاسخ‌ها به سرویس هوش مصنوعی ارسال شود. یادداشت‌های خصوصی من ارسال نمی‌شوند.</span></label>' +
+      '<div class="ht-rasta-ai-messages" aria-live="polite">' + messages + '</div>' +
+      (state.rastaAiStatus ? '<p role="status" style="color:#805b36">' + esc(state.rastaAiStatus) + '</p>' : '') +
+      '<form id="ht-rasta-ai-form" style="display:grid;gap:9px;margin-top:12px">' +
+      '<textarea name="message" rows="3" maxlength="1600" required placeholder="مثلاً از نتیجه رستا چه قدم کوچکی می‌توانم شروع کنم؟" style="width:100%;padding:12px;border:1px solid #d7dfd2;border-radius:12px;font:inherit"></textarea>' +
+      '<button class="ht-primary-btn" type="submit" ' + (state.rastaAiBusy ? "disabled" : "") + '>' + (state.rastaAiBusy ? "در حال دریافت پاسخ…" : "ارسال پیام") + '</button></form>' +
+      '<small style="display:block;margin-top:10px;line-height:1.8;color:#667064">هر پیام ممکن است هزینه مصرف API ایجاد کند. متن گفت‌وگو برای ادامه مکالمه در حساب تو ذخیره می‌شود.</small>' +
+      '</section>';
+  }
+
+  async function sendRastaAiMessage(form) {
+    if (!hasVerifiedRastaAccess()) {
+      state.rastaAiStatus = "برای استفاده از همراه هوشمند، خرید واقعی بسته رستا باید تأیید شده باشد.";
+      render();
+      return;
+    }
+    if (!state.rastaAiConsent) {
+      state.rastaAiStatus = "برای ارسال اطلاعات ارزیابی و پیشرفت، ابتدا رضایت خودت را فعال کن.";
+      render();
+      return;
+    }
+    const message = String(new FormData(form).get("message") || "").trim();
+    if (!message || message.length > 1600 || state.rastaAiBusy) return;
+    state.rastaAiMessages.push({role:"user",content:message});
+    state.rastaAiBusy = true;
+    state.rastaAiStatus = "";
+    render();
+    try {
+      const body = {message};
+      if (state.rastaAiConversationId) body.conversation_id = state.rastaAiConversationId;
+      else body.consent_to_personalization = true;
+      const {data,error} = await db.functions.invoke("halura-rasta-companion",{body});
+      if (error) throw error;
+      if (!data || !data.reply) throw new Error(data?.error || "پاسخ معتبری از دستیار دریافت نشد.");
+      state.rastaAiConversationId = data.conversation_id || state.rastaAiConversationId;
+      state.rastaAiMessages.push({role:"assistant",content:String(data.reply)});
+      state.rastaAiStatus = "پاسخ دریافت شد · " + fa(data.remaining_today) + " پیام از سهمیه امروز باقی مانده";
+    } catch (error) {
+      console.error("Halura Rasta AI:",error);
+      const detail = error?.context?.error || error?.message || "خطای نامشخص";
+      const messages = {
+        active_purchase_required:"دسترسی فعال به بسته رستا پیدا نشد.",
+        verified_payment_required:"پرداخت بسته هنوز تأیید نشده است.",
+        personalization_consent_required:"رضایت شخصی‌سازی لازم است.",
+        daily_limit_reached:"سهمیه روزانه گفت‌وگو به پایان رسیده است.",
+        assistant_not_configured:"تنظیمات دستیار کامل نیست."
+      };
+      state.rastaAiStatus = messages[detail] || "ارسال پیام انجام نشد. کمی بعد دوباره تلاش کن.";
+    } finally {
+      state.rastaAiBusy = false;
+      render();
+    }
   }
 
   // Rasta recommendations are driven by completed assessment scores.
@@ -538,10 +630,12 @@
     });
     el.addEventListener("change", event => {
       if (event.target.id==="ht-category") { state.category=event.target.value; render(); }
+      if (event.target.id==="ht-rasta-ai-consent") { state.rastaAiConsent=!!event.target.checked; }
       if (event.target.closest("#ht-admin-form") && ["path_key","content_type"].includes(event.target.name)) syncAdminCategoryOptions();
     });
     el.addEventListener("submit", async event => {
       if (event.target.id==="ht-note-form") { event.preventDefault(); await saveNote(event.target); }
+      if (event.target.id==="ht-rasta-ai-form") { event.preventDefault(); await sendRastaAiMessage(event.target); }
       if (event.target.id==="ht-admin-form") { event.preventDefault(); await createContent(event.target); }
     });
   }
