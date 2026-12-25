@@ -51,6 +51,161 @@
 
   function packageTestKey(slug) { return "halura_test_package_access_" + slug; }
   function packageTestActive(slug) { try { return localStorage.getItem(packageTestKey(slug)) === "1"; } catch (_) { return false; } }
+  
+  function ensureTestCheckoutStyles() {
+    if (document.getElementById("ht-test-checkout-style")) return;
+    const style = document.createElement("style");
+    style.id = "ht-test-checkout-style";
+    style.textContent = `
+      .ht-checkout-backdrop{position:fixed;inset:0;z-index:10020;display:grid;place-items:center;padding:16px;background:rgba(28,35,27,.58);backdrop-filter:blur(5px);overflow:auto}
+      .ht-checkout-dialog{position:relative;width:min(100%,520px);max-height:calc(100dvh - 32px);overflow:auto;background:#fffefa;border:1px solid #e6e8df;border-radius:24px;box-shadow:0 24px 80px #15201245;color:#343b31}
+      .ht-checkout-top{padding:22px 24px 17px;background:linear-gradient(135deg,#f1f5ed,#faf6ed);border-bottom:1px solid #e8e9df}
+      .ht-checkout-brand{display:flex;align-items:center;justify-content:space-between;gap:12px}
+      .ht-checkout-brand b{font-size:1.05rem;color:#40523b}
+      .ht-checkout-brand span{font-size:.72rem;color:#66745e;border:1px solid #d5dfce;border-radius:99px;padding:5px 10px}
+      .ht-checkout-title{font-size:1.28rem;margin:20px 0 5px;color:#30392e}
+      .ht-checkout-sub{font-size:.85rem;color:#697164;line-height:1.9;margin:0}
+      .ht-checkout-body{padding:22px 24px 24px}
+      .ht-checkout-steps{display:flex;align-items:center;gap:8px;margin-bottom:20px;font-size:.73rem;color:#71806a}
+      .ht-checkout-steps i{height:1px;flex:1;background:#dce4d6}
+      .ht-checkout-order{padding:16px;border:1px solid #e5e8df;border-radius:16px;background:#fff;margin-bottom:16px}
+      .ht-checkout-order small{display:block;color:#788071;font-size:.75rem;margin-bottom:7px}
+      .ht-checkout-order b{font-size:.98rem;color:#374332}
+      .ht-checkout-order p{margin:6px 0 0;color:#7a8075;font-size:.8rem;line-height:1.8}
+      .ht-checkout-total{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:13px;border-top:1px dashed #dfe3d8}
+      .ht-checkout-total span{font-size:.84rem;color:#5e6859}
+      .ht-checkout-total strong{font-size:1.1rem;color:#405b39}
+      .ht-checkout-method{display:flex;align-items:center;gap:12px;padding:13px;border:1px solid #dce5d6;border-radius:14px;background:#f7faf4;margin:16px 0}
+      .ht-checkout-method em{font-style:normal;width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#e6eee0;color:#4f6848;font-size:1.15rem}
+      .ht-checkout-method b{display:block;font-size:.84rem}
+      .ht-checkout-method small{display:block;color:#788071;font-size:.72rem;margin-top:3px}
+      .ht-checkout-warning{padding:12px 13px;border-radius:12px;background:#fff7e8;border:1px solid #f0dfbd;color:#765c2e;font-size:.77rem;line-height:1.9;margin:14px 0}
+      .ht-checkout-consent{display:flex;align-items:flex-start;gap:9px;font-size:.78rem;line-height:1.9;color:#5e665a;margin:15px 0}
+      .ht-checkout-consent input{margin-top:5px;accent-color:#657d5d}
+      .ht-checkout-actions{display:flex;gap:10px;margin-top:18px}
+      .ht-checkout-primary,.ht-checkout-secondary{border:0;border-radius:13px;padding:13px 16px;font:inherit;font-size:.86rem;font-weight:750;cursor:pointer}
+      .ht-checkout-primary{flex:1;background:#607a58;color:#fff;box-shadow:0 5px 14px #607a5833}
+      .ht-checkout-primary:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
+      .ht-checkout-secondary{background:#f0f1eb;color:#586151}
+      .ht-checkout-success{text-align:center;padding:32px 24px 26px}
+      .ht-checkout-success-mark{width:72px;height:72px;display:grid;place-items:center;margin:0 auto 17px;border-radius:50%;background:#e8f1e4;color:#55794d;font-size:2rem;box-shadow:0 0 0 9px #f3f7ef}
+      .ht-checkout-success h3{font-size:1.35rem;color:#3e5938;margin:0 0 9px}
+      .ht-checkout-success p{font-size:.85rem;line-height:2;color:#697164;margin:0 0 14px}
+      .ht-checkout-receipt{padding:12px;border:1px dashed #d8dfd1;border-radius:12px;background:#fafbf8;font-size:.78rem;color:#697164;margin:16px 0}
+      .ht-checkout-success .ht-checkout-primary{width:100%}
+      .ht-checkout-close{border:0;background:transparent;color:#7b8276;font-size:1.35rem;cursor:pointer;padding:3px 8px}
+      @media(max-width:480px){.ht-checkout-backdrop{padding:8px}.ht-checkout-dialog{border-radius:19px;max-height:calc(100dvh - 16px)}.ht-checkout-top{padding:18px 18px 14px}.ht-checkout-body{padding:18px}.ht-checkout-actions{flex-direction:column-reverse}.ht-checkout-secondary{width:100%}}
+      @media(prefers-reduced-motion:reduce){.ht-checkout-backdrop *{scroll-behavior:auto!important}}
+    `;
+    document.head.appendChild(style);
+  }
+
+  function closeTestCheckout() {
+    document.getElementById("ht-test-checkout")?.remove();
+  }
+
+  function testPriceLabel(pkg) {
+    if (pkg.price_amount != null) {
+      const amount = Number(pkg.price_amount);
+      if (pkg.currency === "IRR") return fa(Math.round(amount / 10)) + " تومان";
+      return fa(amount) + (pkg.currency === "IRT" ? " تومان" : " " + esc(pkg.currency || ""));
+    }
+    if (pkg.slug === "rasta-growth-plan") return "۵۰۰٬۰۰۰ تومان";
+    return "مبلغ در حال تنظیم";
+  }
+
+  function renderTestCheckout(pkg, targetPath) {
+    closeTestCheckout();
+    ensureTestCheckoutStyles();
+    const overlay = document.createElement("div");
+    overlay.id = "ht-test-checkout";
+    overlay.className = "ht-checkout-backdrop";
+    overlay.innerHTML =
+      '<section class="ht-checkout-dialog" role="dialog" aria-modal="true" aria-labelledby="ht-checkout-title">' +
+        '<header class="ht-checkout-top"><div class="ht-checkout-brand"><b>هالورا</b><div style="display:flex;align-items:center;gap:8px"><span>درگاه آزمایشی</span><button class="ht-checkout-close" type="button" aria-label="بستن">×</button></div></div>' +
+        '<h2 class="ht-checkout-title" id="ht-checkout-title">تکمیل سفارش</h2><p class="ht-checkout-sub">یک قدم تا شروع مسیر رشدت فاصله داری.</p></header>' +
+        '<div class="ht-checkout-body"><div class="ht-checkout-steps"><b>۱. مرور سفارش</b><i></i><b>۲. تأیید آزمایشی</b></div>' +
+        '<div class="ht-checkout-order"><small>خلاصه سفارش</small><b>' + esc(pkg.title || "بسته رشد هالورا") + '</b>' +
+        '<p>' + esc(pkg.subtitle || pkg.description || "دسترسی به محتوای اختصاصی و برنامه رشد") + '</p>' +
+        '<div class="ht-checkout-total"><span>مبلغ نمایشی سفارش</span><strong>' + testPriceLabel(pkg) + '</strong></div></div>' +
+        '<div class="ht-checkout-method"><em>▣</em><div><b>پرداخت از طریق درگاه هالورا</b><small>شبیه‌سازی‌شده · بدون اتصال بانکی</small></div></div>' +
+        '<div class="ht-checkout-warning"><b>حالت آزمایشی</b><br>این صفحه فقط برای بررسی تجربه خرید ساخته شده است. هیچ مبلغی دریافت نمی‌شود، اطلاعات کارت بانکی وارد نمی‌کنی و هیچ تراکنش یا رسید بانکی واقعی ایجاد نخواهد شد.</div>' +
+        '<label class="ht-checkout-consent"><input id="ht-checkout-confirm" type="checkbox"><span>می‌دانم این یک خرید آزمایشی است و با تأیید آن فقط دسترسی آزمایشی روی همین مرورگر فعال می‌شود.</span></label>' +
+        '<div class="ht-checkout-actions"><button type="button" class="ht-checkout-secondary" data-ht-checkout-back>بازگشت</button><button type="button" class="ht-checkout-primary" data-ht-checkout-pay disabled>پرداخت آزمایشی و تکمیل سفارش</button></div>' +
+        '</div></section>';
+    document.body.appendChild(overlay);
+    const checkbox = overlay.querySelector("#ht-checkout-confirm");
+    const pay = overlay.querySelector("[data-ht-checkout-pay]");
+    checkbox.addEventListener("change", () => { pay.disabled = !checkbox.checked; });
+    overlay.querySelector(".ht-checkout-close").addEventListener("click", closeTestCheckout);
+    overlay.querySelector("[data-ht-checkout-back]").addEventListener("click", closeTestCheckout);
+    pay.addEventListener("click", () => {
+      if (!checkbox.checked) return;
+      try {
+        localStorage.setItem(packageTestKey(pkg.slug), "1");
+      } catch (_) {
+        overlay.querySelector(".ht-checkout-warning").textContent = "مرورگر اجازه ذخیره وضعیت آزمایشی را نداد. لطفاً تنظیمات ذخیره‌سازی مرورگر را بررسی کن.";
+        return;
+      }
+      state.path = targetPath;
+      state.tab = "library";
+      renderTestCheckoutSuccess(pkg, targetPath);
+    });
+    overlay.addEventListener("click", event => { if (event.target === overlay) closeTestCheckout(); });
+    overlay.addEventListener("keydown", event => { if (event.key === "Escape") closeTestCheckout(); });
+    pay.focus();
+  }
+
+  function renderTestCheckoutSuccess(pkg, targetPath) {
+    const overlay = document.getElementById("ht-test-checkout");
+    if (!overlay) return;
+    overlay.innerHTML =
+      '<section class="ht-checkout-dialog" role="dialog" aria-modal="true" aria-labelledby="ht-checkout-success-title">' +
+        '<div class="ht-checkout-success"><div class="ht-checkout-success-mark">✓</div>' +
+        '<span class="ht-kicker">پایان شبیه‌سازی خرید</span><h3 id="ht-checkout-success-title">خرید آزمایشی با موفقیت انجام شد!</h3>' +
+        '<p>دسترسی آزمایشی بسته <b>' + esc(pkg.title || "گنجینه رشد") + '</b> روی همین مرورگر فعال شد. حالا می‌توانی وارد گنجینه شوی و بخش‌های آن را بررسی کنی.</p>' +
+        '<div class="ht-checkout-receipt">کد پیگیری آزمایشی: <b>TEST-' + String(Date.now()).slice(-8) + '</b><br>این کد رسید بانکی یا شماره تراکنش واقعی نیست.</div>' +
+        '<div class="ht-checkout-warning">هیچ پولی کسر نشده و خرید واقعی یا دسترسی حساب در سوپابیس ثبت نشده است. همراه هوشمند خریداران واقعی نیز با این خرید آزمایشی فعال نمی‌شود.</div>' +
+        '<button type="button" class="ht-checkout-primary" data-ht-checkout-enter>ورود به گنجینه رشد</button></div></section>';
+    launchTestConfetti();
+    overlay.querySelector("[data-ht-checkout-enter]").addEventListener("click", () => {
+      closeTestCheckout();
+      window.openHaluraTreasure(targetPath);
+    });
+  }
+
+  function launchTestConfetti() {
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    const canvas = document.createElement("canvas");
+    canvas.setAttribute("aria-hidden", "true");
+    canvas.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10030";
+    canvas.width = window.innerWidth * (window.devicePixelRatio || 1);
+    canvas.height = window.innerHeight * (window.devicePixelRatio || 1);
+    document.body.appendChild(canvas);
+    const ctx = canvas.getContext("2d");
+    if (!ctx) { canvas.remove(); return; }
+    ctx.scale(window.devicePixelRatio || 1, window.devicePixelRatio || 1);
+    const colors = ["#6f8d62","#d8a6a0","#e6c46c","#9a8ac0","#7bb7b0","#e49b65","#d8d6a5","#91a8cb"];
+    const pieces = Array.from({length:145}, () => ({
+      x:window.innerWidth/2+(Math.random()-.5)*260,y:window.innerHeight*.38,
+      vx:(Math.random()-.5)*10,vy:-Math.random()*12-3,
+      w:Math.random()*7+4,h:Math.random()*5+3,
+      angle:Math.random()*Math.PI,spin:(Math.random()-.5)*.24,
+      color:colors[Math.floor(Math.random()*colors.length)]
+    }));
+    let frame=0;
+    (function tick(){
+      frame++;
+      ctx.clearRect(0,0,window.innerWidth,window.innerHeight);
+      for(const p of pieces){
+        p.vy+=.32;p.x+=p.vx;p.y+=p.vy;p.angle+=p.spin;
+        ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.angle);ctx.fillStyle=p.color;
+        ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();
+      }
+      if(frame<165) requestAnimationFrame(tick); else canvas.remove();
+    })();
+  }
+
   window.haluraStartTestPurchase = async function(slug, preferredPath) {
     let pkg = state.packages.find(item => item.slug === slug);
     if (!pkg) {
@@ -75,14 +230,9 @@
       entitlementActive = !!row && (!row.starts_at || new Date(row.starts_at).getTime()<=now) && (!row.expires_at || new Date(row.expires_at).getTime()>now);
     }
     if (packageTestActive(slug) || entitlementActive) { window.openHaluraTreasure(targetPath); return; }
-    const accepted = confirm("این فقط شبیه‌سازی خرید برای آزمایش مسیر سایت است؛ هیچ پرداختی انجام نمی‌شود و دسترسی واقعی حساب یا پایگاه داده تغییر نمی‌کند. ادامه می‌دهی؟");
-    if (!accepted) return;
-    try { localStorage.setItem(packageTestKey(slug), "1"); } catch (_) { alert("مرورگر اجازه ذخیره وضعیت آزمایشی را نداد."); return; }
-    state.path = targetPath;
-    state.tab = "library";
-    alert("خرید آزمایشی ثبت شد. اکنون وارد گنجینه همان مسیر می‌شوی. این وضعیت فقط روی همین مرورگر ذخیره شده و خرید یا دسترسی واقعی حساب محسوب نمی‌شود.");
-    window.openHaluraTreasure(targetPath);
+    renderTestCheckout(pkg, targetPath);
   };
+
 
   async function loadTreasure() {
     const el = root();
