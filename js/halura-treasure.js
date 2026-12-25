@@ -350,9 +350,8 @@
     if (!el) return;
     const tabs = [
       ["library","کتابخانه گنجینه","library"],
-      ["notes","یادداشت‌های من","notebook-pen"],
-      ["saved","ذخیره‌شده‌ها","bookmark"],
-      ["progress","دفتر پیشرفت","chart-no-axes-combined"]
+      ["notes","دفتر من","notebook-pen"],
+      ["saved","ذخیره‌شده‌ها","bookmark"]
     ];
     if (state.isAdmin) tabs.push(["admin","مدیریت محتوا","settings"]);
     el.innerHTML =
@@ -374,9 +373,8 @@
   }
 
   function renderTab() {
-    if (state.tab==="notes") return renderNotes();
+    if (state.tab==="notes") return renderJournal();
     if (state.tab==="saved") return renderSaved();
-    if (state.tab==="progress") return renderProgress();
     if (state.tab==="admin" && state.isAdmin) return renderAdmin();
     return renderLibrary();
   }
@@ -565,12 +563,16 @@
       '</article>';
   }
 
+  function renderJournal() {
+    return '<div class="ht-journal">' + renderNotes() + renderProgress() + '</div>';
+  }
+
   function renderNotes() {
     const noteCards = state.notes.map(note =>
       '<article class="ht-note-card"><div class="ht-note-head"><div><b>' + esc(note.title) + '</b><small>' + dateFa(note.updated_at) + (note.path_key?' · '+esc(PATHS[note.path_key]?.name||""):"") + '</small></div><button type="button" class="ht-delete-note" data-ht-action="delete-note" data-id="' + note.id + '" aria-label="حذف یادداشت">حذف</button></div><p>' + esc(note.body) + '</p>' +
       (note.is_ai_share_allowed?'<span class="ht-note-consent">اجازه استفاده در پیشنهادهای شخصی هوشمند فعال است</span>':'<span class="ht-note-private">فقط برای خودت</span>') + '</article>'
     ).join("");
-    return '<section class="ht-notes"><div class="ht-section-title"><div><span class="ht-kicker">فضای خصوصی تو</span><h3>یادداشت‌های من</h3></div><span class="ht-count">' + fa(state.notes.length) + ' یادداشت</span></div>' +
+    return '<section class="ht-notes"><div class="ht-section-title"><div><span class="ht-kicker">ثبت تجربه‌ها</span><h3>یادداشت‌ها و آموخته‌های من</h3></div><span class="ht-count">' + fa(state.notes.length) + ' یادداشت</span></div>' +
       '<form id="ht-note-form" class="ht-note-form"><label>عنوان یادداشت<input name="title" maxlength="90" placeholder="مثلاً چیزی که امروز فهمیدم"></label><label>مسیر مرتبط<select name="path_key"><option value="">بدون مسیر مشخص</option>' + Object.keys(PATHS).map(k=>'<option value="'+k+'">'+PATHS[k].name+'</option>').join("") + '</select></label><label>یادداشت<textarea name="body" rows="5" maxlength="6000" required placeholder="ایده، تجربه یا آموخته‌ات را اینجا بنویس…"></textarea></label><label class="ht-consent"><input type="checkbox" name="ai_consent"> اجازه می‌دهم دستیار هوشمند در پیشنهادهای شخصی بعدی از این یادداشت استفاده کند.</label><button class="ht-primary-btn" type="submit">ذخیره یادداشت</button></form>' +
       '<div class="ht-notes-list">' + (noteCards || '<div class="ht-empty"><h3>هنوز یادداشتی ثبت نکرده‌ای.</h3><p>هر ایده یا آموخته‌ای را می‌توانی اینجا نگه داری.</p></div>') + '</div></section>';
   }
@@ -592,7 +594,7 @@
       '<article class="ht-recommendation"><span>' + esc(PATHS[rec.path_key]?.name || "پیشنهاد هالورا") + '</span><b>' + esc(rec.title) + '</b><p>' + esc(rec.reason) + '</p><small>وضعیت: ' + (rec.status==="accepted"?"پذیرفته‌شده":rec.status==="completed"?"تکمیل‌شده":rec.status==="dismissed"?"کنارگذاشته‌شده":"پیشنهادی") + '</small></article>'
     ).join("");
     const saved = savedSet();
-    return '<section class="ht-progress"><div class="ht-section-title"><div><span class="ht-kicker">قدم‌های تو</span><h3>دفتر ثبت پیشرفت</h3></div></div>' +
+    return '<section class="ht-progress"><div class="ht-section-title"><div><span class="ht-kicker">مرور مسیر</span><h3>پیشرفت من</h3></div></div>' +
       '<div class="ht-stats"><div><span>فعالیت‌های تکمیل‌شده</span><b>' + fa(completed) + '</b></div><div><span>فعالیت‌های در حال انجام</span><b>' + fa(inProgress) + '</b></div><div><span>محتوای ذخیره‌شده</span><b>' + fa(saved.size) + '</b></div></div>' +
       '<div class="ht-section-title"><div><span class="ht-kicker">مرور مسیر</span><h3>آخرین فعالیت‌ها</h3></div></div>' +
       (state.progress.length ? '<div class="ht-activity-list">' + state.progress.slice(0,12).map(row => '<div><span>' + esc(PATHS[row.path_key]?.name || "هالورا") + '</span><b>' + esc(row.activity_key.replace(/^treasure:/,"")) + '</b><small>' + (row.status==="completed"?"تکمیل‌شده":row.status==="in_progress"?"در حال انجام":"شروع‌نشده") + ' · ' + dateFa(row.updated_at) + '</small></div>').join("") + '</div>' : '<div class="ht-empty"><p>با انجام اولین فعالیت، سابقه پیشرفتت اینجا ثبت می‌شود.</p></div>') +
