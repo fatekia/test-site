@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="css/halura-rasta-result.css?v=15">
 <link rel="stylesheet" href="css/halura-rasta-hub.css?v=17">
 <link rel="stylesheet" href="css/halura-pathways.css?v=21">
+<link rel="stylesheet" href="css/halura-about-page.css?v=1">
 </head>
 <body>
 
@@ -51,7 +52,7 @@
     <h1>مسیر تو، با ریتم خودت</h1>
     <p class="hero-philosophy">قدم‌های کوچک، آغاز تغییرهای ماندگار</p>
     
-    <div class="hero-actions hero-site-actions"><nav class="site-links"><a href="#path-finder">مسیر رشد</a><a href="#about-halura">هالورا چیست؟</a></nav></div>
+    <div class="hero-actions hero-site-actions"><nav class="site-links"><a href="#path-finder">مسیر رشد</a><a href="#view-about" onclick="event.preventDefault();go('about')">هالورا چیست؟</a></nav></div>
   </div>
   <section class="halura-path" id="path-finder">
     <div class="path-inner">
@@ -114,6 +115,59 @@
   </section>
 </section>
 
+</section>
+
+
+<!-- درباره هالورا -->
+<section id="screen-about" class="screen about-page">
+  <div class="about-page-wrap">
+    <button class="back-link about-back" onclick="go('home')">→ بازگشت به صفحه اصلی</button>
+    <header class="about-hero">
+      <span class="about-page-kicker">HALURA · هالورا</span>
+      <h1>چند حوزه علمی،<br><em>یک مسیر منسجم برای رشد</em></h1>
+      <p class="about-hero-lead">دانش علمی، به زبان ساده و در خدمت زندگی روزمره</p>
+      <div class="about-hero-orbit" aria-hidden="true"><span></span><i></i><b></b></div>
+    </header>
+    <section class="about-page-section about-intro">
+      <span class="about-section-label">هالورا چیست؟</span>
+      <h2>از شناخت خود تا قدم‌های کوچک و ماندگار</h2>
+      <p>هالورا با بهره‌گیری از دانش و پژوهش‌های حوزه‌های گوناگون، از روان‌شناسی و علوم رفتاری تا سبک زندگی و سلامت عمومی، تلاش می‌کند یافته‌های علمی را به تجربه‌هایی ساده و کاربردی برای زندگی روزمره تبدیل کند.</p>
+      <p>هدف ما این است که میان دانش تخصصی و زندگی واقعی پلی بسازیم؛ تا هر فرد بتواند متناسب با نیازها، اولویت‌ها و شرایط خودش، قدم‌هایی آگاهانه برای رشد و مراقبت از خود بردارد.</p>
+    </section>
+    <section class="about-page-section">
+      <span class="about-section-label">از دانش تا تجربه</span>
+      <h2>پژوهش را به عمل نزدیک می‌کنیم</h2>
+      <div class="about-process">
+        <article><span>۱</span><h3>جست‌وجو و بررسی</h3><p>یافته‌ها و منابع معتبر مرتبط با موضوعات رشد، یادگیری و بهزیستی را شناسایی و بررسی می‌کنیم.</p></article>
+        <article><span>۲</span><h3>استخراج نکته‌های کاربردی</h3><p>نتایج، کیفیت شواهد و محدودیت‌های پژوهش را در نظر می‌گیریم تا از نتیجه‌گیری‌های فراتر از شواهد پرهیز شود.</p></article>
+        <article><span>۳</span><h3>تبدیل به محتوای ساده</h3><p>نکته‌های قابل استفاده را در قالب مقاله‌های کوتاه، تمرین‌ها و پیشنهادهای عملی ارائه می‌کنیم.</p></article>
+        <article><span>۴</span><h3>پیوند با مسیر رشد</h3><p>محتوا را در مسیرهای رشد هالورا قرار می‌دهیم تا کاربر بتواند متناسب با نیازش از آن استفاده کند.</p></article>
+      </div>
+    </section>
+    <section class="about-page-section">
+      <span class="about-section-label">نگاه چندرشته‌ای</span>
+      <h2>حوزه‌های دانشی هالورا</h2>
+      <p>رشد انسان به یک بُعد محدود نیست. هالورا از دانش حوزه‌های مرتبط استفاده می‌کند و آن‌ها را در قالب چهار مسیر به هم پیوند می‌دهد.</p>
+      <div class="about-fields">
+        <div><b>روان‌شناسی و علوم رفتاری</b><span>خودشناسی، هیجان‌ها، عادت‌ها و انگیزه</span></div>
+        <div><b>روابط و مهارت‌های انسانی</b><span>گفت‌وگو، همدلی، مرزبندی و ارتباط</span></div>
+        <div><b>سبک زندگی و سلامت عمومی</b><span>خواب، تغذیه، فعالیت بدنی و خودمراقبتی</span></div>
+        <div><b>ذهن‌آگاهی و آرام‌سازی</b><span>توجه‌آگاهی، تنفس و بازیابی</span></div>
+        <div><b>یادگیری و توسعه فردی</b><span>حل مسئله، مهارت‌آموزی و برنامه‌ریزی</span></div>
+      </div>
+    </section>
+    <section class="about-page-section about-evidence">
+      <span class="about-section-label">مسئولیت علمی</span>
+      <h2>علمی بودن، یعنی شفاف بودن</h2>
+      <p>همه یافته‌ها به یک اندازه قطعی نیستند. به همین دلیل، در محتوای هالورا میان شواهد قوی، یافته‌های اولیه و پیشنهادهای عمومی تفاوت می‌گذاریم. هرجا امکان‌پذیر باشد، مشخصات منبع و محدودیت‌های آن را نیز در اختیار کاربر قرار می‌دهیم.</p>
+      <p>تمرین‌ها و مطالب هالورا جایگزین تشخیص، درمان یا مشاوره تخصصی پزشکی و روان‌شناختی نیستند؛ آن‌ها برای یادگیری، خودشناسی و تقویت مهارت‌های زندگی طراحی می‌شوند.</p>
+    </section>
+    <div class="about-page-end">
+      <h2>رشد، با قدم‌های کوچک شروع می‌شود.</h2>
+      <p>مسیر مناسب خودت را پیدا کن و با ریتم خودت پیش برو.</p>
+      <button class="journey-cta" onclick="go('home');document.getElementById('path-finder')?.scrollIntoView({behavior:'smooth'})">دیدن مسیرهای رشد هالورا <span>←</span></button>
+    </div>
+  </div>
 </section>
 
 <!-- ═══════════ پرسش‌های آغازین خودشناسی ═══════════ -->
