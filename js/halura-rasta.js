@@ -137,6 +137,12 @@
       '<div class="rasta-treasure-grid"><article><b>تمرین‌های کاربردی</b><p>قدم‌های کوچک و مرتبط با نتیجه ارزیابی‌ات</p></article><article><b>یادداشت و ثبت پیشرفت</b><p>ثبت تجربه‌ها و دنبال‌کردن تغییراتت</p></article><article><b>منابع منتخب</b><p>مطالب و کتاب‌های مرتبط با موضوع این مسیر</p></article><article><b>برنامه رشد شخصی</b><p>پیشنهاد مسیر و ترتیب انجام تمرین‌ها</p></article><article class="rasta-treasure-ai"><b>همراه هوشمند رشد</b><p>این قابلیت پس از فعال‌شدن سرویس در دسترس قرار می‌گیرد.</p></article></div>'+
       '<div class="rasta-treasure-price"><div><b>'+esc(packageName)+'</b><small>جزئیات قیمت و شرایط خرید در مرحله خرید نمایش داده می‌شود.</small></div><button type="button" class="rasta-test-buy" data-halura-package-button="'+esc(packageSlug)+'" onclick="window.haluraStartTestPurchase(&quot;'+esc(packageSlug)+'&quot;,&quot;'+esc(pathKey)+'&quot;)">'+(pct>=67?"بررسی بسته و خرید آزمایشی":"مشاهده بسته و خرید آزمایشی")+'</button></div>'+
       '<p class="rasta-test-note">خرید آزمایشی فقط برای بررسی مسیر سایت است؛ پرداخت واقعی انجام نمی‌شود.</p></section>':'')+
+      '<section class="rasta-practice-groups"><div class="rasta-practice-groups-head"><span class="rasta-eyebrow">ادامه مسیر رشد</span><h4>در گنجینه، تمرین‌ها را چطور پیدا می‌کنی؟</h4><p>محتواها در چهار گروه مرتب می‌شوند تا بتوانی متناسب با زمان و نیازت انتخاب کنی.</p></div><div class="rasta-practice-groups-grid">'+
+      '<article><b>تمرین‌های روزانه</b><p>قدم‌های کوتاه و ساده برای وارد کردن تغییرهای کوچک به روزمره.</p></article>'+
+      '<article><b>تمرین‌های هفتگی</b><p>فعالیت‌هایی برای مرور تجربه‌ها و پیگیری روند رشد در طول هفته.</p></article>'+
+      '<article><b>تمرین‌های عملی</b><p>تمرین‌هایی برای به‌کارگیری آموخته‌ها در موقعیت‌های واقعی زندگی.</p></article>'+
+      '<article><b>تأمل و خودشناسی</b><p>پرسش‌ها و فعالیت‌های نوشتاری برای شناخت بهتر فکرها، احساس‌ها و اولویت‌ها.</p></article>'+
+      '</div><button type="button" class="rasta-practice-groups-link" onclick="window.openHaluraTreasure(\''+esc(pathKey)+'\')">رفتن به گنجینه رشد '+esc(pathName)+' ←</button></section>'+
       '<div class="rasta-result-actions"><button type="button" class="rasta-result-retake" onclick="retake()">ارزیابی دوباره</button></div>';
   };
   function resultHtml(t,r){
