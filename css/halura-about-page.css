@@ -32,3 +32,19 @@
 .about-page-end p{color:#73796d;margin:0 0 20px}
 .about-page-end .journey-cta{margin:auto}
 @media(max-width:620px){.about-page{padding:16px 13px 44px}.about-hero{padding:42px 17px 34px;border-radius:22px}.about-page-section{padding:24px 19px;margin:15px 0}.about-process,.about-fields{grid-template-columns:1fr}.about-page-section h2{font-size:1.2rem}.about-page-section p{font-size:.91rem}}
+
+
+/* Improve the four-path heading contrast while keeping its warm shadow. */
+.journey-select-prompt{
+  color:#435A47!important;
+  text-shadow:1.5px 2px 0 rgba(76,49,38,.68),0 4px 10px rgba(48,31,24,.24)!important;
+}
+
+/* Reuse the Halura mascot as a quiet brand companion on key pages. */
+.halura-mascot-mini{display:block;width:68px;height:68px;overflow:visible;filter:drop-shadow(0 3px 4px rgba(55,43,32,.16));animation:halura-mini-sway 5s ease-in-out infinite}
+.about-mascot-mark{display:flex;justify-content:center;align-items:center;margin:-8px auto 4px;position:relative;z-index:1}
+.treasure-mascot-mark{display:flex;justify-content:flex-end;align-items:center;margin:2px 4px 10px;min-height:64px}
+.treasure-mascot-mark .halura-mascot-mini{width:58px;height:58px}
+@keyframes halura-mini-sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@media(prefers-reduced-motion:reduce){.halura-mascot-mini{animation:none}}
+@media(max-width:560px){.about-mascot-mark{margin:-5px auto 2px}.halura-mascot-mini{width:58px;height:58px}}
