@@ -35,7 +35,7 @@
   const state = {
     user:null, isAdmin:false, tab:"library", path:"calm", category:"", group:"all",
     query:"", categories:[], catalog:[], full:[], notes:[], progress:[],
-    saved:[], recommendations:[], categoryLinks:[], resources:[], packages:[], entitlements:[], paymentRecords:[], rastaScores:{},
+    recommendations:[], categoryLinks:[], resources:[], packages:[], entitlements:[], paymentRecords:[], rastaScores:{},
     rastaAiConversationId:null, rastaAiMessages:[], rastaAiConsent:false, rastaAiBusy:false, rastaAiStatus:"",
     busy:false
   };
@@ -47,7 +47,6 @@
   const dateFa = value => value ? new Date(value).toLocaleDateString("fa-IR") : "";
   const fullById = () => Object.fromEntries(state.full.map(item => [item.id,item]));
   const contentProgress = () => Object.fromEntries(state.progress.filter(row => row.content_id).map(row => [row.content_id,row]));
-  const savedSet = () => new Set(state.saved.map(row => row.content_id));
   const safeUrl = value => {
     try { const u = new URL(value); return ["https:","http:"].includes(u.protocol) ? u.href : ""; }
     catch (_) { return ""; }
@@ -294,7 +293,6 @@
         db.from("growth_content").select("id,slug,content_type,title,creator,summary,instructions,duration_minutes,difficulty,path_keys,tags,source_name,source_url,safety_note,access_level,package_slug,learning_objective,expected_outcome,recommended_when,audience_notes,steps,review_status,ai_eligible,is_published,updated_at"),
         db.from("user_notes").select("id,path_key,title,body,note_type,is_ai_share_allowed,created_at,updated_at").is("archived_at",null).order("updated_at",{ascending:false}).limit(80),
         db.from("user_activity_progress").select("id,path_key,activity_key,activity_type,status,progress_data,content_id,completed_at,updated_at").eq("user_id",user.id).order("updated_at",{ascending:false}).limit(300),
-        db.from("user_saved_contents").select("content_id,created_at").order("created_at",{ascending:false}),
         db.from("ai_recommendations").select("id,path_key,content_id,title,reason,status,created_at").order("created_at",{ascending:false}).limit(12),
         db.from("halura_admins").select("user_id").eq("user_id",user.id).maybeSingle(),
         db.from("growth_content_categories").select("content_id,category_id"),
@@ -303,7 +301,7 @@
         db.from("payment_records").select("package_id,status,verified_at,created_at").eq("user_id",user.id).eq("status","paid").not("verified_at","is",null)
       ]),20000,"دریافت اطلاعات گنجینه");
       stage = "بررسی پاسخ‌های پایگاه داده";
-      const required = results.slice(0,7);
+      const required = results.slice(0,6);
       for (const result of required) if (result.error) throw result.error;
       state.categories = results[0].data || [];
       state.catalog = results[1].data || [];
@@ -314,13 +312,12 @@
         .filter(row => row.path_key==="calm" && row.activity_type==="assessment" && row.status==="completed" && String(row.activity_key||"").startsWith("rasta:"))
         .sort((a,b)=>new Date(b.updated_at||0)-new Date(a.updated_at||0))
         .reduce((latest,row)=>{ const key=String(row.activity_key).slice(6); if(!latest[key]) latest[key]=Math.max(0,Math.min(100,Number(row.progress_data?.pct)||0)); return latest; },{});
-      state.saved = results[5].data || [];
-      state.recommendations = results[6].data || [];
-      state.isAdmin = !results[7].error && !!results[7].data;
-      state.categoryLinks = results[8].error ? [] : (results[8].data || []);
-      state.packages = results[9].error ? [] : (results[9].data || []);
-      state.entitlements = results[10].error ? [] : (results[10].data || []);
-      state.paymentRecords = results[11].error ? [] : (results[11].data || []);
+      state.recommendations = results[5].data || [];
+      state.isAdmin = !results[6].error && !!results[6].data;
+      state.categoryLinks = results[7].error ? [] : (results[7].data || []);
+      state.packages = results[8].error ? [] : (results[8].data || []);
+      state.entitlements = results[9].error ? [] : (results[9].data || []);
+      state.paymentRecords = results[10].error ? [] : (results[10].data || []);
 
       stage = "آماده‌سازی محتوای گنجینه";
       const ids = state.full.map(item => item.id);
@@ -741,17 +738,6 @@
     };
     const {error} = await db.from("user_activity_progress").upsert(payload,{onConflict:"user_id,activity_key"});
     if (error) { alert("ثبت پیشرفت انجام نشد."); console.error(error); return; }
-    await loadTreasure();
-    state.tab="library"; render();
-  }
-
-  async function toggleSaved(id) {
-    const exists = savedSet().has(id);
-    const query = exists
-      ? db.from("user_saved_contents").delete().eq("user_id",state.user.id).eq("content_id",id)
-      : db.from("user_saved_contents").insert({user_id:state.user.id,content_id:id});
-    const {error} = await query;
-    if (error) { alert("ذخیره محتوا انجام نشد."); console.error(error); return; }
     await loadTreasure();
     state.tab="library"; render();
   }
