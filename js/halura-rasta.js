@@ -133,10 +133,11 @@
     const targetPathName=pathName;
     const targetPackageName=packageName;
     const targetPackageSlug=packageSlug;
-    const recommendationLabel=tier==="support"?"پیشنهاد هالورا برای ادامه مسیر تو":"یک پیشنهاد اختیاری برای ادامه مسیرت";
+    const recommendationLabel=tier==="support"?"پیشنهاد هالورا برای شروعی هدفمند":"یک فرصت برای رشد بیشتر";
+    const recommendationTitle=tier==="support"?"از همین‌جا رشد را شروع کن؛ با "+treasureName:"یک قدم جلوتر با "+treasureName;
     const recommendationMessage=tier==="support"
-      ?"این بخش به توجه بیشتری نیاز دارد. تمرین‌ها و منابع "+treasureName+" می‌توانند به تقویتش کمک کنند."
-      :"اگر بخواهی این بخش را بیشتر تقویت کنی، تمرین‌ها و منابع "+treasureName+" در دسترست هستند.";
+      ?"گنجینه هالورا به تو کمک می‌کند با تمرین‌های متناسب، راهنماهای کاربردی و منابع آموزشی، روی بخش‌هایی که نیاز به تقویت دارند کار کنی و مسیر پیشرفتت را قدم‌به‌قدم دنبال کنی."
+      :"در گنجینه، مجموعه‌ای از تمرین‌های کاربردی، مطالب آموزشی و منابع رشد در اختیارت قرار می‌گیرد تا بتوانی آموخته‌هایت را وارد زندگی روزمره کنی و پیشرفتت را دنبال کنی.";
     return '<div class="rasta-result-top"><button type="button" class="rasta-result-back" onclick="'+esc(config.backAction||"openRastaHub()")+'">→ '+esc(config.backLabel||"بازگشت به نقشه رشد")+'</button></div>'+
       '<section class="rasta-spectrum" aria-label="شاخص توصیفی دشواری پاسخ‌ها"><div class="rasta-spectrum-head"><b>جایگاه پاسخ‌هایت در طیف</b><strong>'+fa(pct)+' از ۱۰۰</strong></div>'+
       '<div class="rasta-spectrum-track"><div class="rasta-spectrum-marker" style="left:'+pct+'%"></div></div>'+
