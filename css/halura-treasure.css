@@ -231,3 +231,19 @@
 @media(max-width:720px){
  #screen-treasure .ht-library[data-practice-group] .ht-content-grid{padding:9px;gap:10px}
 }
+
+
+/* Book learning experience: summary, practice and upcoming original audio */
+#screen-treasure .ht-book-detail{display:grid;gap:12px}
+#screen-treasure .ht-book-section{padding:13px 14px;border:1px solid rgba(126,112,86,.13);border-radius:12px;background:rgba(255,253,248,.72)}
+#screen-treasure .ht-book-section h5,#screen-treasure .ht-book-audio h5{margin:0 0 7px;color:#526b49;font-size:.88rem}
+#screen-treasure .ht-book-section p,#screen-treasure .ht-book-audio p{margin:5px 0}
+#screen-treasure .ht-book-objective{color:#7b765f;font-size:.78rem}
+#screen-treasure .ht-book-section ol{margin:8px 0 0;padding-inline-start:22px}
+#screen-treasure .ht-book-section li{margin:5px 0}
+#screen-treasure .ht-book-outcome{padding-top:8px;border-top:1px dashed rgba(126,112,86,.2);font-size:.8rem}
+#screen-treasure .ht-book-audio{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;border:1px dashed #c9cdbd;border-radius:12px;background:#f4f5ef}
+#screen-treasure .ht-book-audio h5{color:#69735f}
+#screen-treasure .ht-book-audio p{color:#777d70;font-size:.78rem}
+#screen-treasure .ht-book-audio>span{flex:0 0 auto;padding:5px 9px;border-radius:20px;background:#e6eadf;color:#68775d;font-size:.7rem;font-weight:800}
+#screen-treasure .ht-book-when{font-size:.78rem;color:#77715f}
