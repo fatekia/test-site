@@ -247,3 +247,8 @@
 #screen-treasure .ht-book-audio p{color:#777d70;font-size:.78rem}
 #screen-treasure .ht-book-audio>span{flex:0 0 auto;padding:5px 9px;border-radius:20px;background:#e6eadf;color:#68775d;font-size:.7rem;font-weight:800}
 #screen-treasure .ht-book-when{font-size:.78rem;color:#77715f}
+
+
+/* Dedicated book and podcast shelves */
+.ht-media-intro{margin:0 0 16px;color:#6f7969;font-size:.86rem;line-height:1.9;max-width:760px}
+.ht-media-shelf .ht-content-grid{margin-top:14px}
