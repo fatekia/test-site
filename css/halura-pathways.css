@@ -719,3 +719,20 @@ body[data-halura-path="work"] #screen-result #r-card .rasta-result-summary{
   background:transparent!important;
   padding-inline:0!important;
 }
+
+
+/* Keep the AI companion feature aligned with Halura's calm green palette. */
+.halura-treasure .rasta-treasure-ai,
+#screen-result .rasta-treasure-ai,
+.rasta-treasure-items .rasta-treasure-ai{
+  background:rgba(239,246,237,.9)!important;
+  border:1px solid #dce8d8!important;
+  color:#52644d!important;
+}
+.rasta-treasure-items .rasta-treasure-ai b,
+.halura-treasure .rasta-treasure-ai b{color:#526b49!important}
+.rasta-treasure-items .rasta-treasure-ai span,
+.halura-treasure .rasta-treasure-ai span{color:#687765!important}
+.rasta-treasure-items>div{padding:9px 11px!important;gap:3px!important}
+.rasta-treasure-items>div b{font-size:.88rem!important}
+.rasta-treasure-items>div span{font-size:.78rem!important;line-height:1.65!important}
