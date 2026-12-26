@@ -482,7 +482,7 @@
     return '<section class="ht-rasta-ai" style="margin:22px 0;padding:18px;border:1px solid #dce5d8;border-radius:18px;background:#f8faf7">' +
       '<h3 style="margin:0 0 5px">همراه هوشمند رشد</h3>' +
       '<small style="color:#667064">برای قدم بعدی مسیرت سؤال بپرس.</small>' +
-      '<div style="margin:10px 0;padding:9px 11px;border-radius:10px;background:#f1f6f0;color:#52644d;font-size:11px;line-height:1.8">برای پاسخ‌های متناسب، دستیار از نتیجه ارزیابی‌ها، پیشرفت و یادداشت‌های همین حساب استفاده می‌کند. گفت‌وگو در فضای شخصی حساب ذخیره می‌شود و در پنل مدیریت هالورا نمایش داده نمی‌شود. متن و اطلاعات لازم برای پاسخ به سرویس هوش مصنوعی هوشی ارسال می‌شود.</div>' +
+      '<div style="margin:10px 0;padding:9px 11px;border-radius:10px;background:#f1f6f0;color:#52644d;font-size:11px;line-height:1.8">برای پاسخ‌های متناسب، دستیار از نتیجه ارزیابی‌ها، پیشرفت و محتوای منتشرشده گنجینه استفاده می‌کند. یادداشت‌های شخصی بدون اجازه جداگانه خوانده نمی‌شوند. گفت‌وگو در فضای شخصی حساب ذخیره می‌شود و متن لازم برای پاسخ به سرویس هوش مصنوعی هوشی ارسال می‌شود.</div>' +
       '<div class="ht-rasta-ai-messages" aria-live="polite">' + messages + '</div>' +
       (state.rastaAiStatus ? '<p role="status" style="color:#805b36">' + esc(state.rastaAiStatus) + '</p>' : '') +
       '<form id="ht-rasta-ai-form" style="display:grid;gap:9px;margin-top:12px">' +
