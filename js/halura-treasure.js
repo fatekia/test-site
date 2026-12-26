@@ -76,7 +76,7 @@
     try {
       const value = localStorage.getItem(packageTestKey(slug));
       if (!value) return false;
-      if (value === "1") return true; // Backward compatibility for earlier admin tests.
+      if (value === "1") { localStorage.removeItem(packageTestKey(slug)); return false; }
       const expiry = new Date(value).getTime();
       if (!Number.isFinite(expiry) || expiry <= Date.now()) {
         localStorage.removeItem(packageTestKey(slug));
