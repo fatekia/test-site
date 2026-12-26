@@ -28,7 +28,22 @@
 <path d="M0 650Q240 570 470 650T920 630T1200 650V900Q930 830 700 900T230 870T0 910Z" fill="url(#mist)"/>
 <path d="M0 870Q240 800 500 870T960 850T1200 880V1060Q920 1000 650 1050T180 1040T0 1080Z" fill="#f2e6c9" opacity=".3"/>
 <!-- hills, mist and botanical framing; no architecture -->
-<!-- Left blossom branch removed to keep the hero transition clean. -->
+<!-- Left blossoms retained; only the oversized brown branch is softened. -->
+<g fill="none" stroke="#71896D" stroke-width="6" stroke-linecap="round" opacity=".82">
+ <path d="M-70 110Q130 180 250 100T470 40"/>
+ <path d="M120 145Q145 55 210 -10"/>
+ <path d="M260 110Q315 60 345 -20"/>
+</g>
+<g>
+ <use href="#leaf" transform="translate(95 126) rotate(-60) scale(1.05)"/>
+ <use href="#leaf" transform="translate(185 93) rotate(25)"/>
+ <use href="#leaf" transform="translate(292 87) rotate(-48)"/>
+ <use href="#leaf" transform="translate(350 55) rotate(32) scale(.8)"/>
+ <use href="#blossom" transform="translate(95 155) scale(1.15)"/>
+ <use href="#blossom" transform="translate(178 92) scale(.9)"/>
+ <use href="#blossom" transform="translate(285 67) scale(.8)"/>
+ <use href="#blossom" transform="translate(380 35) scale(.72)"/>
+</g>
 <!-- right lower branch -->
 <g fill="none" stroke="#594d3b" stroke-width="15" stroke-linecap="round">
  <path d="M1230 1500Q1040 1390 950 1510T720 1650"/>
