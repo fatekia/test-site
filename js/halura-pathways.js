@@ -241,7 +241,7 @@
   function resultHtml(pathKey,key,pct){
     const s=sectionFor(pathKey,key),meta=PATH_META[pathKey],insight=s.insights[pct<=33?0:pct<=66?1:2];
     const status=insight[0];
-    return window.haluraResultMarkup({pct,sectionTitle:meta.name+" · "+s.title,status,interpretation:insight[1],tips:[insight[2]],pathName:meta.name,pathKey:pathKey,packageName:"بسته رشد "+meta.name,packageSlug:"halura-growth-toolkit",backLabel:"بازگشت به نقشه "+meta.name,backAction:"window.openHaluraPathHub('"+pathKey+"')"});
+    return window.haluraResultMarkup({pct,sectionTitle:meta.name+" · "+s.title,status,interpretation:insight[1],tips:[insight[2]],pathName:meta.name,pathKey:pathKey,packageName:"گنجینه رشد "+meta.name,packageSlug:({self:"deepa-growth-plan",rel:"mehrana-growth-plan",work:"farda-growth-plan"}[pathKey]||"halura-growth-toolkit"),backLabel:"بازگشت به نقشه "+meta.name,backAction:"window.openHaluraPathHub('"+pathKey+"')"});
   }
   function returnToDetail(){if(activePathKey&&activeSectionKey)openSection(activePathKey,activeSectionKey);else openHub(activePathKey);}
   const originalShow=window.showResult;
