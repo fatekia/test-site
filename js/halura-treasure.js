@@ -411,23 +411,6 @@
   }
 
   function renderLibrary() {
-    if (!hasPathAccess(state.path)) {
-      const pathPackage = state.packages.find(pkg =>
-        (pkg.path_keys || []).length === 1 && (pkg.path_keys || []).includes(state.path)
-      );
-      const otherPaths = Object.keys(PATHS).filter(key => key !== state.path).map(key =>
-        '<button type="button" class="ht-path-chip" data-ht-path="' + key + '" data-path="' + key + '"><b>' + PATHS[key].name + '</b><small>' + PATHS[key].subtitle + '</small><span>مشاهده شرایط اشتراک</span></button>'
-      ).join("");
-      return '<section class="ht-library ht-paywall" style="max-width:680px;margin:18px auto;padding:24px;border:1px solid #dfe6d9;border-radius:20px;background:#fbfcf8;text-align:center">' +
-        '<span class="ht-kicker">اشتراک یک‌ماهه</span><h3 style="margin:8px 0 10px">گنجینه ' + esc(PATHS[state.path].name) + '</h3>' +
-        '<p style="line-height:1.9;color:#687263">برای دسترسی به تمرین‌ها، منابع رشد و ابزارهای این مسیر، اشتراک یک‌ماهه گنجینه را تهیه کن.</p>' +
-        (pathPackage ? '<div style="margin:16px 0;font-size:1.1rem;font-weight:800;color:#526b49">' + testPriceLabel(pathPackage) + '</div>' : '') +
-        (pathPackage ? '<button type="button" class="ht-primary-btn" data-ht-action="package" data-slug="' + esc(pathPackage.slug) + '">خرید گنجینه ' + esc(PATHS[state.path].name) + '</button>' : '<p>اطلاعات اشتراک این مسیر در دسترس نیست.</p>') +
-        '<p style="margin:14px 0 0;font-size:.78rem;color:#7a8275">در مرحله خرید، پیشنهاد ویژه تهیه هر چهار گنجینه هم نمایش داده می‌شود.</p>' +
-        '<section class="ht-other-paths" style="margin-top:24px"><div class="ht-section-title"><div><span class="ht-kicker">چهار مسیر رشد</span><h3>مسیرهای دیگر هالورا</h3></div></div><div class="ht-path-switch">' + otherPaths + '</div></section>' +
-        '</section>';
-    }
-
     const allFull = fullById();
     const full = Object.fromEntries(state.catalog.filter(item => (item.path_keys || []).includes(state.path) && canAccessContent(item)).map(item => [item.id,allFull[item.id]]).filter(entry => !!entry[1]));
     const filtered = state.catalog.filter(item => (item.path_keys || []).includes(state.path));
@@ -602,7 +585,7 @@
           '</div>')
       : '<div class="ht-locked-copy"><span>محتوای کامل در بسته رشد مرتبط قرار دارد.</span><small>پس از فعال‌شدن دسترسی، توضیحات و مراحل اجرا اینجا نمایش داده می‌شود.</small></div>';
     return '<article class="ht-content-card ht-group-' + xpGroup + '">' +
-      '<div class="ht-content-top"><span class="ht-type">' + esc(TYPE_NAMES[item.content_type] || "منبع") + '</span><span class="ht-content-group">' + esc(PRACTICE_GROUPS[practiceGroupFor(item)].short) + '</span><span class="ht-access">' + (full?'قابل مشاهده':'عنوان') + '</span></div>' +
+      '<div class="ht-content-top"><span class="ht-type">' + esc(TYPE_NAMES[item.content_type] || "منبع") + '</span><span class="ht-content-group">' + esc(PRACTICE_GROUPS[practiceGroupFor(item)].short) + '</span></div>' +
       '<h4>' + esc(item.title) + '</h4>' +
       (item._rastaReason ? '<p class="ht-recommendation-reason">پیشنهاد بر اساس ارزیابی: ' + esc(item._rastaReason) + '</p>' : '') +
       (full && full.creator ? '<p class="ht-creator">' + esc(full.creator) + '</p>' : '') +
