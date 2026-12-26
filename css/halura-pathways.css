@@ -746,3 +746,53 @@ body[data-halura-path="work"] #screen-result #r-card .rasta-result-summary{
 .halura-treasure .rasta-treasure-grid .rasta-treasure-ai b{color:#526b49!important}
 .halura-treasure .rasta-treasure-grid .rasta-treasure-ai p,
 .halura-treasure .rasta-treasure-grid .rasta-treasure-ai span{color:#687765!important}
+
+/* Restore Halura's original illustrated landscape behind every selected-path screen. */
+#screen-rasta,
+#screen-rasta-detail,
+#screen-pathway,
+#screen-pathway-detail{
+  min-height:calc(100vh - 64px);
+  background-color:#f2e6c9!important;
+  background-image:
+    linear-gradient(rgba(242,230,201,.24),rgba(242,230,201,.24)),
+    url("../images/halora-landscape.svg?v=4")!important;
+  background-size:100% 100%,100% auto!important;
+  background-position:center top,center top!important;
+  background-repeat:no-repeat,repeat-y!important;
+  background-attachment:scroll!important;
+}
+body[data-halura-path="self"] #screen-pathway,
+body[data-halura-path="self"] #screen-pathway-detail{
+  background-image:
+    linear-gradient(rgba(239,231,247,.28),rgba(239,231,247,.28)),
+    url("../images/halora-landscape.svg?v=4")!important;
+}
+body[data-halura-path="rel"] #screen-pathway,
+body[data-halura-path="rel"] #screen-pathway-detail{
+  background-image:
+    linear-gradient(rgba(249,231,237,.27),rgba(249,231,237,.27)),
+    url("../images/halora-landscape.svg?v=4")!important;
+}
+body[data-halura-path="work"] #screen-pathway,
+body[data-halura-path="work"] #screen-pathway-detail{
+  background-image:
+    linear-gradient(rgba(231,240,247,.28),rgba(231,240,247,.28)),
+    url("../images/halora-landscape.svg?v=4")!important;
+}
+body[data-halura-path="calm"] #screen-rasta,
+body[data-halura-path="calm"] #screen-rasta-detail{
+  background-image:
+    linear-gradient(rgba(235,242,229,.25),rgba(235,242,229,.25)),
+    url("../images/halora-landscape.svg?v=4")!important;
+}
+@media(max-width:650px){
+  #screen-rasta,
+  #screen-rasta-detail,
+  #screen-pathway,
+  #screen-pathway-detail{
+    background-size:100% 100%,100% auto!important;
+    background-position:center top,center top!important;
+  }
+}
+
