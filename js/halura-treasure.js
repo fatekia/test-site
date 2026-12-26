@@ -91,7 +91,7 @@
     const style = document.createElement("style");
     style.id = "ht-test-checkout-style";
     style.textContent = `
-      .ht-checkout-backdrop{position:fixed;inset:0;z-index:10020;display:grid;place-items:center;padding:14px;background:rgba(28,35,27,.48)}
+      .ht-checkout-backdrop{position:fixed;inset:0;z-index:10020;display:grid;place-items:center;padding:14px;background:linear-gradient(rgba(28,35,27,.42),rgba(28,35,27,.42)),url("images/halora-landscape.svg?v=5") center/cover no-repeat}
       .ht-checkout-dialog{position:relative;width:min(100%,390px);background:#fffefa;border:1px solid #e6e8df;border-radius:18px;box-shadow:0 18px 55px #15201235;color:#343b31;padding:20px}
       .ht-checkout-brand{display:flex;align-items:center;justify-content:space-between}
       .ht-checkout-brand b{font-size:1rem;color:#40523b}
