@@ -1189,3 +1189,18 @@ h1,h2.section,.cat-head h2,.logo-txt b,.journey-flow-step b,.flow-number,
   -webkit-text-stroke:0 transparent!important;
   box-shadow:none!important;
 }
+
+
+/* Remove the old single-branch blossom decoration beneath the hero. */
+#path-finder .journey-intro-copy::before,
+#path-finder .journey-intro-copy::after,
+#path-finder .journey-guiding-line::before,
+#path-finder .journey-guiding-line::after{
+  content:none!important;
+  display:none!important;
+  background:none!important;
+}
+#path-finder .journey-intro-copy,
+#path-finder .journey-guiding-line{
+  background-image:none!important;
+}
