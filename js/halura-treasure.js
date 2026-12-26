@@ -422,7 +422,7 @@
         '<span class="ht-kicker">اشتراک یک‌ماهه</span><h3 style="margin:8px 0 10px">گنجینه ' + esc(PATHS[state.path].name) + '</h3>' +
         '<p style="line-height:1.9;color:#687263">برای دسترسی به تمرین‌ها، منابع رشد و ابزارهای این مسیر، اشتراک یک‌ماهه گنجینه را تهیه کن.</p>' +
         (pathPackage ? '<div style="margin:16px 0;font-size:1.1rem;font-weight:800;color:#526b49">' + testPriceLabel(pathPackage) + '</div>' : '') +
-        (pathPackage ? '<button type="button" class="ht-primary-btn" data-ht-action="buy-package" data-slug="' + esc(pathPackage.slug) + '">خرید گنجینه ' + esc(PATHS[state.path].name) + '</button>' : '<p>اطلاعات اشتراک این مسیر در دسترس نیست.</p>') +
+        (pathPackage ? '<button type="button" class="ht-primary-btn" data-ht-action="package" data-slug="' + esc(pathPackage.slug) + '">خرید گنجینه ' + esc(PATHS[state.path].name) + '</button>' : '<p>اطلاعات اشتراک این مسیر در دسترس نیست.</p>') +
         '<p style="margin:14px 0 0;font-size:.78rem;color:#7a8275">در مرحله خرید، پیشنهاد ویژه تهیه هر چهار گنجینه هم نمایش داده می‌شود.</p>' +
         '<section class="ht-other-paths" style="margin-top:24px"><div class="ht-section-title"><div><span class="ht-kicker">چهار مسیر رشد</span><h3>مسیرهای دیگر هالورا</h3></div></div><div class="ht-path-switch">' + otherPaths + '</div></section>' +
         '</section>';
