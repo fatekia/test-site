@@ -44,7 +44,7 @@
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   }[ch]));
   const fa = value => Number(value || 0).toLocaleString("fa-IR");
-  const XP_EMBLEM = '<svg viewBox="0 0 40 40" focusable="false" aria-hidden="true"><path d="M20 30V17" fill="none" stroke="#526D52" stroke-width="2.2" stroke-linecap="round"/><path d="M20 21C12.8 21 9.5 16.8 9.5 11.5c6.8 0 10.5 3.8 10.5 9.5Z" fill="#78936E" stroke="#526D52" stroke-width="1"/><path d="M20 17.5c0-6.2 3.9-10 10.5-10 0 5.7-3.7 10-10.5 10Z" fill="#A9B98F" stroke="#526D52" stroke-width="1"/><path d="M13 30h14" stroke="#B99A62" stroke-width="1.8" stroke-linecap="round"/><circle cx="30.5" cy="27.5" r="2" fill="#D6B77D"/></svg>';
+  const اورا_EMBLEM = '<svg viewBox="0 0 40 40" focusable="false" aria-hidden="true"><path d="M20 30V17" fill="none" stroke="#526D52" stroke-width="2.2" stroke-linecap="round"/><path d="M20 21C12.8 21 9.5 16.8 9.5 11.5c6.8 0 10.5 3.8 10.5 9.5Z" fill="#78936E" stroke="#526D52" stroke-width="1"/><path d="M20 17.5c0-6.2 3.9-10 10.5-10 0 5.7-3.7 10-10.5 10Z" fill="#A9B98F" stroke="#526D52" stroke-width="1"/><path d="M13 30h14" stroke="#B99A62" stroke-width="1.8" stroke-linecap="round"/><circle cx="30.5" cy="27.5" r="2" fill="#D6B77D"/></svg>';
   const dateFa = value => value ? new Date(value).toLocaleDateString("fa-IR") : "";
   const fullById = () => Object.fromEntries(state.full.map(item => [item.id,item]));
   const contentProgress = () => Object.fromEntries(state.progress.filter(row => row.content_id).map(row => [row.content_id,row]));
@@ -535,7 +535,7 @@
       '<div class="ht-meta">' + (item.duration_minutes ? '<span>' + fa(item.duration_minutes) + ' دقیقه</span>' : '') + '<span>' + (item.difficulty==="beginner"?"مقدماتی":item.difficulty==="intermediate"?"متوسط":"پیشرفته") + '</span></div>' +
       detail +
       '<div class="ht-card-actions">' +
-        (full ? '<button type="button" class="ht-primary-btn" data-ht-action="complete" data-id="' + item.id + '">' + (progress?.status==="completed"?'انجام‌شده ✓':'ثبت انجام تمرین') + '</button>' + (progress?.status==="completed" ? '<span class="ht-xp-earned"><span class="ht-xp-emblem">' + XP_EMBLEM + '</span><span>+' + fa(xpValue) + ' XP</span></span>' : '<span class="ht-xp-value"><span class="ht-xp-emblem">' + XP_EMBLEM + '</span><span>با انجام این فعالیت: ' + fa(xpValue) + ' XP</span></span>') : '') +
+        (full ? '<button type="button" class="ht-primary-btn" data-ht-action="complete" data-id="' + item.id + '">' + (progress?.status==="completed"?'انجام‌شده ✓':'ثبت انجام تمرین') + '</button>' + (progress?.status==="completed" ? '<span class="ht-xp-earned"><span class="ht-xp-emblem">' + اورا_EMBLEM + '</span><span>+' + fa(xpValue) + ' اورا</span></span>' : '<span class="ht-xp-value"><span class="ht-xp-emblem">' + اورا_EMBLEM + '</span><span>با انجام این فعالیت: ' + fa(xpValue) + ' اورا</span></span>') : '') +
       '</div>' +
       '</article>';
   }
