@@ -624,7 +624,7 @@ async function updateJourneyXp(){
       }
       return sum;
     },0);
-    xp.textContent = fa(total) + ' امتیاز تجربه';
+    xp.textContent = fa(total) + ' اورا';
   }catch(error){
     console.warn('Halura XP load:',error);
     if(request === journeyXpRequest) xp.textContent = 'اورا فعلاً در دسترس نیست';
