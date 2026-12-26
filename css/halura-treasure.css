@@ -252,3 +252,22 @@
 /* Dedicated book and podcast shelves */
 .ht-media-intro{margin:0 0 16px;color:#6f7969;font-size:.86rem;line-height:1.9;max-width:760px}
 .ht-media-shelf .ht-content-grid{margin-top:14px}
+
+
+/* Improve readability of exercise and learning text throughout the Treasure. */
+#screen-treasure .ht-content-detail{color:#49483f}
+#screen-treasure .ht-content-detail p,
+#screen-treasure .ht-content-detail li{color:#49483f}
+#screen-treasure .ht-content-card h4{color:#403d34}
+#screen-treasure .ht-creator,
+#screen-treasure .ht-meta{color:#5d594d}
+#screen-treasure .ht-type{color:#526b49}
+#screen-treasure .ht-content-group{color:#4d6244}
+#screen-treasure .ht-practice-groups-intro span{color:#55594d}
+#screen-treasure .ht-practice-groups button{color:#4d5548}
+#screen-treasure .ht-book-objective,
+#screen-treasure .ht-book-when{color:#595546}
+#screen-treasure .ht-book-audio p{color:#555b4e}
+#screen-treasure .ht-content-detail .ht-safety{color:#654c37}
+#screen-treasure .ht-locked-copy{color:#665b48}
+#screen-treasure .ht-locked-copy small{color:#706653}
