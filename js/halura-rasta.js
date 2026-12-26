@@ -169,7 +169,7 @@
   function resultHtml(t,r){
     const tier=getTier(t,r.pct),sectionKey=Object.keys(sections).find(k=>sections[k].id===cur),s=sections[sectionKey];
     const status=tier.title;
-    return window.haluraResultMarkup({pct:r.pct,sectionTitle:s?s.title:t.name,status,interpretation:tier.text,tips:tier.tips,pathName:"رستا",pathKey:"calm",packageName:"بسته رشد رستا",packageSlug:"rasta-growth-plan",backLabel:"بازگشت به نقشه رستا",backAction:"openRastaHub()"});
+    return window.haluraResultMarkup({pct:r.pct,sectionTitle:s?s.title:t.name,status,interpretation:tier.text,tips:tier.tips,pathName:"رستا",pathKey:"calm",packageName:"گنجینه رشد رستا",packageSlug:"rasta-growth-plan",backLabel:"بازگشت به نقشه رستا",backAction:"openRastaHub()"});
   }
   const oldShow=window.showResult;
   window.showResult=function(){
