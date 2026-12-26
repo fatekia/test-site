@@ -1,0 +1,32 @@
+/* Halura — site-wide readable text contrast
+   Keep decorative hero copy, links and action controls in their original brand colors. */
+body :where(.screen, .about-page)
+:where(p, li, small, label, .muted, .hint, .description, .subtitle, .meta, .note, .caption,
+       [class*="muted"], [class*="hint"], [class*="desc"])
+:not(.hero *)
+:not(button *)
+:not(a *) {
+  color: #49483f !important;
+  opacity: 1 !important;
+  font-weight: 500 !important;
+}
+
+/* Strengthen secondary labels and helper text without changing buttons or navigation. */
+body :where(.screen, .about-page)
+:where(.eyebrow, .kicker, .section-label, .field-hint, .form-hint, .empty-state, .status-text)
+:not(.hero *)
+:not(button *)
+:not(a *) {
+  color: #625744 !important;
+  opacity: 1 !important;
+  font-weight: 600 !important;
+}
+
+/* Keep headings crisp and legible on light content surfaces. */
+body :where(.screen, .about-page)
+:where(h2, h3, h4, h5)
+:not(.hero *)
+:not(button *)
+:not(a *) {
+  color: #343b32;
+}
