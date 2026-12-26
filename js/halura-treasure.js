@@ -72,7 +72,19 @@
   };
 
   function packageTestKey(slug) { return "halura_test_package_access_" + slug; }
-  function packageTestActive(slug) { try { return localStorage.getItem(packageTestKey(slug)) === "1"; } catch (_) { return false; } }
+  function packageTestActive(slug) {
+    try {
+      const value = localStorage.getItem(packageTestKey(slug));
+      if (!value) return false;
+      if (value === "1") return true; // Backward compatibility for earlier admin tests.
+      const expiry = new Date(value).getTime();
+      if (!Number.isFinite(expiry) || expiry <= Date.now()) {
+        localStorage.removeItem(packageTestKey(slug));
+        return false;
+      }
+      return true;
+    } catch (_) { return false; }
+  }
   
   function ensureTestCheckoutStyles() {
     if (document.getElementById("ht-test-checkout-style")) return;
@@ -127,40 +139,55 @@
   function renderTestCheckout(pkg, targetPath) {
     closeTestCheckout();
     ensureTestCheckoutStyles();
+    const fullPkg = state.packages.find(item => item.slug === "halura-growth-toolkit" && item.is_active);
+    const isSinglePath = Array.isArray(pkg.path_keys) && pkg.path_keys.length === 1;
+    const showOffer = isSinglePath && fullPkg && fullPkg.id !== pkg.id;
+    let selectedPkg = pkg;
     const overlay = document.createElement("div");
     overlay.id = "ht-test-checkout";
     overlay.className = "ht-checkout-backdrop";
     overlay.innerHTML =
       '<section class="ht-checkout-dialog" role="dialog" aria-modal="true" aria-labelledby="ht-checkout-title">' +
         '<header class="ht-checkout-brand"><b>هالورا</b><button class="ht-checkout-close" type="button" aria-label="بستن">×</button></header>' +
-        '<h2 class="ht-checkout-title" id="ht-checkout-title">خرید بسته رشد</h2>' +
-        '<div class="ht-checkout-order"><small>بسته انتخاب‌شده</small><b>' + esc(pkg.title || "بسته رشد هالورا") + '</b>' +
-        '<div class="ht-checkout-total"><span>مبلغ</span><strong>' + testPriceLabel(pkg) + '</strong></div></div>' +
-        '<p class="ht-checkout-warning">درگاه پرداخت به‌زودی فعال می‌شود؛ فعلاً خرید واقعی انجام نمی‌شود.</p>' +
+        '<h2 class="ht-checkout-title" id="ht-checkout-title">خرید اشتراک یک‌ماهه</h2>' +
+        '<div class="ht-checkout-order"><small>گنجینه انتخاب‌شده</small><b data-ht-selected-title>' + esc(pkg.title || "گنجینه رشد هالورا") + '</b>' +
+        '<div class="ht-checkout-total"><span>مبلغ اشتراک</span><strong data-ht-selected-price>' + testPriceLabel(pkg) + '</strong></div></div>' +
+        (showOffer ?
+          '<label class="ht-checkout-consent ht-checkout-offer" style="align-items:flex-start;padding:12px;border:1px solid #d9e3d3;border-radius:12px;background:#f5f8f2;line-height:1.8">' +
+          '<input id="ht-full-offer" type="checkbox" style="margin-top:5px">' +
+          '<span><b>آفر ویژه هالورا</b><br>با انتخاب این پیشنهاد، به‌جای یک مسیر، هر چهار گنجینه را برای یک ماه فعال کن.<br><b>' + testPriceLabel(fullPkg) + '</b></span></label>' : '') +
+        '<p class="ht-checkout-warning">درگاه پرداخت هنوز فعال نشده است؛ فعلاً پرداخت واقعی انجام نمی‌شود.</p>' +
         '<label class="ht-checkout-consent"><input id="ht-checkout-confirm" type="checkbox"><span>متوجه شدم</span></label>' +
-        '<div class="ht-checkout-actions"><button type="button" class="ht-checkout-secondary" data-ht-checkout-back>بازگشت</button><button type="button" class="ht-checkout-primary" data-ht-checkout-pay disabled>تأیید آزمایشی</button></div>' +
+        '<div class="ht-checkout-actions"><button type="button" class="ht-checkout-secondary" data-ht-checkout-back>بازگشت</button><button type="button" class="ht-checkout-primary" data-ht-checkout-pay disabled>' + (state.isAdmin ? 'تأیید آزمایشی' : 'ادامه خرید') + '</button></div>' +
         '</section>';
     document.body.appendChild(overlay);
     const checkbox = overlay.querySelector("#ht-checkout-confirm");
     const pay = overlay.querySelector("[data-ht-checkout-pay]");
+    const offer = overlay.querySelector("#ht-full-offer");
+    if (offer) offer.addEventListener("change", () => {
+      selectedPkg = offer.checked ? fullPkg : pkg;
+      overlay.querySelector("[data-ht-selected-title]").textContent = selectedPkg.title;
+      overlay.querySelector("[data-ht-selected-price]").textContent = testPriceLabel(selectedPkg);
+    });
     checkbox.addEventListener("change", () => { pay.disabled = !checkbox.checked; });
     overlay.querySelector(".ht-checkout-close").addEventListener("click", closeTestCheckout);
     overlay.querySelector("[data-ht-checkout-back]").addEventListener("click", closeTestCheckout);
     pay.addEventListener("click", () => {
       if (!checkbox.checked) return;
       if (!state.isAdmin) {
-        overlay.querySelector(".ht-checkout-warning").textContent = "خرید آزمایشی فقط برای حساب مدیر فعال است.";
+        overlay.querySelector(".ht-checkout-warning").textContent = "درگاه پرداخت واقعی هنوز متصل نشده است. پس از اتصال درگاه، خرید برای همه کاربران فعال می‌شود.";
         return;
       }
       try {
-        localStorage.setItem(packageTestKey(pkg.slug), "1");
+        const expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
+        localStorage.setItem(packageTestKey(selectedPkg.slug), expiresAt);
       } catch (_) {
         overlay.querySelector(".ht-checkout-warning").textContent = "مرورگر اجازه ذخیره وضعیت آزمایشی را نداد. لطفاً تنظیمات ذخیره‌سازی مرورگر را بررسی کن.";
         return;
       }
       state.path = targetPath;
       state.tab = "library";
-      renderTestCheckoutSuccess(pkg, targetPath);
+      renderTestCheckoutSuccess(selectedPkg, targetPath);
     });
     overlay.addEventListener("click", event => { if (event.target === overlay) closeTestCheckout(); });
     overlay.addEventListener("keydown", event => { if (event.key === "Escape") closeTestCheckout(); });
@@ -170,13 +197,14 @@
   function renderTestCheckoutSuccess(pkg, targetPath) {
     const overlay = document.getElementById("ht-test-checkout");
     if (!overlay) return;
+    const allPaths = Array.isArray(pkg.path_keys) && pkg.path_keys.length === 4;
     overlay.innerHTML =
       '<section class="ht-checkout-dialog" role="dialog" aria-modal="true" aria-labelledby="ht-checkout-success-title">' +
         '<div class="ht-checkout-success"><div class="ht-checkout-success-mark">✓</div>' +
         '<span class="ht-kicker">پایان شبیه‌سازی خرید</span><h3 id="ht-checkout-success-title">خرید آزمایشی با موفقیت انجام شد!</h3>' +
-        '<p>دسترسی آزمایشی بسته <b>' + esc(pkg.title || "گنجینه رشد") + '</b> برای حساب مدیریتی تو روی همین مرورگر فعال شد. همراه هوشمند رستا هم برای آزمایش در دسترس خواهد بود.</p>' +
+        '<p>دسترسی آزمایشی <b>' + esc(allPaths ? "هر چهار گنجینه هالورا" : (pkg.title || "گنجینه رشد")) + '</b> برای حساب مدیریتی، به مدت ۳۰ روز روی همین مرورگر فعال شد.</p>' +
         '<div class="ht-checkout-receipt">کد پیگیری آزمایشی: <b>TEST-' + String(Date.now()).slice(-8) + '</b><br>این کد رسید بانکی یا شماره تراکنش واقعی نیست.</div>' +
-        '<div class="ht-checkout-warning">هیچ پولی کسر نشده و هیچ پرداخت بانکی یا سابقه خرید واقعی در سوپابیس ثبت نشده است. این دسترسی فقط برای حساب مدیریتی و آزمایش پیش از انتشار فعال است.</div>' +
+        '<div class="ht-checkout-warning">هیچ پولی کسر نشده و هیچ پرداخت بانکی یا سابقه خرید واقعی در سوپابیس ثبت نشده است. این دسترسی فقط برای آزمایش مدیریتی است.</div>' +
         '<button type="button" class="ht-checkout-primary" data-ht-checkout-enter>ورود به گنجینه رشد</button></div></section>';
     launchTestConfetti();
     overlay.querySelector("[data-ht-checkout-enter]").addEventListener("click", () => {
@@ -221,7 +249,7 @@
     let pkg = state.packages.find(item => item.slug === slug);
     if (!pkg) {
       const lookup = await db.from("growth_packages").select("id,slug,title,subtitle,description,path_keys,price_amount,currency,is_active").eq("slug",slug).eq("is_active",true).maybeSingle();
-      if (lookup.error || !lookup.data) { alert("اطلاعات بسته در دسترس نیست. بارگذاری گنجینه را دوباره امتحان کن."); return; }
+      if (lookup.error || !lookup.data) { alert("اطلاعات گنجینه در دسترس نیست. بارگذاری را دوباره امتحان کن."); return; }
       pkg = lookup.data; state.packages.push(pkg);
     }
     const {data,error} = await db.auth.getSession();
@@ -233,22 +261,13 @@
     }
     const adminCheck = await db.from("halura_admins").select("user_id").eq("user_id",data.session.user.id).maybeSingle();
     state.isAdmin = !adminCheck.error && !!adminCheck.data;
-    if (!state.isAdmin) {
-      alert("درگاه پرداخت واقعی هنوز وصل نشده است؛ خرید آزمایشی فعلاً فقط برای حساب مدیریتی فعال است.");
-      return;
-    }
     const allowedPaths = (pkg.path_keys || []).filter(key => PATHS[key]);
     const targetPath = preferredPath && allowedPaths.includes(preferredPath) ? preferredPath : (allowedPaths[0] || state.path);
-    const now = Date.now();
-    let entitlementActive = state.entitlements.some(row => row.package_id===pkg.id && row.status==="active" && (!row.starts_at || new Date(row.starts_at).getTime()<=now) && (!row.expires_at || new Date(row.expires_at).getTime()>now));
-    if (!entitlementActive) {
-      const entitlement = await db.from("user_entitlements").select("package_id,status,starts_at,expires_at").eq("user_id",data.session.user.id).eq("package_id",pkg.id).eq("status","active").maybeSingle();
-      const row = entitlement.data;
-      entitlementActive = !!row && (!row.starts_at || new Date(row.starts_at).getTime()<=now) && (!row.expires_at || new Date(row.expires_at).getTime()>now);
-    }
-    if (entitlementActive) { window.openHaluraTreasure(targetPath); return; }
+    if (hasPathAccess(targetPath)) { window.openHaluraTreasure(targetPath); return; }
     renderTestCheckout(pkg, targetPath);
   };
+
+
 
 
   const withTreasureTimeout = (promise, ms, label) => Promise.race([
@@ -351,13 +370,38 @@
   }
 
 
+  function activeEntitlementForPath(pathKey) {
+    const now = Date.now();
+    const eligible = state.packages.filter(pkg => (pkg.path_keys || []).includes(pathKey));
+    return state.entitlements.find(row => {
+      const pkg = eligible.find(item => item.id === row.package_id);
+      return !!pkg && row.status === "active" &&
+        (!row.starts_at || new Date(row.starts_at).getTime() <= now) &&
+        (!row.expires_at || new Date(row.expires_at).getTime() > now);
+    }) || null;
+  }
+
+  function hasPathAccess(pathKey) {
+    if (state.isAdmin && state.packages.some(pkg =>
+      (pkg.path_keys || []).includes(pathKey) && packageTestActive(pkg.slug)
+    )) return true;
+    return !!activeEntitlementForPath(pathKey);
+  }
+
   function canAccessContent(item) {
     if (item.access_level !== "paid") return true;
-    const pkg = state.packages.find(entry => entry.slug===item.package_slug);
-    if (!pkg) return false;
-    if (state.isAdmin && packageTestActive(pkg.slug)) return true;
+    const paths = Array.isArray(item.path_keys) ? item.path_keys : [];
+    if (state.isAdmin && state.packages.some(pkg =>
+      (pkg.path_keys || []).some(key => paths.includes(key)) && packageTestActive(pkg.slug)
+    )) return true;
     const now = Date.now();
-    return state.entitlements.some(row => row.package_id===pkg.id && row.status==="active" && (!row.starts_at || new Date(row.starts_at).getTime()<=now) && (!row.expires_at || new Date(row.expires_at).getTime()>now));
+    return state.entitlements.some(row => {
+      const pkg = state.packages.find(entry => entry.id === row.package_id);
+      return !!pkg && (pkg.path_keys || []).some(key => paths.includes(key)) &&
+        row.status === "active" &&
+        (!row.starts_at || new Date(row.starts_at).getTime() <= now) &&
+        (!row.expires_at || new Date(row.expires_at).getTime() > now);
+    });
   }
 
   function renderTab() {
@@ -367,6 +411,23 @@
   }
 
   function renderLibrary() {
+    if (!hasPathAccess(state.path)) {
+      const pathPackage = state.packages.find(pkg =>
+        (pkg.path_keys || []).length === 1 && (pkg.path_keys || []).includes(state.path)
+      );
+      const otherPaths = Object.keys(PATHS).filter(key => key !== state.path).map(key =>
+        '<button type="button" class="ht-path-chip" data-ht-path="' + key + '" data-path="' + key + '"><b>' + PATHS[key].name + '</b><small>' + PATHS[key].subtitle + '</small><span>مشاهده شرایط اشتراک</span></button>'
+      ).join("");
+      return '<section class="ht-library ht-paywall" style="max-width:680px;margin:18px auto;padding:24px;border:1px solid #dfe6d9;border-radius:20px;background:#fbfcf8;text-align:center">' +
+        '<span class="ht-kicker">اشتراک یک‌ماهه</span><h3 style="margin:8px 0 10px">گنجینه ' + esc(PATHS[state.path].name) + '</h3>' +
+        '<p style="line-height:1.9;color:#687263">برای دسترسی به تمرین‌ها، منابع رشد و ابزارهای این مسیر، اشتراک یک‌ماهه گنجینه را تهیه کن.</p>' +
+        (pathPackage ? '<div style="margin:16px 0;font-size:1.1rem;font-weight:800;color:#526b49">' + testPriceLabel(pathPackage) + '</div>' : '') +
+        (pathPackage ? '<button type="button" class="ht-primary-btn" data-ht-action="buy-package" data-slug="' + esc(pathPackage.slug) + '">خرید گنجینه ' + esc(PATHS[state.path].name) + '</button>' : '<p>اطلاعات اشتراک این مسیر در دسترس نیست.</p>') +
+        '<p style="margin:14px 0 0;font-size:.78rem;color:#7a8275">در مرحله خرید، پیشنهاد ویژه تهیه هر چهار گنجینه هم نمایش داده می‌شود.</p>' +
+        '<section class="ht-other-paths" style="margin-top:24px"><div class="ht-section-title"><div><span class="ht-kicker">چهار مسیر رشد</span><h3>مسیرهای دیگر هالورا</h3></div></div><div class="ht-path-switch">' + otherPaths + '</div></section>' +
+        '</section>';
+    }
+
     const allFull = fullById();
     const full = Object.fromEntries(state.catalog.filter(item => (item.path_keys || []).includes(state.path) && canAccessContent(item)).map(item => [item.id,allFull[item.id]]).filter(entry => !!entry[1]));
     const filtered = state.catalog.filter(item => (item.path_keys || []).includes(state.path));
@@ -390,21 +451,15 @@
       '</section>';
   }
 
-
   function hasVerifiedRastaAccess() {
-    if (state.isAdmin && packageTestActive("rasta-growth-plan")) return true;
-    const pkg = state.packages.find(item => item.slug === "rasta-growth-plan");
-    if (!pkg) return false;
-    const now = Date.now();
-    const entitlement = state.entitlements.some(row =>
-      row.package_id === pkg.id && row.status === "active" &&
-      (!row.starts_at || new Date(row.starts_at).getTime() <= now) &&
-      (!row.expires_at || new Date(row.expires_at).getTime() > now)
+    if (state.isAdmin && state.packages.some(pkg =>
+      (pkg.path_keys || []).includes("calm") && packageTestActive(pkg.slug)
+    )) return true;
+    const entitlement = activeEntitlementForPath("calm");
+    if (!entitlement) return false;
+    return state.paymentRecords.some(row =>
+      row.package_id === entitlement.package_id && row.status === "paid" && !!row.verified_at
     );
-    const payment = state.paymentRecords.some(row =>
-      row.package_id === pkg.id && row.status === "paid" && !!row.verified_at
-    );
-    return entitlement && payment;
   }
 
   function renderRastaCompanion() {
@@ -446,7 +501,9 @@
     state.rastaAiStatus = "";
     render();
     try {
-      const body = {message, test_mode: state.isAdmin && packageTestActive("rasta-growth-plan")};
+      const body = {message, test_mode: state.isAdmin && state.packages.some(pkg =>
+        (pkg.path_keys || []).includes("calm") && packageTestActive(pkg.slug)
+      )};
       const {data,error} = await db.functions.invoke("halura-rasta-companion",{body});
       if (error) throw error;
       if (!data || !data.reply) throw new Error(data?.error || "پاسخ معتبری از دستیار دریافت نشد.");
