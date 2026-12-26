@@ -358,8 +358,8 @@
     if (!el) return;
     const tabs = [
       ["library","تمرین‌ها و برنامه‌ها","library"],
-      ["books","کتاب‌ها","book-open"],
-      ["podcasts","پادکست‌ها","headphones"],
+      ["media","کتاب‌ها و پادکست‌ها","book-open"],
+      ...(state.path === "calm" ? [["companion","همراه هوشمند","message-circle-heart"]] : []),
       ["notes","دفتر من","notebook-pen"]
     ];
     if (state.isAdmin) tabs.push(["admin","مدیریت محتوا","settings"]);
@@ -408,24 +408,26 @@
 
   function renderTab() {
     if (state.tab==="notes") return renderJournal();
-    if (state.tab==="books") return renderMediaShelf("book");
-    if (state.tab==="podcasts") return renderMediaShelf("audio");
+    if (state.tab==="media") return renderMediaShelf();
+    if (state.tab==="companion" && state.path==="calm") return renderRastaCompanion();
     if (state.tab==="admin" && state.isAdmin) return renderAdmin();
     return renderLibrary();
   }
 
-  function renderMediaShelf(type) {
+  function renderMediaShelf() {
     const allFull = fullById();
     const items = state.catalog.filter(item =>
-      (item.path_keys || []).includes(state.path) && item.content_type === type
+      (item.path_keys || []).includes(state.path) && ["book","audio"].includes(item.content_type)
     );
     const full = Object.fromEntries(items.filter(canAccessContent).map(item => [item.id, allFull[item.id]]).filter(entry => !!entry[1]));
-    const title = type === "book" ? "کتاب‌های مسیر " : "پادکست‌های مسیر ";
-    const intro = type === "book"
-      ? "خلاصه‌های اختصاصی هالورا، نکته‌های کلیدی و تمرین‌های برگرفته از کتاب‌ها را اینجا پیدا می‌کنی."
-      : "پادکست‌های منتخب و شنیدنی‌های مرتبط با این مسیر؛ همراه با راهنمایی برای شنیدن هدفمند.";
-    return '<section class="ht-library ht-media-shelf"><div class="ht-section-title"><div><span class="ht-kicker">کتابخانه موضوعی هالورا</span><h3>' + title + esc(PATHS[state.path].name) + '</h3></div><span class="ht-count">' + fa(items.length) + ' عنوان</span></div><p class="ht-media-intro">' + intro + '</p>' +
-      (items.length ? '<div class="ht-content-grid">' + items.map(item => renderContentCard(item, full[item.id])).join("") + '</div>' : '<div class="ht-empty"><h3>هنوز عنوانی در این بخش ثبت نشده است.</h3><p>با بررسی و انتشار منابع مناسب، این بخش تکمیل می‌شود.</p></div>') +
+    const books = items.filter(item => item.content_type === "book");
+    const podcasts = items.filter(item => item.content_type === "audio");
+    const sections = [
+      {title:"کتاب‌ها",intro:"خلاصه‌های اختصاصی هالورا، نکته‌های کلیدی و تمرین‌های برگرفته از کتاب‌ها.",items:books},
+      {title:"پادکست‌ها",intro:"پادکست‌های منتخب و شنیدنی‌های مرتبط با این مسیر، همراه با راهنمای شنیدن هدفمند.",items:podcasts}
+    ].filter(section => section.items.length);
+    return '<section class="ht-library ht-media-shelf"><div class="ht-section-title"><div><span class="ht-kicker">کتابخانه موضوعی هالورا</span><h3>کتاب‌ها و پادکست‌های مسیر ' + esc(PATHS[state.path].name) + '</h3></div><span class="ht-count">' + fa(items.length) + ' عنوان</span></div><p class="ht-media-intro">منابع منتخب برای یادگیری و عمیق‌تر کردن مسیر رشدت.</p>' +
+      (sections.length ? sections.map(section => '<section class="ht-media-group"><div class="ht-section-title"><div><h4>' + section.title + '</h4></div><span class="ht-count">' + fa(section.items.length) + ' عنوان</span></div><p class="ht-media-intro">' + section.intro + '</p><div class="ht-content-grid">' + section.items.map(item => renderContentCard(item,full[item.id])).join("") + '</div></section>').join("") : '<div class="ht-empty"><h3>هنوز منبعی در این بخش ثبت نشده است.</h3><p>با بررسی و انتشار منابع مناسب، این بخش تکمیل می‌شود.</p></div>') +
       '<section class="ht-other-paths"><div class="ht-section-title"><div><span class="ht-kicker">ادامه مسیر رشد</span><h3>گنجینه‌های دیگر هالورا</h3></div></div><div class="ht-path-switch">' + Object.keys(PATHS).filter(key => key !== state.path).map(key => '<button type="button" class="ht-path-chip" data-ht-path="' + key + '" data-path="' + key + '"><b>' + PATHS[key].name + '</b><small>' + PATHS[key].subtitle + '</small><span>ورود به گنجینه</span></button>').join("") + '</div></section></section>';
   }
 
@@ -448,7 +450,6 @@
       '<div class="ht-section-title"><div><span class="ht-kicker">' + PATHS[state.path].name + '</span><h3>پیشنهادهای متناسب با ارزیابی تو</h3></div><span class="ht-count">' + fa(personalized.length) + ' عنوان</span></div>' +
       groupFilters +
       (visibleItems.length ? '<div class="ht-content-grid">' + visibleItems.map(item => renderContentCard(item,full[item.id])).join("") + '</div>' : '<div class="ht-empty"><h3>'+(personalized.length ? "در این دسته هنوز محتوایی منتشر نشده است." : (state.path==="calm" ? "با نمره‌های فعلی، محتوای منتشرشده و مرتبطی برای نمایش نداریم." : "هنوز محتوایی در این مسیر ثبت نشده."))+'</h3><p>'+(state.path==="calm" ? "محتوای نامرتبط جایگزین پیشنهادهای متناسب نمی‌شود." : "با انتشار محتوای این مسیر، عنوان‌های مرتبط اینجا نمایش داده می‌شوند.")+'</p></div>') +
-      (state.path==="calm" ? renderRastaCompanion() : "") +
       '<section class="ht-other-paths"><div class="ht-section-title"><div><span class="ht-kicker">ادامه مسیر رشد</span><h3>گنجینه‌های دیگر هالورا</h3></div></div><div class="ht-path-switch">' + otherPaths + '</div></section>' +
       '</section>';
   }
