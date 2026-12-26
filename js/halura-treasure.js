@@ -601,6 +601,7 @@
               const url = safeUrl(r.url);
               return url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(r.title) + ' ↗</a>' : '<span>' + esc(r.title) + '</span>';
             }).join("") + '</div>' : '') +
+            (full.content_type === "audio" && full.source_url ? '<div class="ht-resources"><a href="' + esc(safeUrl(full.source_url)) + '" target="_blank" rel="noopener noreferrer">رفتن به صفحه رسمی پادکست ↗</a></div>' : '') +
           '</div>')
       : '<div class="ht-locked-copy"><span>محتوای کامل در بسته رشد مرتبط قرار دارد.</span><small>پس از فعال‌شدن دسترسی، توضیحات و مراحل اجرا اینجا نمایش داده می‌شود.</small></div>';
     return '<article class="ht-content-card ht-group-' + xpGroup + '">' +
