@@ -848,3 +848,24 @@ body[data-halura-path] #screen-result{
 @media(max-width:600px){
   #screen-result{background-size:100% 100%,auto 1050px!important}
 }
+
+
+/* Soft Halura landscape behind the purchase / demo payment screen. */
+#screen-pay{
+  position:relative;
+  isolation:isolate;
+  background-color:#f2e8d2!important;
+  background-image:
+    linear-gradient(rgba(242,232,210,.34),rgba(242,232,210,.34)),
+    url("../images/halora-landscape.svg?v=5")!important;
+  background-size:100% 100%,100% auto!important;
+  background-position:center top,center top!important;
+  background-repeat:no-repeat,repeat-y!important;
+  background-attachment:scroll!important;
+}
+#screen-pay .pay-wrap{position:relative;z-index:1}
+#screen-pay .rasta-paid,
+#screen-pay .gateway{backdrop-filter:blur(2px)}
+@media(max-width:600px){
+  #screen-pay{background-size:100% 100%,auto 1050px!important}
+}
