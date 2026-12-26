@@ -828,3 +828,22 @@ body[data-halura-path="calm"] #screen-test{
     background-size:100% 100%,94% auto!important;
   }
 }
+
+
+/* Illustrated landscape behind assessment results, matching the pathway page. */
+#screen-result{
+  position:relative;
+  isolation:isolate;
+  background-color:#f2e6c9!important;
+  background-image:
+    linear-gradient(rgba(242,230,201,.30),rgba(242,230,201,.30)),
+    url("../images/halora-landscape.svg?v=5")!important;
+  background-size:100% 100%,100% auto!important;
+  background-position:center top,center top!important;
+  background-repeat:no-repeat,repeat-y!important;
+  background-attachment:scroll!important;
+}
+#screen-result .result-box{position:relative;z-index:1}
+@media(max-width:600px){
+  #screen-result{background-size:100% 100%,auto 1050px!important}
+}
