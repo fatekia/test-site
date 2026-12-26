@@ -376,8 +376,8 @@
     return state.entitlements.find(row => {
       const pkg = eligible.find(item => item.id === row.package_id);
       return !!pkg && row.status === "active" &&
-        (!row.starts_at || new Date(row.starts_at).getTime() <= now) &&
-        (!row.expires_at || new Date(row.expires_at).getTime() > now);
+        !!row.expires_at && new Date(row.expires_at).getTime() > now &&
+        (!row.starts_at || new Date(row.starts_at).getTime() <= now);
     }) || null;
   }
 
@@ -398,9 +398,9 @@
     return state.entitlements.some(row => {
       const pkg = state.packages.find(entry => entry.id === row.package_id);
       return !!pkg && (pkg.path_keys || []).some(key => paths.includes(key)) &&
-        row.status === "active" &&
-        (!row.starts_at || new Date(row.starts_at).getTime() <= now) &&
-        (!row.expires_at || new Date(row.expires_at).getTime() > now);
+        row.status === "active" && !!row.expires_at &&
+        new Date(row.expires_at).getTime() > now &&
+        (!row.starts_at || new Date(row.starts_at).getTime() <= now);
     });
   }
 
