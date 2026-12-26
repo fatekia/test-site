@@ -141,7 +141,7 @@
       '<section class="rasta-spectrum" aria-label="شاخص توصیفی دشواری پاسخ‌ها"><div class="rasta-spectrum-head"><b>جایگاه پاسخ‌هایت در طیف</b><strong>'+fa(pct)+' از ۱۰۰</strong></div>'+
       '<div class="rasta-spectrum-track"><div class="rasta-spectrum-marker" style="left:'+pct+'%"></div></div>'+
       '<div class="rasta-spectrum-labels"><span>۰ · دشواری کمتر</span><span>۵۰ · میانه طیف</span><span>۱۰۰ · دشواری بیشتر</span></div></section>'+
-      '<section class="rasta-result-summary"><span class="rasta-eyebrow">نتیجه ارزیابی · '+esc(config.sectionTitle||"")+'</span><h3>'+esc(status)+'</h3><p>'+esc(interpretation)+'</p>'+aggregateHtml+'</section>'+
+      '<section class="rasta-result-summary"><span class="rasta-eyebrow">نتیجه ارزیابی · '+esc(config.sectionTitle||"")+'</span><h3>'+esc(status)+'</h3><p>'+esc(interpretation)+'</p>'+'</section>'+
       (showPackageRecommendation?'<section class="rasta-recommendation"><span class="rasta-eyebrow">'+esc(recommendationLabel)+'</span><h4>پیشنهاد هالورا</h4><p>'+esc(recommendationMessage)+'</p></section>'+
       '<section class="rasta-treasure halura-treasure"><span class="rasta-treasure-kicker">امکانات بسته</span><h4>با تهیه این بسته به چه چیزهایی دسترسی پیدا می‌کنی؟</h4>'+
       '<div class="rasta-treasure-grid"><article><b>تمرین‌های کاربردی</b><p>قدم‌های کوچک و مرتبط با نتیجه ارزیابی‌ات</p></article><article><b>یادداشت و ثبت پیشرفت</b><p>ثبت تجربه‌ها و دنبال‌کردن تغییراتت</p></article><article><b>منابع منتخب</b><p>مطالب و کتاب‌های مرتبط با موضوع این مسیر</p></article><article><b>برنامه رشد شخصی</b><p>پیشنهاد مسیر و ترتیب انجام تمرین‌ها</p></article><article class="rasta-treasure-ai"><b>همراه هوشمند رشد</b><p>این قابلیت پس از فعال‌شدن سرویس در دسترس قرار می‌گیرد.</p></article></div>'+
