@@ -569,20 +569,37 @@
       ? 5 : (({daily:10,weekly:20,practical:15,reflection:10})[xpGroup] || 10);
     const resources = state.resources.filter(r => r.content_id===item.id);
     const steps = full && Array.isArray(full.steps) ? full.steps : [];
+    const isBook = full && full.content_type === "book";
     const detail = full
-      ? '<div class="ht-content-detail">' +
-          (full.learning_objective ? '<p><b>هدف یادگیری:</b> ' + esc(full.learning_objective) + '</p>' : '') +
-          (full.summary ? '<p>' + esc(full.summary) + '</p>' : '') +
-          (full.instructions ? '<p><b>روش اجرا:</b><br>' + esc(full.instructions) + '</p>' : '') +
-          (steps.length ? '<ol>' + steps.map(step => '<li>' + esc(step) + '</li>').join("") + '</ol>' : '') +
-          (full.expected_outcome ? '<p><b>نتیجه مورد انتظار:</b> ' + esc(full.expected_outcome) + '</p>' : '') +
-          (full.recommended_when ? '<p><b>زمان مناسب:</b> ' + esc(full.recommended_when) + '</p>' : '') +
-          (full.safety_note ? '<p class="ht-safety"><b>نکته:</b> ' + esc(full.safety_note) + '</p>' : '') +
-          (resources.length ? '<div class="ht-resources">' + resources.map(r => {
-            const url = safeUrl(r.url);
-            return url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(r.title) + ' ↗</a>' : '<span>' + esc(r.title) + '</span>';
-          }).join("") + '</div>' : '') +
-        '</div>'
+      ? (isBook
+        ? '<div class="ht-content-detail ht-book-detail">' +
+            '<section class="ht-book-section"><h5>خلاصه هالورا</h5>' +
+              (full.learning_objective ? '<p class="ht-book-objective">' + esc(full.learning_objective) + '</p>' : '') +
+              (full.summary ? '<p>' + esc(full.summary) + '</p>' : '') +
+            '</section>' +
+            '<section class="ht-book-section"><h5>تمرین کاربردی</h5>' +
+              (full.instructions ? '<p>' + esc(full.instructions) + '</p>' : '') +
+              (steps.length ? '<ol>' + steps.map(step => '<li>' + esc(step) + '</li>').join("") + '</ol>' : '') +
+              (full.expected_outcome ? '<p class="ht-book-outcome"><b>دستاورد این تمرین:</b> ' + esc(full.expected_outcome) + '</p>' : '') +
+            '</section>' +
+            '<section class="ht-book-audio"><div><h5>شنیدن خلاصه</h5><p>نسخه صوتی اختصاصی هالورا در حال آماده‌سازی است.</p></div><span>به‌زودی</span></section>' +
+            (full.recommended_when ? '<p class="ht-book-when"><b>این کتاب برای چه زمانی مناسب است؟</b> ' + esc(full.recommended_when) + '</p>' : '') +
+            (full.safety_note ? '<p class="ht-safety"><b>یادآوری:</b> ' + esc(full.safety_note) + '</p>' : '') +
+            (full.source_url ? '<div class="ht-resources"><a href="' + esc(safeUrl(full.source_url)) + '" target="_blank" rel="noopener noreferrer">مشاهده مشخصات کتاب در وب‌سایت ناشر ↗</a></div>' : '') +
+          '</div>'
+        : '<div class="ht-content-detail">' +
+            (full.learning_objective ? '<p><b>هدف یادگیری:</b> ' + esc(full.learning_objective) + '</p>' : '') +
+            (full.summary ? '<p>' + esc(full.summary) + '</p>' : '') +
+            (full.instructions ? '<p><b>روش اجرا:</b><br>' + esc(full.instructions) + '</p>' : '') +
+            (steps.length ? '<ol>' + steps.map(step => '<li>' + esc(step) + '</li>').join("") + '</ol>' : '') +
+            (full.expected_outcome ? '<p><b>نتیجه مورد انتظار:</b> ' + esc(full.expected_outcome) + '</p>' : '') +
+            (full.recommended_when ? '<p><b>زمان مناسب:</b> ' + esc(full.recommended_when) + '</p>' : '') +
+            (full.safety_note ? '<p class="ht-safety"><b>نکته:</b> ' + esc(full.safety_note) + '</p>' : '') +
+            (resources.length ? '<div class="ht-resources">' + resources.map(r => {
+              const url = safeUrl(r.url);
+              return url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(r.title) + ' ↗</a>' : '<span>' + esc(r.title) + '</span>';
+            }).join("") + '</div>' : '') +
+          '</div>')
       : '<div class="ht-locked-copy"><span>محتوای کامل در بسته رشد مرتبط قرار دارد.</span><small>پس از فعال‌شدن دسترسی، توضیحات و مراحل اجرا اینجا نمایش داده می‌شود.</small></div>';
     return '<article class="ht-content-card ht-group-' + xpGroup + '">' +
       '<div class="ht-content-top"><span class="ht-type">' + esc(TYPE_NAMES[item.content_type] || "منبع") + '</span><span class="ht-content-group">' + esc(PRACTICE_GROUPS[practiceGroupFor(item)].short) + '</span><span class="ht-access">' + (full?'قابل مشاهده':'عنوان') + '</span></div>' +
