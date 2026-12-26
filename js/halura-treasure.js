@@ -357,7 +357,9 @@
     const el = root();
     if (!el) return;
     const tabs = [
-      ["library","کتابخانه گنجینه","library"],
+      ["library","تمرین‌ها و برنامه‌ها","library"],
+      ["books","کتاب‌ها","book-open"],
+      ["podcasts","پادکست‌ها","headphones"],
       ["notes","دفتر من","notebook-pen"]
     ];
     if (state.isAdmin) tabs.push(["admin","مدیریت محتوا","settings"]);
@@ -406,14 +408,31 @@
 
   function renderTab() {
     if (state.tab==="notes") return renderJournal();
+    if (state.tab==="books") return renderMediaShelf("book");
+    if (state.tab==="podcasts") return renderMediaShelf("audio");
     if (state.tab==="admin" && state.isAdmin) return renderAdmin();
     return renderLibrary();
+  }
+
+  function renderMediaShelf(type) {
+    const allFull = fullById();
+    const items = state.catalog.filter(item =>
+      (item.path_keys || []).includes(state.path) && item.content_type === type
+    );
+    const full = Object.fromEntries(items.filter(canAccessContent).map(item => [item.id, allFull[item.id]]).filter(entry => !!entry[1]));
+    const title = type === "book" ? "کتاب‌های مسیر " : "پادکست‌های مسیر ";
+    const intro = type === "book"
+      ? "خلاصه‌های اختصاصی هالورا، نکته‌های کلیدی و تمرین‌های برگرفته از کتاب‌ها را اینجا پیدا می‌کنی."
+      : "پادکست‌های منتخب و شنیدنی‌های مرتبط با این مسیر؛ همراه با راهنمایی برای شنیدن هدفمند.";
+    return '<section class="ht-library ht-media-shelf"><div class="ht-section-title"><div><span class="ht-kicker">کتابخانه موضوعی هالورا</span><h3>' + title + esc(PATHS[state.path].name) + '</h3></div><span class="ht-count">' + fa(items.length) + ' عنوان</span></div><p class="ht-media-intro">' + intro + '</p>' +
+      (items.length ? '<div class="ht-content-grid">' + items.map(item => renderContentCard(item, full[item.id])).join("") + '</div>' : '<div class="ht-empty"><h3>هنوز عنوانی در این بخش ثبت نشده است.</h3><p>با بررسی و انتشار منابع مناسب، این بخش تکمیل می‌شود.</p></div>') +
+      '<section class="ht-other-paths"><div class="ht-section-title"><div><span class="ht-kicker">ادامه مسیر رشد</span><h3>گنجینه‌های دیگر هالورا</h3></div></div><div class="ht-path-switch">' + Object.keys(PATHS).filter(key => key !== state.path).map(key => '<button type="button" class="ht-path-chip" data-ht-path="' + key + '" data-path="' + key + '"><b>' + PATHS[key].name + '</b><small>' + PATHS[key].subtitle + '</small><span>ورود به گنجینه</span></button>').join("") + '</div></section></section>';
   }
 
   function renderLibrary() {
     const allFull = fullById();
     const full = Object.fromEntries(state.catalog.filter(item => (item.path_keys || []).includes(state.path) && canAccessContent(item)).map(item => [item.id,allFull[item.id]]).filter(entry => !!entry[1]));
-    const filtered = state.catalog.filter(item => (item.path_keys || []).includes(state.path));
+    const filtered = state.catalog.filter(item => (item.path_keys || []).includes(state.path) && !["book","audio"].includes(item.content_type));
     const personalized = state.path==="calm" ? recommendedRastaContent(filtered,state.rastaScores) : filtered;
     const grouped = personalized.map(item => ({item,group:practiceGroupFor(item)}));
     const visibleItems = state.group==="all" ? personalized : grouped.filter(entry=>entry.group===state.group).map(entry=>entry.item);
