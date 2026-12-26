@@ -892,3 +892,51 @@ body[data-halura-path="calm"] #screen-result .result-card.rasta-result-card{
 body[data-halura-path] #screen-result .halura-treasure{
   border-radius:24px!important;
 }
+
+
+/* Accessibility: strengthen body-copy contrast throughout all four assessment results. */
+#screen-result #r-card p,
+#screen-result #r-card li,
+#screen-result #r-card .rasta-spectrum-labels,
+#screen-result #r-card .rasta-dimension-top small,
+#screen-result #r-card .rasta-dimension-status,
+#screen-result #r-card .rasta-insight-pair span,
+#screen-result #r-card .rasta-insight-pair p,
+#screen-result #r-card .rasta-practice .practice-foot,
+#screen-result #r-card .rasta-paid-label,
+#screen-result #r-card .rasta-coming-soon,
+#screen-result #r-card .rasta-package-total,
+#screen-result #r-card .rasta-offer-kicker,
+#screen-result #r-card .rasta-offer p,
+#screen-result #r-card .rasta-treasure-intro,
+#screen-result #r-card .rasta-treasure-grid article p,
+#screen-result #r-card .rasta-treasure-grid article span,
+#screen-result #r-card .rasta-practice-groups-head>p,
+#screen-result #r-card .rasta-practice-groups-grid p,
+#screen-result #r-card .rasta-result-summary p,
+#screen-result #r-card .rasta-recommendation p {
+  color:#49483f!important;
+  opacity:1!important;
+}
+#screen-result #r-card .rasta-eyebrow,
+#screen-result #r-card .rasta-treasure-kicker,
+#screen-result #r-card .rasta-recommendation .rasta-eyebrow {
+  color:#76502f!important;
+  opacity:1!important;
+}
+#screen-result #r-card .rasta-detail h4,
+#screen-result #r-card .rasta-practice h4,
+#screen-result #r-card .rasta-paid h4,
+#screen-result #r-card .rasta-followup h4,
+#screen-result #r-card .rasta-overview h3,
+#screen-result #r-card .rasta-offer h5,
+#screen-result #r-card .rasta-practice-groups-head h4 {
+  color:#343b32!important;
+}
+#screen-result #r-card .rasta-dimension-top b,
+#screen-result #r-card .rasta-dimension-top strong,
+#screen-result #r-card .rasta-insight-pair b,
+#screen-result #r-card .rasta-treasure-grid article b,
+#screen-result #r-card .rasta-practice-groups-grid b {
+  color:#343b32!important;
+}
