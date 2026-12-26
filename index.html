@@ -103,7 +103,7 @@
         <span class="journey-footer-divider" aria-hidden="true"></span>
         <span class="level-card" aria-live="polite">
           <span class="level-orb" aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false"><path d="M20 30V17" fill="none" stroke="#526D52" stroke-width="2.2" stroke-linecap="round"/><path d="M20 21C12.8 21 9.5 16.8 9.5 11.5c6.8 0 10.5 3.8 10.5 9.5Z" fill="#78936E" stroke="#526D52" stroke-width="1"/><path d="M20 17.5c0-6.2 3.9-10 10.5-10 0 5.7-3.7 10-10.5 10Z" fill="#A9B98F" stroke="#526D52" stroke-width="1"/><path d="M13 30h14" stroke="#B99A62" stroke-width="1.8" stroke-linecap="round"/><circle cx="30.5" cy="27.5" r="2" fill="#D6B77D"/></svg></span>
-          <span><b>پیشرفت من</b><small id="journey-xp">۰ امتیاز تجربه</small></span>
+          <span><b>پیشرفت من</b><small id="journey-xp">۰ اورا</small></span>
         </span>
       </div>
             </div>
@@ -604,11 +604,11 @@ async function updateJourneyXp(){
   if(!xp) return;
   const request = ++journeyXpRequest;
   const db = window.haluraSupabase;
-  if(!db){ xp.textContent = '۰ امتیاز تجربه'; return; }
+  if(!db){ xp.textContent = '۰ اورا'; return; }
   try{
     const {data:{session}} = await db.auth.getSession();
     if(request !== journeyXpRequest) return;
-    if(!session?.user){ xp.textContent = 'برای دیدن امتیازها وارد شو'; return; }
+    if(!session?.user){ xp.textContent = 'برای دیدن اورا وارد شو'; return; }
     const {data,error} = await db.from('user_activity_progress')
       .select('activity_type,activity_key,progress_data')
       .eq('user_id',session.user.id).eq('status','completed').limit(500);
@@ -627,7 +627,7 @@ async function updateJourneyXp(){
     xp.textContent = fa(total) + ' امتیاز تجربه';
   }catch(error){
     console.warn('Halura XP load:',error);
-    if(request === journeyXpRequest) xp.textContent = 'امتیازها فعلاً در دسترس نیست';
+    if(request === journeyXpRequest) xp.textContent = 'اورا فعلاً در دسترس نیست';
   }
 }
 window.updateJourneyXp = updateJourneyXp;
@@ -949,7 +949,7 @@ initParallax();
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script>
 <script src="js/halura-supabase.js?v=11"></script>
 <script src="js/halura-dashboard.js?v=10"></script>
-<script src="js/halura-treasure.js?v=32"></script>
+<script src="js/halura-treasure.js?v=33"></script>
 <script src="js/halura-rasta.js?v=30"></script>
 <script src="js/halura-pathways.js?v=19"></script>
  <!-- پیشنهاد بسته رشد هر مسیر در گنجینه اختصاصی همان مسیر نمایش داده می‌شود. -->
