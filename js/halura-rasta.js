@@ -127,43 +127,26 @@
     let userName="دوست عزیز";
     const hello=document.querySelector("#authArea .hello");
     if(hello){const candidate=(hello.textContent||"").trim();if(candidate&&!candidate.includes("@")&&candidate!=="حساب کاربری")userName=candidate.split(/\s+/)[0];}
-    let aggregateNote="", aggregateTarget=null;
-    try{
-      const rasta=JSON.parse(localStorage.getItem("halura_rasta_section_results")||"{}");
-      const pathways=JSON.parse(localStorage.getItem("halura_pathway_results_v1")||"{}");
-      const all=[];
-      Object.entries(rasta).forEach(([key,v])=>{if(v&&v.completed&&Number.isFinite(Number(v.pct)))all.push({path:"calm",pct:Number(v.pct),key});});
-      Object.entries(pathways).forEach(([key,v])=>{const path=key.split("_")[0];if(["self","rel","work"].includes(path)&&v&&v.completed&&Number.isFinite(Number(v.pct)))all.push({path,pct:Number(v.pct),key});});
-      if(all.length>=2){
-        const names={calm:"رستا",self:"ژرفا",rel:"مهرانا",work:"فردا"};
-        const means=Object.keys(names).map(path=>({path,avg:all.filter(x=>x.path===path).reduce((s,x)=>s+x.pct,0)/(all.filter(x=>x.path===path).length||1),count:all.filter(x=>x.path===path).length})).filter(x=>x.count);
-        const priority=means.sort((a,b)=>b.avg-a.avg)[0];
-        const overall=all.reduce((s,x)=>s+x.pct,0)/all.length;
-        if(overall>=34&&priority){aggregateTarget={path:priority.path,name:names[priority.path],avg:Math.round(priority.avg)};aggregateNote="با کنار هم گذاشتن "+fa(all.length)+" ارزیابی تکمیل‌شده، "+names[priority.path]+" در حال حاضر بیشترین زمینه را برای توجه و تمرین نشان می‌دهد.";}else{aggregateNote="جمع‌بندی ارزیابی‌ها نشان می‌دهد چند نقطه قوت داری؛ همین روندها را حفظ کن و ارزیابی‌های دیگر را هم در زمان مناسب کامل کن.";}
-      }
-    }catch(_){}
     const showPackageRecommendation=tier!=="strong";
-    const targetPathKey=aggregateTarget?.path||pathKey;
-    const targetPathName=aggregateTarget?.name||pathName;
-    const targetPackageName="گنجینه رشد "+targetPathName;
-    const targetPackageSlug=targetPathKey==="calm"?"rasta-growth-plan":({self:"deepa-growth-plan",rel:"mehrana-growth-plan",work:"farda-growth-plan"}[targetPathKey]||packageSlug);
+    // Each assessment recommends only the Ganjineh for its own active path.
+    const targetPathKey=pathKey;
+    const targetPathName=pathName;
+    const targetPackageName=packageName;
+    const targetPackageSlug=packageSlug;
     const recommendationLabel=tier==="support"?"پیشنهاد هالورا برای ادامه مسیر تو":"یک پیشنهاد اختیاری برای ادامه مسیرت";
-    const recommendationMessage=aggregateTarget
-      ?"با توجه به جمع‌بندی ارزیابی‌هایت، پیشنهاد هالورا این است که مسیر "+targetPathName+" را با گنجینه مرتبط آن ادامه بدهی؛ تمرین‌ها و منابع این مسیر می‌توانند به رشد گام‌به‌گام تو کمک کنند."
-      :tier==="support"
-        ?"با توجه به نتیجه ارزیابی‌ات در زمینه «"+(config.sectionTitle||pathName)+"»، پیشنهاد هالورا تهیه "+treasureName+" است تا با تمرین‌ها و منابع مرتبط، این زمینه را گام‌به‌گام تقویت کنی."
-        :"در این زمینه بعضی موقعیت‌ها برایت آسان‌تر و بعضی دشوارترند. اگر دوست داری با تمرین‌ها و منابع مرتبط منظم‌تر پیش بروی، "+treasureName+" می‌تواند همراهت باشد.";
-    const aggregateHtml=aggregateNote?'<p class="rasta-aggregate-note">'+esc(aggregateNote)+'</p>':"";
+    const recommendationMessage=tier==="support"
+      ?"این بخش به توجه بیشتری نیاز دارد. تمرین‌ها و منابع "+treasureName+" می‌توانند به تقویتش کمک کنند."
+      :"اگر بخواهی این بخش را بیشتر تقویت کنی، تمرین‌ها و منابع "+treasureName+" در دسترست هستند.";
     return '<div class="rasta-result-top"><button type="button" class="rasta-result-back" onclick="'+esc(config.backAction||"openRastaHub()")+'">→ '+esc(config.backLabel||"بازگشت به نقشه رشد")+'</button></div>'+
       '<section class="rasta-spectrum" aria-label="شاخص توصیفی دشواری پاسخ‌ها"><div class="rasta-spectrum-head"><b>جایگاه پاسخ‌هایت در طیف</b><strong>'+fa(pct)+' از ۱۰۰</strong></div>'+
       '<div class="rasta-spectrum-track"><div class="rasta-spectrum-marker" style="left:'+pct+'%"></div></div>'+
       '<div class="rasta-spectrum-labels"><span>۰ · دشواری کمتر</span><span>۵۰ · میانه طیف</span><span>۱۰۰ · دشواری بیشتر</span></div></section>'+
       '<section class="rasta-result-summary"><span class="rasta-eyebrow">نتیجه ارزیابی · '+esc(config.sectionTitle||"")+'</span><h3>'+esc(status)+'</h3><p>'+esc(interpretation)+'</p>'+aggregateHtml+'</section>'+
-      (showPackageRecommendation?'<section class="rasta-recommendation"><span class="rasta-eyebrow">'+esc(recommendationLabel)+'</span><h4>'+esc(userName)+' عزیز، پیشنهاد هالورا برای تو</h4><p>'+esc(recommendationMessage)+'</p></section>'+
+      (showPackageRecommendation?'<section class="rasta-recommendation"><span class="rasta-eyebrow">'+esc(recommendationLabel)+'</span><h4>پیشنهاد هالورا</h4><p>'+esc(recommendationMessage)+'</p></section>'+
       '<section class="rasta-treasure halura-treasure"><span class="rasta-treasure-kicker">امکانات بسته</span><h4>با تهیه این بسته به چه چیزهایی دسترسی پیدا می‌کنی؟</h4>'+
       '<div class="rasta-treasure-grid"><article><b>تمرین‌های کاربردی</b><p>قدم‌های کوچک و مرتبط با نتیجه ارزیابی‌ات</p></article><article><b>یادداشت و ثبت پیشرفت</b><p>ثبت تجربه‌ها و دنبال‌کردن تغییراتت</p></article><article><b>منابع منتخب</b><p>مطالب و کتاب‌های مرتبط با موضوع این مسیر</p></article><article><b>برنامه رشد شخصی</b><p>پیشنهاد مسیر و ترتیب انجام تمرین‌ها</p></article><article class="rasta-treasure-ai"><b>همراه هوشمند رشد</b><p>این قابلیت پس از فعال‌شدن سرویس در دسترس قرار می‌گیرد.</p></article></div>'+
       '<div class="rasta-treasure-price"><div><b>'+esc(aggregateTarget?targetPackageName:packageName)+'</b><small>اشتراک یک‌ماهه · جزئیات قیمت در مرحله خرید</small></div><button type="button" class="rasta-test-buy" data-halura-package-button="'+esc(targetPackageSlug)+'" onclick="window.haluraStartTestPurchase(&quot;'+esc(targetPackageSlug)+'&quot;,&quot;'+esc(targetPathKey)+'&quot;)">مشاهده گنجینه و ادامه</button></div>'+
-      '<p class="rasta-test-note">ارزیابی‌ها رایگان‌اند؛ اشتراک فقط برای دسترسی به محتوای گنجینه است.</p></section>':'<section class="rasta-recommendation rasta-strength-note"><span class="rasta-eyebrow">نقطه قوت تو</span><h4>'+esc(userName)+' عزیز، آفرین!</h4><p>نتیجه این ارزیابی نشان می‌دهد در این زمینه وضعیت خوبی داری. همین روند مثبت را حفظ کن؛ در این مرحله نیازی به پیشنهاد خرید نیست.</p></section>')+
+      '<p class="rasta-test-note">ارزیابی‌ها رایگان‌اند؛ اشتراک فقط برای دسترسی به محتوای گنجینه است.</p></section>':'<section class="rasta-recommendation rasta-strength-note"><span class="rasta-eyebrow">نقطه قوت تو</span><h4>آفرین!</h4><p>این بخش از نقطه‌قوت‌های توست. همین روند خوب را ادامه بده.</p></section>')+
       '<div class="rasta-result-actions"><button type="button" class="rasta-result-retake" onclick="retake()">ارزیابی دوباره</button></div>';
   };
   function resultHtml(t,r){
