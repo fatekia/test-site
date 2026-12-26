@@ -1204,3 +1204,27 @@ h1,h2.section,.cat-head h2,.logo-txt b,.journey-flow-step b,.flow-number,
 #path-finder .journey-guiding-line{
   background-image:none!important;
 }
+
+
+/* Delicate blossom divider beneath the Halura hero */
+#path-finder.halura-path{padding-top:12px!important}
+#path-finder .halura-blossom-divider{
+  width:min(420px,88vw);
+  height:auto;
+  margin:-4px auto 10px;
+  opacity:.92;
+  pointer-events:none;
+}
+#path-finder .halura-blossom-divider svg{
+  display:block;
+  width:100%;
+  height:auto;
+  overflow:visible;
+}
+@media(max-width:560px){
+  #path-finder.halura-path{padding-top:8px!important}
+  #path-finder .halura-blossom-divider{width:min(330px,90vw);margin:-2px auto 7px}
+}
+@media(prefers-reduced-motion:reduce){
+  #path-finder .halura-blossom-divider{transition:none}
+}
