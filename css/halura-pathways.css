@@ -796,3 +796,35 @@ body[data-halura-path="calm"] #screen-rasta-detail{
   }
 }
 
+
+
+/* Slightly reduce the landscape artwork and carry it into the assessment screen. */
+#screen-rasta,
+#screen-rasta-detail,
+#screen-pathway,
+#screen-pathway-detail,
+#screen-test{
+  background-size:100% 100%,88% auto!important;
+  background-position:center top,center top!important;
+}
+body[data-halura-path="self"] #screen-test{
+  background-image:linear-gradient(rgba(239,231,247,.28),rgba(239,231,247,.28)),url("../images/halora-landscape.svg?v=4")!important;
+}
+body[data-halura-path="rel"] #screen-test{
+  background-image:linear-gradient(rgba(249,231,237,.27),rgba(249,231,237,.27)),url("../images/halora-landscape.svg?v=4")!important;
+}
+body[data-halura-path="work"] #screen-test{
+  background-image:linear-gradient(rgba(231,240,247,.28),rgba(231,240,247,.28)),url("../images/halora-landscape.svg?v=4")!important;
+}
+body[data-halura-path="calm"] #screen-test{
+  background-image:linear-gradient(rgba(235,242,229,.25),rgba(235,242,229,.25)),url("../images/halora-landscape.svg?v=4")!important;
+}
+@media(max-width:650px){
+  #screen-rasta,
+  #screen-rasta-detail,
+  #screen-pathway,
+  #screen-pathway-detail,
+  #screen-test{
+    background-size:100% 100%,94% auto!important;
+  }
+}
