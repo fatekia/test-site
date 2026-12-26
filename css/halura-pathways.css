@@ -736,3 +736,13 @@ body[data-halura-path="work"] #screen-result #r-card .rasta-result-summary{
 .rasta-treasure-items>div{padding:9px 11px!important;gap:3px!important}
 .rasta-treasure-items>div b{font-size:.88rem!important}
 .rasta-treasure-items>div span{font-size:.78rem!important;line-height:1.65!important}
+
+/* Override the earlier gold highlight on the AI companion card. */
+.halura-treasure .rasta-treasure-grid .rasta-treasure-ai{
+  background:#eff6ed!important;
+  border-color:#dce8d8!important;
+  color:#52644d!important;
+}
+.halura-treasure .rasta-treasure-grid .rasta-treasure-ai b{color:#526b49!important}
+.halura-treasure .rasta-treasure-grid .rasta-treasure-ai p,
+.halura-treasure .rasta-treasure-grid .rasta-treasure-ai span{color:#687765!important}
