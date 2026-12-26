@@ -831,7 +831,8 @@ body[data-halura-path="calm"] #screen-test{
 
 
 /* Illustrated landscape behind assessment results, matching the pathway page. */
-#screen-result{
+#screen-result,
+body[data-halura-path] #screen-result{
   position:relative;
   isolation:isolate;
   background-color:#f2e6c9!important;
