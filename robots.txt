@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+# Allow ChatGPT search discovery, but opt out of foundation-model training crawls.
+User-agent: GPTBot
+Disallow: /
+
+Sitemap: https://halura.ir/sitemap.xml
