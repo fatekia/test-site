@@ -271,3 +271,52 @@
 #screen-treasure .ht-content-detail .ht-safety{color:#654c37}
 #screen-treasure .ht-locked-copy{color:#665b48}
 #screen-treasure .ht-locked-copy small{color:#706653}
+
+
+/* Practice text: larger, darker and confidently weighted for comfortable reading. */
+#screen-treasure .ht-content-card h4{font-size:1.12rem;font-weight:800;line-height:1.8}
+#screen-treasure .ht-content-detail{font-size:1rem;font-weight:600;line-height:2.05;color:#37372f}
+#screen-treasure .ht-content-detail p,
+#screen-treasure .ht-content-detail li{font-size:1rem;font-weight:600;line-height:2.05;color:#37372f}
+#screen-treasure .ht-content-detail b,
+#screen-treasure .ht-content-detail strong{font-weight:850;color:#292a25}
+#screen-treasure .ht-content-detail ol{padding-inline-start:24px}
+#screen-treasure .ht-content-detail li{padding-inline-start:4px;margin:0 0 10px}
+#screen-treasure .ht-book-section h5{font-size:1rem;font-weight:850}
+#screen-treasure .ht-book-section p,
+#screen-treasure .ht-book-section li{font-size:.98rem;font-weight:600;line-height:2}
+@media(max-width:600px){
+ #screen-treasure .ht-content-detail,
+ #screen-treasure .ht-content-detail p,
+ #screen-treasure .ht-content-detail li{font-size:.98rem;line-height:2.05}
+ #screen-treasure .ht-content-card h4{font-size:1.08rem}
+}
+
+/* Long exercise details open progressively with a clear read-more control. */
+#screen-treasure .ht-detail-shell{margin-top:4px}
+#screen-treasure .ht-detail-body{position:relative;overflow:hidden;transition:max-height .25s ease}
+#screen-treasure .ht-detail-body.is-collapsed{max-height:270px}
+#screen-treasure .ht-detail-body.is-collapsed::after{content:"";position:absolute;inset:auto 0 0;height:58px;background:linear-gradient(transparent,rgba(255,253,248,.98));pointer-events:none}
+#screen-treasure .ht-detail-body.is-expanded{max-height:5000px}
+#screen-treasure .ht-detail-toggle{display:inline-flex;align-items:center;gap:8px;margin:9px 0 4px;padding:8px 13px;border:1px solid var(--ht-path-accent,#9b8a70);border-radius:10px;background:var(--ht-path-soft,#f3efe7);color:var(--ht-path-ink,#675b49);font:inherit;font-size:.88rem;font-weight:850;cursor:pointer}
+#screen-treasure .ht-detail-toggle span{font-size:1.1rem}
+
+/* Keep each Treasure section aligned with the established four-path identity. */
+#screen-treasure .ht-library[data-path="calm"],
+#screen-treasure .ht-content-card[data-path="calm"]{--ht-path-accent:#c77a3b;--ht-path-soft:#f5e8da;--ht-path-ink:#925525;--ht-path-border:#ecd2bb}
+#screen-treasure .ht-library[data-path="self"],
+#screen-treasure .ht-content-card[data-path="self"]{--ht-path-accent:#8063a8;--ht-path-soft:#eee7f5;--ht-path-ink:#654b88;--ht-path-border:#ddd1ec}
+#screen-treasure .ht-library[data-path="rel"],
+#screen-treasure .ht-content-card[data-path="rel"]{--ht-path-accent:#b96f82;--ht-path-soft:#f5e7eb;--ht-path-ink:#925365;--ht-path-border:#efd2dc}
+#screen-treasure .ht-library[data-path="work"],
+#screen-treasure .ht-content-card[data-path="work"]{--ht-path-accent:#56859a;--ht-path-soft:#e5eff2;--ht-path-ink:#416b7d;--ht-path-border:#cddfe5}
+#screen-treasure .ht-library[data-path] .ht-section-title .ht-kicker{color:var(--ht-path-ink)}
+#screen-treasure .ht-library[data-path] .ht-count{background:var(--ht-path-soft);color:var(--ht-path-ink);border-color:var(--ht-path-border)}
+#screen-treasure .ht-content-card[data-path]{border-color:var(--ht-path-border)}
+#screen-treasure .ht-content-card[data-path] .ht-type,
+#screen-treasure .ht-content-card[data-path] .ht-content-group{color:var(--ht-path-ink)}
+#screen-treasure .ht-content-card[data-path] .ht-primary-btn{background:var(--ht-path-accent);border-color:var(--ht-path-accent);color:#fff}
+#screen-treasure .ht-other-paths .ht-path-chip[data-path="calm"]{background:#f5e8da;border-color:#ecd2bb;color:#925525}
+#screen-treasure .ht-other-paths .ht-path-chip[data-path="self"]{background:#eee7f5;border-color:#ddd1ec;color:#654b88}
+#screen-treasure .ht-other-paths .ht-path-chip[data-path="rel"]{background:#f5e7eb;border-color:#efd2dc;color:#925365}
+#screen-treasure .ht-other-paths .ht-path-chip[data-path="work"]{background:#e5eff2;border-color:#cddfe5;color:#416b7d}
