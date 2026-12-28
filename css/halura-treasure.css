@@ -320,3 +320,5 @@
 #screen-treasure .ht-other-paths .ht-path-chip[data-path="self"]{background:#eee7f5;border-color:#ddd1ec;color:#654b88}
 #screen-treasure .ht-other-paths .ht-path-chip[data-path="rel"]{background:#f5e7eb;border-color:#efd2dc;color:#925365}
 #screen-treasure .ht-other-paths .ht-path-chip[data-path="work"]{background:#e5eff2;border-color:#cddfe5;color:#416b7d}
+
+#screen-treasure .ht-related-content{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:12px 0;padding:10px 12px;border-radius:12px;background:var(--ht-path-soft,#f3f5f1);color:var(--ht-path-ink,#526b55);font-size:.88rem;line-height:1.8}#screen-treasure .ht-related-content b{font-weight:800}#screen-treasure .ht-related-content a{color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:700}#screen-treasure .ht-related-separator{opacity:.55}
