@@ -114,12 +114,12 @@
             const pct = Math.max(0,Math.min(100,Number(row.progress_percent)||0));
             const status = row.status === "completed" ? "تکمیل‌شده" : row.status === "in_progress" ? "در حال پیشرفت" : "هنوز شروع نشده";
             const last = row.last_activity_at ? new Date(row.last_activity_at).toLocaleDateString("fa-IR") : "هنوز فعالیتی ثبت نشده";
-            return `<article class="hd-path-card" data-path="${key}">
+            return `<article class="hd-path-card" data-path="${key}" role="link" tabindex="0" aria-label="ورود به مسیر ${esc(PATHS[key].name)}" onclick="window.openGrowthPath('${key}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.openGrowthPath('${key}')}">
               <div class="hd-path-top"><span class="hd-path-dot"></span><span>${esc(PATHS[key].name)}</span><small>${status}</small></div>
               <h4>${esc(PATHS[key].subtitle)}</h4><p>${esc(PATHS[key].description)}</p>
               <div class="hd-progress"><span style="width:${pct}%"></span></div>
               <div class="hd-path-meta"><span>${pct ? fa(pct)+"٪ پیشرفت" : row.status === "in_progress" ? "شروع شده" : "هنوز آغاز نشده"}</span><span>آخرین فعالیت: ${esc(last)}</span></div>
-              <button type="button" class="hd-link-btn" onclick="window.openGrowthPath('${key}')">${row.status === "not_started" ? "آشنایی و شروع مسیر" : "ادامه مسیر"} ←</button>
+              <div class="hd-card-cta">${row.status === "not_started" ? "برای شروع مسیر، هرجای کارت بزن" : "برای ادامه مسیر، هرجای کارت بزن"} <span aria-hidden="true">←</span></div>
             </article>`;
           }).join("")}
         </div>
