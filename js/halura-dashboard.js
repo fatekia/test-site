@@ -119,7 +119,7 @@
               <h4>${esc(PATHS[key].subtitle)}</h4><p>${esc(PATHS[key].description)}</p>
               <div class="hd-progress"><span style="width:${pct}%"></span></div>
               <div class="hd-path-meta"><span>${pct ? fa(pct)+"٪ پیشرفت" : row.status === "in_progress" ? "شروع شده" : "هنوز آغاز نشده"}</span><span>آخرین فعالیت: ${esc(last)}</span></div>
-              <div class="hd-card-cta">${row.status === "not_started" ? "برای شروع مسیر، هرجای کارت بزن" : "برای ادامه مسیر، هرجای کارت بزن"} <span aria-hidden="true">←</span></div>
+              <div class="hd-card-cta">برای ورود به بخش ${esc(PATHS[key].name)}، کارت را لمس کن <span aria-hidden="true">←</span></div>
             </article>`;
           }).join("")}
         </div>
