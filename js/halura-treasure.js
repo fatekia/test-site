@@ -307,7 +307,8 @@
         el.querySelector("#ht-login")?.addEventListener("click", () => { window.authTab("login"); window.go("signup"); });
         return;
       }
-      const savedChat = await db.from("ai_conversations").select("id,messages").eq("user_id",user.id).order("updated_at",{ascending:false}).limit(1).maybeSingle();
+      const savedChat = await db.from("ai_conversations").select("id,messages").eq("user_id",user.id)
+        .eq("title","همراه رشد " + PATHS[state.path].name).order("updated_at",{ascending:false}).limit(1).maybeSingle();
       if (!savedChat.error && savedChat.data) {
         state.rastaAiConversationId = savedChat.data.id;
         state.rastaAiMessages = Array.isArray(savedChat.data.messages) ? savedChat.data.messages.filter(item => item && ["user","assistant"].includes(item.role) && typeof item.content === "string").slice(-30) : [];
