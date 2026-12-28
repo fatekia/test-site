@@ -500,7 +500,7 @@
     return '<section class="ht-rasta-ai" style="margin:22px 0;padding:18px;border:1px solid #dce5d8;border-radius:18px;background:#f8faf7">' +
       '<h3 style="margin:0 0 5px">همراه هوشمند رشد</h3>' +
       '<small style="color:#667064">برای قدم بعدی مسیرت سؤال بپرس.</small>' +
-      '<div style="margin:10px 0;padding:9px 11px;border-radius:10px;background:#f1f6f0;color:#52644d;font-size:11px;line-height:1.8">برای پاسخ‌های متناسب، دستیار از نتیجه ارزیابی‌ها، پیشرفت و محتوای منتشرشده گنجینه استفاده می‌کند. یادداشت‌های شخصی بدون اجازه جداگانه خوانده نمی‌شوند. گفت‌وگو در فضای شخصی حساب ذخیره می‌شود و متن لازم برای پاسخ به سرویس هوش مصنوعی هوشی ارسال می‌شود.</div>' +
+      '<div style="margin:10px 0;padding:9px 11px;border-radius:10px;background:#f1f6f0;color:#52644d;font-size:11px;line-height:1.8">برای پاسخ‌های متناسب، دستیار از نتیجه ارزیابی‌ها، پیشرفت و محتوای منتشرشده گنجینه استفاده می‌کند. یادداشت‌های شخصی بدون اجازه جداگانه خوانده نمی‌شوند. گفت‌وگو در فضای شخصی حساب ذخیره می‌شود و متن لازم برای پاسخ به سرویس هوش مصنوعی ارسال می‌شود.</div>' +
       '<div class="ht-rasta-ai-messages" aria-live="polite">' + messages + '</div>' +
       (state.rastaAiStatus ? '<p role="status" style="color:#805b36">' + esc(state.rastaAiStatus) + '</p>' : '') +
       '<form id="ht-rasta-ai-form" style="display:grid;gap:9px;margin-top:12px">' +
@@ -678,7 +678,7 @@
     button.disabled = true;
     button.textContent = "در حال آزمایش اتصال…";
     if (status) {
-      status.textContent = "در حال ارسال درخواست آزمایشی امن به هوشی…";
+      status.textContent = "در حال ارسال درخواست آزمایشی امن…";
       status.dataset.state = "pending";
     }
     try {
@@ -697,7 +697,7 @@
       }
       if (!data?.ok || !data?.message) throw new Error(data?.error || "پاسخ معتبر از سرویس دریافت نشد.");
       if (status) {
-        status.textContent = "اتصال برقرار است؛ پاسخ هوشی: «" + String(data.message).slice(0,240) + "»";
+        status.textContent = "اتصال برقرار است؛ پاسخ دستیار: «" + String(data.message).slice(0,240) + "»";
         status.dataset.state = "success";
       }
     } catch (error) {
@@ -730,7 +730,7 @@
       ).join("") + '</div></section>';
     }).join("");
     return '<section class="ht-admin"><div class="ht-section-title"><div><span class="ht-kicker">فضای مدیریت</span><h3>افزودن محتوای تازه</h3></div><span class="ht-admin-mark">مدیر</span></div>' +
-      '<section class="ht-hooshi-test" style="margin:18px 0;padding:16px;border:1px solid #d9e3d5;border-radius:16px;background:#f7faf6"><span class="ht-kicker">بررسی فنی · فقط مدیر</span><h3 style="margin:6px 0">آزمایش اتصال دستیار هوشمند</h3><p style="margin:0 0 12px">این آزمایش فقط یک پیام ثابت به هوشی می‌فرستد؛ از نتیجه ارزیابی، اطلاعات شخصی یا سابقه گفت‌وگو استفاده نمی‌کند و خریدی هم ثبت نمی‌شود.</p><button type="button" class="ht-primary-btn" data-ht-action="hooshi-test">آزمایش اتصال هوشی</button><p id="ht-hooshi-test-status" role="status" aria-live="polite" style="margin:12px 0 0;overflow-wrap:anywhere"></p></section>' +
+      '<section class="ht-hooshi-test" style="margin:18px 0;padding:16px;border:1px solid #d9e3d5;border-radius:16px;background:#f7faf6"><span class="ht-kicker">بررسی فنی · فقط مدیر</span><h3 style="margin:6px 0">آزمایش اتصال دستیار هوشمند</h3><p style="margin:0 0 12px">این آزمایش فقط یک پیام ثابت به سرویس هوش مصنوعی می‌فرستد؛ از نتیجه ارزیابی، اطلاعات شخصی یا سابقه گفت‌وگو استفاده نمی‌کند و خریدی هم ثبت نمی‌شود.</p><button type="button" class="ht-primary-btn" data-ht-action="hooshi-test">آزمایش اتصال</button><p id="ht-hooshi-test-status" role="status" aria-live="polite" style="margin:12px 0 0;overflow-wrap:anywhere"></p></section>' +
       '<form id="ht-admin-form" class="ht-admin-form">' +
         '<label>عنوان محتوا<input name="title" required maxlength="160"></label>' +
         '<label>نوع محتوا<select name="content_type"><option value="book">کتاب</option><option value="exercise">تمرین</option><option value="article">آموزش</option><option value="course">برنامه رشد</option><option value="movement">فعالیت</option><option value="breathing">تنفس</option><option value="audio">صوت</option></select></label>' +
