@@ -708,7 +708,7 @@
       }
     } finally {
       button.disabled = false;
-      button.textContent = "آزمایش اتصال هوشی";
+      button.textContent = "آزمایش اتصال";
     }
   }
 
