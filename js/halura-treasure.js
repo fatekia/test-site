@@ -446,7 +446,7 @@
     const otherPaths = Object.keys(PATHS).filter(key => key !== state.path).map(key =>
       '<button type="button" class="ht-path-chip" data-ht-path="' + key + '" data-path="' + key + '"><b>' + PATHS[key].name + '</b><small>' + PATHS[key].subtitle + '</small><span>ورود به گنجینه</span></button>'
     ).join("");
-    return '<section class="ht-library" data-practice-group="'+esc(state.group)+'">' +
+    return '<section class="ht-library" data-path="'+esc(state.path)+'" data-practice-group="'+esc(state.group)+'">' +
       '<div class="ht-section-title"><div><span class="ht-kicker">' + PATHS[state.path].name + '</span><h3>پیشنهادهای متناسب با ارزیابی تو</h3></div><span class="ht-count">' + fa(personalized.length) + ' عنوان</span></div>' +
       groupFilters +
       (visibleItems.length ? '<div class="ht-content-grid">' + visibleItems.map(item => renderContentCard(item,full[item.id])).join("") + '</div>' : '<div class="ht-empty"><h3>'+(personalized.length ? "در این دسته هنوز محتوایی منتشر نشده است." : (state.path==="calm" ? "با نمره‌های فعلی، محتوای منتشرشده و مرتبطی برای نمایش نداریم." : "هنوز محتوایی در این مسیر ثبت نشده."))+'</h3><p>'+(state.path==="calm" ? "محتوای نامرتبط جایگزین پیشنهادهای متناسب نمی‌شود." : "با انتشار محتوای این مسیر، عنوان‌های مرتبط اینجا نمایش داده می‌شوند.")+'</p></div>') +
@@ -605,13 +605,17 @@
             (full.content_type === "audio" && full.source_url ? '<div class="ht-resources"><a href="' + esc(safeUrl(full.source_url)) + '" target="_blank" rel="noopener noreferrer">رفتن به صفحه رسمی پادکست ↗</a></div>' : '') +
           '</div>')
       : '<div class="ht-locked-copy"><span>محتوای کامل در بسته رشد مرتبط قرار دارد.</span><small>پس از فعال‌شدن دسترسی، توضیحات و مراحل اجرا اینجا نمایش داده می‌شود.</small></div>';
-    return '<article class="ht-content-card ht-group-' + xpGroup + '">' +
+    const detailLength = [full?.summary,full?.instructions,full?.learning_objective,full?.expected_outcome,full?.recommended_when,...steps].filter(Boolean).join(" ").length;
+    const expandableDetail = full && detailLength > 650
+      ? '<div class="ht-detail-shell"><div class="ht-detail-body is-collapsed">' + detail + '</div><button type="button" class="ht-detail-toggle" data-ht-action="toggle-detail" aria-expanded="false">ادامه مطلب <span aria-hidden="true">⌄</span></button></div>'
+      : detail;
+    return '<article class="ht-content-card ht-group-' + xpGroup + '" data-path="' + esc(state.path) + '">' +
       '<div class="ht-content-top"><span class="ht-type">' + esc(TYPE_NAMES[item.content_type] || "منبع") + '</span><span class="ht-content-group">' + esc(PRACTICE_GROUPS[practiceGroupFor(item)].short) + '</span></div>' +
       '<h4>' + esc(item.title) + '</h4>' +
       (item._rastaReason ? '<p class="ht-recommendation-reason">پیشنهاد بر اساس ارزیابی: ' + esc(item._rastaReason) + '</p>' : '') +
       (full && full.creator ? '<p class="ht-creator">' + esc(full.creator) + '</p>' : '') +
       '<div class="ht-meta">' + (item.duration_minutes ? '<span>' + fa(item.duration_minutes) + ' دقیقه</span>' : '') + '<span>' + (item.difficulty==="beginner"?"مقدماتی":item.difficulty==="intermediate"?"متوسط":"پیشرفته") + '</span></div>' +
-      detail +
+      expandableDetail +
       '<div class="ht-card-actions">' +
         (full ? '<button type="button" class="ht-primary-btn" data-ht-action="complete" data-id="' + item.id + '">' + (progress?.status==="completed"?'انجام‌شده ✓':'ثبت انجام تمرین') + '</button>' + (progress?.status==="completed" ? '<span class="ht-xp-earned"><span class="ht-xp-emblem">' + XP_EMBLEM + '</span><span>+' + fa(xpValue) + ' اورا</span></span>' : '<span class="ht-xp-value"><span class="ht-xp-emblem">' + XP_EMBLEM + '</span><span>با انجام این فعالیت: ' + fa(xpValue) + ' اورا</span></span>') : '') +
       '</div>' +
@@ -856,6 +860,14 @@
       if (group) { state.group=group.dataset.htGroup || "all"; render(); return; }
       const action = event.target.closest("[data-ht-action]");
       if (!action) return;
+      if (action.dataset.htAction==="toggle-detail") {
+        const body = action.previousElementSibling;
+        const expanded = body?.classList.toggle("is-expanded");
+        body?.classList.toggle("is-collapsed",!expanded);
+        action.setAttribute("aria-expanded",String(!!expanded));
+        action.innerHTML = expanded ? 'بستن متن <span aria-hidden="true">⌃</span>' : 'ادامه مطلب <span aria-hidden="true">⌄</span>';
+        return;
+      }
       if (action.dataset.htAction==="package") return window.haluraStartTestPurchase(action.dataset.slug);
       if (action.dataset.htAction==="hooshi-test") return runAdminHooshiTest(action);
       if (action.dataset.htAction==="search") {
