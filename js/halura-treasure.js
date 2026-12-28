@@ -487,7 +487,7 @@
     const messages = state.rastaAiMessages.map(item =>
       '<div style="padding:10px 12px;border-radius:12px;margin:8px 0;background:' +
       (item.role === "assistant" ? "#f1f6f0" : "#f7f3eb") +
-      '"><b>' + (item.role === "assistant" ? "همراه رشد ${esc(PATHS[state.path].name)}" : "تو") +
+      '"><b>' + (item.role === "assistant" ? "همراه رشد " + esc(PATHS[state.path].name) : "تو") +
       '</b><p style="white-space:pre-wrap;margin:5px 0 0">' + esc(item.content) + '</p></div>'
     ).join("");
     if (!access) {
