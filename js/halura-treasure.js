@@ -301,7 +301,7 @@
       const results = await withTreasureTimeout(Promise.all([
         db.from("treasure_categories").select("id,category_key,path_key,slug,title,description,content_type,sort_order").eq("is_active",true).order("sort_order"),
         db.from("growth_content_catalog").select("id,slug,content_type,title,path_keys,tags,duration_minutes,difficulty,access_level,package_slug").eq("is_published",true).order("title"),
-        db.from("growth_content").select("id,slug,content_type,title,creator,summary,instructions,duration_minutes,difficulty,path_keys,tags,source_name,source_url,safety_note,access_level,package_slug,learning_objective,expected_outcome,recommended_when,audience_notes,steps,review_status,ai_eligible,is_published,updated_at"),
+        db.from("growth_content").select("id,slug,content_type,title,creator,summary,instructions,duration_minutes,difficulty,path_keys,tags,source_name,source_url,safety_note,access_level,package_slug,learning_objective,expected_outcome,recommended_when,audience_notes,steps,review_status,ai_eligible,is_published,updated_at,related_content_ids"),
         db.from("user_notes").select("id,path_key,title,body,note_type,is_ai_share_allowed,created_at,updated_at").is("archived_at",null).order("updated_at",{ascending:false}).limit(80),
         db.from("user_activity_progress").select("id,path_key,activity_key,activity_type,status,progress_data,content_id,completed_at,updated_at").eq("user_id",user.id).order("updated_at",{ascending:false}).limit(300),
         db.from("ai_recommendations").select("id,path_key,content_id,title,reason,status,created_at").order("created_at",{ascending:false}).limit(12),
@@ -571,6 +571,7 @@
     const xpValue = ["book","course","article","audio"].includes(item.content_type)
       ? 5 : (({daily:10,weekly:20,practical:15,reflection:10})[xpGroup] || 10);
     const resources = state.resources.filter(r => r.content_id===item.id);
+    const relatedItems = state.full.filter(candidate => candidate.id!==item.id && ((full?.related_content_ids||[]).includes(candidate.id) || (candidate.related_content_ids||[]).includes(item.id)));
     const steps = full && Array.isArray(full.steps) ? full.steps : [];
     const isBook = full && full.content_type === "book";
     const detail = full
@@ -609,12 +610,12 @@
     const expandableDetail = full && detailLength > 650
       ? '<div class="ht-detail-shell"><div class="ht-detail-body is-collapsed">' + detail + '</div><button type="button" class="ht-detail-toggle" data-ht-action="toggle-detail" aria-expanded="false">ادامه مطلب <span aria-hidden="true">⌄</span></button></div>'
       : detail;
-    return '<article class="ht-content-card ht-group-' + xpGroup + '" data-path="' + esc(state.path) + '">' +
+    return '<article id="ht-content-' + esc(item.id) + '" class="ht-content-card ht-group-' + xpGroup + '" data-content-id="' + esc(item.id) + '" data-path="' + esc(state.path) + '">' +
       '<div class="ht-content-top"><span class="ht-type">' + esc(TYPE_NAMES[item.content_type] || "منبع") + '</span><span class="ht-content-group">' + esc(PRACTICE_GROUPS[practiceGroupFor(item)].short) + '</span></div>' +
       '<h4>' + esc(item.title) + '</h4>' +
       (item._rastaReason ? '<p class="ht-recommendation-reason">پیشنهاد بر اساس ارزیابی: ' + esc(item._rastaReason) + '</p>' : '') +
       (full && full.creator ? '<p class="ht-creator">' + esc(full.creator) + '</p>' : '') +
-      '<div class="ht-meta">' + (item.duration_minutes ? '<span>' + fa(item.duration_minutes) + ' دقیقه</span>' : '') + '<span>' + (item.difficulty==="beginner"?"مقدماتی":item.difficulty==="intermediate"?"متوسط":"پیشرفته") + '</span></div>' +
+      (relatedItems.length ? '<div class="ht-related-content"><b>محتوای مکمل:</b>' + relatedItems.map(rel => '<a href="#ht-content-' + esc(rel.id) + '">' + esc(rel.title) + '</a>').join('<span class="ht-related-separator"> · </span>') + '</div>' : '') +
       expandableDetail +
       '<div class="ht-card-actions">' +
         (full ? '<button type="button" class="ht-primary-btn" data-ht-action="complete" data-id="' + item.id + '">' + (progress?.status==="completed"?'انجام‌شده ✓':'ثبت انجام تمرین') + '</button>' + (progress?.status==="completed" ? '<span class="ht-xp-earned"><span class="ht-xp-emblem">' + XP_EMBLEM + '</span><span>+' + fa(xpValue) + ' اورا</span></span>' : '<span class="ht-xp-value"><span class="ht-xp-emblem">' + XP_EMBLEM + '</span><span>با انجام این فعالیت: ' + fa(xpValue) + ' اورا</span></span>') : '') +
@@ -710,7 +711,8 @@
         '<label class="ht-wide">مراحل (هر مرحله در یک خط)<textarea name="steps" rows="4"></textarea></label>' +
         '<label class="ht-wide">نتیجه مورد انتظار<input name="expected_outcome"></label>' +
         '<label class="ht-wide">زمان مناسب پیشنهاد<textarea name="recommended_when" rows="2"></textarea></label>' +
-        '<label class="ht-wide">کلیدواژه‌ها (با ویرگول جدا کن)<input name="tags" placeholder="تمرکز، عادت، یادگیری"></label>' +
+        '<label class="ht-wide">محتوای مکمل (برای ارتباط با تمرین‌ها، چند مورد را انتخاب کن)<select name="related_content_ids" multiple size="4">' + rows.map(item=>'<option value="'+item.id+'">'+esc(PATHS[(item.path_keys||[])[0]]?.name||"") + ' · ' + esc(item.title) + '</option>').join("") + '</select></label>' +
+        '<label class="ht-wide">کلیدواژه‌ها (با ویرگول جدا کن)<input name="tags" placeholder="تمرکز، عادت، یادگیری"></label>'
         '<label>نام منبع<input name="source_name"></label><label>پیوند منبع<input name="source_url" type="url" placeholder="https://…"></label>' +
         '<label class="ht-wide">نکته ایمنی / محدودیت کاربرد<textarea name="safety_note" rows="2"></textarea></label>' +
         '<button class="ht-primary-btn ht-wide" type="submit">ذخیره به‌عنوان پیش‌نویس</button>' +
@@ -765,6 +767,7 @@
       instructions:form.elements.instructions.value.trim() || null,
       duration_minutes:duration ? Number(duration) : null,
       difficulty:form.elements.difficulty.value, path_keys:[pathKey],
+      related_content_ids:Array.from(form.elements.related_content_ids.selectedOptions).map(option=>option.value),
       tags:form.elements.tags.value.split(/[،,]/).map(x=>x.trim()).filter(Boolean),
       source_name:form.elements.source_name.value.trim() || null,
       source_url:safeUrl(form.elements.source_url.value) || null,
