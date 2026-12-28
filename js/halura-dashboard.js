@@ -123,24 +123,7 @@
             </article>`;
           }).join("")}
         </div>
-        <div class="hd-treasure-entry"><div><span class="hd-kicker">منابع و ابزارهای رشد</span><h3>گنجینه رشد هالورا</h3><p>کتاب‌ها، تمرین‌ها، آموزش‌ها و برنامه‌های متناسب با چهار مسیر؛ همراه با یادداشت‌ها و ثبت پیشرفت.</p></div><button type="button" class="btn btn-primary" onclick="window.openHaluraTreasure()">ورود به گنجینه ←</button></div>
-        <p class="hd-private-note">اطلاعات و پیشرفت این صفحه به حساب کاربری تو متصل است.</p>`;
-    } catch (error) {
-      root.innerHTML = '<div class="hd-error"><p>بارگذاری اطلاعات کامل نشد. اطلاعات حساب در پایگاه داده محفوظ است؛ می‌توانی دوباره تلاش کنی.</p><button type="button" class="btn btn-line" onclick="window.renderHaluraDashboard()">تلاش دوباره</button></div>';
-      console.error("Halura dashboard load:", error);
-    }
-  }
-
-  function openGrowthPath(key) {
-    const path = PATHS[key];
-    if (!path) return;
-    window.activeHaluraPath = key;
-    if (typeof window.selectPathTab === "function") window.selectPathTab(key);
-    const root = document.getElementById("growthPathContent");
-    if (!root) return;
-    root.innerHTML = `
-      <div class="hd-welcome hd-path-detail-head"><div><span class="hd-kicker">مسیر رشد تو</span><h2>${esc(path.name)}</h2><p>${esc(path.description)}</p></div></div>
-      <div class="hd-domain-grid">
+<div class="hd-domain-grid">
         ${path.domains.map((domain,index)=>`<article class="hd-domain-card"><span class="hd-domain-number">${fa(index+1)}</span><h3>${esc(domain[0])}</h3><p>${esc(domain[1])}</p></article>`).join("")}
       </div>
       <div class="hd-path-actions"><button type="button" class="btn btn-primary" onclick="window.startPathAssessment('${key}')">شروع ارزیابی این مسیر ←</button><button type="button" class="btn btn-line" onclick="window.openDashboard()">بازگشت به صفحه شخصی</button></div>
