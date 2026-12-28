@@ -63,8 +63,23 @@
     return data.session?.user || null;
   }
 
+  const TREASURE_PATH_KEY = "halura_treasure_active_path";
+  function saveActiveTreasurePath(pathKey) {
+    if (!PATHS[pathKey]) return;
+    try { localStorage.setItem(TREASURE_PATH_KEY, pathKey); } catch (_) {}
+  }
+  function restoreActiveTreasurePath() {
+    try {
+      const saved = localStorage.getItem(TREASURE_PATH_KEY);
+      if (PATHS[saved]) state.path = saved;
+    } catch (_) {}
+  }
+
   window.openHaluraTreasure = function(pathKey) {
-    if (PATHS[pathKey]) state.path = pathKey;
+    if (PATHS[pathKey]) {
+      state.path = pathKey;
+      saveActiveTreasurePath(pathKey);
+    }
     state.tab = "library";
     state.category = "";
     state.group = "all";
@@ -276,6 +291,7 @@
   ]);
 
   async function loadTreasure(retryAttempt=0) {
+    restoreActiveTreasurePath();
     const el = root();
     if (!el) return;
     el.innerHTML = '<div class="ht-loading">در حال آماده‌سازی گنجینه رشد هالورا…</div>';
@@ -854,7 +870,14 @@
       const tab = event.target.closest("[data-ht-tab]");
       if (tab) { state.tab=tab.dataset.htTab; render(); return; }
       const path = event.target.closest("[data-ht-path]");
-      if (path) { state.path=path.dataset.htPath; state.category=""; state.group="all"; render(); return; }
+      if (path) {
+        state.path=path.dataset.htPath;
+        saveActiveTreasurePath(state.path);
+        state.category="";
+        state.group="all";
+        render();
+        return;
+      }
       const group = event.target.closest("[data-ht-group]");
       if (group) { state.group=group.dataset.htGroup || "all"; render(); return; }
       const action = event.target.closest("[data-ht-action]");
