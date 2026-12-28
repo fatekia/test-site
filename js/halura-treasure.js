@@ -375,7 +375,7 @@
     const tabs = [
       ["library","تمرین‌ها و برنامه‌ها","library"],
       ["media","کتاب‌ها و پادکست‌ها","book-open"],
-      ...(state.path === "calm" ? [["companion","همراه هوشمند","message-circle-heart"]] : []),
+      ["companion","همراه هوشمند","message-circle-heart"],
       ["notes","دفتر من","notebook-pen"]
     ];
     if (state.isAdmin) tabs.push(["admin","مدیریت محتوا","settings"]);
@@ -470,29 +470,30 @@
       '</section>';
   }
 
-  function hasVerifiedRastaAccess() {
+  function hasVerifiedCompanionAccess(pathKey=state.path) {
+    if (!PATHS[pathKey]) return false;
     if (state.isAdmin && state.packages.some(pkg =>
-      (pkg.path_keys || []).includes("calm") && packageTestActive(pkg.slug)
+      (pkg.path_keys || []).includes(pathKey) && packageTestActive(pkg.slug)
     )) return true;
-    const entitlement = activeEntitlementForPath("calm");
+    const entitlement = activeEntitlementForPath(pathKey);
     if (!entitlement) return false;
     return state.paymentRecords.some(row =>
       row.package_id === entitlement.package_id && row.status === "paid" && !!row.verified_at
     );
   }
 
-  function renderRastaCompanion() {
-    const access = hasVerifiedRastaAccess();
+  function renderGrowthCompanion() {
+    const access = hasVerifiedCompanionAccess(state.path);
     const messages = state.rastaAiMessages.map(item =>
       '<div style="padding:10px 12px;border-radius:12px;margin:8px 0;background:' +
       (item.role === "assistant" ? "#f1f6f0" : "#f7f3eb") +
-      '"><b>' + (item.role === "assistant" ? "همراه رشد رستا" : "تو") +
+      '"><b>' + (item.role === "assistant" ? "همراه رشد ${esc(PATHS[state.path].name)}" : "تو") +
       '</b><p style="white-space:pre-wrap;margin:5px 0 0">' + esc(item.content) + '</p></div>'
     ).join("");
     if (!access) {
       return '<section class="ht-rasta-ai" style="margin:22px 0;padding:18px;border:1px solid #dce5d8;border-radius:18px;background:#f8faf7">' +
         '<h3 style="margin:0 0 5px">همراه هوشمند رشد</h3>' +
-        '<small style="color:#667064">با خرید گنجینه رستا فعال می‌شود.</small>' +
+        '<small style="color:#667064">با دسترسی معتبر به گنجینه ' + esc(PATHS[state.path].name) + ' فعال می‌شود.</small>' +
         '</section>';
     }
     return '<section class="ht-rasta-ai" style="margin:22px 0;padding:18px;border:1px solid #dce5d8;border-radius:18px;background:#f8faf7">' +
@@ -507,9 +508,9 @@
       '</section>';
   }
 
-  async function sendRastaAiMessage(form) {
-    if (!hasVerifiedRastaAccess()) {
-      state.rastaAiStatus = "برای استفاده از همراه هوشمند، دسترسی بسته رستا لازم است.";
+  async function sendGrowthAiMessage(form) {
+    if (!hasVerifiedCompanionAccess(state.path)) {
+      state.rastaAiStatus = "برای استفاده از همراه هوشمند، دسترسی معتبر به گنجینه " + PATHS[state.path].name + " لازم است.";
       render();
       return;
     }
@@ -520,9 +521,13 @@
     state.rastaAiStatus = "";
     render();
     try {
-      const body = {message, test_mode: state.isAdmin && state.packages.some(pkg =>
-        (pkg.path_keys || []).includes("calm") && packageTestActive(pkg.slug)
-      )};
+      const body = {
+        message,
+        path_key:state.path,
+        test_mode: state.isAdmin && state.packages.some(pkg =>
+          (pkg.path_keys || []).includes(state.path) && packageTestActive(pkg.slug)
+        )
+      };
       const {data,error} = await db.functions.invoke("halura-rasta-companion",{body});
       if (error) throw error;
       if (!data || !data.reply) throw new Error(data?.error || "پاسخ معتبری از دستیار دریافت نشد.");
@@ -921,7 +926,7 @@
     });
     el.addEventListener("submit", async event => {
       if (event.target.id==="ht-note-form") { event.preventDefault(); await saveNote(event.target); }
-      if (event.target.id==="ht-rasta-ai-form") { event.preventDefault(); await sendRastaAiMessage(event.target); }
+      if (event.target.id==="ht-rasta-ai-form") { event.preventDefault(); await sendGrowthAiMessage(event.target); }
       if (event.target.id==="ht-admin-form") { event.preventDefault(); await createContent(event.target); }
     });
   }
