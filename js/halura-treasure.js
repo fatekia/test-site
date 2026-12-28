@@ -692,18 +692,29 @@
 
   function renderAdmin() {
     const rows = state.full.slice().sort((a,b)=>String(b.updated_at||"").localeCompare(String(a.updated_at||"")));
-    const options = state.categories.filter(c=>c.path_key==="calm");
+    const adminGroups = Object.keys(PATHS).map(pathKey => {
+      const items = rows.filter(item => (item.path_keys||[]).includes(pathKey));
+      if (!items.length) return "";
+      return '<section class="ht-admin-path-group" data-admin-group="' + pathKey + '"><div class="ht-section-title"><div><span class="ht-kicker">' + esc(PATHS[pathKey].name) + '</span><h3>' + esc(PATHS[pathKey].name) + ' · ' + fa(items.length) + ' محتوا</h3></div></div><div class="ht-admin-list">' + items.map(item =>
+        '<article class="ht-admin-row" data-admin-search="' + esc([item.title,item.summary,item.creator,(item.tags||[]).join(" "),item.source_name].filter(Boolean).join(" ").toLowerCase()) + '"><div class="ht-admin-row-main"><b>' + esc(item.title) + '</b><small>' + esc(TYPE_NAMES[item.content_type]||"محتوا") + '</small></div>' +
+        '<details class="ht-admin-preview"><summary>جزئیات محتوا</summary>' +
+        (item.summary ? '<p><b>خلاصه:</b> ' + esc(item.summary) + '</p>' : '') +
+        (item.learning_objective ? '<p><b>هدف یادگیری:</b> ' + esc(item.learning_objective) + '</p>' : '') +
+        (item.instructions ? '<p><b>روش اجرا:</b> ' + esc(item.instructions) + '</p>' : '') +
+        ((item.steps||[]).length ? '<b>مراحل:</b><ol>' + item.steps.map(step=>'<li>' + esc(step) + '</li>').join("") + '</ol>' : '') +
+        (item.expected_outcome ? '<p><b>نتیجه مورد انتظار:</b> ' + esc(item.expected_outcome) + '</p>' : '') +
+        (item.source_name ? '<p><b>منبع:</b> ' + esc(item.source_name) + (safeUrl(item.source_url) ? ' · <a href="' + esc(safeUrl(item.source_url)) + '" target="_blank" rel="noopener noreferrer">مشاهده مرجع</a>' : '') + '</p>' : '') +
+        '</details><div class="ht-admin-actions"><button type="button" data-ht-action="archive" data-id="' + item.id + '">بایگانی</button></div></article>'
+      ).join("") + '</div></section>';
+    }).join("");
     return '<section class="ht-admin"><div class="ht-section-title"><div><span class="ht-kicker">فضای مدیریت</span><h3>افزودن محتوای تازه</h3></div><span class="ht-admin-mark">مدیر</span></div>' +
       '<section class="ht-hooshi-test" style="margin:18px 0;padding:16px;border:1px solid #d9e3d5;border-radius:16px;background:#f7faf6"><span class="ht-kicker">بررسی فنی · فقط مدیر</span><h3 style="margin:6px 0">آزمایش اتصال دستیار هوشمند</h3><p style="margin:0 0 12px">این آزمایش فقط یک پیام ثابت به هوشی می‌فرستد؛ از نتیجه ارزیابی، اطلاعات شخصی یا سابقه گفت‌وگو استفاده نمی‌کند و خریدی هم ثبت نمی‌شود.</p><button type="button" class="ht-primary-btn" data-ht-action="hooshi-test">آزمایش اتصال هوشی</button><p id="ht-hooshi-test-status" role="status" aria-live="polite" style="margin:12px 0 0;overflow-wrap:anywhere"></p></section>' +
-      '<p class="ht-admin-note">محتوای تازه ابتدا پیش‌نویس می‌ماند. پس از بررسی می‌توانی آن را منتشر کنی و در صورت تأیید کیفیت، برای استفاده دستیار هم مجاز کنی.</p>' +
       '<form id="ht-admin-form" class="ht-admin-form">' +
         '<label>عنوان محتوا<input name="title" required maxlength="160"></label>' +
         '<label>نوع محتوا<select name="content_type"><option value="book">کتاب</option><option value="exercise">تمرین</option><option value="article">آموزش</option><option value="course">برنامه رشد</option><option value="movement">فعالیت</option><option value="breathing">تنفس</option><option value="audio">صوت</option></select></label>' +
         '<label>مسیر<select name="path_key">' + Object.keys(PATHS).map(k=>'<option value="'+k+'">'+PATHS[k].name+'</option>').join("") + '</select></label>' +
         '<label>دسته‌بندی<select name="category_id">' + state.categories.map(c=>'<option data-path="'+c.path_key+'" data-slug="'+c.slug+'" value="'+c.id+'">'+esc(PATHS[c.path_key]?.name||"")+' · '+esc(c.title)+'</option>').join("") + '</select></label>' +
         '<label>نویسنده / پدیدآورنده<input name="creator" maxlength="160"></label>' +
-        '<label>مدت زمان (دقیقه)<input name="duration" type="number" min="1" max="240"></label>' +
-        '<label>سطح<select name="difficulty"><option value="beginner">مقدماتی</option><option value="intermediate">متوسط</option><option value="advanced">پیشرفته</option></select></label>' +
         '<label>دسترسی<select name="access_level"><option value="paid">بسته پولی</option><option value="free">رایگان</option></select></label>' +
         '<label class="ht-wide">خلاصه محتوا<textarea name="summary" rows="3" required maxlength="3000"></textarea></label>' +
         '<label class="ht-wide">هدف یادگیری<textarea name="learning_objective" rows="2"></textarea></label>' +
@@ -711,28 +722,15 @@
         '<label class="ht-wide">مراحل (هر مرحله در یک خط)<textarea name="steps" rows="4"></textarea></label>' +
         '<label class="ht-wide">نتیجه مورد انتظار<input name="expected_outcome"></label>' +
         '<label class="ht-wide">زمان مناسب پیشنهاد<textarea name="recommended_when" rows="2"></textarea></label>' +
-        '<label class="ht-wide">محتوای مکمل (برای ارتباط با تمرین‌ها، چند مورد را انتخاب کن)<select name="related_content_ids" multiple size="4">' + rows.map(item=>'<option value="'+item.id+'">'+esc(PATHS[(item.path_keys||[])[0]]?.name||"") + ' · ' + esc(item.title) + '</option>').join("") + '</select></label>' +
-        '<label class="ht-wide">کلیدواژه‌ها (با ویرگول جدا کن)<input name="tags" placeholder="تمرکز، عادت، یادگیری"></label>'
+        '<label class="ht-wide">محتوای مکمل (برای ارتباط با تمرین‌ها، چند مورد را انتخاب کن)<select name="related_content_ids" multiple size="4">' + rows.map(item=>'<option value="'+item.id+'">'+esc(PATHS[(item.path_keys||[])[0]]?.name||"")+' · '+esc(item.title)+'</option>').join("") + '</select></label>' +
+        '<label class="ht-wide">کلیدواژه‌ها (با ویرگول جدا کن)<input name="tags" placeholder="تمرکز، عادت، یادگیری"></label>' +
         '<label>نام منبع<input name="source_name"></label><label>پیوند منبع<input name="source_url" type="url" placeholder="https://…"></label>' +
         '<label class="ht-wide">نکته ایمنی / محدودیت کاربرد<textarea name="safety_note" rows="2"></textarea></label>' +
-        '<button class="ht-primary-btn ht-wide" type="submit">ذخیره به‌عنوان پیش‌نویس</button>' +
+        '<button class="ht-primary-btn ht-wide" type="submit">ثبت محتوا</button>' +
       '</form>' +
-      '<div class="ht-section-title"><div><span class="ht-kicker">بازبینی محتوا</span><h3>محتواهای ثبت‌شده (' + fa(rows.length) + ')</h3></div></div>' +
-      '<div class="ht-admin-list">' + rows.map(item =>
-        '<article class="ht-admin-row"><div class="ht-admin-row-main"><b>' + esc(item.title) + '</b><small>' + esc((item.path_keys||[]).map(k=>PATHS[k]?.name||k).join("، ")) + ' · ' + esc(item.review_status) + '</small></div>' +
-        '<details class="ht-admin-preview"><summary>مشاهده پیش‌نویس و جزئیات</summary>' +
-        (item.summary ? '<p><b>خلاصه:</b> ' + esc(item.summary) + '</p>' : '') +
-        (item.learning_objective ? '<p><b>هدف یادگیری:</b> ' + esc(item.learning_objective) + '</p>' : '') +
-        (item.instructions ? '<p><b>روش اجرا:</b> ' + esc(item.instructions) + '</p>' : '') +
-        ((item.steps||[]).length ? '<b>نگاه تخصصی و مراحل:</b><ol>' + item.steps.map(step=>'<li>' + esc(step) + '</li>').join("") + '</ol>' : '') +
-        (item.expected_outcome ? '<p><b>نتیجه مورد انتظار:</b> ' + esc(item.expected_outcome) + '</p>' : '') +
-        (item.recommended_when ? '<p><b>زمان پیشنهاد:</b> ' + esc(item.recommended_when) + '</p>' : '') +
-        (item.safety_note ? '<p class="ht-safety"><b>نکته ایمنی:</b> ' + esc(item.safety_note) + '</p>' : '') +
-        (item.source_name ? '<p><b>منبع:</b> ' + esc(item.source_name) + (safeUrl(item.source_url) ? ' · <a href="' + esc(safeUrl(item.source_url)) + '" target="_blank" rel="noopener noreferrer">مشاهده مرجع</a>' : '') + '</p>' : '') +
-        '</details>' +
-        '<label class="ht-ai-toggle"><input type="checkbox" data-ht-ai="' + item.id + '" ' + (item.ai_eligible?'checked':'') + '> اجازه استفاده دستیار</label>' +
-        '<div class="ht-admin-actions"><button type="button" data-ht-action="approve" data-id="' + item.id + '">تأیید و انتشار</button><button type="button" data-ht-action="archive" data-id="' + item.id + '">بایگانی</button></div></article>'
-      ).join("") + '</div></section>';
+      '<div class="ht-section-title"><div><span class="ht-kicker">کتابخانه محتوا</span><h3>محتواهای ثبت‌شده (' + fa(rows.length) + ')</h3></div></div>' +
+      '<label class="ht-admin-search">جست‌وجوی محتوا<input type="search" id="ht-admin-search" placeholder="عنوان، کلمه‌ای از متن، نویسنده یا کلیدواژه…"></label>' +
+      '<div id="ht-admin-groups">' + adminGroups + '<p class="ht-admin-no-results" hidden>محتوایی با این عبارت پیدا نشد.</p></div></section>';
   }
 
   async function saveNote(form) {
@@ -757,7 +755,6 @@
     const title = form.elements.title.value.trim();
     const pathKey = form.elements.path_key.value;
     const type = form.elements.content_type.value;
-    const duration = form.elements.duration.value;
     const steps = form.elements.steps.value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
     const slug = "content-" + (window.crypto?.randomUUID ? window.crypto.randomUUID().slice(0,12) : Date.now().toString(36));
     const packageSlug = pathKey==="calm" ? "rasta-growth-plan" : "halura-growth-toolkit";
@@ -765,18 +762,17 @@
       slug, content_type:type, title, creator:form.elements.creator.value.trim() || null,
       summary:form.elements.summary.value.trim(),
       instructions:form.elements.instructions.value.trim() || null,
-      duration_minutes:duration ? Number(duration) : null,
-      difficulty:form.elements.difficulty.value, path_keys:[pathKey],
+      path_keys:[pathKey],
       related_content_ids:Array.from(form.elements.related_content_ids.selectedOptions).map(option=>option.value),
       tags:form.elements.tags.value.split(/[،,]/).map(x=>x.trim()).filter(Boolean),
       source_name:form.elements.source_name.value.trim() || null,
       source_url:safeUrl(form.elements.source_url.value) || null,
       safety_note:form.elements.safety_note.value.trim() || null,
-      is_published:false, access_level:form.elements.access_level.value, package_slug:packageSlug,
+      is_published:true, access_level:form.elements.access_level.value, package_slug:packageSlug,
       learning_objective:form.elements.learning_objective.value.trim() || null,
       expected_outcome:form.elements.expected_outcome.value.trim() || null,
       recommended_when:form.elements.recommended_when.value.trim() || null,
-      steps, review_status:"draft", ai_eligible:false
+      steps, review_status:"approved", ai_eligible:false
     };
     const {data,error} = await db.from("growth_content").insert(payload).select("id").single();
     if (error) { alert("ثبت محتوا انجام نشد؛ دسترسی مدیریت را بررسی کن."); console.error(error); return; }
@@ -879,6 +875,22 @@
       }
       if (action.dataset.htAction==="complete") return markComplete(action.dataset.id);
       if (["approve","archive","delete-note"].includes(action.dataset.htAction)) return adminAction(action.dataset.htAction,action.dataset.id,action);
+    });
+    el.addEventListener("input", event => {
+      if (event.target.id==="ht-admin-search") {
+        const query = event.target.value.trim().toLocaleLowerCase();
+        let visible = 0;
+        el.querySelectorAll(".ht-admin-row[data-admin-search]").forEach(row => {
+          const show = !query || row.dataset.adminSearch.includes(query);
+          row.hidden = !show;
+          if (show) visible++;
+        });
+        el.querySelectorAll("[data-admin-group]").forEach(group => {
+          group.hidden = !group.querySelector(".ht-admin-row:not([hidden])");
+        });
+        const empty = el.querySelector(".ht-admin-no-results");
+        if (empty) empty.hidden = visible>0;
+      }
     });
     el.addEventListener("change", event => {
       if (event.target.id==="ht-category") { state.category=event.target.value; render(); }
