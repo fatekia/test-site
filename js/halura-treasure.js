@@ -425,7 +425,7 @@
   function renderTab() {
     if (state.tab==="notes") return renderJournal();
     if (state.tab==="media") return renderMediaShelf();
-    if (state.tab==="companion" && state.path==="calm") return renderRastaCompanion();
+    if (state.tab==="companion") return renderGrowthCompanion();
     if (state.tab==="admin" && state.isAdmin) return renderAdmin();
     return renderLibrary();
   }
