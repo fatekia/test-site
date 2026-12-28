@@ -275,9 +275,9 @@
 
 /* Practice text: larger, darker and confidently weighted for comfortable reading. */
 #screen-treasure .ht-content-card h4{font-size:1.12rem;font-weight:800;line-height:1.8}
-#screen-treasure .ht-content-detail{font-size:1rem;font-weight:600;line-height:2.05;color:#37372f}
+#screen-treasure .ht-content-detail{font-size:1rem;font-weight:700;line-height:2.05;color:#37372f}
 #screen-treasure .ht-content-detail p,
-#screen-treasure .ht-content-detail li{font-size:1rem;font-weight:600;line-height:2.05;color:#37372f}
+#screen-treasure .ht-content-detail li{font-size:1rem;font-weight:700;line-height:2.05;color:#37372f}
 #screen-treasure .ht-content-detail b,
 #screen-treasure .ht-content-detail strong{font-weight:850;color:#292a25}
 #screen-treasure .ht-content-detail ol{padding-inline-start:24px}
@@ -312,7 +312,7 @@
 #screen-treasure .ht-content-card[data-path="work"]{--ht-path-accent:#56859a;--ht-path-soft:#e5eff2;--ht-path-ink:#416b7d;--ht-path-border:#cddfe5}
 #screen-treasure .ht-library[data-path] .ht-section-title .ht-kicker{color:var(--ht-path-ink)}
 #screen-treasure .ht-library[data-path] .ht-count{background:var(--ht-path-soft);color:var(--ht-path-ink);border-color:var(--ht-path-border)}
-#screen-treasure .ht-content-card[data-path]{border-color:var(--ht-path-border)}
+#screen-treasure .ht-content-card[data-path]{border-color:var(--ht-path-border);background:color-mix(in srgb,var(--ht-path-soft) 38%,#fffdf8)}
 #screen-treasure .ht-content-card[data-path] .ht-type,
 #screen-treasure .ht-content-card[data-path] .ht-content-group{color:var(--ht-path-ink)}
 #screen-treasure .ht-content-card[data-path] .ht-primary-btn{background:var(--ht-path-accent);border-color:var(--ht-path-accent);color:#fff}
