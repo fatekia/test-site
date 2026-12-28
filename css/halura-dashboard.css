@@ -160,3 +160,15 @@
 .hd-card-cta span{font-size:1.15rem;transition:transform .18s ease}
 .hd-path-card[role="link"]:hover .hd-card-cta span{transform:translateX(-3px)}
 @media(max-width:680px){.hd-card-cta{margin-top:14px;padding:13px 14px;font-size:.84rem}}
+
+
+/* Path-specific identity colors for the dashboard cards and their entry cues. */
+.hd-path-card[data-path="calm"]{--hd-path-accent:#c77a3b;--hd-path-soft:#f5e8da;--hd-path-ring:rgba(199,122,59,.18)}
+.hd-path-card[data-path="self"]{--hd-path-accent:#8063a8;--hd-path-soft:#eee7f5;--hd-path-ring:rgba(128,99,168,.17)}
+.hd-path-card[data-path="rel"]{--hd-path-accent:#b96f82;--hd-path-soft:#f5e7eb;--hd-path-ring:rgba(185,111,130,.17)}
+.hd-path-card[data-path="work"]{--hd-path-accent:#56859a;--hd-path-soft:#e5eff2;--hd-path-ring:rgba(86,133,154,.17)}
+.hd-path-card[data-path] .hd-path-dot{background:var(--hd-path-accent);box-shadow:0 0 0 4px var(--hd-path-ring)}
+.hd-path-card[data-path] .hd-progress span{background:var(--hd-path-accent)}
+.hd-path-card[data-path] .hd-card-cta{background:var(--hd-path-soft);color:var(--hd-path-accent)}
+.hd-path-card[data-path]:hover{border-color:color-mix(in srgb,var(--hd-path-accent) 48%,transparent);box-shadow:0 8px 22px var(--hd-path-ring)}
+.hd-path-card[data-path]:focus-visible{outline-color:var(--hd-path-accent)}
