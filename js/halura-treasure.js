@@ -35,6 +35,21 @@
     busy:false
   };
   const root = () => document.getElementById("treasureContent");
+  function renderSteps(steps) {
+    if (!Array.isArray(steps) || !steps.length) return "";
+    const rows = steps.map(step => {
+      if (step && typeof step === "object" && !Array.isArray(step)) {
+        const title = step.title || step.label || step.name || "";
+        const description = step.description || step.detail || step.text || step.content || "";
+        const extra = Object.entries(step).filter(([key, value]) => !["title","label","name","description","detail","text","content","id","order"].includes(key) && ["string","number"].includes(typeof value)).map(([, value]) => String(value)).filter(Boolean);
+        const body = description || extra.join(" · ");
+        if (!title && !body) return "";
+        return "<li>" + (title ? "<b>" + esc(title) + "</b>" : "") + (body ? "<p>" + esc(body) + "</p>" : "") + "</li>";
+      }
+      return step == null || step === "" ? "" : "<li>" + esc(step) + "</li>";
+    }).filter(Boolean);
+    return rows.length ? '<ol class="ht-content-steps">' + rows.join("") + "</ol>" : "";
+  }
   const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   }[ch]));
@@ -698,7 +713,7 @@
             '</section>' +
             '<section class="ht-book-section"><h5>تمرین کاربردی</h5>' +
               (full.instructions ? '<p>' + esc(full.instructions) + '</p>' : '') +
-              (steps.length ? '<ol>' + steps.map(step => '<li>' + esc(step) + '</li>').join("") + '</ol>' : '') +
+              renderSteps(steps) +
               (full.expected_outcome ? '<p class="ht-book-outcome"><b>دستاورد این تمرین:</b> ' + esc(full.expected_outcome) + '</p>' : '') +
             '</section>' +
             '<section class="ht-book-audio"><div><h5>شنیدن خلاصه</h5><p>نسخه صوتی اختصاصی هالورا در حال آماده‌سازی است.</p></div><span>به‌زودی</span></section>' +
@@ -710,7 +725,7 @@
             (full.learning_objective ? '<p><b>هدف یادگیری:</b> ' + esc(full.learning_objective) + '</p>' : '') +
             (full.summary ? '<p>' + esc(full.summary) + '</p>' : '') +
             (full.instructions ? '<p><b>روش اجرا:</b><br>' + esc(full.instructions) + '</p>' : '') +
-            (steps.length ? '<ol>' + steps.map(step => '<li>' + esc(step) + '</li>').join("") + '</ol>' : '') +
+              renderSteps(steps) +
             (full.expected_outcome ? '<p><b>نتیجه مورد انتظار:</b> ' + esc(full.expected_outcome) + '</p>' : '') +
             (full.recommended_when ? '<p><b>زمان مناسب:</b> ' + esc(full.recommended_when) + '</p>' : '') +
             (full.safety_note ? '<p class="ht-safety"><b>نکته:</b> ' + esc(full.safety_note) + '</p>' : '') +
@@ -817,7 +832,7 @@
         (item.summary ? '<p><b>خلاصه:</b> ' + esc(item.summary) + '</p>' : '') +
         (item.learning_objective ? '<p><b>هدف یادگیری:</b> ' + esc(item.learning_objective) + '</p>' : '') +
         (item.instructions ? '<p><b>روش اجرا:</b> ' + esc(item.instructions) + '</p>' : '') +
-        ((item.steps||[]).length ? '<b>مراحل:</b><ol>' + item.steps.map(step=>'<li>' + esc(step) + '</li>').join("") + '</ol>' : '') +
+        (item.steps&&item.steps.length ? '<b>مراحل:</b>' + renderSteps(item.steps) : '') +
         (item.expected_outcome ? '<p><b>نتیجه مورد انتظار:</b> ' + esc(item.expected_outcome) + '</p>' : '') +
         (item.source_name ? '<p><b>منبع:</b> ' + esc(item.source_name) + (safeUrl(item.source_url) ? ' · <a href="' + esc(safeUrl(item.source_url)) + '" target="_blank" rel="noopener noreferrer">مشاهده مرجع</a>' : '') + '</p>' : '') +
         '</details><div class="ht-admin-actions"><button type="button" data-ht-action="archive" data-id="' + item.id + '">بایگانی</button></div></article>'
