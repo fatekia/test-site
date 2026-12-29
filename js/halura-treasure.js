@@ -30,7 +30,7 @@
   const state = {
     user:null, isAdmin:false, tab:"library", path:"calm", category:"", group:"all",
     query:"", categories:[], catalog:[], full:[], notes:[], progress:[],
-    recommendations:[], categoryLinks:[], resources:[], packages:[], entitlements:[], paymentRecords:[], rastaScores:{},
+    recommendations:[], categoryLinks:[], resources:[], packages:[], entitlements:[], paymentRecords:[], assessmentScores:{calm:{},self:{},rel:{},work:{}},
     rastaAiConversationId:null, rastaAiMessages:[], rastaAiBusy:false, rastaAiStatus:"",
     busy:false
   };
@@ -331,10 +331,7 @@
       state.full = results[2].data || [];
       state.notes = results[3].data || [];
       state.progress = results[4].data || [];
-      state.rastaScores = state.progress
-        .filter(row => row.path_key==="calm" && row.activity_type==="assessment" && row.status==="completed" && String(row.activity_key||"").startsWith("rasta:"))
-        .sort((a,b)=>new Date(b.updated_at||0)-new Date(a.updated_at||0))
-        .reduce((latest,row)=>{ const key=String(row.activity_key).slice(6); if(!latest[key]) latest[key]=Math.max(0,Math.min(100,Number(row.progress_data?.pct)||0)); return latest; },{});
+      state.assessmentScores = assessmentScoresByPath(state.progress);
       state.recommendations = results[5].data || [];
       state.isAdmin = !results[6].error && !!results[6].data;
       state.categoryLinks = results[7].error ? [] : (results[7].data || []);
@@ -447,7 +444,7 @@
     const allFull = fullById();
     const full = Object.fromEntries(state.catalog.filter(item => (item.path_keys || []).includes(state.path) && canAccessContent(item)).map(item => [item.id,allFull[item.id]]).filter(entry => !!entry[1]));
     const filtered = state.catalog.filter(item => (item.path_keys || []).includes(state.path) && !["book","audio"].includes(item.content_type));
-    const personalized = state.path==="calm" ? recommendedRastaContent(filtered,state.rastaScores) : filtered;
+    const personalized = recommendedContent(filtered,state.path,state.assessmentScores?.[state.path]||{});
     const grouped = personalized.map(item => ({item,group:practiceGroupFor(item)}));
     const visibleItems = state.group==="all" ? personalized : grouped.filter(entry=>entry.group===state.group).map(entry=>entry.item);
     const groupCounts = Object.keys(PRACTICE_GROUPS).reduce((counts,key)=>{counts[key]=grouped.filter(entry=>entry.group===key).length;return counts;},{});
@@ -461,7 +458,7 @@
     return '<section class="ht-library" data-path="'+esc(state.path)+'" data-practice-group="'+esc(state.group)+'">' +
       '<div class="ht-section-title"><div><span class="ht-kicker">' + PATHS[state.path].name + '</span><h3>پیشنهادهای متناسب با ارزیابی تو</h3></div><span class="ht-count">' + fa(personalized.length) + ' عنوان</span></div>' +
       groupFilters +
-      (visibleItems.length ? '<div class="ht-content-grid">' + visibleItems.map(item => renderContentCard(item,full[item.id])).join("") + '</div>' : '<div class="ht-empty"><h3>'+(personalized.length ? "در این دسته هنوز محتوایی منتشر نشده است." : (state.path==="calm" ? "با نمره‌های فعلی، محتوای منتشرشده و مرتبطی برای نمایش نداریم." : "هنوز محتوایی در این مسیر ثبت نشده."))+'</h3><p>'+(state.path==="calm" ? "محتوای نامرتبط جایگزین پیشنهادهای متناسب نمی‌شود." : "با انتشار محتوای این مسیر، عنوان‌های مرتبط اینجا نمایش داده می‌شوند.")+'</p></div>') +
+      (visibleItems.length ? '<div class="ht-content-grid">' + visibleItems.map(item => renderContentCard(item,full[item.id])).join("") + '</div>' : '<div class="ht-empty"><h3>'+(personalized.length ? "در این دسته هنوز محتوایی منتشر نشده است." : "برای این مسیر هنوز ارزیابی نسخه جدید تکمیل نشده یا تمرین منتشرشده‌ای با شاخص‌های نیازمند توجه تو تطبیق ندارد.")+'</h3><p>'+"محتوای نامرتبط به‌عنوان پیشنهاد شخصی‌سازی‌شده نمایش داده نمی‌شود."+'</p></div>') +
       '<section class="ht-other-paths"><div class="ht-section-title"><div><span class="ht-kicker">ادامه مسیر رشد</span><h3>گنجینه‌های دیگر هالورا</h3></div></div><div class="ht-path-switch">' + otherPaths + '</div></section>' +
       '</section>';
   }
@@ -546,40 +543,79 @@
     }
   }
 
-  // Rasta recommendations are driven by completed assessment scores.
-  // Scores below 34 do not trigger exercises; 34-66 show foundational items; 67+ prioritize additional support.
-  const RASTA_CONTENT_RULES = {
-    "program-calm-five-day-rhythm": [{section:"balance",min:34,reason:"برای بازبینی ریتم روزانه و انتخاب یک تغییر کوچک"},{section:"habits",min:34,reason:"برای ساخت عادت‌های کوچک و قابل‌تداوم"}],
-    "rasta-care-pressure-map": [{section:"balance",min:34,reason:"برای شناسایی سرچشمه‌های فشار در زندگی روزمره"}],
-    "rasta-care-thoughts-reality": [{section:"care",min:34,reason:"برای بررسی منصفانه‌تر افکار درگیرکننده"}],
-    "rasta-care-emotion-pause": [{section:"care",min:34,reason:"برای شناخت احساس و نیاز پیش از واکنش"}],
-    "rasta-care-boundaries": [{section:"balance",min:67,reason:"برای تنظیم درخواست‌ها متناسب با ظرفیت روزانه"}],
-    "rasta-care-stepwise-problem-solving": [{section:"balance",min:67,reason:"برای تبدیل فشارهای پراکنده به یک اقدام روشن"}],
-    "article-habit-basics": [{section:"habits",min:34,reason:"برای ساخت و تثبیت عادت‌های کوچک"}],
-    "exercise-energy-log": [{section:"habits",min:67,reason:"برای مشاهده و پیگیری الگوی عادت‌ها"},{section:"energy",min:34,reason:"برای شناخت تغییرات انرژی روزانه"}],
-    "book-rest-art": [{section:"energy",min:34,reason:"برای شناخت روش‌های استراحت و بازیابی"}],
-    "breath-natural-pause": [{section:"energy",min:34,reason:"برای ایجاد یک مکث کوتاه و بدون فشار"}],
-    "breath-soft-exhale": [{section:"energy",min:67,reason:"برای توجه آرام به روند طبیعی بازدم"}],
-    "move-gentle-walk": [{section:"energy",min:67,reason:"برای افزودن وقفه حرکتی متناسب به روز"}],
-    "move-shoulder-release": [{section:"energy",min:67,reason:"برای یک وقفه حرکتی بسیار ملایم"}]
+  // Version-2 indicator-driven recommendations for all four Halura paths.
+  // A content item is eligible only when its explicit target indicator needs attention.
+  const CONTENT_TARGETS = {
+    "program-calm-five-day-rhythm":["calm_balance_time_for_self","calm_balance_prioritization","calm_balance_realistic_planning","calm_habits_habit_consistency"],
+    "rasta-care-pressure-map":["calm_balance_realistic_planning","calm_care_identify_needs"],
+    "rasta-care-thoughts-reality":["calm_care_self_kindness"],
+    "rasta-care-emotion-pause":["calm_care_identify_needs","calm_care_notice_needs"],
+    "rasta-care-boundaries":["calm_care_express_limits","calm_balance_protect_time"],
+    "rasta-care-stepwise-problem-solving":["calm_balance_prioritization","calm_balance_adapt_schedule"],
+    "article-habit-basics":["calm_habits_habit_consistency","calm_habits_habit_restart"],
+    "exercise-energy-log":["calm_energy_energy_awareness","calm_energy_respond_to_fatigue"],
+    "breath-natural-pause":["calm_energy_recovery_breaks"],
+    "breath-soft-exhale":["calm_energy_recovery_breaks","calm_energy_respond_to_fatigue"],
+    "move-gentle-walk":["calm_energy_recovery_breaks"],
+    "move-shoulder-release":["calm_energy_recovery_breaks"],
+    "deepa-character-strengths-helsinki":["self_strengths_recognize_strengths","self_strengths_choose_growth_area"],
+    "deepa-evidence-based-self-reflection":["self_thinking_check_evidence","self_thinking_update_beliefs"],
+    "deepa-kind-self-talk-reset":["self_awareness_name_emotions","self_awareness_express_emotions"],
+    "deepa-life-space-map":["self_values_name_values","self_values_own_vs_others"],
+    "deepa-personal-identity-wheel":["self_values_name_values","self_values_value_priority"],
+    "deepa-strengths-mirror-feedback":["self_strengths_recognize_strengths","self_strengths_strength_interest_distinction"],
+    "deepa-three-night-sentences":["self_awareness_name_emotions","self_awareness_emotion_needs"],
+    "deepa-what-matters-to-me":["self_values_name_values","self_values_value_alignment"],
+    "exercise-values":["self_values_name_values","self_values_value_priority"],
+    "exercise-active-listening":["rel_listening_listen_without_preparing","rel_listening_understand_message"],
+    "exercise-reflection-dialogue":["rel_listening_understand_message","rel_listening_clarifying_questions"],
+    "mehrana-conflict-perspective-reset":["rel_conflict_stay_with_issue","rel_empathy_perspective_taking"],
+    "mehrana-gratitude-letter-connection":["rel_empathy_validate_feelings"],
+    "mehrana-healthy-boundaries-practice":["rel_boundaries_say_no","rel_boundaries_state_discomfort","rel_boundaries_hold_preferences"],
+    "mehrana-i-statement":["rel_listening_express_difference","rel_boundaries_request_change"],
+    "mehrana-listen-without-rushing":["rel_listening_listen_without_preparing","rel_listening_understand_message"],
+    "mehrana-prepare-important-conversation":["rel_listening_express_difference","rel_boundaries_request_change"],
+    "mehrana-recognize-support-network":["rel_empathy_ask_support_type"],
+    "farda-adaptive-problem-solving-map":["work_action_adjust_plan","work_action_prioritize_goals"],
+    "farda-career-options-research":["work_direction_choose_interest","work_direction_feasible_path"],
+    "farda-life-design-prototype":["work_direction_test_interest","work_direction_choose_interest"],
+    "farda-lifelong-learning-plan":["work_learning_break_down_learning","work_learning_apply_learning"],
+    "farda-meaningful-work-compass":["work_direction_choose_interest","work_action_define_goal"],
+    "farda-my-one-year-map":["work_action_define_goal","work_action_review_progress"],
+    "farda-one-skill-one-week":["work_learning_persist_after_error","work_learning_break_down_learning"],
+    "exercise-weekly-step":["work_action_start_step","work_action_review_progress"]
   };
-  function recommendedRastaContent(items,scores) {
-    const rank={balance:0,habits:1,energy:2,care:3};
+  const INDICATOR_LABELS = {
+    calm:"رستا",self:"ژرفا",rel:"مهرانا",work:"فردا"
+  };
+  function assessmentScoresByPath(progress) {
+    const output={calm:{},self:{},rel:{},work:{}};
+    const latest={};
+    (progress||[]).filter(row=>row.activity_type==="assessment"&&row.status==="completed"&&Number(row.progress_data?.version)===2)
+      .sort((a,b)=>new Date(a.updated_at||0)-new Date(b.updated_at||0))
+      .forEach(row=>{
+        const path=row.path_key;
+        if(!output[path]||!row.progress_data?.indicatorScores)return;
+        Object.entries(row.progress_data.indicatorScores).forEach(([indicator,score])=>{
+          latest[path+":"+indicator]=Math.max(0,Math.min(100,Number(score)||0));
+        });
+      });
+    Object.entries(latest).forEach(([key,score])=>{
+      const split=key.indexOf(":");const path=key.slice(0,split),indicator=key.slice(split+1);
+      if(output[path])output[path][indicator]=score;
+    });
+    return output;
+  }
+  function recommendedContent(items,pathKey,scores) {
     return items.map(item=>{
-      const rules=RASTA_CONTENT_RULES[item.slug]||[];
-      const matches=rules.filter(rule=>Number(scores?.[rule.section]??-1)>=rule.min)
-        .sort((a,b)=>(Number(scores[b.section]||0)-Number(scores[a.section]||0)));
+      const targets=CONTENT_TARGETS[item.slug]||[];
+      const matches=targets.map(indicator=>({indicator,score:Number(scores?.[indicator]??-1)}))
+        .filter(match=>match.score>=34)
+        .sort((a,b)=>b.score-a.score);
       if(!matches.length)return null;
       const best=matches[0];
-      return {...item,_rastaReason:best.reason,_rastaScore:Number(scores[best.section]||0),_rastaSection:best.section};
-    }).filter(Boolean).sort((a,b)=>b._rastaScore-a._rastaScore || rank[a._rastaSection]-rank[b._rastaSection]);
-  }
-  function rastaRecommendationSummary(scores,count) {
-    const labels={balance:"تعادل روزمره",habits:"عادت‌های روزانه",energy:"انرژی و بازیابی",care:"مراقبت از خود"};
-    const active=Object.entries(scores||{}).filter(([,score])=>Number(score)>=34).sort((a,b)=>b[1]-a[1]);
-    if(!Object.keys(scores||{}).length)return '<p class="ht-recommendation-note">برای انتخاب تمرین‌های مناسب، ابتدا ارزیابی‌های رستا را تکمیل کن. فقط بخش‌هایی که نمره‌شان نشان‌دهنده نیاز به توجه باشد، مبنای پیشنهاد قرار می‌گیرند.</p>';
-    if(!active.length)return '<p class="ht-recommendation-note">نمره‌های فعلی‌ات در بازه دشواری کمتر قرار دارند؛ بنابراین تمرین‌های مداخله‌ای به تو پیشنهاد نمی‌شوند. اینجا فقط محتوای متناسب با نیازهای ثبت‌شده نمایش داده می‌شود.</p>';
-    return '<p class="ht-recommendation-note">پیشنهادها بر اساس نمره‌های ثبت‌شده انتخاب شده‌اند: '+active.map(([key,score])=>labels[key]+' ('+fa(score)+' از ۱۰۰)').join('، ')+'. '+(count?'تمرین‌های مرتبط در اولویت نمایش‌اند.':'برای این بخش‌ها هنوز محتوای اختصاصیِ منتشرشده کافی نداریم؛ محتوای نامرتبط جایگزین نمی‌شود.')+'</p>';
+      return {...item,_rastaReason:"بر اساس پاسخ‌هایت به بخش «"+best.indicator.replace(pathKey+"_","").replace(/_/g," ")+"»؛ امتیاز نیاز به توجه "+fa(best.score)+" از ۱۰۰",_rastaScore:best.score,_rastaSection:best.indicator};
+    }).filter(Boolean).sort((a,b)=>b._rastaScore-a._rastaScore);
   }
 
   function renderContentCard(item, full) {
