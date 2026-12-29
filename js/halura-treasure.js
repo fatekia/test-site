@@ -777,8 +777,8 @@
         '<label class="ht-wide">نتیجه مورد انتظار<input name="expected_outcome"></label>' +
         '<label class="ht-wide">زمان مناسب پیشنهاد<textarea name="recommended_when" rows="2"></textarea></label>' +
         '<label class="ht-wide">محتوای مکمل (برای ارتباط با تمرین‌ها، چند مورد را انتخاب کن)<select name="related_content_ids" multiple size="4">' + rows.map(item=>'<option value="'+item.id+'">'+esc(PATHS[(item.path_keys||[])[0]]?.name||"")+' · '+esc(item.title)+'</option>').join("") + '</select></label>' +
-        '<label class="ht-wide">کلیدواژه‌ها (با ویرگول جدا کن)<input name="tags" placeholder="تمرکز، عادت، یادگیری"></label>
-        '<label class="ht-wide">شاخص‌های ارزیابی مرتبط (اختیاری؛ شناسه‌ها را با ویرگول جدا کن)<input name="assessment_targets" placeholder="rasta_balance_prioritization, rel_listening_clarifying_questions"><small>این شناسه‌ها مشخص می‌کنند محتوا برای کدام پاسخ‌های ارزیابی پیشنهاد شود.</small></label>' +' +
+        '<label class="ht-wide">کلیدواژه‌ها (با ویرگول جدا کن)<input name="tags" placeholder="تمرکز، عادت، یادگیری"></label>' +
+        '<label class="ht-wide">شاخص‌های ارزیابی مرتبط (اختیاری؛ شناسه‌ها را با ویرگول جدا کن)<input name="assessment_targets" placeholder="rasta_balance_prioritization, rel_listening_clarifying_questions"><small>این شناسه‌ها مشخص می‌کنند محتوا برای کدام پاسخ‌های ارزیابی پیشنهاد شود.</small></label>' +
         '<label>نام منبع<input name="source_name"></label><label>پیوند منبع<input name="source_url" type="url" placeholder="https://…"></label>' +
         '<label class="ht-wide">نکته ایمنی / محدودیت کاربرد<textarea name="safety_note" rows="2"></textarea></label>' +
         '<button class="ht-primary-btn ht-wide" type="submit">ثبت محتوا</button>' +
