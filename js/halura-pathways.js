@@ -91,6 +91,7 @@
     });
   });
   const STORAGE="halura_pathway_results_v2";
+  try{localStorage.removeItem("halura_pathway_results_v1");}catch(e){}
   let activePathKey="self",activeSectionKey=null;
   const fa=n=>Number(n||0).toLocaleString("fa-IR");
   const esc=s=>String(s??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
