@@ -576,9 +576,9 @@
     "mehrana-listen-without-rushing":["rel_listening_listen_without_preparing","rel_listening_understand_message"],
     "mehrana-prepare-important-conversation":["rel_listening_express_difference","rel_boundaries_request_change"],
     "mehrana-recognize-support-network":["rel_empathy_ask_support_type"],
-    "farda-adaptive-problem-solving-map":["work_action_adjust_plan","work_action_prioritize_goals"],
+    "farda-adaptive-problem-solving-map":["work_action_adjust_plan","work_action_prioritize_goals","work_future_alternative","work_future_adapt_plan"],
     "farda-career-options-research":["work_direction_choose_interest","work_direction_feasible_path"],
-    "farda-life-design-prototype":["work_direction_test_interest","work_direction_choose_interest"],
+    "farda-life-design-prototype":["work_direction_test_interest","work_direction_choose_interest","work_future_experiment"],
     "farda-lifelong-learning-plan":["work_learning_break_down_learning","work_learning_apply_learning"],
     "farda-meaningful-work-compass":["work_direction_choose_interest","work_action_define_goal"],
     "farda-my-one-year-map":["work_action_define_goal","work_action_review_progress"],
@@ -614,7 +614,7 @@
         .sort((a,b)=>b.score-a.score);
       if(!matches.length)return null;
       const best=matches[0];
-      return {...item,_rastaReason:"بر اساس پاسخ‌هایت به بخش «"+best.indicator.replace(pathKey+"_","").replace(/_/g," ")+"»؛ امتیاز نیاز به توجه "+fa(best.score)+" از ۱۰۰",_rastaScore:best.score,_rastaSection:best.indicator};
+      const sectionKey=best.indicator.split("_").slice(0,2).join("_");const sectionLabels={rasta_balance:"تعادل روزمره",rasta_habits:"عادت‌های روزانه",rasta_energy:"انرژی و بازیابی",rasta_care:"مراقبت از خود",self_values:"ارزش‌ها و هویت",self_strengths:"توانایی‌ها و علاقه‌ها",self_thinking:"الگوهای فکر و تصمیم",self_awareness:"شناخت احساس‌ها",rel_listening:"گفت‌وگو و شنیدن",rel_empathy:"همدلی و فهم متقابل",rel_boundaries:"مرزها و احترام متقابل",rel_conflict:"اختلاف و ترمیم رابطه",work_direction:"علاقه و جهت یادگیری",work_learning:"یادگیری و مهارت‌آموزی",work_action:"هدف‌گذاری و اقدام",work_future:"سازگاری با تغییر"};return {...item,_rastaReason:"بر اساس پاسخ‌هایت در بُعد «"+(sectionLabels[sectionKey]||"ارزیابی مسیر")+"»؛ امتیاز نیاز به توجه "+fa(best.score)+" از ۱۰۰",_rastaScore:best.score,_rastaSection:best.indicator};
     }).filter(Boolean).sort((a,b)=>b._rastaScore-a._rastaScore);
   }
 
