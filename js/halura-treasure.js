@@ -21,6 +21,7 @@
   function practiceGroupFor(item) {
     const tags = Array.isArray(item.tags) ? item.tags.join(" ") : String(item.tags || "");
     const text = (String(item.title || "") + " " + String(item.summary || "") + " " + tags).toLowerCase();
+    if (item.practice_group === "practical" || item.practice_group === "reflection") return item.practice_group;
     if (/(تأمل|تامل|خودشناسی|یادداشت|ارزش‌ها|ارزش ها|احساس|هیجان|بازاندیش|مشاهده.?ی خود|reflection)/i.test(text)) return "reflection";
     if (/(عملی|کاربردی|اجرا در|گفت.?وگو|مهارت|حل مسئله|تصمیم‌گیری|تصمیم گیری|اقدام|عادت|برنامه.?ریزی|practical)/i.test(text)) return "practical";
     if (["article"].includes(item.content_type)) return "reflection";
@@ -311,8 +312,8 @@
       stage = "دریافت اطلاعات گنجینه از پایگاه داده";
       const results = await withTreasureTimeout(Promise.all([
         db.from("treasure_categories").select("id,category_key,path_key,slug,title,description,content_type,sort_order").eq("is_active",true).order("sort_order"),
-        db.from("growth_content_catalog").select("id,slug,content_type,title,path_keys,tags,duration_minutes,difficulty,access_level,package_slug").eq("is_published",true).order("title"),
-        db.from("growth_content").select("id,slug,content_type,title,creator,summary,instructions,duration_minutes,difficulty,path_keys,tags,source_name,source_url,safety_note,access_level,package_slug,learning_objective,expected_outcome,recommended_when,audience_notes,steps,review_status,ai_eligible,is_published,updated_at,related_content_ids"),
+        db.from("growth_content_catalog").select("id,slug,content_type,title,path_keys,tags,practice_group,duration_minutes,difficulty,access_level,package_slug").eq("is_published",true).order("title"),
+        db.from("growth_content").select("id,slug,content_type,title,creator,summary,instructions,duration_minutes,difficulty,path_keys,tags,practice_group,source_name,source_url,safety_note,access_level,package_slug,learning_objective,expected_outcome,recommended_when,audience_notes,steps,review_status,ai_eligible,is_published,updated_at,related_content_ids"),
         db.from("user_notes").select("id,path_key,title,body,note_type,is_ai_share_allowed,created_at,updated_at").is("archived_at",null).order("updated_at",{ascending:false}).limit(80),
         db.from("user_activity_progress").select("id,path_key,activity_key,activity_type,status,progress_data,content_id,completed_at,updated_at").eq("user_id",user.id).order("updated_at",{ascending:false}).limit(300),
         db.from("ai_recommendations").select("id,path_key,content_id,title,reason,status,created_at").order("created_at",{ascending:false}).limit(12),
@@ -713,7 +714,7 @@
       const items = rows;
       if (!items.length) return '<div class="ht-empty"><h3>هنوز محتوایی برای این مسیر ثبت نشده است.</h3></div>';
       return '<section class="ht-admin-path-group" data-admin-group="' + pathKey + '"><div class="ht-section-title"><div><span class="ht-kicker">' + esc(PATHS[pathKey].name) + '</span><h3>محتواهای مسیر ' + esc(PATHS[pathKey].name) + ' · ' + fa(items.length) + ' مورد</h3></div></div><div class="ht-admin-list">' + items.map(item =>
-        '<article class="ht-admin-row" data-admin-search="' + esc([item.title,item.summary,item.creator,(item.tags||[]).join(" "),item.source_name].filter(Boolean).join(" ").toLowerCase()) + '"><div class="ht-admin-row-main"><b>' + esc(item.title) + '</b><small>' + esc(TYPE_NAMES[item.content_type]||"محتوا") + '</small></div>' +
+        '<article class="ht-admin-row" data-admin-search="' + esc([item.title,item.summary,item.creator,(item.tags||[]).join(" "),item.source_name].filter(Boolean).join(" ").toLowerCase()) + '"><div class="ht-admin-row-main"><b>' + esc(item.title) + '</b><small>' + esc(TYPE_NAMES[item.content_type]||"محتوا") + ' · ' + esc(PRACTICE_GROUPS[item.practice_group]?.short || "عملی") + '</small></div>' +
         '<details class="ht-admin-preview"><summary>جزئیات محتوا</summary>' +
         (item.summary ? '<p><b>خلاصه:</b> ' + esc(item.summary) + '</p>' : '') +
         (item.learning_objective ? '<p><b>هدف یادگیری:</b> ' + esc(item.learning_objective) + '</p>' : '') +
@@ -729,6 +730,7 @@
       '<form id="ht-admin-form" class="ht-admin-form">' +
         '<label>عنوان محتوا<input name="title" required maxlength="160"></label>' +
         '<label>نوع محتوا<select name="content_type"><option value="book">کتاب</option><option value="exercise">تمرین</option><option value="article">آموزش</option><option value="course">برنامه رشد</option><option value="movement">فعالیت</option><option value="breathing">تنفس</option><option value="audio">صوت</option></select></label>' +
+        '<label>نوع تمرین<select name="practice_group"><option value="practical">تمرین عملی</option><option value="reflection">تمرین تأملی</option></select></label>' +
         '<input type="hidden" name="path_key" value="' + pathKey + '">' +
         '<label>دسته‌بندی<select name="category_id">' + state.categories.filter(c=>c.path_key===pathKey).map(c=>'<option data-path="'+c.path_key+'" data-slug="'+c.slug+'" value="'+c.id+'">'+esc(c.title)+'</option>').join("") + '</select></label>' +
         '<label>نویسنده / پدیدآورنده<input name="creator" maxlength="160"></label>' +
@@ -776,7 +778,7 @@
     const slug = "content-" + (window.crypto?.randomUUID ? window.crypto.randomUUID().slice(0,12) : Date.now().toString(36));
     const packageSlug = pathKey==="calm" ? "rasta-growth-plan" : "halura-growth-toolkit";
     const payload = {
-      slug, content_type:type, title, creator:form.elements.creator.value.trim() || null,
+      slug, content_type:type, title, practice_group:form.elements.practice_group.value, creator:form.elements.creator.value.trim() || null,
       summary:form.elements.summary.value.trim(),
       instructions:form.elements.instructions.value.trim() || null,
       path_keys:[pathKey],
