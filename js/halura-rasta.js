@@ -38,7 +38,7 @@
     {max:100,title:"نیازهای خودت در شلوغی‌ها جا می‌مانند",text:"مراقبت از خود و مرزبندی در این مقطع دشوار شده است. قدم‌های کوچک و حمایت گرفتن می‌تواند کمک‌کننده باشد.",tips:["یک نیاز ساده را نام ببر و برای آن زمان یا حمایت مشخصی در نظر بگیر.","اگر فشارها سنگین یا مداوم‌اند، با فرد قابل اعتماد یا متخصص مناسب صحبت کن."]}
   ]);
   let activeSection="balance";
-  function readResults(){try{return JSON.parse(localStorage.getItem("halura_rasta_section_results")||"{}")||{};}catch(e){return {};}}
+  function readResults(){try{const raw=JSON.parse(localStorage.getItem("halura_rasta_section_results")||"{}")||{};const fresh=Object.fromEntries(Object.entries(raw).filter(([,v])=>Number(v?.version)===2));if(Object.keys(fresh).length!==Object.keys(raw).length)localStorage.setItem("halura_rasta_section_results",JSON.stringify(fresh));return fresh;}catch(e){return {};}}
   function persistResults(all){try{localStorage.setItem("halura_rasta_section_results",JSON.stringify(all));}catch(e){}}
   async function syncResultsFromAccount(){
     const db=window.haluraSupabase;if(!db)return;
