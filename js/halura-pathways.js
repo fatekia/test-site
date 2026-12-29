@@ -94,7 +94,7 @@
   let activePathKey="self",activeSectionKey=null;
   const fa=n=>Number(n||0).toLocaleString("fa-IR");
   const esc=s=>String(s??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
-  function readAll(){try{return JSON.parse(localStorage.getItem(STORAGE)||"{}")||{};}catch(e){return {};}}
+  function readAll(){try{const raw=JSON.parse(localStorage.getItem(STORAGE)||"{}")||{};const fresh=Object.fromEntries(Object.entries(raw).filter(([,v])=>Number(v?.version)===2));if(Object.keys(fresh).length!==Object.keys(raw).length)localStorage.setItem(STORAGE,JSON.stringify(fresh));return fresh;}catch(e){return {};}}
   function writeAll(v){try{localStorage.setItem(STORAGE,JSON.stringify(v));}catch(e){}}
   function sectionFor(pathKey,key){return allSections[pathKey+"_"+key]||null;}
   function getPathSections(pathKey){return DATA[pathKey]||[];}
