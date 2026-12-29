@@ -161,3 +161,24 @@
 .rasta-practice-groups-grid p{margin:6px 0 0;color:#6b6d61;font-size:.78rem;line-height:1.85}
 .rasta-practice-groups-link{border:0;border-radius:11px;padding:11px 15px;background:#607a5b;color:#fff;font:inherit;font-size:.84rem;font-weight:800;cursor:pointer}
 @media(max-width:600px){.rasta-practice-groups{padding:16px}.rasta-practice-groups-grid{grid-template-columns:1fr;gap:8px}}
+
+
+/* Make the interpretation under the assessment result as prominent as its heading. */
+#screen-result .rasta-result-summary>p{
+  margin:10px 0 0;
+  color:#52664f;
+  font-size:1.04rem;
+  font-weight:750;
+  line-height:2;
+}
+#screen-result .rasta-result-summary>h3{
+  margin:6px 0 0;
+  color:#465b43;
+  font-size:1.18rem;
+  font-weight:850;
+  line-height:1.8;
+}
+@media(max-width:600px){
+  #screen-result .rasta-result-summary>p{font-size:.98rem;line-height:1.95}
+  #screen-result .rasta-result-summary>h3{font-size:1.1rem}
+}
