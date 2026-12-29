@@ -48,3 +48,13 @@
 @keyframes halura-mini-sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
 @media(prefers-reduced-motion:reduce){.halura-mascot-mini{animation:none}}
 @media(max-width:560px){.about-mascot-mark{margin:-5px auto 2px}.halura-mascot-mini{width:58px;height:58px}}
+
+
+/* Compact capability cards for the refreshed Halura platform overview. */
+.about-platform>p{max-width:720px}
+.about-platform-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.about-platform-grid article{padding:15px 17px;border:1px solid #e8ebdf;border-radius:15px;background:#f7f7f1}
+.about-platform-grid b{display:block;margin-bottom:4px;color:#4b5c45;font-size:.94rem}
+.about-platform-grid p{margin:0;color:#6b7266;font-size:.86rem;line-height:1.9}
+.about-platform .about-platform-note{margin-top:15px;padding-top:12px;border-top:1px solid #e9e7dd;font-size:.86rem;color:#7a806f}
+@media(max-width:620px){.about-platform-grid{grid-template-columns:1fr}.about-platform-grid article{padding:13px 15px}}
