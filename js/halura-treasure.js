@@ -15,22 +15,16 @@
     movement:"فعالیت", audio:"محتوای صوتی", course:"برنامه رشد", article:"آموزش"
   };
   const PRACTICE_GROUPS = {
-    daily:{title:"تمرین‌های روزانه",short:"روزانه",description:"قدم‌های کوتاه و ساده برای روزمره."},
-    weekly:{title:"تمرین‌های هفتگی",short:"هفتگی",description:"مرور تجربه‌ها و پیگیری روند رشد."},
-    practical:{title:"تمرین‌های عملی",short:"عملی",description:"به‌کارگیری آموخته‌ها در موقعیت‌های واقعی."},
-    reflection:{title:"تأمل و خودشناسی",short:"تأمل و خودشناسی",description:"نوشتن و فکر کردن برای شناخت بهتر خود."}
+    practical:{title:"تمرین‌های عملی",short:"عملی",description:"تمرین‌هایی برای انجام یک اقدام یا به‌کارگیری آموخته‌ها در زندگی واقعی."},
+    reflection:{title:"تمرین‌های تأملی",short:"تأملی",description:"تمرین‌هایی برای مشاهده، فکرکردن و شناخت بهتر تجربه‌ها و الگوهای شخصی."}
   };
   function practiceGroupFor(item) {
     const tags = Array.isArray(item.tags) ? item.tags.join(" ") : String(item.tags || "");
     const text = (String(item.title || "") + " " + String(item.summary || "") + " " + tags).toLowerCase();
-    if (/(هفتگ|مرور هفته|پایان هفته|هفته‌ای|weekly)/i.test(text)) return "weekly";
-    if (/(تأمل|تامل|خودشناسی|یادداشت|ارزش‌ها|ارزش ها|احساس|هیجان|بازاندیش|reflection)/i.test(text)) return "reflection";
-    if (/(عملی|کاربردی|اجرا در|گفت.?وگو|مهارت|حل مسئله|تصمیم‌گیری|تصمیم گیری|practical)/i.test(text)) return "practical";
-    if (/(روزانه|هر روز|روزمره|daily)/i.test(text)) return "daily";
-    if (item.content_type === "course") return "weekly";
-    if (["movement"].includes(item.content_type)) return "practical";
-    if (["article","book","audio"].includes(item.content_type)) return "reflection";
-    return "daily";
+    if (/(تأمل|تامل|خودشناسی|یادداشت|ارزش‌ها|ارزش ها|احساس|هیجان|بازاندیش|مشاهده.?ی خود|reflection)/i.test(text)) return "reflection";
+    if (/(عملی|کاربردی|اجرا در|گفت.?وگو|مهارت|حل مسئله|تصمیم‌گیری|تصمیم گیری|اقدام|عادت|برنامه.?ریزی|practical)/i.test(text)) return "practical";
+    if (["article"].includes(item.content_type)) return "reflection";
+    return "practical";
   }
   const state = {
     user:null, isAdmin:false, tab:"library", path:"calm", category:"", group:"all",
