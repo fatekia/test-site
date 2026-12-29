@@ -445,6 +445,13 @@
     const full = Object.fromEntries(state.catalog.filter(item => (item.path_keys || []).includes(state.path) && canAccessContent(item)).map(item => [item.id,allFull[item.id]]).filter(entry => !!entry[1]));
     const filtered = state.catalog.filter(item => (item.path_keys || []).includes(state.path) && !["book","audio"].includes(item.content_type));
     const personalized = recommendedContent(filtered,state.path,state.assessmentScores?.[state.path]||{});
+    const userScores = state.assessmentScores?.[state.path] || {};
+    const activeIndicators = Object.entries(userScores).filter(([,score])=>Number(score)>=34);
+    const coveredIndicators = new Set(filtered.flatMap(item=>Array.isArray(item.assessment_targets)&&item.assessment_targets.length?item.assessment_targets:(CONTENT_TARGETS[item.slug]||[])));
+    const uncoveredCount = activeIndicators.filter(([indicator])=>!coveredIndicators.has(indicator)).length;
+    const coverageNote = uncoveredCount
+      ? '<p class="ht-recommendation-note">برای ' + fa(uncoveredCount) + ' شاخص نیازمند توجه، هنوز تمرین اختصاصیِ منتشرشده نداریم؛ بنابراین محتوای نامرتبط به‌جای آن پیشنهاد نمی‌شود.</p>'
+      : '';
     const grouped = personalized.map(item => ({item,group:practiceGroupFor(item)}));
     const visibleItems = state.group==="all" ? personalized : grouped.filter(entry=>entry.group===state.group).map(entry=>entry.item);
     const groupCounts = Object.keys(PRACTICE_GROUPS).reduce((counts,key)=>{counts[key]=grouped.filter(entry=>entry.group===key).length;return counts;},{});
@@ -457,7 +464,7 @@
     ).join("");
     return '<section class="ht-library" data-path="'+esc(state.path)+'" data-practice-group="'+esc(state.group)+'">' +
       '<div class="ht-section-title"><div><span class="ht-kicker">' + PATHS[state.path].name + '</span><h3>پیشنهادهای متناسب با ارزیابی تو</h3></div><span class="ht-count">' + fa(personalized.length) + ' عنوان</span></div>' +
-      groupFilters +
+      groupFilters + coverageNote +
       (visibleItems.length ? '<div class="ht-content-grid">' + visibleItems.map(item => renderContentCard(item,full[item.id])).join("") + '</div>' : '<div class="ht-empty"><h3>'+(personalized.length ? "در این دسته هنوز محتوایی منتشر نشده است." : "برای این مسیر هنوز ارزیابی نسخه جدید تکمیل نشده یا تمرین منتشرشده‌ای با شاخص‌های نیازمند توجه تو تطبیق ندارد.")+'</h3><p>'+"محتوای نامرتبط به‌عنوان پیشنهاد شخصی‌سازی‌شده نمایش داده نمی‌شود."+'</p></div>') +
       '<section class="ht-other-paths"><div class="ht-section-title"><div><span class="ht-kicker">ادامه مسیر رشد</span><h3>گنجینه‌های دیگر هالورا</h3></div></div><div class="ht-path-switch">' + otherPaths + '</div></section>' +
       '</section>';
