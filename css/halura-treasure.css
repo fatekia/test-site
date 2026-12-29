@@ -80,6 +80,8 @@
 #screen-treasure .ht-ai-toggle{display:flex;align-items:center;gap:6px;color:var(--muted,#827a69);font-size:.72rem}
 #screen-treasure .ht-ai-toggle input{width:auto}
 #screen-treasure .ht-admin-actions{display:flex;gap:7px}
+#screen-treasure .ht-admin-practice-select{display:flex;align-items:center;gap:6px;color:var(--muted,#827a69);font-size:.72rem}
+#screen-treasure .ht-admin-practice-select select{border:1px solid rgba(126,112,86,.22);border-radius:8px;background:#fffdf8;color:#4f5948;padding:7px 8px;font:inherit;font-size:.75rem;min-width:105px}
 #screen-treasure .ht-admin-actions button{border:1px solid rgba(126,112,86,.2);background:#fffdf8;border-radius:8px;padding:7px 9px;color:#68765f;font:inherit;font-size:.7rem;cursor:pointer}
 #screen-treasure .ht-empty,#screen-treasure .ht-loading{padding:28px 20px;text-align:center;border:1px solid rgba(126,112,86,.16);border-radius:16px;background:#faf8f2;color:var(--muted,#827a69);line-height:1.9}
 #screen-treasure .ht-empty h2,#screen-treasure .ht-empty h3{color:var(--text,#514b3d);margin:0 0 8px}
