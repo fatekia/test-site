@@ -707,11 +707,12 @@
   }
 
   function renderAdmin() {
-    const rows = state.full.slice().sort((a,b)=>String(b.updated_at||"").localeCompare(String(a.updated_at||"")));
-    const adminGroups = Object.keys(PATHS).map(pathKey => {
-      const items = rows.filter(item => (item.path_keys||[]).includes(pathKey));
-      if (!items.length) return "";
-      return '<section class="ht-admin-path-group" data-admin-group="' + pathKey + '"><div class="ht-section-title"><div><span class="ht-kicker">' + esc(PATHS[pathKey].name) + '</span><h3>' + esc(PATHS[pathKey].name) + ' · ' + fa(items.length) + ' محتوا</h3></div></div><div class="ht-admin-list">' + items.map(item =>
+    const pathKey = state.path;
+    const rows = state.full.filter(item => (item.path_keys||[]).includes(pathKey)).sort((a,b)=>String(b.updated_at||"").localeCompare(String(a.updated_at||"")));
+    const adminGroups = (() => {
+      const items = rows;
+      if (!items.length) return '<div class="ht-empty"><h3>هنوز محتوایی برای این مسیر ثبت نشده است.</h3></div>';
+      return '<section class="ht-admin-path-group" data-admin-group="' + pathKey + '"><div class="ht-section-title"><div><span class="ht-kicker">' + esc(PATHS[pathKey].name) + '</span><h3>محتواهای مسیر ' + esc(PATHS[pathKey].name) + ' · ' + fa(items.length) + ' مورد</h3></div></div><div class="ht-admin-list">' + items.map(item =>
         '<article class="ht-admin-row" data-admin-search="' + esc([item.title,item.summary,item.creator,(item.tags||[]).join(" "),item.source_name].filter(Boolean).join(" ").toLowerCase()) + '"><div class="ht-admin-row-main"><b>' + esc(item.title) + '</b><small>' + esc(TYPE_NAMES[item.content_type]||"محتوا") + '</small></div>' +
         '<details class="ht-admin-preview"><summary>جزئیات محتوا</summary>' +
         (item.summary ? '<p><b>خلاصه:</b> ' + esc(item.summary) + '</p>' : '') +
@@ -723,13 +724,13 @@
         '</details><div class="ht-admin-actions"><button type="button" data-ht-action="archive" data-id="' + item.id + '">بایگانی</button></div></article>'
       ).join("") + '</div></section>';
     }).join("");
-    return '<section class="ht-admin"><div class="ht-section-title"><div><span class="ht-kicker">فضای مدیریت</span><h3>افزودن محتوای تازه</h3></div><span class="ht-admin-mark">مدیر</span></div>' +
+    return '<section class="ht-admin" data-admin-path="' + pathKey + '"><div class="ht-section-title"><div><span class="ht-kicker">مدیریت محتوای ' + esc(PATHS[pathKey].name) + '</span><h3>افزودن محتوا به گنجینه ' + esc(PATHS[pathKey].name) + '</h3></div><span class="ht-admin-mark">مدیر</span></div>' +
       '<section class="ht-hooshi-test" style="margin:18px 0;padding:16px;border:1px solid #d9e3d5;border-radius:16px;background:#f7faf6"><span class="ht-kicker">بررسی فنی · فقط مدیر</span><h3 style="margin:6px 0">آزمایش اتصال دستیار هوشمند</h3><p style="margin:0 0 12px">این آزمایش فقط یک پیام ثابت به سرویس هوش مصنوعی می‌فرستد؛ از نتیجه ارزیابی، اطلاعات شخصی یا سابقه گفت‌وگو استفاده نمی‌کند و خریدی هم ثبت نمی‌شود.</p><button type="button" class="ht-primary-btn" data-ht-action="hooshi-test">آزمایش اتصال</button><p id="ht-hooshi-test-status" role="status" aria-live="polite" style="margin:12px 0 0;overflow-wrap:anywhere"></p></section>' +
       '<form id="ht-admin-form" class="ht-admin-form">' +
         '<label>عنوان محتوا<input name="title" required maxlength="160"></label>' +
         '<label>نوع محتوا<select name="content_type"><option value="book">کتاب</option><option value="exercise">تمرین</option><option value="article">آموزش</option><option value="course">برنامه رشد</option><option value="movement">فعالیت</option><option value="breathing">تنفس</option><option value="audio">صوت</option></select></label>' +
-        '<label>مسیر<select name="path_key">' + Object.keys(PATHS).map(k=>'<option value="'+k+'">'+PATHS[k].name+'</option>').join("") + '</select></label>' +
-        '<label>دسته‌بندی<select name="category_id">' + state.categories.map(c=>'<option data-path="'+c.path_key+'" data-slug="'+c.slug+'" value="'+c.id+'">'+esc(PATHS[c.path_key]?.name||"")+' · '+esc(c.title)+'</option>').join("") + '</select></label>' +
+        '<input type="hidden" name="path_key" value="' + pathKey + '">' +
+        '<label>دسته‌بندی<select name="category_id">' + state.categories.filter(c=>c.path_key===pathKey).map(c=>'<option data-path="'+c.path_key+'" data-slug="'+c.slug+'" value="'+c.id+'">'+esc(c.title)+'</option>').join("") + '</select></label>' +
         '<label>نویسنده / پدیدآورنده<input name="creator" maxlength="160"></label>' +
         '<label>دسترسی<select name="access_level"><option value="paid">بسته پولی</option><option value="free">رایگان</option></select></label>' +
         '<label class="ht-wide">خلاصه محتوا<textarea name="summary" rows="3" required maxlength="3000"></textarea></label>' +
@@ -917,7 +918,7 @@
     });
     el.addEventListener("change", event => {
       if (event.target.id==="ht-category") { state.category=event.target.value; render(); }
-      if (event.target.closest("#ht-admin-form") && ["path_key","content_type"].includes(event.target.name)) syncAdminCategoryOptions();
+      if (event.target.closest("#ht-admin-form") && event.target.name==="content_type") syncAdminCategoryOptions();
     });
     el.addEventListener("submit", async event => {
       if (event.target.id==="ht-note-form") { event.preventDefault(); await saveNote(event.target); }
