@@ -90,7 +90,7 @@
       allSections[pathKey+"_"+section.key]={pathKey,key:section.key,id,title,subtitle:section.subtitle,desc:section.desc,focus:section.focus,insights:section.insights,index};
     });
   });
-  const STORAGE="halura_pathway_results_v1";
+  const STORAGE="halura_pathway_results_v2";
   let activePathKey="self",activeSectionKey=null;
   const fa=n=>Number(n||0).toLocaleString("fa-IR");
   const esc=s=>String(s??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
