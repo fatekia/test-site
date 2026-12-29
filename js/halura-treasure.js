@@ -425,18 +425,24 @@
 
   function renderMediaShelf() {
     const allFull = fullById();
-    const items = state.catalog.filter(item =>
+    const available = state.catalog.filter(item =>
       (item.path_keys || []).includes(state.path) && ["book","audio"].includes(item.content_type)
     );
+    const items = recommendedContent(available,state.path,state.assessmentScores?.[state.path]||{});
     const full = Object.fromEntries(items.filter(canAccessContent).map(item => [item.id, allFull[item.id]]).filter(entry => !!entry[1]));
-    const books = items.filter(item => item.content_type === "book");
-    const podcasts = items.filter(item => item.content_type === "audio");
+    const accessible = items.filter(canAccessContent);
+    const books = accessible.filter(item => item.content_type === "book");
+    const podcasts = accessible.filter(item => item.content_type === "audio");
     const sections = [
-      {title:"کتاب‌ها",intro:"خلاصه‌های اختصاصی هالورا، نکته‌های کلیدی و تمرین‌های برگرفته از کتاب‌ها.",items:books},
-      {title:"پادکست‌ها",intro:"پادکست‌های منتخب و شنیدنی‌های مرتبط با این مسیر، همراه با راهنمای شنیدن هدفمند.",items:podcasts}
+      {title:"کتاب‌ها",intro:"کتاب‌هایی که موضوعشان با یکی از نیازهای مشخص‌شده در ارزیابی تو ارتباط دارد.",items:books},
+      {title:"پادکست‌ها",intro:"شنیدنی‌هایی که بر اساس پاسخ‌هایت می‌توانند برای این بخش از مسیرت مفید باشند.",items:podcasts}
     ].filter(section => section.items.length);
-    return '<section class="ht-library ht-media-shelf"><div class="ht-section-title"><div><span class="ht-kicker">کتابخانه موضوعی هالورا</span><h3>کتاب‌ها و پادکست‌های مسیر ' + esc(PATHS[state.path].name) + '</h3></div><span class="ht-count">' + fa(items.length) + ' عنوان</span></div><p class="ht-media-intro">منابع منتخب برای یادگیری و عمیق‌تر کردن مسیر رشدت.</p>' +
-      (sections.length ? sections.map(section => '<section class="ht-media-group"><div class="ht-section-title"><div><h4>' + section.title + '</h4></div><span class="ht-count">' + fa(section.items.length) + ' عنوان</span></div><p class="ht-media-intro">' + section.intro + '</p><div class="ht-content-grid">' + section.items.map(item => renderContentCard(item,full[item.id])).join("") + '</div></section>').join("") : '<div class="ht-empty"><h3>هنوز منبعی در این بخش ثبت نشده است.</h3><p>با بررسی و انتشار منابع مناسب، این بخش تکمیل می‌شود.</p></div>') +
+    const activeIndicators = Object.entries(state.assessmentScores?.[state.path]||{}).filter(([,score])=>Number(score)>=34);
+    const emptyMessage = !activeIndicators.length
+      ? "برای دیدن پیشنهادهای شخصی، ابتدا ارزیابی این مسیر را کامل کن."
+      : "در حال حاضر منبع منتشرشده‌ای که با شاخص‌های نیازمند توجه تو تطبیق داشته باشد پیدا نشد؛ منبع نامرتبطی را به‌جای پیشنهاد شخصی نمایش نمی‌دهیم.";
+    return '<section class="ht-library ht-media-shelf"><div class="ht-section-title"><div><span class="ht-kicker">کتابخانه موضوعی هالورا</span><h3>کتاب‌ها و پادکست‌های پیشنهادی برای تو</h3></div><span class="ht-count">' + fa(accessible.length) + ' پیشنهاد</span></div><p class="ht-media-intro">این منابع بر اساس پاسخ‌های ارزیابی همین مسیر انتخاب شده‌اند و با تغییر نتیجه ارزیابی، پیشنهادها هم تغییر می‌کنند.</p>' +
+      (sections.length ? sections.map(section => '<section class="ht-media-group"><div class="ht-section-title"><div><h4>' + section.title + '</h4></div><span class="ht-count">' + fa(section.items.length) + ' پیشنهاد</span></div><p class="ht-media-intro">' + section.intro + '</p><div class="ht-content-grid">' + section.items.map(item => renderContentCard(item,full[item.id])).join("") + '</div></section>').join("") : '<div class="ht-empty"><h3>' + emptyMessage + '</h3><p>پیشنهادها فقط با توجه به نیازهای ثبت‌شده در ارزیابی نمایش داده می‌شوند.</p></div>') +
       '<section class="ht-other-paths"><div class="ht-section-title"><div><span class="ht-kicker">ادامه مسیر رشد</span><h3>گنجینه‌های دیگر هالورا</h3></div></div><div class="ht-path-switch">' + Object.keys(PATHS).filter(key => key !== state.path).map(key => '<button type="button" class="ht-path-chip" data-ht-path="' + key + '" data-path="' + key + '"><b>' + PATHS[key].name + '</b><small>' + PATHS[key].subtitle + '</small><span>ورود به گنجینه</span></button>').join("") + '</div></section></section>';
   }
 
@@ -586,7 +592,60 @@
     "farda-meaningful-work-compass":["work_direction_choose_interest","work_action_define_goal"],
     "farda-my-one-year-map":["work_action_define_goal","work_action_review_progress"],
     "farda-one-skill-one-week":["work_learning_persist_after_error","work_learning_break_down_learning"],
-    "exercise-weekly-step":["work_action_start_step","work_action_review_progress"]
+    "exercise-weekly-step":["work_action_start_step","work_action_review_progress"],
+    "podcast-rasta-hosein-aura-in-noghteh-01":["rasta_energy_energy_awareness","rasta_care_notice_needs"],
+    "podcast-rasta-focus-bplus":["rasta_balance_prioritization","rasta_habits_habit_consistency"],
+    "rasta-audio-hopkins":["rasta_energy_recovery_breaks","rasta_care_notice_needs"],
+    "rasta-audio-who-grounding":["rasta_energy_energy_awareness","rasta_care_notice_needs"],
+    "rasta-audio-nhs-confidence":["rasta_care_express_limits","rasta_care_identify_needs"],
+    "rasta-audio-nhs-sleep":["rasta_energy_recovery_breaks","rasta_energy_respond_to_fatigue"],
+    "rasta-audio-va":["rasta_energy_respond_to_fatigue","rasta_care_identify_needs"],
+    "book-full-catastrophe-living":["rasta_energy_energy_awareness","rasta_energy_recovery_breaks","rasta_care_notice_needs"],
+    "rasta-who-doing-what-matters-stress":["rasta_energy_respond_to_fatigue","rasta_care_identify_needs"],
+    "rasta-cambridge-handbook-behavior-change":["rasta_habits_habit_consistency","rasta_habits_habit_restart"],
+    "book-rest-art":["rasta_energy_recovery_breaks","rasta_energy_respond_to_fatigue"],
+    "mehrana-audio-you-need-to-hear-this":["rel_boundaries_say_no","rel_boundaries_state_discomfort"],
+    "mehrana-audio-apa-great-conversations":["rel_listening_clarifying_questions","rel_listening_understand_message"],
+    "mehrana-audio-relationships-made-easy":["rel_listening_express_difference","rel_boundaries_request_change"],
+    "mehrana-audio-science-of-love":["rel_empathy_perspective_taking","rel_empathy_validate_feelings"],
+    "podcast-mehrana-keep-self-relationship":["rel_boundaries_hold_preferences","rel_empathy_empathy_self_balance"],
+    "mehrana-audio-apa-social-connection":["rel_empathy_ask_support_type","rel_empathy_perspective_taking"],
+    "mehrana-book-say-what-you-mean":["rel_listening_express_difference","rel_listening_clarifying_questions"],
+    "book-nonviolent-communication":["rel_listening_understand_message","rel_empathy_validate_feelings"],
+    "mehrana-book-nonviolent-communication":["rel_listening_express_difference","rel_empathy_ask_support_type"],
+    "mehrana-book-making-great-relationships":["rel_conflict_mutual_solution","rel_conflict_repair_dialogue"],
+    "mehrana-book-set-boundaries":["rel_boundaries_say_no","rel_boundaries_state_discomfort","rel_boundaries_request_change"],
+    "mehrana-book-art-of-communicating":["rel_listening_listen_without_preparing","rel_listening_understand_message"],
+    "deepa-audio-self-compassion":["self_awareness_emotion_needs","self_values_own_vs_others"],
+    "podcast-deepa-hosein-aura-bloom":["self_values_name_values","self_strengths_recognize_interests"],
+    "deepa-audio-apa-meaning":["self_values_name_values","self_values_value_alignment"],
+    "deepa-audio-hopkins":["self_awareness_emotion_needs","self_awareness_pause_before_react"],
+    "deepa-audio-cornell-identity":["self_values_own_vs_others","self_values_name_values"],
+    "deepa-audio-happiness-break":["self_awareness_emotion_needs","self_strengths_recognize_strengths"],
+    "book-making-sense-of-life":["self_values_name_values","self_values_value_priority","self_thinking_check_evidence"],
+    "book-meaning-your-life-arthur-brooks":["self_values_name_values","self_values_value_alignment"],
+    "book-worth-marisa-franco":["self_values_own_vs_others","self_strengths_recognize_strengths"],
+    "deepa-book-permission-to-feel":["self_awareness_name_emotions","self_awareness_emotion_needs","self_awareness_emotion_triggers"],
+    "deepa-book-mindset":["self_strengths_choose_growth_area","self_strengths_try_new_things"],
+    "book-reinvent-life":["self_thinking_check_evidence","self_thinking_update_beliefs"],
+    "deepa-book-six-decisions":["self_thinking_consider_consequences","self_thinking_generate_options"],
+    "deepa-book-self-esteem-workbook-teens":["self_strengths_recognize_strengths","self_values_own_vs_others"],
+    "deepa-book-seven-habits-teens":["self_strengths_choose_growth_area","self_thinking_decision_delay"],
+    "podcast-disrupt-your-career":["work_future_adapt_plan","work_future_alternative"],
+    "podcast-happen-to-your-career":["work_direction_choose_interest","work_direction_feasible_path"],
+    "farda-audio-rethinking-adam-grant":["work_learning_persist_after_error","work_future_adapt_plan"],
+    "farda-audio-career-relaunch":["work_future_experiment","work_direction_feasible_path"],
+    "podcast-farda-active-listening-learning":["work_learning_practice_not_consume","work_learning_apply_learning"],
+    "farda-audio-anxious-achiever":["work_action_prioritize_goals","work_learning_persist_after_error"],
+    "farda-audio-ted-worklife-molly":["work_direction_choose_interest","work_action_define_goal"],
+    "farda-audio-happen-to-your-career":["work_direction_choose_interest","work_direction_feasible_path"],
+    "book-intentional-chris-bailey":["work_action_define_goal","work_action_start_step","work_action_prioritize_goals"],
+    "book-situated-angela-duckworth":["work_learning_break_down_learning","work_learning_practice_not_consume"],
+    "farda-book-so-good-they-cant-ignore-you":["work_learning_break_down_learning","work_learning_persist_after_error"],
+    "farda-book-range":["work_direction_name_curiosity","work_direction_test_interest"],
+    "farda-book-designing-your-life":["work_direction_test_interest","work_future_experiment"],
+    "book-deep-work":["work_learning_practice_not_consume","work_action_prioritize_goals"],
+    "farda-book-squiggly-career":["work_direction_choose_interest","work_direction_feasible_path","work_future_alternative"]
   };
   const INDICATOR_LABELS = {
     calm:"رستا",self:"ژرفا",rel:"مهرانا",work:"فردا"
