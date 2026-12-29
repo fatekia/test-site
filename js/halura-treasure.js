@@ -722,7 +722,7 @@
         ((item.steps||[]).length ? '<b>مراحل:</b><ol>' + item.steps.map(step=>'<li>' + esc(step) + '</li>').join("") + '</ol>' : '') +
         (item.expected_outcome ? '<p><b>نتیجه مورد انتظار:</b> ' + esc(item.expected_outcome) + '</p>' : '') +
         (item.source_name ? '<p><b>منبع:</b> ' + esc(item.source_name) + (safeUrl(item.source_url) ? ' · <a href="' + esc(safeUrl(item.source_url)) + '" target="_blank" rel="noopener noreferrer">مشاهده مرجع</a>' : '') + '</p>' : '') +
-        '</details><div class="ht-admin-actions"><button type="button" data-ht-action="archive" data-id="' + item.id + '">بایگانی</button></div></article>'
+        '</details><div class="ht-admin-actions"><label class="ht-admin-practice-select">نوع تمرین<select data-ht-practice-group data-id="' + item.id + '"><option value="practical" ' + (item.practice_group==="practical"?"selected":"") + '>عملی</option><option value="reflection" ' + (item.practice_group==="reflection"?"selected":"") + '>تأملی</option></select></label><button type="button" data-ht-action="archive" data-id="' + item.id + '">بایگانی</button></div></article>'
       ).join("") + '</div></section>';
     }).join("");
     return '<section class="ht-admin" data-admin-path="' + pathKey + '"><div class="ht-section-title"><div><span class="ht-kicker">مدیریت محتوای ' + esc(PATHS[pathKey].name) + '</span><h3>افزودن محتوا به گنجینه ' + esc(PATHS[pathKey].name) + '</h3></div><span class="ht-admin-mark">مدیر</span></div>' +
@@ -802,6 +802,24 @@
     }
     await loadTreasure();
     state.tab="admin"; render();
+  }
+
+  async function updatePracticeGroup(id,group,select) {
+    if (!state.isAdmin || !id || !["practical","reflection"].includes(group)) return;
+    if (select) select.disabled = true;
+    const payload = {practice_group:group,updated_at:new Date().toISOString()};
+    const primary = await db.from("growth_content").update(payload).eq("id",id);
+    if (primary.error) {
+      alert("تغییر نوع تمرین ذخیره نشد.");
+      console.error(primary.error);
+      if (select) select.disabled = false;
+      return;
+    }
+    const catalog = await db.from("growth_content_catalog").update({practice_group:group}).eq("id",id);
+    if (catalog.error) console.warn("Catalog practice group sync:",catalog.error);
+    await loadTreasure();
+    state.tab="admin";
+    render();
   }
 
   async function markComplete(id) {
@@ -918,9 +936,12 @@
         if (empty) empty.hidden = visible>0;
       }
     });
-    el.addEventListener("change", event => {
+    el.addEventListener("change", async event => {
       if (event.target.id==="ht-category") { state.category=event.target.value; render(); }
       if (event.target.closest("#ht-admin-form") && event.target.name==="content_type") syncAdminCategoryOptions();
+      if (event.target.matches("[data-ht-practice-group]")) {
+        await updatePracticeGroup(event.target.dataset.id,event.target.value,event.target);
+      }
     });
     el.addEventListener("submit", async event => {
       if (event.target.id==="ht-note-form") { event.preventDefault(); await saveNote(event.target); }
