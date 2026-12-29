@@ -714,7 +714,7 @@
       const items = rows;
       if (!items.length) return '<div class="ht-empty"><h3>هنوز محتوایی برای این مسیر ثبت نشده است.</h3></div>';
       return '<section class="ht-admin-path-group" data-admin-group="' + pathKey + '"><div class="ht-section-title"><div><span class="ht-kicker">' + esc(PATHS[pathKey].name) + '</span><h3>محتواهای مسیر ' + esc(PATHS[pathKey].name) + ' · ' + fa(items.length) + ' مورد</h3></div></div><div class="ht-admin-list">' + items.map(item =>
-        '<article class="ht-admin-row" data-admin-search="' + esc([item.title,item.summary,item.creator,(item.tags||[]).join(" "),item.source_name].filter(Boolean).join(" ").toLowerCase()) + '"><div class="ht-admin-row-main"><b>' + esc(item.title) + '</b><small>' + esc(TYPE_NAMES[item.content_type]||"محتوا") + ' · ' + esc(PRACTICE_GROUPS[item.practice_group]?.short || "عملی") + '</small></div>' +
+        '<article class="ht-admin-row" data-admin-search="' + esc([item.title,item.summary,item.creator,(item.tags||[]).join(" "),item.source_name].filter(Boolean).join(" ").toLowerCase()) + '"><div class="ht-admin-row-main"><b>' + esc(item.title) + '</b><small>' + esc(TYPE_NAMES[item.content_type]||"محتوا") + '</small></div>' +
         '<details class="ht-admin-preview"><summary>جزئیات محتوا</summary>' +
         (item.summary ? '<p><b>خلاصه:</b> ' + esc(item.summary) + '</p>' : '') +
         (item.learning_objective ? '<p><b>هدف یادگیری:</b> ' + esc(item.learning_objective) + '</p>' : '') +
@@ -722,7 +722,7 @@
         ((item.steps||[]).length ? '<b>مراحل:</b><ol>' + item.steps.map(step=>'<li>' + esc(step) + '</li>').join("") + '</ol>' : '') +
         (item.expected_outcome ? '<p><b>نتیجه مورد انتظار:</b> ' + esc(item.expected_outcome) + '</p>' : '') +
         (item.source_name ? '<p><b>منبع:</b> ' + esc(item.source_name) + (safeUrl(item.source_url) ? ' · <a href="' + esc(safeUrl(item.source_url)) + '" target="_blank" rel="noopener noreferrer">مشاهده مرجع</a>' : '') + '</p>' : '') +
-        '</details><div class="ht-admin-actions"><label class="ht-admin-practice-select">نوع تمرین<select data-ht-practice-group data-id="' + item.id + '"><option value="practical" ' + (item.practice_group==="practical"?"selected":"") + '>عملی</option><option value="reflection" ' + (item.practice_group==="reflection"?"selected":"") + '>تأملی</option></select></label><button type="button" data-ht-action="archive" data-id="' + item.id + '">بایگانی</button></div></article>'
+        '</details><div class="ht-admin-actions"><button type="button" data-ht-action="archive" data-id="' + item.id + '">بایگانی</button></div></article>'
       ).join("") + '</div></section>';
     }).join("");
     return '<section class="ht-admin" data-admin-path="' + pathKey + '"><div class="ht-section-title"><div><span class="ht-kicker">مدیریت محتوای ' + esc(PATHS[pathKey].name) + '</span><h3>افزودن محتوا به گنجینه ' + esc(PATHS[pathKey].name) + '</h3></div><span class="ht-admin-mark">مدیر</span></div>' +
@@ -730,7 +730,6 @@
       '<form id="ht-admin-form" class="ht-admin-form">' +
         '<label>عنوان محتوا<input name="title" required maxlength="160"></label>' +
         '<label>نوع محتوا<select name="content_type"><option value="book">کتاب</option><option value="exercise">تمرین</option><option value="article">آموزش</option><option value="course">برنامه رشد</option><option value="movement">فعالیت</option><option value="breathing">تنفس</option><option value="audio">صوت</option></select></label>' +
-        '<label>نوع تمرین<select name="practice_group"><option value="practical">تمرین عملی</option><option value="reflection">تمرین تأملی</option></select></label>' +
         '<input type="hidden" name="path_key" value="' + pathKey + '">' +
         '<label>دسته‌بندی<select name="category_id">' + state.categories.filter(c=>c.path_key===pathKey).map(c=>'<option data-path="'+c.path_key+'" data-slug="'+c.slug+'" value="'+c.id+'">'+esc(c.title)+'</option>').join("") + '</select></label>' +
         '<label>نویسنده / پدیدآورنده<input name="creator" maxlength="160"></label>' +
@@ -778,7 +777,7 @@
     const slug = "content-" + (window.crypto?.randomUUID ? window.crypto.randomUUID().slice(0,12) : Date.now().toString(36));
     const packageSlug = pathKey==="calm" ? "rasta-growth-plan" : "halura-growth-toolkit";
     const payload = {
-      slug, content_type:type, title, practice_group:form.elements.practice_group.value, creator:form.elements.creator.value.trim() || null,
+      slug, content_type:type, title, practice_group:practiceGroupFor({content_type:type,title,summary:form.elements.summary.value.trim(),instructions:form.elements.instructions.value.trim(),tags:form.elements.tags.value.split(/[،,]/).map(x=>x.trim()).filter(Boolean)}), creator:form.elements.creator.value.trim() || null,
       summary:form.elements.summary.value.trim(),
       instructions:form.elements.instructions.value.trim() || null,
       path_keys:[pathKey],
@@ -804,23 +803,6 @@
     state.tab="admin"; render();
   }
 
-  async function updatePracticeGroup(id,group,select) {
-    if (!state.isAdmin || !id || !["practical","reflection"].includes(group)) return;
-    if (select) select.disabled = true;
-    const payload = {practice_group:group,updated_at:new Date().toISOString()};
-    const primary = await db.from("growth_content").update(payload).eq("id",id);
-    if (primary.error) {
-      alert("تغییر نوع تمرین ذخیره نشد.");
-      console.error(primary.error);
-      if (select) select.disabled = false;
-      return;
-    }
-    const catalog = await db.from("growth_content_catalog").update({practice_group:group}).eq("id",id);
-    if (catalog.error) console.warn("Catalog practice group sync:",catalog.error);
-    await loadTreasure();
-    state.tab="admin";
-    render();
-  }
 
   async function markComplete(id) {
     const item = state.full.find(row=>row.id===id);
@@ -939,9 +921,6 @@
     el.addEventListener("change", async event => {
       if (event.target.id==="ht-category") { state.category=event.target.value; render(); }
       if (event.target.closest("#ht-admin-form") && event.target.name==="content_type") syncAdminCategoryOptions();
-      if (event.target.matches("[data-ht-practice-group]")) {
-        await updatePracticeGroup(event.target.dataset.id,event.target.value,event.target);
-      }
     });
     el.addEventListener("submit", async event => {
       if (event.target.id==="ht-note-form") { event.preventDefault(); await saveNote(event.target); }
