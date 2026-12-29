@@ -8,6 +8,7 @@
     care:{id:"rasta_care",title:"مراقبت از خود",subtitle:"نیازها، مکث و حمایت",shortDesc:"نیازهایت را جدی بگیر و راه‌های مراقبت متناسب با شرایطت را پیدا کن",desc:"به نیازها و مرزهای شخصی‌ات توجه می‌کنی و راه‌های مراقبت از خود را می‌سنجی.",focus:"شناخت نیازها و انتخاب راه‌های امن و شدنی برای مراقبت",icon:`<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 39S8 29 8 18a9 9 0 0 1 16-6 9 9 0 0 1 16 6c0 11-16 21-16 21Z"/><path d="M16 24h5l3-6 4 12 3-6h2"/></svg>`}
   };
   const opts=[["تقریباً هیچ‌وقت",0],["به‌ندرت",1],["گاهی",2],["بیشتر مواقع",3]];
+  try{localStorage.removeItem("halura_rasta_section_results");}catch(e){}
 
   function test(name,desc,questions,tiers){
     return {cat:"psych",name:name,icon:"",engine:"score",betterHigh:false,price:0,duration:"۳ دقیقه",desc:desc,basis:"پرسش‌های تأملی هالورا؛ غیرتشخیصی",version:2,questions:questions.map(q=>({q:q[0],o:q[1]||opts,indicator:q[2]})),tiers:tiers};
