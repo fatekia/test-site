@@ -312,8 +312,8 @@
       stage = "دریافت اطلاعات گنجینه از پایگاه داده";
       const results = await withTreasureTimeout(Promise.all([
         db.from("treasure_categories").select("id,category_key,path_key,slug,title,description,content_type,sort_order").eq("is_active",true).order("sort_order"),
-        db.from("growth_content_catalog").select("id,slug,content_type,title,path_keys,tags,practice_group,duration_minutes,difficulty,access_level,package_slug").eq("is_published",true).order("title"),
-        db.from("growth_content").select("id,slug,content_type,title,creator,summary,instructions,duration_minutes,difficulty,path_keys,tags,practice_group,source_name,source_url,safety_note,access_level,package_slug,learning_objective,expected_outcome,recommended_when,audience_notes,steps,review_status,ai_eligible,is_published,updated_at,related_content_ids"),
+        db.from("growth_content_catalog").select("id,slug,content_type,title,path_keys,tags,practice_group,duration_minutes,difficulty,access_level,package_slug,assessment_targets").eq("is_published",true).order("title"),
+        db.from("growth_content").select("id,slug,content_type,title,creator,summary,instructions,duration_minutes,difficulty,path_keys,tags,practice_group,assessment_targets,source_name,source_url,safety_note,access_level,package_slug,learning_objective,expected_outcome,recommended_when,audience_notes,steps,review_status,ai_eligible,is_published,updated_at,related_content_ids"),
         db.from("user_notes").select("id,path_key,title,body,note_type,is_ai_share_allowed,created_at,updated_at").is("archived_at",null).order("updated_at",{ascending:false}).limit(80),
         db.from("user_activity_progress").select("id,path_key,activity_key,activity_type,status,progress_data,content_id,completed_at,updated_at").eq("user_id",user.id).order("updated_at",{ascending:false}).limit(300),
         db.from("ai_recommendations").select("id,path_key,content_id,title,reason,status,created_at").order("created_at",{ascending:false}).limit(12),
@@ -608,7 +608,7 @@
   }
   function recommendedContent(items,pathKey,scores) {
     return items.map(item=>{
-      const targets=CONTENT_TARGETS[item.slug]||[];
+      const targets=Array.isArray(item.assessment_targets)&&item.assessment_targets.length?item.assessment_targets:(CONTENT_TARGETS[item.slug]||[]);
       const matches=targets.map(indicator=>({indicator,score:Number(scores?.[indicator]??-1)}))
         .filter(match=>match.score>=34)
         .sort((a,b)=>b.score-a.score);
@@ -777,7 +777,8 @@
         '<label class="ht-wide">نتیجه مورد انتظار<input name="expected_outcome"></label>' +
         '<label class="ht-wide">زمان مناسب پیشنهاد<textarea name="recommended_when" rows="2"></textarea></label>' +
         '<label class="ht-wide">محتوای مکمل (برای ارتباط با تمرین‌ها، چند مورد را انتخاب کن)<select name="related_content_ids" multiple size="4">' + rows.map(item=>'<option value="'+item.id+'">'+esc(PATHS[(item.path_keys||[])[0]]?.name||"")+' · '+esc(item.title)+'</option>').join("") + '</select></label>' +
-        '<label class="ht-wide">کلیدواژه‌ها (با ویرگول جدا کن)<input name="tags" placeholder="تمرکز، عادت، یادگیری"></label>' +
+        '<label class="ht-wide">کلیدواژه‌ها (با ویرگول جدا کن)<input name="tags" placeholder="تمرکز، عادت، یادگیری"></label>
+        '<label class="ht-wide">شاخص‌های ارزیابی مرتبط (اختیاری؛ شناسه‌ها را با ویرگول جدا کن)<input name="assessment_targets" placeholder="rasta_balance_prioritization, rel_listening_clarifying_questions"><small>این شناسه‌ها مشخص می‌کنند محتوا برای کدام پاسخ‌های ارزیابی پیشنهاد شود.</small></label>' +' +
         '<label>نام منبع<input name="source_name"></label><label>پیوند منبع<input name="source_url" type="url" placeholder="https://…"></label>' +
         '<label class="ht-wide">نکته ایمنی / محدودیت کاربرد<textarea name="safety_note" rows="2"></textarea></label>' +
         '<button class="ht-primary-btn ht-wide" type="submit">ثبت محتوا</button>' +
@@ -819,6 +820,7 @@
       path_keys:[pathKey],
       related_content_ids:Array.from(form.elements.related_content_ids.selectedOptions).map(option=>option.value),
       tags:form.elements.tags.value.split(/[،,]/).map(x=>x.trim()).filter(Boolean),
+      assessment_targets:form.elements.assessment_targets.value.split(/[،,]/).map(x=>x.trim()).filter(Boolean),
       source_name:form.elements.source_name.value.trim() || null,
       source_url:safeUrl(form.elements.source_url.value) || null,
       safety_note:form.elements.safety_note.value.trim() || null,
