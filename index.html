@@ -56,7 +56,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Estedad:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=34">
-<link rel="stylesheet" href="css/halura-refresh.css?v=35">
+<link rel="stylesheet" href="css/halura-refresh.css?v=36">
 <link rel="stylesheet" href="css/halura-dashboard.css?v=7">
 <link rel="stylesheet" href="css/halura-treasure.css?v=13">
 <link rel="stylesheet" href="css/halura-path-colors.css?v=3">
@@ -143,83 +143,111 @@
       <div class="journey-intro-copy"><p class="journey-guiding-line">خودت را بشناس، مسیرت را پیدا کن و با قدم‌هایی کوچک، رشد کن.</p><p class="journey-select-prompt">چهار مسیر رشد هالورا</p></div>
       <div class="journey-tabs" role="tablist" aria-label="مسیرهای هالورا">
         <button class="journey-tab active" role="tab" aria-selected="true" data-path="calm" onclick="selectPathTab('calm')"><svg class="tab-botanical" viewBox="0 0 320 100" preserveAspectRatio="none" aria-hidden="true">
- <g class="vine-left">
-  <path class="vine-stem" d="M5 103 C24 85 12 70 31 56 S42 28 57 -4"/>
-  <path class="vine-leaf" d="M17 83 C-1 80 -5 65 1 57 C17 60 23 71 17 83Z"/>
-  <path class="vine-leaf" d="M25 67 C39 66 48 54 45 44 C31 45 24 55 25 67Z"/>
-  <path class="vine-leaf" d="M35 42 C19 39 15 26 21 17 C34 22 39 31 35 42Z"/>
-  <g class="vine-flower" transform="translate(55 18)">
-   <ellipse rx="4.3" ry="7" cy="-6"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(72)"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(144)"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(216)"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(288)"/><circle r="3.1"/>
-  </g>
- </g>
- <g class="vine-right">
-  <path class="vine-stem" d="M315 103 C296 84 308 69 289 55 S278 27 263 -4"/>
-  <path class="vine-leaf" d="M303 83 C321 79 325 65 319 57 C303 60 297 71 303 83Z"/>
-  <path class="vine-leaf" d="M295 66 C281 65 272 53 275 43 C289 44 296 54 295 66Z"/>
-  <path class="vine-leaf" d="M285 42 C301 39 305 26 299 17 C286 22 281 31 285 42Z"/>
-  <g class="vine-flower" transform="translate(265 20)">
-   <ellipse rx="4.3" ry="7" cy="-6"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(72)"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(144)"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(216)"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(288)"/><circle r="3.1"/>
-  </g>
+ <defs>
+  <linearGradient id="leafTone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0f5df"/><stop offset=".42" stop-color="var(--leaf)"/><stop offset="1" stop-color="var(--stem)"/></linearGradient>
+  <linearGradient id="stemTone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--stem)"/><stop offset=".55" stop-color="#486e4e"/><stop offset="1" stop-color="var(--stem)"/></linearGradient>
+  <radialGradient id="petalTone"><stop offset="0" stop-color="#fff9e9"/><stop offset=".72" stop-color="var(--flower)"/><stop offset="1" stop-color="var(--flower-line)"/></radialGradient>
+ </defs>
+ <g class="vine-plant">
+  <path class="vine-stem" d="M-5 92 C14 92 14 74 28 67 C43 59 37 43 53 35 C68 27 75 38 88 27 C104 13 111 8 129 12 C147 16 151 29 169 24 C189 18 195 4 216 7 C236 10 238 26 256 31 C274 36 281 24 294 33 C308 42 300 60 315 66 C326 71 329 82 324 93"/>
+  <path class="vine-stem fine-stem" d="M18 98 C30 85 43 84 54 88 C68 92 73 83 81 74 M85 30 C95 38 99 47 97 58 M162 25 C153 39 157 52 169 61 M245 27 C235 39 237 51 247 61 M287 39 C274 49 274 61 282 72"/>
+  <g class="leaf-cluster" transform="translate(22 73) rotate(-30)"><path class="vine-leaf" d="M0 0 C-17 -18 -14 -34 1 -40 C16 -30 16 -13 0 0Z"/><path class="leaf-vein" d="M0 0 Q0 -21 1 -38 M0 -17 Q-7 -24 -10 -27 M1 -22 Q8 -28 10 -31"/></g>
+  <g class="leaf-cluster" transform="translate(43 53) rotate(25)"><path class="vine-leaf" d="M0 0 C-14 -17 -11 -31 3 -36 C17 -26 15 -11 0 0Z"/><path class="leaf-vein" d="M0 0 Q2 -19 3 -34 M1 -15 Q-6 -21 -9 -25 M2 -21 Q9 -26 12 -29"/></g>
+  <g class="leaf-cluster" transform="translate(65 31) rotate(-22)"><path class="vine-leaf" d="M0 0 C-14 -17 -10 -30 4 -34 C17 -23 14 -9 0 0Z"/><path class="leaf-vein" d="M0 0 Q3 -18 4 -32 M2 -14 Q-5 -20 -8 -23 M3 -20 Q10 -25 13 -27"/></g>
+  <g class="leaf-cluster" transform="translate(95 22) rotate(60)"><path class="vine-leaf" d="M0 0 C-15 -16 -12 -30 2 -35 C17 -25 16 -10 0 0Z"/><path class="leaf-vein" d="M0 0 Q1 -18 2 -33 M0 -14 Q-7 -20 -10 -24 M1 -21 Q8 -27 12 -29"/></g>
+  <g class="leaf-cluster" transform="translate(127 13) rotate(-42)"><path class="vine-leaf" d="M0 0 C-15 -17 -11 -31 3 -36 C18 -25 16 -10 0 0Z"/><path class="leaf-vein" d="M0 0 Q2 -19 3 -34 M1 -15 Q-6 -22 -9 -25 M2 -22 Q9 -28 13 -30"/></g>
+  <g class="leaf-cluster" transform="translate(155 27) rotate(38)"><path class="vine-leaf" d="M0 0 C-15 -17 -12 -31 2 -36 C17 -25 16 -10 0 0Z"/><path class="leaf-vein" d="M0 0 Q1 -19 2 -34 M0 -15 Q-7 -22 -10 -26 M1 -22 Q8 -28 12 -30"/></g>
+  <g class="leaf-cluster" transform="translate(190 17) rotate(-38)"><path class="vine-leaf" d="M0 0 C-15 -17 -12 -31 2 -36 C17 -25 16 -10 0 0Z"/><path class="leaf-vein" d="M0 0 Q1 -19 2 -34 M0 -15 Q-7 -22 -10 -26 M1 -22 Q8 -28 12 -30"/></g>
+  <g class="leaf-cluster" transform="translate(222 12) rotate(50)"><path class="vine-leaf" d="M0 0 C-15 -17 -12 -31 2 -36 C17 -25 16 -10 0 0Z"/><path class="leaf-vein" d="M0 0 Q1 -19 2 -34 M0 -15 Q-7 -22 -10 -26 M1 -22 Q8 -28 12 -30"/></g>
+  <g class="leaf-cluster" transform="translate(257 32) rotate(-25)"><path class="vine-leaf" d="M0 0 C-15 -17 -12 -31 2 -36 C17 -25 16 -10 0 0Z"/><path class="leaf-vein" d="M0 0 Q1 -19 2 -34 M0 -15 Q-7 -22 -10 -26 M1 -22 Q8 -28 12 -30"/></g>
+  <g class="leaf-cluster" transform="translate(296 56) rotate(40)"><path class="vine-leaf" d="M0 0 C-15 -17 -12 -31 2 -36 C17 -25 16 -10 0 0Z"/><path class="leaf-vein" d="M0 0 Q1 -19 2 -34 M0 -15 Q-7 -22 -10 -26 M1 -22 Q8 -28 12 -30"/></g>
+  <g class="leaf-cluster" transform="translate(72 82) rotate(80)"><path class="vine-leaf" d="M0 0 C-14 -16 -11 -29 2 -34 C16 -24 15 -9 0 0Z"/><path class="leaf-vein" d="M0 0 Q1 -18 2 -32 M0 -14 Q-7 -20 -9 -24 M1 -21 Q8 -26 11 -28"/></g>
+  <g class="leaf-cluster" transform="translate(172 61) rotate(55)"><path class="vine-leaf" d="M0 0 C-14 -16 -11 -29 2 -34 C16 -24 15 -9 0 0Z"/><path class="leaf-vein" d="M0 0 Q1 -18 2 -32 M0 -14 Q-7 -20 -9 -24 M1 -21 Q8 -26 11 -28"/></g>
+  <g class="leaf-cluster" transform="translate(247 62) rotate(68)"><path class="vine-leaf" d="M0 0 C-14 -16 -11 -29 2 -34 C16 -24 15 -9 0 0Z"/><path class="leaf-vein" d="M0 0 Q1 -18 2 -32 M0 -14 Q-7 -20 -9 -24 M1 -21 Q8 -26 11 -28"/></g>
+  <path class="vine-tendril" d="M100 18 C111 2 128 3 127 14 C126 22 115 21 117 13 M206 8 C216 -6 233 -1 230 9 C228 17 218 16 220 8 M279 30 C295 15 306 23 300 32 C296 38 288 34 292 28"/>
+  <g class="vine-flower" transform="translate(111 38) scale(.8)"><ellipse rx="5" ry="11" cy="-8"/><ellipse rx="5" ry="11" cy="-8" transform="rotate(72)"/><ellipse rx="5" ry="11" cy="-8" transform="rotate(144)"/><ellipse rx="5" ry="11" cy="-8" transform="rotate(216)"/><ellipse rx="5" ry="11" cy="-8" transform="rotate(288)"/><circle r="4.3"/></g>
+  <g class="vine-flower" transform="translate(274 78) scale(.62)"><ellipse rx="5" ry="11" cy="-8"/><ellipse rx="5" ry="11" cy="-8" transform="rotate(72)"/><ellipse rx="5" ry="11" cy="-8" transform="rotate(144)"/><ellipse rx="5" ry="11" cy="-8" transform="rotate(216)"/><ellipse rx="5" ry="11" cy="-8" transform="rotate(288)"/><circle r="4.3"/></g>
  </g>
 </svg><span class="tab-copy"><b>رستا</b><small>تعادل و زندگی</small></span></button>
         <button class="journey-tab" role="tab" aria-selected="false" data-path="self" onclick="selectPathTab('self')"><svg class="tab-botanical" viewBox="0 0 320 100" preserveAspectRatio="none" aria-hidden="true">
- <g class="vine-left">
-  <path class="vine-stem" d="M5 103 C24 85 12 70 31 56 S42 28 57 -4"/>
-  <path class="vine-leaf" d="M17 83 C-1 80 -5 65 1 57 C17 60 23 71 17 83Z"/>
-  <path class="vine-leaf" d="M25 67 C39 66 48 54 45 44 C31 45 24 55 25 67Z"/>
-  <path class="vine-leaf" d="M35 42 C19 39 15 26 21 17 C34 22 39 31 35 42Z"/>
-  <g class="vine-flower" transform="translate(55 18)">
-   <ellipse rx="4.3" ry="7" cy="-6"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(72)"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(144)"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(216)"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(288)"/><circle r="3.1"/>
-  </g>
- </g>
- <g class="vine-right">
-  <path class="vine-stem" d="M315 103 C296 84 308 69 289 55 S278 27 263 -4"/>
-  <path class="vine-leaf" d="M303 83 C321 79 325 65 319 57 C303 60 297 71 303 83Z"/>
-  <path class="vine-leaf" d="M295 66 C281 65 272 53 275 43 C289 44 296 54 295 66Z"/>
-  <path class="vine-leaf" d="M285 42 C301 39 305 26 299 17 C286 22 281 31 285 42Z"/>
-  <g class="vine-flower" transform="translate(265 20)">
-   <ellipse rx="4.3" ry="7" cy="-6"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(72)"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(144)"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(216)"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(288)"/><circle r="3.1"/>
-  </g>
+ <defs>
+  <linearGradient id="leafTone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0f5df"/><stop offset=".42" stop-color="var(--leaf)"/><stop offset="1" stop-color="var(--stem)"/></linearGradient>
+  <linearGradient id="stemTone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--stem)"/><stop offset=".55" stop-color="#486e4e"/><stop offset="1" stop-color="var(--stem)"/></linearGradient>
+  <radialGradient id="petalTone"><stop offset="0" stop-color="#fff9e9"/><stop offset=".72" stop-color="var(--flower)"/><stop offset="1" stop-color="var(--flower-line)"/></radialGradient>
+ </defs>
+ <g class="vine-plant">
+  <path class="vine-stem" d="M-5 92 C14 92 14 74 28 67 C43 59 37 43 53 35 C68 27 75 38 88 27 C104 13 111 8 129 12 C147 16 151 29 169 24 C189 18 195 4 216 7 C236 10 238 26 256 31 C274 36 281 24 294 33 C308 42 300 60 315 66 C326 71 329 82 324 93"/>
+  <path class="vine-stem fine-stem" d="M18 98 C30 85 43 84 54 88 C68 92 73 83 81 74 M85 30 C95 38 99 47 97 58 M162 25 C153 39 157 52 169 61 M245 27 C235 39 237 51 247 61 M287 39 C274 49 274 61 282 72"/>
+  <g class="leaf-cluster" transform="translate(22 73) rotate(-30)"><path class="vine-leaf" d="M0 0 C-17 -18 -14 -34 1 -40 C16 -30 16 -13 0 0Z"/><path class="leaf-vein" d="M0 0 Q0 -21 1 -38 M0 -17 Q-7 -24 -10 -27 M1 -22 Q8 -28 10 -31"/></g>
+  <g class="leaf-cluster" transform="translate(43 53) rotate(25)"><path class="vine-leaf" d="M0 0 C-14 -17 -11 -31 3 -36 C17 -26 15 -11 0 0Z"/><path class="leaf-vein" d="M0 0 Q2 -19 3 -34 M1 -15 Q-6 -21 -9 -25 M2 -21 Q9 -26 12 -29"/></g>
+  <g class="leaf-cluster" transform="translate(65 31) rotate(-22)"><path class="vine-leaf" d="M0 0 C-14 -17 -10 -30 4 -34 C17 -23 14 -9 0 0Z"/><path class="leaf-vein" d="M0 0 Q3 -18 4 -32 M2 -14 Q-5 -20 -8 -23 M3 -20 Q10 -25 13 -27"/></g>
+  <g class="leaf-cluster" transform="translate(95 22) rotate(60)"><path class="vine-leaf" d="M0 0 C-15 -16 -12 -30 2 -35 C17 -25 16 -10 0 0Z"/><path class="leaf-vein" d="M0 0 Q1 -18 2 -33 M0 -14 Q-7 -20 -10 -24 M1 -21 Q8 -27 12 -29"/></g>
+  <g class="leaf-cluster" transform="translate(127 13) rotate(-42)"><path class="vine-leaf" d="M0 0 C-15 -17 -11 -31 3 -36 C18 -25 16 -10 0 0Z"/><path class="leaf-vein" d="M0 0 Q2 -19 3 -34 M1 -15 Q-6 -22 -9 -25 M2 -22 Q9 -28 13 -30"/></g>
+  <g class="leaf-cluster" transform="translate(155 27) rotate(38)"><path class="vine-leaf" d="M0 0 C-15 -17 -12 -31 2 -36 C17 -25 16 -10 0 0Z"/><path class="leaf-vein" d="M0 0 Q1 -19 2 -34 M0 -15 Q-7 -22 -10 -26 M1 -22 Q8 -28 12 -30"/></g>
+  <g class="leaf-cluster" transform="translate(190 17) rotate(-38)"><path class="vine-leaf" d="M0 0 C-15 -17 -12 -31 2 -36 C17 -25 16 -10 0 0Z"/><path class="leaf-vein" d="M0 0 Q1 -19 2 -34 M0 -15 Q-7 -22 -10 -26 M1 -22 Q8 -28 12 -30"/></g>
+  <g class="leaf-cluster" transform="translate(222 12) rotate(50)"><path class="vine-leaf" d="M0 0 C-15 -17 -12 -31 2 -36 C17 -25 16 -10 0 0Z"/><path class="leaf-vein" d="M0 0 Q1 -19 2 -34 M0 -15 Q-7 -22 -10 -26 M1 -22 Q8 -28 12 -30"/></g>
+  <g class="leaf-cluster" transform="translate(257 32) rotate(-25)"><path class="vine-leaf" d="M0 0 C-15 -17 -12 -31 2 -36 C17 -25 16 -10 0 0Z"/><path class="leaf-vein" d="M0 0 Q1 -19 2 -34 M0 -15 Q-7 -22 -10 -26 M1 -22 Q8 -28 12 -30"/></g>
+  <g class="leaf-cluster" transform="translate(296 56) rotate(40)"><path class="vine-leaf" d="M0 0 C-15 -17 -12 -31 2 -36 C17 -25 16 -10 0 0Z"/><path class="leaf-vein" d="M0 0 Q1 -19 2 -34 M0 -15 Q-7 -22 -10 -26 M1 -22 Q8 -28 12 -30"/></g>
+  <g class="leaf-cluster" transform="translate(72 82) rotate(80)"><path class="vine-leaf" d="M0 0 C-14 -16 -11 -29 2 -34 C16 -24 15 -9 0 0Z"/><path class="leaf-vein" d="M0 0 Q1 -18 2 -32 M0 -14 Q-7 -20 -9 -24 M1 -21 Q8 -26 11 -28"/></g>
+  <g class="leaf-cluster" transform="translate(172 61) rotate(55)"><path class="vine-leaf" d="M0 0 C-14 -16 -11 -29 2 -34 C16 -24 15 -9 0 0Z"/><path class="leaf-vein" d="M0 0 Q1 -18 2 -32 M0 -14 Q-7 -20 -9 -24 M1 -21 Q8 -26 11 -28"/></g>
+  <g class="leaf-cluster" transform="translate(247 62) rotate(68)"><path class="vine-leaf" d="M0 0 C-14 -16 -11 -29 2 -34 C16 -24 15 -9 0 0Z"/><path class="leaf-vein" d="M0 0 Q1 -18 2 -32 M0 -14 Q-7 -20 -9 -24 M1 -21 Q8 -26 11 -28"/></g>
+  <path class="vine-tendril" d="M100 18 C111 2 128 3 127 14 C126 22 115 21 117 13 M206 8 C216 -6 233 -1 230 9 C228 17 218 16 220 8 M279 30 C295 15 306 23 300 32 C296 38 288 34 292 28"/>
+  <g class="vine-flower" transform="translate(111 38) scale(.8)"><ellipse rx="5" ry="11" cy="-8"/><ellipse rx="5" ry="11" cy="-8" transform="rotate(72)"/><ellipse rx="5" ry="11" cy="-8" transform="rotate(144)"/><ellipse rx="5" ry="11" cy="-8" transform="rotate(216)"/><ellipse rx="5" ry="11" cy="-8" transform="rotate(288)"/><circle r="4.3"/></g>
+  <g class="vine-flower" transform="translate(274 78) scale(.62)"><ellipse rx="5" ry="11" cy="-8"/><ellipse rx="5" ry="11" cy="-8" transform="rotate(72)"/><ellipse rx="5" ry="11" cy="-8" transform="rotate(144)"/><ellipse rx="5" ry="11" cy="-8" transform="rotate(216)"/><ellipse rx="5" ry="11" cy="-8" transform="rotate(288)"/><circle r="4.3"/></g>
  </g>
 </svg><span class="tab-copy"><b>ژرفا</b><small>خودشناسی و کشف</small></span></button>
         <button class="journey-tab" role="tab" aria-selected="false" data-path="rel" onclick="selectPathTab('rel')"><svg class="tab-botanical" viewBox="0 0 320 100" preserveAspectRatio="none" aria-hidden="true">
- <g class="vine-left">
-  <path class="vine-stem" d="M5 103 C24 85 12 70 31 56 S42 28 57 -4"/>
-  <path class="vine-leaf" d="M17 83 C-1 80 -5 65 1 57 C17 60 23 71 17 83Z"/>
-  <path class="vine-leaf" d="M25 67 C39 66 48 54 45 44 C31 45 24 55 25 67Z"/>
-  <path class="vine-leaf" d="M35 42 C19 39 15 26 21 17 C34 22 39 31 35 42Z"/>
-  <g class="vine-flower" transform="translate(55 18)">
-   <ellipse rx="4.3" ry="7" cy="-6"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(72)"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(144)"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(216)"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(288)"/><circle r="3.1"/>
-  </g>
- </g>
- <g class="vine-right">
-  <path class="vine-stem" d="M315 103 C296 84 308 69 289 55 S278 27 263 -4"/>
-  <path class="vine-leaf" d="M303 83 C321 79 325 65 319 57 C303 60 297 71 303 83Z"/>
-  <path class="vine-leaf" d="M295 66 C281 65 272 53 275 43 C289 44 296 54 295 66Z"/>
-  <path class="vine-leaf" d="M285 42 C301 39 305 26 299 17 C286 22 281 31 285 42Z"/>
-  <g class="vine-flower" transform="translate(265 20)">
-   <ellipse rx="4.3" ry="7" cy="-6"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(72)"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(144)"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(216)"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(288)"/><circle r="3.1"/>
-  </g>
+ <defs>
+  <linearGradient id="leafTone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0f5df"/><stop offset=".42" stop-color="var(--leaf)"/><stop offset="1" stop-color="var(--stem)"/></linearGradient>
+  <linearGradient id="stemTone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--stem)"/><stop offset=".55" stop-color="#486e4e"/><stop offset="1" stop-color="var(--stem)"/></linearGradient>
+  <radialGradient id="petalTone"><stop offset="0" stop-color="#fff9e9"/><stop offset=".72" stop-color="var(--flower)"/><stop offset="1" stop-color="var(--flower-line)"/></radialGradient>
+ </defs>
+ <g class="vine-plant">
+  <path class="vine-stem" d="M-5 92 C14 92 14 74 28 67 C43 59 37 43 53 35 C68 27 75 38 88 27 C104 13 111 8 129 12 C147 16 151 29 169 24 C189 18 195 4 216 7 C236 10 238 26 256 31 C274 36 281 24 294 33 C308 42 300 60 315 66 C326 71 329 82 324 93"/>
+  <path class="vine-stem fine-stem" d="M18 98 C30 85 43 84 54 88 C68 92 73 83 81 74 M85 30 C95 38 99 47 97 58 M162 25 C153 39 157 52 169 61 M245 27 C235 39 237 51 247 61 M287 39 C274 49 274 61 282 72"/>
+  <g class="leaf-cluster" transform="translate(22 73) rotate(-30)"><path class="vine-leaf" d="M0 0 C-17 -18 -14 -34 1 -40 C16 -30 16 -13 0 0Z"/><path class="leaf-vein" d="M0 0 Q0 -21 1 -38 M0 -17 Q-7 -24 -10 -27 M1 -22 Q8 -28 10 -31"/></g>
+  <g class="leaf-cluster" transform="translate(43 53) rotate(25)"><path class="vine-leaf" d="M0 0 C-14 -17 -11 -31 3 -36 C17 -26 15 -11 0 0Z"/><path class="leaf-vein" d="M0 0 Q2 -19 3 -34 M1 -15 Q-6 -21 -9 -25 M2 -21 Q9 -26 12 -29"/></g>
+  <g class="leaf-cluster" transform="translate(65 31) rotate(-22)"><path class="vine-leaf" d="M0 0 C-14 -17 -10 -30 4 -34 C17 -23 14 -9 0 0Z"/><path class="leaf-vein" d="M0 0 Q3 -18 4 -32 M2 -14 Q-5 -20 -8 -23 M3 -20 Q10 -25 13 -27"/></g>
+  <g class="leaf-cluster" transform="translate(95 22) rotate(60)"><path class="vine-leaf" d="M0 0 C-15 -16 -12 -30 2 -35 C17 -25 16 -10 0 0Z"/><path class="leaf-vein" d="M0 0 Q1 -18 2 -33 M0 -14 Q-7 -20 -10 -24 M1 -21 Q8 -27 12 -29"/></g>
+  <g class="leaf-cluster" transform="translate(127 13) rotate(-42)"><path class="vine-leaf" d="M0 0 C-15 -17 -11 -31 3 -36 C18 -25 16 -10 0 0Z"/><path class="leaf-vein" d="M0 0 Q2 -19 3 -34 M1 -15 Q-6 -22 -9 -25 M2 -22 Q9 -28 13 -30"/></g>
+  <g class="leaf-cluster" transform="translate(155 27) rotate(38)"><path class="vine-leaf" d="M0 0 C-15 -17 -12 -31 2 -36 C17 -25 16 -10 0 0Z"/><path class="leaf-vein" d="M0 0 Q1 -19 2 -34 M0 -15 Q-7 -22 -10 -26 M1 -22 Q8 -28 12 -30"/></g>
+  <g class="leaf-cluster" transform="translate(190 17) rotate(-38)"><path class="vine-leaf" d="M0 0 C-15 -17 -12 -31 2 -36 C17 -25 16 -10 0 0Z"/><path class="leaf-vein" d="M0 0 Q1 -19 2 -34 M0 -15 Q-7 -22 -10 -26 M1 -22 Q8 -28 12 -30"/></g>
+  <g class="leaf-cluster" transform="translate(222 12) rotate(50)"><path class="vine-leaf" d="M0 0 C-15 -17 -12 -31 2 -36 C17 -25 16 -10 0 0Z"/><path class="leaf-vein" d="M0 0 Q1 -19 2 -34 M0 -15 Q-7 -22 -10 -26 M1 -22 Q8 -28 12 -30"/></g>
+  <g class="leaf-cluster" transform="translate(257 32) rotate(-25)"><path class="vine-leaf" d="M0 0 C-15 -17 -12 -31 2 -36 C17 -25 16 -10 0 0Z"/><path class="leaf-vein" d="M0 0 Q1 -19 2 -34 M0 -15 Q-7 -22 -10 -26 M1 -22 Q8 -28 12 -30"/></g>
+  <g class="leaf-cluster" transform="translate(296 56) rotate(40)"><path class="vine-leaf" d="M0 0 C-15 -17 -12 -31 2 -36 C17 -25 16 -10 0 0Z"/><path class="leaf-vein" d="M0 0 Q1 -19 2 -34 M0 -15 Q-7 -22 -10 -26 M1 -22 Q8 -28 12 -30"/></g>
+  <g class="leaf-cluster" transform="translate(72 82) rotate(80)"><path class="vine-leaf" d="M0 0 C-14 -16 -11 -29 2 -34 C16 -24 15 -9 0 0Z"/><path class="leaf-vein" d="M0 0 Q1 -18 2 -32 M0 -14 Q-7 -20 -9 -24 M1 -21 Q8 -26 11 -28"/></g>
+  <g class="leaf-cluster" transform="translate(172 61) rotate(55)"><path class="vine-leaf" d="M0 0 C-14 -16 -11 -29 2 -34 C16 -24 15 -9 0 0Z"/><path class="leaf-vein" d="M0 0 Q1 -18 2 -32 M0 -14 Q-7 -20 -9 -24 M1 -21 Q8 -26 11 -28"/></g>
+  <g class="leaf-cluster" transform="translate(247 62) rotate(68)"><path class="vine-leaf" d="M0 0 C-14 -16 -11 -29 2 -34 C16 -24 15 -9 0 0Z"/><path class="leaf-vein" d="M0 0 Q1 -18 2 -32 M0 -14 Q-7 -20 -9 -24 M1 -21 Q8 -26 11 -28"/></g>
+  <path class="vine-tendril" d="M100 18 C111 2 128 3 127 14 C126 22 115 21 117 13 M206 8 C216 -6 233 -1 230 9 C228 17 218 16 220 8 M279 30 C295 15 306 23 300 32 C296 38 288 34 292 28"/>
+  <g class="vine-flower" transform="translate(111 38) scale(.8)"><ellipse rx="5" ry="11" cy="-8"/><ellipse rx="5" ry="11" cy="-8" transform="rotate(72)"/><ellipse rx="5" ry="11" cy="-8" transform="rotate(144)"/><ellipse rx="5" ry="11" cy="-8" transform="rotate(216)"/><ellipse rx="5" ry="11" cy="-8" transform="rotate(288)"/><circle r="4.3"/></g>
+  <g class="vine-flower" transform="translate(274 78) scale(.62)"><ellipse rx="5" ry="11" cy="-8"/><ellipse rx="5" ry="11" cy="-8" transform="rotate(72)"/><ellipse rx="5" ry="11" cy="-8" transform="rotate(144)"/><ellipse rx="5" ry="11" cy="-8" transform="rotate(216)"/><ellipse rx="5" ry="11" cy="-8" transform="rotate(288)"/><circle r="4.3"/></g>
  </g>
 </svg><span class="tab-copy"><b>مهرانا</b><small>روابط و ارتباط انسانی</small></span></button>
         <button class="journey-tab" role="tab" aria-selected="false" data-path="work" onclick="selectPathTab('work')"><svg class="tab-botanical" viewBox="0 0 320 100" preserveAspectRatio="none" aria-hidden="true">
- <g class="vine-left">
-  <path class="vine-stem" d="M5 103 C24 85 12 70 31 56 S42 28 57 -4"/>
-  <path class="vine-leaf" d="M17 83 C-1 80 -5 65 1 57 C17 60 23 71 17 83Z"/>
-  <path class="vine-leaf" d="M25 67 C39 66 48 54 45 44 C31 45 24 55 25 67Z"/>
-  <path class="vine-leaf" d="M35 42 C19 39 15 26 21 17 C34 22 39 31 35 42Z"/>
-  <g class="vine-flower" transform="translate(55 18)">
-   <ellipse rx="4.3" ry="7" cy="-6"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(72)"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(144)"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(216)"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(288)"/><circle r="3.1"/>
-  </g>
- </g>
- <g class="vine-right">
-  <path class="vine-stem" d="M315 103 C296 84 308 69 289 55 S278 27 263 -4"/>
-  <path class="vine-leaf" d="M303 83 C321 79 325 65 319 57 C303 60 297 71 303 83Z"/>
-  <path class="vine-leaf" d="M295 66 C281 65 272 53 275 43 C289 44 296 54 295 66Z"/>
-  <path class="vine-leaf" d="M285 42 C301 39 305 26 299 17 C286 22 281 31 285 42Z"/>
-  <g class="vine-flower" transform="translate(265 20)">
-   <ellipse rx="4.3" ry="7" cy="-6"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(72)"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(144)"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(216)"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(288)"/><circle r="3.1"/>
-  </g>
+ <defs>
+  <linearGradient id="leafTone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0f5df"/><stop offset=".42" stop-color="var(--leaf)"/><stop offset="1" stop-color="var(--stem)"/></linearGradient>
+  <linearGradient id="stemTone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--stem)"/><stop offset=".55" stop-color="#486e4e"/><stop offset="1" stop-color="var(--stem)"/></linearGradient>
+  <radialGradient id="petalTone"><stop offset="0" stop-color="#fff9e9"/><stop offset=".72" stop-color="var(--flower)"/><stop offset="1" stop-color="var(--flower-line)"/></radialGradient>
+ </defs>
+ <g class="vine-plant">
+  <path class="vine-stem" d="M-5 92 C14 92 14 74 28 67 C43 59 37 43 53 35 C68 27 75 38 88 27 C104 13 111 8 129 12 C147 16 151 29 169 24 C189 18 195 4 216 7 C236 10 238 26 256 31 C274 36 281 24 294 33 C308 42 300 60 315 66 C326 71 329 82 324 93"/>
+  <path class="vine-stem fine-stem" d="M18 98 C30 85 43 84 54 88 C68 92 73 83 81 74 M85 30 C95 38 99 47 97 58 M162 25 C153 39 157 52 169 61 M245 27 C235 39 237 51 247 61 M287 39 C274 49 274 61 282 72"/>
+  <g class="leaf-cluster" transform="translate(22 73) rotate(-30)"><path class="vine-leaf" d="M0 0 C-17 -18 -14 -34 1 -40 C16 -30 16 -13 0 0Z"/><path class="leaf-vein" d="M0 0 Q0 -21 1 -38 M0 -17 Q-7 -24 -10 -27 M1 -22 Q8 -28 10 -31"/></g>
+  <g class="leaf-cluster" transform="translate(43 53) rotate(25)"><path class="vine-leaf" d="M0 0 C-14 -17 -11 -31 3 -36 C17 -26 15 -11 0 0Z"/><path class="leaf-vein" d="M0 0 Q2 -19 3 -34 M1 -15 Q-6 -21 -9 -25 M2 -21 Q9 -26 12 -29"/></g>
+  <g class="leaf-cluster" transform="translate(65 31) rotate(-22)"><path class="vine-leaf" d="M0 0 C-14 -17 -10 -30 4 -34 C17 -23 14 -9 0 0Z"/><path class="leaf-vein" d="M0 0 Q3 -18 4 -32 M2 -14 Q-5 -20 -8 -23 M3 -20 Q10 -25 13 -27"/></g>
+  <g class="leaf-cluster" transform="translate(95 22) rotate(60)"><path class="vine-leaf" d="M0 0 C-15 -16 -12 -30 2 -35 C17 -25 16 -10 0 0Z"/><path class="leaf-vein" d="M0 0 Q1 -18 2 -33 M0 -14 Q-7 -20 -10 -24 M1 -21 Q8 -27 12 -29"/></g>
+  <g class="leaf-cluster" transform="translate(127 13) rotate(-42)"><path class="vine-leaf" d="M0 0 C-15 -17 -11 -31 3 -36 C18 -25 16 -10 0 0Z"/><path class="leaf-vein" d="M0 0 Q2 -19 3 -34 M1 -15 Q-6 -22 -9 -25 M2 -22 Q9 -28 13 -30"/></g>
+  <g class="leaf-cluster" transform="translate(155 27) rotate(38)"><path class="vine-leaf" d="M0 0 C-15 -17 -12 -31 2 -36 C17 -25 16 -10 0 0Z"/><path class="leaf-vein" d="M0 0 Q1 -19 2 -34 M0 -15 Q-7 -22 -10 -26 M1 -22 Q8 -28 12 -30"/></g>
+  <g class="leaf-cluster" transform="translate(190 17) rotate(-38)"><path class="vine-leaf" d="M0 0 C-15 -17 -12 -31 2 -36 C17 -25 16 -10 0 0Z"/><path class="leaf-vein" d="M0 0 Q1 -19 2 -34 M0 -15 Q-7 -22 -10 -26 M1 -22 Q8 -28 12 -30"/></g>
+  <g class="leaf-cluster" transform="translate(222 12) rotate(50)"><path class="vine-leaf" d="M0 0 C-15 -17 -12 -31 2 -36 C17 -25 16 -10 0 0Z"/><path class="leaf-vein" d="M0 0 Q1 -19 2 -34 M0 -15 Q-7 -22 -10 -26 M1 -22 Q8 -28 12 -30"/></g>
+  <g class="leaf-cluster" transform="translate(257 32) rotate(-25)"><path class="vine-leaf" d="M0 0 C-15 -17 -12 -31 2 -36 C17 -25 16 -10 0 0Z"/><path class="leaf-vein" d="M0 0 Q1 -19 2 -34 M0 -15 Q-7 -22 -10 -26 M1 -22 Q8 -28 12 -30"/></g>
+  <g class="leaf-cluster" transform="translate(296 56) rotate(40)"><path class="vine-leaf" d="M0 0 C-15 -17 -12 -31 2 -36 C17 -25 16 -10 0 0Z"/><path class="leaf-vein" d="M0 0 Q1 -19 2 -34 M0 -15 Q-7 -22 -10 -26 M1 -22 Q8 -28 12 -30"/></g>
+  <g class="leaf-cluster" transform="translate(72 82) rotate(80)"><path class="vine-leaf" d="M0 0 C-14 -16 -11 -29 2 -34 C16 -24 15 -9 0 0Z"/><path class="leaf-vein" d="M0 0 Q1 -18 2 -32 M0 -14 Q-7 -20 -9 -24 M1 -21 Q8 -26 11 -28"/></g>
+  <g class="leaf-cluster" transform="translate(172 61) rotate(55)"><path class="vine-leaf" d="M0 0 C-14 -16 -11 -29 2 -34 C16 -24 15 -9 0 0Z"/><path class="leaf-vein" d="M0 0 Q1 -18 2 -32 M0 -14 Q-7 -20 -9 -24 M1 -21 Q8 -26 11 -28"/></g>
+  <g class="leaf-cluster" transform="translate(247 62) rotate(68)"><path class="vine-leaf" d="M0 0 C-14 -16 -11 -29 2 -34 C16 -24 15 -9 0 0Z"/><path class="leaf-vein" d="M0 0 Q1 -18 2 -32 M0 -14 Q-7 -20 -9 -24 M1 -21 Q8 -26 11 -28"/></g>
+  <path class="vine-tendril" d="M100 18 C111 2 128 3 127 14 C126 22 115 21 117 13 M206 8 C216 -6 233 -1 230 9 C228 17 218 16 220 8 M279 30 C295 15 306 23 300 32 C296 38 288 34 292 28"/>
+  <g class="vine-flower" transform="translate(111 38) scale(.8)"><ellipse rx="5" ry="11" cy="-8"/><ellipse rx="5" ry="11" cy="-8" transform="rotate(72)"/><ellipse rx="5" ry="11" cy="-8" transform="rotate(144)"/><ellipse rx="5" ry="11" cy="-8" transform="rotate(216)"/><ellipse rx="5" ry="11" cy="-8" transform="rotate(288)"/><circle r="4.3"/></g>
+  <g class="vine-flower" transform="translate(274 78) scale(.62)"><ellipse rx="5" ry="11" cy="-8"/><ellipse rx="5" ry="11" cy="-8" transform="rotate(72)"/><ellipse rx="5" ry="11" cy="-8" transform="rotate(144)"/><ellipse rx="5" ry="11" cy="-8" transform="rotate(216)"/><ellipse rx="5" ry="11" cy="-8" transform="rotate(288)"/><circle r="4.3"/></g>
  </g>
 </svg><span class="tab-copy"><b>فردا</b><small>مهارت، توانمندی و آینده</small></span></button>
       </div>
