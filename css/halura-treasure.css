@@ -333,3 +333,34 @@
 #screen-treasure .ht-admin-row{grid-template-columns:minmax(0,1fr) auto}
 #screen-treasure .ht-admin-row-main{grid-column:auto}
 @media(max-width:720px){#screen-treasure .ht-admin-row{grid-template-columns:1fr}}
+
+
+/* Rule-based personal growth review */
+#screen-treasure .ht-growth-review{display:grid;gap:18px}
+#screen-treasure .ht-review-intro{margin:-7px 0 0;color:var(--muted,#827a69);font-size:.84rem;line-height:1.9}
+#screen-treasure .ht-review-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#screen-treasure .ht-review-stats>div{padding:14px 12px;border:1px solid rgba(126,112,86,.15);border-radius:14px;background:#faf8f2}
+#screen-treasure .ht-review-stats span{display:block;color:var(--muted,#827a69);font-size:.73rem;line-height:1.7}
+#screen-treasure .ht-review-stats b{display:block;margin-top:5px;color:var(--text,#514b3d);font-size:1.35rem}
+#screen-treasure .ht-review-summary,#screen-treasure .ht-review-next{padding:16px;border:1px solid rgba(126,112,86,.16);border-radius:15px;background:#f8f7f1}
+#screen-treasure .ht-review-summary p,#screen-treasure .ht-review-next p{margin:5px 0;color:var(--text-secondary,#647064);font-size:.86rem;line-height:1.95}
+#screen-treasure .ht-review-summary small{color:var(--muted,#827a69);font-size:.72rem}
+#screen-treasure .ht-review-dimensions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#screen-treasure .ht-review-dimension{padding:14px;border:1px solid rgba(126,112,86,.15);border-radius:14px;background:#fffdf8}
+#screen-treasure .ht-review-dimension-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#screen-treasure .ht-review-dimension-head b{font-size:.85rem;color:var(--text,#514b3d)}
+#screen-treasure .ht-review-dimension-head strong{font-size:.78rem;color:#687b5d;white-space:nowrap}
+#screen-treasure .ht-review-dimension p{margin:8px 0 0;color:var(--muted,#827a69);font-size:.74rem;line-height:1.8}
+#screen-treasure .ht-review-meter{height:7px;margin-top:12px;overflow:hidden;border-radius:20px;background:#eeeae0}
+#screen-treasure .ht-review-meter span{display:block;height:100%;border-radius:20px;background:#8b9b79}
+#screen-treasure .ht-review-trend.positive{color:#557b50}
+#screen-treasure .ht-review-trend.attention{color:#9a7046}
+#screen-treasure .ht-review-trend.steady{color:#6e7769}
+#screen-treasure .ht-review-missing{font-size:.7rem;color:#8b8477}
+#screen-treasure .ht-review-assessment{justify-self:start;border:1px solid #d8dfd1;border-radius:11px;padding:10px 14px;background:#edf2e9;color:#526b4a;font:inherit;font-size:.82rem;font-weight:750;cursor:pointer}
+#screen-treasure .ht-review-next .ht-primary-btn{margin-top:8px}
+#screen-treasure .ht-review-footnote{margin:0;color:var(--muted,#827a69);font-size:.72rem;line-height:1.8}
+@media(max-width:720px){
+ #screen-treasure .ht-review-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #screen-treasure .ht-review-dimensions{grid-template-columns:1fr}
+}
