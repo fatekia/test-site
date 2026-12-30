@@ -192,3 +192,30 @@
 .rasta-treasure-grid article b{font-size:.84rem;line-height:1.6}
 .rasta-treasure-grid article p{margin:4px 0 0;font-size:.76rem;line-height:1.65}
 @media(max-width:600px){.rasta-treasure{padding:14px}.rasta-treasure-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.rasta-treasure-grid article{padding:10px}.rasta-treasure-grid article b{font-size:.79rem}.rasta-treasure-grid article p{font-size:.73rem;line-height:1.6}}
+
+
+/* Show the section-specific next step supplied by each assessment. */
+#screen-result .rasta-result-next-step{
+  max-width:760px;
+  margin:14px auto 18px;
+  padding:15px 18px;
+  border:1px solid rgba(95,120,88,.2);
+  border-radius:15px;
+  background:rgba(242,247,239,.78);
+  color:#465b43;
+}
+#screen-result .rasta-result-next-step>b{
+  display:block;
+  margin-bottom:7px;
+  font-size:1rem;
+  font-weight:850;
+}
+#screen-result .rasta-result-next-step ul{
+  margin:0;
+  padding-inline-start:22px;
+}
+#screen-result .rasta-result-next-step li{
+  margin:5px 0;
+  line-height:1.9;
+  font-weight:650;
+}
