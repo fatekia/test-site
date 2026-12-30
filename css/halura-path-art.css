@@ -78,3 +78,59 @@
  .journey-tab .tab-copy{max-width:80%!important;width:80%!important;flex-basis:80%!important}
 }
 @media(prefers-reduced-motion:reduce){.journey-tab::before{transition:none!important}}
+
+
+/* v2: force the decorative layer above card backgrounds and below the labels. */
+.journey-tabs{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-auto-rows:112px!important;
+  align-items:stretch!important;
+  gap:10px!important;
+}
+.journey-tab{
+  box-sizing:border-box!important;
+  display:flex!important;
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  width:100%!important;
+  height:112px!important;
+  min-height:112px!important;
+  max-height:112px!important;
+  align-self:stretch!important;
+}
+.journey-tab::after{
+  display:block!important;
+  position:absolute!important;
+  z-index:0!important;
+  content:""!important;
+  inset:0!important;
+}
+.journey-tab::before{
+  display:block!important;
+  position:absolute!important;
+  z-index:1!important;
+  content:""!important;
+  top:50%!important;
+  height:108%!important;
+  width:49%!important;
+  background-repeat:no-repeat!important;
+  background-position:center!important;
+  background-size:contain!important;
+  opacity:.88!important;
+  pointer-events:none!important;
+  transform:translateY(-50%)!important;
+}
+.journey-tab .tab-copy{
+  position:relative!important;
+  z-index:2!important;
+}
+.journey-tab[data-path="calm"]::before,
+.journey-tab[data-path="rel"]::before{right:-2%!important;left:auto!important}
+.journey-tab[data-path="self"]::before,
+.journey-tab[data-path="work"]::before{left:-2%!important;right:auto!important}
+@media(max-width:380px){
+  .journey-tabs{grid-auto-rows:104px!important}
+  .journey-tab{height:104px!important;min-height:104px!important;max-height:104px!important}
+}
