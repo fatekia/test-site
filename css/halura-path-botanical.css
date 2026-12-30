@@ -67,3 +67,39 @@
   .journey-tabs .journey-tab{height:78px!important;min-height:78px!important;padding:8px 9px!important}
   .journey-tabs .journey-tab::before{width:31%!important}
 }
+
+
+/* Botanical correction: preserve the original natural colors and show one full-size edge branch only. */
+.journey-tabs .journey-tab::before{
+  inset:2px auto 2px 0!important;
+  width:30%!important;
+  height:auto!important;
+  background-size:auto 100%!important;
+  background-repeat:no-repeat!important;
+  opacity:1!important;
+  filter:none!important;
+  z-index:1!important;
+}
+.journey-tabs .journey-tab[data-path="calm"]::before{
+  inset:2px 0 2px auto!important;
+  background-position:right center!important;
+  filter:none!important;
+}
+.journey-tabs .journey-tab[data-path="self"]::before{
+  inset:2px auto 2px 0!important;
+  background-position:left center!important;
+  filter:none!important;
+}
+.journey-tabs .journey-tab[data-path="rel"]::before{
+  inset:2px 0 2px auto!important;
+  background-position:right center!important;
+  filter:none!important;
+}
+.journey-tabs .journey-tab[data-path="work"]::before{
+  inset:2px auto 2px 0!important;
+  background-position:left center!important;
+  filter:none!important;
+}
+@media(max-width:600px){
+  .journey-tabs .journey-tab::before{width:34%!important}
+}
