@@ -123,8 +123,11 @@
     const packageSlug=config.packageSlug||(pathKey==="calm"?"rasta-growth-plan":({self:"deepa-growth-plan",rel:"mehrana-growth-plan",work:"farda-growth-plan"}[pathKey]||"halura-growth-toolkit"));
     const treasureName="گنجینه رشد "+pathName;
     const tier=pct<=33?"strong":pct<=66?"middle":"support";
-    const status=tier==="strong"?"آفرین! این بخش از نقطه‌قوت‌های توست.":tier==="middle"?"فرصت خوبی برای رشد بیشتر داری.":"این بخش به توجه و مراقبت بیشتری نیاز دارد.";
-    const interpretation=tier==="strong"?"نتیجه تو نشان می‌دهد در این بخش وضعیت خوبی داری. حفظ همین روند و توجه به عادت‌های مثبتی که ساخته‌ای، می‌تواند به تداوم رشدت کمک کند.":tier==="middle"?"نتیجه تو نشان می‌دهد در این بخش پایه‌های خوبی داری، اما هنوز فرصت‌هایی برای بهتر شدن وجود دارد. با چند تمرین هدفمند و قدم‌های کوچک می‌توانی این بخش را آگاهانه‌تر تقویت کنی.":"نتیجه تو نشان می‌دهد بهتر است کمی بیشتر به این بخش از زندگی‌ات توجه کنی. این نتیجه به معنی ناتوانی یا شکست نیست؛ بلکه فرصتی است تا نیازهایت را بهتر بشناسی و با قدم‌های کوچک و پیوسته تغییر را شروع کنی.";
+    const defaultStatus=tier==="strong"?"آفرین! این بخش از نقطه‌قوت‌های توست.":tier==="middle"?"فرصت خوبی برای رشد بیشتر داری.":"این بخش به توجه و مراقبت بیشتری نیاز دارد.";
+    const defaultInterpretation=tier==="strong"?"نتیجه تو نشان می‌دهد در این بخش وضعیت خوبی داری. حفظ همین روند و توجه به عادت‌های مثبتی که ساخته‌ای، می‌تواند به تداوم رشدت کمک کند.":tier==="middle"?"نتیجه تو نشان می‌دهد در این بخش پایه‌های خوبی داری، اما هنوز فرصت‌هایی برای بهتر شدن وجود دارد. با چند تمرین هدفمند و قدم‌های کوچک می‌توانی این بخش را آگاهانه‌تر تقویت کنی.":"نتیجه تو نشان می‌دهد بهتر است کمی بیشتر به این بخش از زندگی‌ات توجه کنی. این نتیجه به معنی ناتوانی یا شکست نیست؛ بلکه فرصتی است تا نیازهایت را بهتر بشناسی و با قدم‌های کوچک و پیوسته تغییر را شروع کنی.";
+    const status=String(config.status||defaultStatus);
+    const interpretation=String(config.interpretation||defaultInterpretation);
+    const tips=Array.isArray(config.tips)?config.tips.filter(Boolean).map(v=>String(v)):[];
     let userName="دوست عزیز";
     const hello=document.querySelector("#authArea .hello");
     if(hello){const candidate=(hello.textContent||"").trim();if(candidate&&!candidate.includes("@")&&candidate!=="حساب کاربری")userName=candidate.split(/\s+/)[0];}
@@ -143,7 +146,8 @@
       '<section class="rasta-spectrum" aria-label="شاخص توصیفی دشواری پاسخ‌ها"><div class="rasta-spectrum-head"><b>جایگاه پاسخ‌هایت در طیف</b><strong>'+fa(pct)+' از ۱۰۰</strong></div>'+
       '<div class="rasta-spectrum-track"><div class="rasta-spectrum-marker" style="left:'+pct+'%"></div></div>'+
       '<div class="rasta-spectrum-labels"><span>۰ · دشواری کمتر</span><span>۵۰ · میانه طیف</span><span>۱۰۰ · دشواری بیشتر</span></div></section>'+
-      '<section class="rasta-result-summary"><span class="rasta-eyebrow">نتیجه ارزیابی · '+esc(config.sectionTitle||"")+'</span><h3>'+esc(status)+'</h3><p>'+esc(interpretation)+'</p>'+'</section>'+
+      '<section class="rasta-result-summary"><span class="rasta-eyebrow">نتیجه ارزیابی · '+esc(config.sectionTitle||"")+'</span><h3>'+esc(status)+'</h3><p>'+esc(interpretation)+'</p></section>'+
+      (tips.length?'<section class="rasta-result-next-step"><b>قدم پیشنهادی برای تو</b><ul>'+tips.map(tip=>'<li>'+esc(tip)+'</li>').join("")+'</ul></section>':"")+
       (showPackageRecommendation?'<section class="rasta-recommendation"><span class="rasta-eyebrow">'+esc(recommendationLabel)+'</span><h4>'+esc(recommendationTitle)+'</h4><p>'+esc(recommendationMessage)+'</p></section>'+
       '<section class="rasta-treasure halura-treasure"><span class="rasta-treasure-kicker">امکانات بسته</span><h4>امکانات این بسته</h4>'+
       '<div class="rasta-treasure-grid"><article><b>تمرین‌های شخصی‌سازی‌شده</b><p>تمرین‌های عملی و تأملی بر پایه نتیجه ارزیابی تو.</p></article><article><b>کتاب، مقاله و پادکست</b><p>منابع منتخب و مرتبط با نیازهای هر بُعد.</p></article><article><b>همراه هوشمند رشد</b><p>گفت‌وگو و پاسخ‌گویی برای روشن‌شدن موضوع‌ها و قدم بعدی.</p></article><article><b>یادداشت شخصی و ثبت پیشرفت</b><p>ثبت فکرها و تجربه‌ها و مرور قدم‌هایی که برداشته‌ای.</p></article><article><b>مسیر رشد متناسب با تو</b><p>اولویت‌بندی تمرین‌ها و منابع در مسیر انتخابی تو.</p></article></div>'+
