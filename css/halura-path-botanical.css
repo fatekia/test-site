@@ -105,31 +105,25 @@
 }
 
 
-/* Final botanical correction: retain the original artwork, natural green leaves and flower colors.
-   Use the complete-height source and crop only the unwanted half; do not shrink the artwork. */
+/* Natural botanical artwork: full-size source, no recoloring; crop left/right branches cleanly per card. */
 .journey-tabs .journey-tab::before{
   inset:-10px -8px!important;
   width:50%!important;
   height:auto!important;
-  background-size:auto 100%!important;
+  background-size:200% 100%!important;
   background-repeat:no-repeat!important;
   opacity:1!important;
   filter:none!important;
+  -webkit-filter:none!important;
   z-index:1!important;
   pointer-events:none!important;
 }
-.journey-tabs .journey-tab[data-path="calm"]::before{
-  inset:-10px -8px -10px auto!important;
-  background-position:right center!important;
-}
-.journey-tabs .journey-tab[data-path="self"]::before{
-  inset:-10px auto -10px -8px!important;
-  background-position:left center!important;
-}
+.journey-tabs .journey-tab[data-path="calm"]::before,
 .journey-tabs .journey-tab[data-path="rel"]::before{
   inset:-10px -8px -10px auto!important;
   background-position:right center!important;
 }
+.journey-tabs .journey-tab[data-path="self"]::before,
 .journey-tabs .journey-tab[data-path="work"]::before{
   inset:-10px auto -10px -8px!important;
   background-position:left center!important;
