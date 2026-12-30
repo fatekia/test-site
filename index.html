@@ -681,7 +681,7 @@ function renderIntro(){
  $('intro-next').textContent=introIndex===INTRO_QUESTIONS.length-1?'دیدن پیشنهاد من':'بعدی';
 }
 function introPrev(){if(introIndex>0){introIndex--;renderIntro();}}
-function introNext(){
+async function introNext(){
  if(introAnswers[introIndex] === null || introAnswers[introIndex] === undefined){const note=$('intro-note-validation');if(note)note.textContent='برای ادامه، یکی از گزینه‌ها را انتخاب کن.';return;}
  if(introIndex<INTRO_QUESTIONS.length-1){introIndex++;renderIntro();return;}
  const scores={calm:0,self:0,rel:0,work:0};introAnswers.forEach((choice,index)=>{const path=INTRO_QUESTIONS[index].o[choice][1];scores[path]++;});
@@ -696,7 +696,12 @@ function introNext(){
  $('intro-result-text').textContent='پاسخ‌هایت کمک کردند یک مسیر مناسب برای شروع پیشنهاد کنیم. این پیشنهاد نقطه شروع است، نه نتیجه ارزیابی.';
  $('intro-result-path').textContent=names[suggestedPath];
  $('intro-result-desc').textContent=descriptions[suggestedPath];
- try{localStorage.setItem('halura_intro_answers',JSON.stringify(introAnswers));localStorage.setItem('halura_suggested_path',suggestedPath);}catch(e){}
+ if(typeof window.saveHaluraIntroProfile === 'function'){
+  const saved = await window.saveHaluraIntroProfile(introAnswers, suggestedPath);
+  if(saved && saved.error) console.warn('Halura initial profile:', saved.error);
+ }else{
+  try{localStorage.setItem('halura_intro_answers',JSON.stringify(introAnswers));localStorage.setItem('halura_suggested_path',suggestedPath);}catch(e){}
+ }
  go('intro-result');
 }
 function chooseIntroPath(key){if(!PATHS[key])return;suggestedPath=key;try{localStorage.setItem('halura_suggested_path',key);}catch(e){}openSuggestedPath();}
