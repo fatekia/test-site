@@ -174,3 +174,34 @@
 @media(max-width:600px){
   .journey-tabs .journey-tab::before{background-size:100% 100%!important}
 }
+
+
+/* Border-hugging vine: keep the floral ornament outside the button's text area. */
+.journey-tabs .journey-tab{
+  overflow:visible!important;
+  isolation:isolate!important;
+}
+.journey-tabs .journey-tab::before{
+  content:""!important;
+  position:absolute!important;
+  inset:-9px!important;
+  width:auto!important;
+  height:auto!important;
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20360%20120%22%20fill%3D%22none%22%3E%0A%3Cpath%20d%3D%22M22%20104%20C10%2091%2012%2070%2022%2058%20C34%2043%2026%2024%2043%2014%20C67%201%20101%2014%20130%2012%20C174%2010%20206%205%20248%2012%20C286%2018%20313%204%20334%2018%20C351%2030%20339%2051%20342%2067%20C346%2085%20354%2098%20337%20107%20C311%20120%20284%20105%20251%20108%20C210%20111%20175%20116%20135%20108%20C96%20101%2058%20120%2022%20104Z%22%20stroke%3D%22%23527b3d%22%20stroke-width%3D%222.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M48%2013%20C54%2027%2066%2031%2079%2027%20M116%2012%20C124%2025%20137%2029%20150%2023%20M201%209%20C207%2023%20219%2027%20232%2021%20M286%2013%20C294%2027%20308%2029%20321%2022%20M340%2046%20C324%2050%20320%2062%20326%2074%20M338%2091%20C321%2085%20310%2091%20305%20105%20M245%20108%20C239%2095%20226%2091%20213%2098%20M147%20110%20C139%2096%20126%2094%20113%20101%20M24%2082%20C40%2078%2046%2066%2039%2053%22%20stroke%3D%22%23648c49%22%20stroke-width%3D%222.1%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Cg%20fill%3D%22%23709a50%22%3E%3Cpath%20d%3D%22M65%2027%20C48%2028%2040%2019%2039%208%20C56%207%2066%2015%2065%2027Z%22%2F%3E%3Cpath%20d%3D%22M137%2025%20C132%209%20141%201%20155%202%20C158%2017%20150%2025%20137%2025Z%22%2F%3E%3Cpath%20d%3D%22M218%2023%20C202%2023%20194%2014%20194%203%20C211%202%20221%2011%20218%2023Z%22%2F%3E%3Cpath%20d%3D%22M303%2027%20C302%2011%20312%204%20326%208%20C327%2022%20317%2029%20303%2027Z%22%2F%3E%3Cpath%20d%3D%22M326%2087%20C340%2078%20351%2083%20356%2095%20C343%20104%20331%2099%20326%2087Z%22%2F%3E%3Cpath%20d%3D%22M229%2097%20C223%20111%20210%20113%20199%20105%20C206%2092%20218%2090%20229%2097Z%22%2F%3E%3Cpath%20d%3D%22M127%20100%20C114%20110%20102%20106%2097%2094%20C110%2086%20122%2090%20127%20100Z%22%2F%3E%3Cpath%20d%3D%22M39%2068%20C23%2067%2017%2056%2021%2045%20C37%2047%2044%2057%2039%2068Z%22%2F%3E%3C%2Fg%3E%0A%3Cg%20fill%3D%22%23a4c47a%22%3E%3Cpath%20d%3D%22M65%2027%20C55%2017%2047%2012%2039%208%20C54%2012%2062%2018%2065%2027Z%22%2F%3E%3Cpath%20d%3D%22M137%2025%20C141%2012%20148%206%20155%202%20C149%2015%20144%2021%20137%2025Z%22%2F%3E%3Cpath%20d%3D%22M218%2023%20C210%2012%20202%207%20194%203%20C208%207%20216%2014%20218%2023Z%22%2F%3E%3Cpath%20d%3D%22M303%2027%20C310%2016%20318%2011%20326%208%20C318%2020%20311%2025%20303%2027Z%22%2F%3E%3C%2Fg%3E%0A%3Cg%20transform%3D%22translate(85%2022)%22%3E%3Cg%20fill%3D%22%23f3c5cf%22%20stroke%3D%22%23d88b9d%22%20stroke-width%3D%221%22%3E%3Cellipse%20cy%3D%22-7%22%20rx%3D%225%22%20ry%3D%228%22%2F%3E%3Cellipse%20cx%3D%227%22%20cy%3D%22-2%22%20rx%3D%225%22%20ry%3D%228%22%20transform%3D%22rotate(72%207%20-2)%22%2F%3E%3Cellipse%20cx%3D%224%22%20cy%3D%227%22%20rx%3D%225%22%20ry%3D%228%22%20transform%3D%22rotate(144%204%207)%22%2F%3E%3Cellipse%20cx%3D%22-4%22%20cy%3D%227%22%20rx%3D%225%22%20ry%3D%228%22%20transform%3D%22rotate(216%20-4%207)%22%2F%3E%3Cellipse%20cx%3D%22-7%22%20cy%3D%22-2%22%20rx%3D%225%22%20ry%3D%228%22%20transform%3D%22rotate(288%20-7%20-2)%22%2F%3E%3C%2Fg%3E%3Ccircle%20r%3D%223.3%22%20fill%3D%22%23e7b64f%22%2F%3E%3C%2Fg%3E%0A%3Cg%20transform%3D%22translate(278%2099)%20scale(.9)%22%3E%3Cg%20fill%3D%22%23fff0df%22%20stroke%3D%22%23d9b8a0%22%20stroke-width%3D%221%22%3E%3Cellipse%20cy%3D%22-7%22%20rx%3D%225%22%20ry%3D%228%22%2F%3E%3Cellipse%20cx%3D%227%22%20cy%3D%22-2%22%20rx%3D%225%22%20ry%3D%228%22%20transform%3D%22rotate(72%207%20-2)%22%2F%3E%3Cellipse%20cx%3D%224%22%20cy%3D%227%22%20rx%3D%225%22%20ry%3D%228%22%20transform%3D%22rotate(144%204%207)%22%2F%3E%3Cellipse%20cx%3D%22-4%22%20cy%3D%227%22%20rx%3D%225%22%20ry%3D%228%22%20transform%3D%22rotate(216%20-4%207)%22%2F%3E%3Cellipse%20cx%3D%22-7%22%20cy%3D%22-2%22%20rx%3D%225%22%20ry%3D%228%22%20transform%3D%22rotate(288%20-7%20-2)%22%2F%3E%3C%2Fg%3E%3Ccircle%20r%3D%223.3%22%20fill%3D%22%23e7b64f%22%2F%3E%3C%2Fg%3E%0A%3Cg%20transform%3D%22translate(337%2042)%20scale(.72)%22%3E%3Cg%20fill%3D%22%23f0b5c5%22%20stroke%3D%22%23d88b9d%22%20stroke-width%3D%221%22%3E%3Cellipse%20cy%3D%22-7%22%20rx%3D%225%22%20ry%3D%228%22%2F%3E%3Cellipse%20cx%3D%227%22%20cy%3D%22-2%22%20rx%3D%225%22%20ry%3D%228%22%20transform%3D%22rotate(72%207%20-2)%22%2F%3E%3Cellipse%20cx%3D%224%22%20cy%3D%227%22%20rx%3D%225%22%20ry%3D%228%22%20transform%3D%22rotate(144%204%207)%22%2F%3E%3Cellipse%20cx%3D%22-4%22%20cy%3D%227%22%20rx%3D%225%22%20ry%3D%228%22%20transform%3D%22rotate(216%20-4%207)%22%2F%3E%3Cellipse%20cx%3D%22-7%22%20cy%3D%22-2%22%20rx%3D%225%22%20ry%3D%228%22%20transform%3D%22rotate(288%20-7%20-2)%22%2F%3E%3C%2Fg%3E%3Ccircle%20r%3D%223.3%22%20fill%3D%22%23e7b64f%22%2F%3E%3C%2Fg%3E%0A%3C%2Fsvg%3E")!important;
+  background-repeat:no-repeat!important;
+  background-size:100% 100%!important;
+  background-position:center!important;
+  opacity:1!important;
+  filter:none!important;
+  -webkit-filter:none!important;
+  z-index:1!important;
+  pointer-events:none!important;
+}
+.journey-tabs .journey-tab[data-path="calm"]::before,
+.journey-tabs .journey-tab[data-path="rel"]::before{transform:scaleX(-1)!important}
+.journey-tabs .journey-tab[data-path="self"]::before,
+.journey-tabs .journey-tab[data-path="work"]::before{transform:none!important}
+.journey-tabs .journey-tab .tab-copy{position:relative!important;z-index:2!important}
+@media(max-width:600px){
+  .journey-tabs .journey-tab::before{inset:-7px!important}
+}
