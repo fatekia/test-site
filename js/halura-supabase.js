@@ -128,7 +128,7 @@
       legacyStartedPaths = [...new Set([...(Array.isArray(started) ? started : []), ...(Array.isArray(oldDone) ? oldDone : [])])].filter(key => ["calm","self","rel","work"].includes(key));
     } catch (_) {}
     const { data, error } = await db.from("user_progress")
-      .select("completed_paths,suggested_path")
+      .select("completed_paths,suggested_path,intro_answers,intro_completed_at,intro_version")
       .eq("user_id", currentSession.user.id).maybeSingle();
     if (error) { console.warn("Halura progress load:", error.message); return; }
     if (data?.completed_paths) {
@@ -150,33 +150,73 @@
         }
       }
     }
+    const localSuggested = (() => {
+      try { return localStorage.getItem("halura_suggested_path"); } catch (_) { return null; }
+    })();
     if (data?.suggested_path) {
       try { localStorage.setItem("halura_suggested_path", data.suggested_path); } catch (_) {}
+    }
+    if (Array.isArray(data?.intro_answers) && data.intro_answers.length === 6) {
+      try {
+        localStorage.setItem("halura_intro_answers", JSON.stringify(data.intro_answers));
+        localStorage.setItem("halura_intro_completed_at", data.intro_completed_at || "");
+      } catch (_) {}
     } else {
-      let localSuggested = null;
-      try { localSuggested = localStorage.getItem("halura_suggested_path"); } catch (_) {}
-      if (["calm","self","rel","work"].includes(localSuggested)) {
-        const { error: suggestionError } = await db.from("user_progress").upsert({
-          user_id: currentSession.user.id, completed_paths: data?.completed_paths || [],
-          suggested_path: localSuggested, updated_at: new Date().toISOString()
+      let localAnswers = null;
+      try {
+        const parsed = JSON.parse(localStorage.getItem("halura_intro_answers") || "null");
+        if (Array.isArray(parsed) && parsed.length === 6 && parsed.every(value => Number.isInteger(value) && value >= 0 && value <= 3)) localAnswers = parsed;
+      } catch (_) {}
+      if (localAnswers) {
+        const suggested = data?.suggested_path || (["calm","self","rel","work"].includes(localSuggested) ? localSuggested : null);
+        const { error: introSyncError } = await db.from("user_progress").upsert({
+          user_id: currentSession.user.id,
+          intro_answers: localAnswers,
+          intro_completed_at: new Date().toISOString(),
+          intro_version: 1,
+          ...(suggested ? { suggested_path: suggested } : {}),
+          updated_at: new Date().toISOString()
         }, { onConflict: "user_id" });
-        if (suggestionError) console.warn("Halura suggested path save:", suggestionError.message);
-        const answers = localStorage.getItem("halura_intro_answers");
-        if (answers) {
-          let parsedAnswers = [];
-          try { parsedAnswers = JSON.parse(answers); } catch (_) {}
-          const { error: introError } = await db.from("user_activity_progress").upsert({
-            user_id: currentSession.user.id, path_key: localSuggested,
-            domain_key: "initial_assessment", activity_key: "intro:baseline",
-            activity_type: "assessment", status: "completed",
-            progress_data: { answers: parsedAnswers }, completed_at: new Date().toISOString(),
-            updated_at: new Date().toISOString()
-          }, { onConflict: "user_id,activity_key" });
-          if (introError) console.warn("Halura intro save:", introError.message);
-        }
+        if (introSyncError) console.warn("Halura intro profile sync:", introSyncError.message);
       }
     }
+    if (!data?.suggested_path && ["calm","self","rel","work"].includes(localSuggested)) {
+      const { error: suggestionError } = await db.from("user_progress").upsert({
+        user_id: currentSession.user.id,
+        suggested_path: localSuggested,
+        updated_at: new Date().toISOString()
+      }, { onConflict: "user_id" });
+      if (suggestionError) console.warn("Halura suggested path save:", suggestionError.message);
+    }
   }
+
+  window.saveHaluraIntroProfile = async function (answers, suggestedPath) {
+    const valid = Array.isArray(answers) && answers.length === 6 &&
+      answers.every(value => Number.isInteger(value) && value >= 0 && value <= 3);
+    if (!valid || !["calm","self","rel","work"].includes(suggestedPath)) {
+      return { saved: false, error: "invalid_intro_profile" };
+    }
+    const completedAt = new Date().toISOString();
+    try {
+      localStorage.setItem("halura_intro_answers", JSON.stringify(answers));
+      localStorage.setItem("halura_suggested_path", suggestedPath);
+      localStorage.setItem("halura_intro_completed_at", completedAt);
+    } catch (_) {}
+    if (!currentSession?.user) return { saved: true, localOnly: true };
+    const { error } = await db.from("user_progress").upsert({
+      user_id: currentSession.user.id,
+      suggested_path: suggestedPath,
+      intro_answers: answers,
+      intro_completed_at: completedAt,
+      intro_version: 1,
+      updated_at: completedAt
+    }, { onConflict: "user_id" });
+    if (error) {
+      console.warn("Halura intro profile save:", error.message);
+      return { saved: false, localOnly: true, error: error.message };
+    }
+    return { saved: true, localOnly: false };
+  };
 
   async function saveProgress() {
     if (!currentSession?.user) return;
