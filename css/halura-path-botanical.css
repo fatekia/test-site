@@ -135,3 +135,42 @@
   .journey-tabs .journey-tab[data-path="self"]::before,
   .journey-tabs .journey-tab[data-path="work"]::before{inset:-7px auto -7px -5px!important}
 }
+
+
+/* Four path cards: hand-drawn flowering vine wrapping the card edge. No raster sprite or scaled-down flowers. */
+.journey-tabs .journey-tab{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+}
+.journey-tabs .journey-tab::before{
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20110%22%20fill%3D%22none%22%3E%0A%3Cpath%20d%3D%22M8%20104%20C34%2095%2027%2068%2055%2060%20C83%2052%2095%2083%20120%2084%20C154%2085%20161%2052%20188%2042%20C222%2030%20242%2056%20258%2036%20C273%2018%20281%208%20311%205%22%20stroke%3D%22%23527b3d%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M43%2078%20C28%2065%2020%2057%2016%2043%20M91%2067%20C103%2049%20111%2038%20126%2034%20M150%2065%20C138%2048%20137%2034%20140%2022%20M218%2039%20C225%2020%20236%2013%20249%2012%20M272%2023%20C287%2033%20296%2035%20308%2031%22%20stroke%3D%22%23638d49%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Cg%20fill%3D%22%236f984f%22%3E%3Cpath%20d%3D%22M25%2062%20C7%2048%205%2034%209%2025%20C28%2029%2038%2042%2025%2062Z%22%2F%3E%3Cpath%20d%3D%22M103%2050%20C100%2032%20109%2020%20124%2017%20C129%2034%20119%2046%20103%2050Z%22%2F%3E%3Cpath%20d%3D%22M143%2049%20C126%2039%20122%2026%20127%2014%20C146%2020%20153%2033%20143%2049Z%22%2F%3E%3Cpath%20d%3D%22M235%2028%20C231%2012%20239%204%20253%202%20C257%2017%20249%2026%20235%2028Z%22%2F%3E%3Cpath%20d%3D%22M288%2027%20C295%2012%20307%2010%20317%2016%20C311%2031%20300%2034%20288%2027Z%22%2F%3E%3C%2Fg%3E%0A%3Cg%20fill%3D%22%239abb72%22%3E%3Cpath%20d%3D%22M25%2062%20C16%2048%2015%2037%209%2025%20C20%2040%2027%2050%2025%2062Z%22%2F%3E%3Cpath%20d%3D%22M103%2050%20C108%2034%20115%2024%20124%2017%20C118%2034%20111%2043%20103%2050Z%22%2F%3E%3Cpath%20d%3D%22M143%2049%20C138%2032%20133%2022%20127%2014%20C140%2026%20146%2037%20143%2049Z%22%2F%3E%3C%2Fg%3E%0A%3Cg%20transform%3D%22translate(57%2057)%22%3E%3Cg%20fill%3D%22%23f3c5cf%22%20stroke%3D%22%23d88b9d%22%20stroke-width%3D%221%22%3E%3Cellipse%20cy%3D%22-9%22%20rx%3D%226%22%20ry%3D%2210%22%2F%3E%3Cellipse%20cx%3D%229%22%20cy%3D%22-3%22%20rx%3D%226%22%20ry%3D%2210%22%20transform%3D%22rotate(72%209%20-3)%22%2F%3E%3Cellipse%20cx%3D%226%22%20cy%3D%228%22%20rx%3D%226%22%20ry%3D%2210%22%20transform%3D%22rotate(144%206%208)%22%2F%3E%3Cellipse%20cx%3D%22-6%22%20cy%3D%228%22%20rx%3D%226%22%20ry%3D%2210%22%20transform%3D%22rotate(216%20-6%208)%22%2F%3E%3Cellipse%20cx%3D%22-9%22%20cy%3D%22-3%22%20rx%3D%226%22%20ry%3D%2210%22%20transform%3D%22rotate(288%20-9%20-3)%22%2F%3E%3C%2Fg%3E%3Ccircle%20r%3D%224%22%20fill%3D%22%23e7b64f%22%2F%3E%3C%2Fg%3E%0A%3Cg%20transform%3D%22translate(188%2042)%20scale(.9)%22%3E%3Cg%20fill%3D%22%23fff0df%22%20stroke%3D%22%23d9b8a0%22%20stroke-width%3D%221%22%3E%3Cellipse%20cy%3D%22-9%22%20rx%3D%226%22%20ry%3D%2210%22%2F%3E%3Cellipse%20cx%3D%229%22%20cy%3D%22-3%22%20rx%3D%226%22%20ry%3D%2210%22%20transform%3D%22rotate(72%209%20-3)%22%2F%3E%3Cellipse%20cx%3D%226%22%20cy%3D%228%22%20rx%3D%226%22%20ry%3D%2210%22%20transform%3D%22rotate(144%206%208)%22%2F%3E%3Cellipse%20cx%3D%22-6%22%20cy%3D%228%22%20rx%3D%226%22%20ry%3D%2210%22%20transform%3D%22rotate(216%20-6%208)%22%2F%3E%3Cellipse%20cx%3D%22-9%22%20cy%3D%22-3%22%20rx%3D%226%22%20ry%3D%2210%22%20transform%3D%22rotate(288%20-9%20-3)%22%2F%3E%3C%2Fg%3E%3Ccircle%20r%3D%224%22%20fill%3D%22%23e7b64f%22%2F%3E%3C%2Fg%3E%0A%3Cg%20transform%3D%22translate(280%2012)%20scale(.72)%22%3E%3Cg%20fill%3D%22%23f0b5c5%22%20stroke%3D%22%23d88b9d%22%20stroke-width%3D%221%22%3E%3Cellipse%20cy%3D%22-9%22%20rx%3D%226%22%20ry%3D%2210%22%2F%3E%3Cellipse%20cx%3D%229%22%20cy%3D%22-3%22%20rx%3D%226%22%20ry%3D%2210%22%20transform%3D%22rotate(72%209%20-3)%22%2F%3E%3Cellipse%20cx%3D%226%22%20cy%3D%228%22%20rx%3D%226%22%20ry%3D%2210%22%20transform%3D%22rotate(144%206%208)%22%2F%3E%3Cellipse%20cx%3D%22-6%22%20cy%3D%228%22%20rx%3D%226%22%20ry%3D%2210%22%20transform%3D%22rotate(216%20-6%208)%22%2F%3E%3Cellipse%20cx%3D%22-9%22%20cy%3D%22-3%22%20rx%3D%226%22%20ry%3D%2210%22%20transform%3D%22rotate(288%20-9%20-3)%22%2F%3E%3C%2Fg%3E%3Ccircle%20r%3D%224%22%20fill%3D%22%23e7b64f%22%2F%3E%3C%2Fg%3E%0A%3Cpath%20d%3D%22M117%2084%20C113%2071%20116%2062%20126%2056%20M247%2048%20C257%2052%20266%2050%20273%2042%22%20stroke%3D%22%23527b3d%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3C%2Fsvg%3E")!important;
+  background-repeat:no-repeat!important;
+  background-size:100% 100%!important;
+  background-position:center!important;
+  opacity:.98!important;
+  filter:none!important;
+  -webkit-filter:none!important;
+  z-index:1!important;
+  pointer-events:none!important;
+}
+.journey-tabs .journey-tab[data-path="calm"]::before,
+.journey-tabs .journey-tab[data-path="rel"]::before{
+  transform:scaleX(-1)!important;
+}
+.journey-tabs .journey-tab[data-path="self"]::before,
+.journey-tabs .journey-tab[data-path="work"]::before{
+  transform:none!important;
+}
+.journey-tabs .journey-tab .tab-copy{
+  position:relative!important;
+  z-index:2!important;
+}
+@media(max-width:600px){
+  .journey-tabs .journey-tab::before{background-size:100% 100%!important}
+}
