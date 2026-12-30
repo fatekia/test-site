@@ -1228,3 +1228,86 @@ h1,h2.section,.cat-head h2,.logo-txt b,.journey-flow-step b,.flow-number,
 @media(prefers-reduced-motion:reduce){
   #path-finder .halura-blossom-divider{transition:none}
 }
+
+/* Halura pathway cards: visible, delicate botanical edge details */
+.journey-tab{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  min-height:82px;
+  border-radius:18px;
+  box-shadow:0 4px 13px rgba(67,75,55,.07);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease,background-color .22s ease;
+}
+.journey-tab::before,
+.journey-tab::after{
+  content:"";
+  position:absolute;
+  z-index:0;
+  top:5px;
+  bottom:5px;
+  width:34px;
+  pointer-events:none;
+  opacity:.88;
+  background-repeat:no-repeat;
+}
+.journey-tab::before{
+  left:2px;
+  background:
+    radial-gradient(ellipse 5px 9px at 48% 13%,var(--flower) 96%,transparent 100%),
+    radial-gradient(ellipse 5px 9px at 72% 24%,var(--leaf) 96%,transparent 100%),
+    radial-gradient(ellipse 5px 9px at 28% 37%,var(--flower) 96%,transparent 100%),
+    radial-gradient(ellipse 5px 9px at 66% 53%,var(--leaf) 96%,transparent 100%),
+    radial-gradient(ellipse 5px 9px at 34% 69%,var(--flower) 96%,transparent 100%),
+    radial-gradient(ellipse 5px 9px at 68% 84%,var(--leaf) 96%,transparent 100%),
+    linear-gradient(78deg,transparent 47%,var(--stem) 49% 52%,transparent 54%);
+}
+.journey-tab::after{
+  right:2px;
+  background:
+    radial-gradient(ellipse 5px 8px at 56% 17%,var(--leaf) 96%,transparent 100%),
+    radial-gradient(ellipse 5px 8px at 30% 31%,var(--flower) 96%,transparent 100%),
+    radial-gradient(ellipse 5px 8px at 72% 47%,var(--leaf) 96%,transparent 100%),
+    radial-gradient(ellipse 5px 8px at 35% 64%,var(--flower) 96%,transparent 100%),
+    radial-gradient(ellipse 5px 8px at 62% 81%,var(--leaf) 96%,transparent 100%),
+    linear-gradient(102deg,transparent 47%,var(--stem) 49% 52%,transparent 54%);
+}
+.journey-tab>span{position:relative;z-index:1}
+.journey-tab[data-path="calm"]{
+  --flower:#d79b59;--leaf:#91a887;--stem:#91a887;
+  background-color:#e7efe4;border-color:#d3e0cf;color:#435b45;
+}
+.journey-tab[data-path="self"]{
+  --flower:#a78bc2;--leaf:#b7a4cc;--stem:#a995bd;
+  background-color:#f0eaf6;border-color:#e2d8ec;color:#655575;
+}
+.journey-tab[data-path="rel"]{
+  --flower:#c98298;--leaf:#c69aaa;--stem:#b98698;
+  background-color:#f8edf1;border-color:#eddce3;color:#805c69;
+}
+.journey-tab[data-path="work"]{
+  --flower:#83a8c4;--leaf:#9eb8ca;--stem:#82a2b9;
+  background-color:#eaf1f6;border-color:#d9e5ed;color:#536d82;
+}
+.journey-tab.active{
+  background-color:#465b4b!important;
+  border-color:#465b4b!important;
+  color:#fff!important;
+  box-shadow:0 8px 22px rgba(50,67,52,.16),inset 0 0 0 1px rgba(255,255,255,.12);
+}
+.journey-tab.active::before,.journey-tab.active::after{opacity:.72}
+.journey-tab:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 18px rgba(67,75,55,.12);
+}
+.journey-tab:active{transform:translateY(0) scale(.99)}
+@media(max-width:430px){
+  .journey-tab{min-height:78px;padding:10px 9px;border-radius:16px}
+  .journey-tab::before,.journey-tab::after{width:26px;opacity:.82}
+  .journey-tab b{font-size:.88rem}
+  .journey-tab small{font-size:.67rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .journey-tab{transition:none}
+}
+
