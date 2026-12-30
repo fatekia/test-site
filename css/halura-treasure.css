@@ -456,3 +456,115 @@
   #screen-treasure .ht-tabs{gap:8px;margin-top:-3px;padding-bottom:8px}
   #screen-treasure .ht-tabs button{padding:10px 13px;font-size:.8rem}
 }
+
+/* Halura Treasure buttons — coordinated with the lifted, softly glowing hero CTA. */
+#screen-treasure .ht-tabs button,
+#screen-treasure .ht-path-chip,
+#screen-treasure .ht-search-btn,
+#screen-treasure .ht-primary-btn,
+#screen-treasure .ht-secondary-btn,
+#screen-treasure .ht-practice-groups button,
+#screen-treasure .ht-detail-toggle,
+#screen-treasure .ht-review-assessment,
+#screen-treasure .ht-review-next button{
+  font-family:var(--font-ui,"Estedad",Tahoma,sans-serif);
+  font-weight:850;
+  letter-spacing:0;
+  box-shadow:0 0 0 1px rgba(255,255,255,.32),0 2px 6px rgba(42,48,35,.10),0 5px 15px rgba(42,48,35,.10);
+  transition:transform .2s ease,box-shadow .2s ease,filter .2s ease,background .2s ease,border-color .2s ease;
+}
+#screen-treasure .ht-tabs button,
+#screen-treasure .ht-practice-groups button{
+  border-radius:999px;
+  font-weight:800;
+  box-shadow:0 0 0 1px rgba(255,255,255,.5),0 2px 5px rgba(42,48,35,.08),0 5px 13px rgba(42,48,35,.09);
+}
+#screen-treasure .ht-path-chip{
+  border-radius:16px;
+  font-weight:850;
+  box-shadow:0 0 0 1px rgba(255,255,255,.48),0 2px 6px rgba(42,48,35,.08),0 6px 16px rgba(42,48,35,.10);
+}
+#screen-treasure .ht-search-btn,
+#screen-treasure .ht-primary-btn,
+#screen-treasure .ht-secondary-btn,
+#screen-treasure .ht-detail-toggle,
+#screen-treasure .ht-review-assessment,
+#screen-treasure .ht-review-next button{
+  border-radius:999px;
+  font-size:.86rem;
+  font-weight:850;
+  padding:11px 18px;
+}
+#screen-treasure .ht-search-btn,
+#screen-treasure .ht-primary-btn{
+  box-shadow:0 0 0 1px rgba(255,255,255,.25),0 0 10px rgba(43,54,38,.10),0 5px 15px rgba(43,54,38,.16);
+}
+#screen-treasure .ht-secondary-btn,
+#screen-treasure .ht-detail-toggle,
+#screen-treasure .ht-review-assessment{
+  box-shadow:0 0 0 1px rgba(255,255,255,.6),0 2px 6px rgba(43,54,38,.08),0 5px 14px rgba(43,54,38,.10);
+}
+#screen-treasure .ht-tabs button:hover,
+#screen-treasure .ht-path-chip:hover,
+#screen-treasure .ht-search-btn:hover,
+#screen-treasure .ht-primary-btn:hover,
+#screen-treasure .ht-secondary-btn:hover,
+#screen-treasure .ht-practice-groups button:hover,
+#screen-treasure .ht-detail-toggle:hover,
+#screen-treasure .ht-review-assessment:hover,
+#screen-treasure .ht-review-next button:hover{
+  transform:translateY(-2px);
+  filter:brightness(1.025);
+  box-shadow:0 0 0 1px rgba(255,255,255,.55),0 0 12px rgba(43,54,38,.11),0 9px 20px rgba(43,54,38,.15);
+}
+#screen-treasure .ht-tabs button.active,
+#screen-treasure .ht-practice-groups button.active,
+#screen-treasure .ht-path-chip.active{
+  font-weight:900;
+  box-shadow:0 0 0 1px rgba(255,255,255,.55),0 0 10px rgba(70,91,67,.12),0 6px 16px rgba(55,75,52,.16);
+}
+#screen-treasure .ht-tabs button:active,
+#screen-treasure .ht-path-chip:active,
+#screen-treasure .ht-search-btn:active,
+#screen-treasure .ht-primary-btn:active,
+#screen-treasure .ht-secondary-btn:active,
+#screen-treasure .ht-practice-groups button:active,
+#screen-treasure .ht-detail-toggle:active,
+#screen-treasure .ht-review-assessment:active,
+#screen-treasure .ht-review-next button:active{
+  transform:translateY(0) scale(.985);
+}
+#screen-treasure .ht-tabs button:focus-visible,
+#screen-treasure .ht-path-chip:focus-visible,
+#screen-treasure .ht-search-btn:focus-visible,
+#screen-treasure .ht-primary-btn:focus-visible,
+#screen-treasure .ht-secondary-btn:focus-visible,
+#screen-treasure .ht-practice-groups button:focus-visible,
+#screen-treasure .ht-detail-toggle:focus-visible,
+#screen-treasure .ht-review-assessment:focus-visible,
+#screen-treasure .ht-review-next button:focus-visible{
+  outline:3px solid rgba(125,151,111,.42);
+  outline-offset:3px;
+}
+@media(hover:none){
+  #screen-treasure .ht-tabs button:hover,
+  #screen-treasure .ht-path-chip:hover,
+  #screen-treasure .ht-search-btn:hover,
+  #screen-treasure .ht-primary-btn:hover,
+  #screen-treasure .ht-secondary-btn:hover,
+  #screen-treasure .ht-practice-groups button:hover,
+  #screen-treasure .ht-detail-toggle:hover,
+  #screen-treasure .ht-review-assessment:hover,
+  #screen-treasure .ht-review-next button:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  #screen-treasure .ht-tabs button,
+  #screen-treasure .ht-path-chip,
+  #screen-treasure .ht-search-btn,
+  #screen-treasure .ht-primary-btn,
+  #screen-treasure .ht-secondary-btn,
+  #screen-treasure .ht-practice-groups button,
+  #screen-treasure .ht-detail-toggle,
+  #screen-treasure .ht-review-assessment,
+  #screen-treasure .ht-review-next button{transition:none}
+}
