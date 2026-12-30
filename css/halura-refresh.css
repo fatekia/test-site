@@ -1302,3 +1302,41 @@ h1,h2.section,.cat-head h2,.logo-txt b,.journey-flow-step b,.flow-number,
 @media(max-width:560px){.hero-site-actions{gap:12px;margin-top:13px}.hero-site-actions .hero-start-btn{min-height:43px;padding:10px 18px;font-size:.86rem}.hero-site-actions .site-links a{font-size:.78rem}}
 @media(prefers-reduced-motion:reduce){.hero-site-actions .hero-start-btn,.hero-site-actions .hero-start-btn span{transition:none}}
 
+
+
+/* Path cards: restore Persian typography and reserve clear space around the botanical edges. */
+.journey-tab{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  text-align:center!important;padding:10px 8px!important;
+}
+.journey-tab .tab-copy{
+  position:relative!important;z-index:2!important;display:flex!important;
+  flex:0 1 68%!important;width:68%!important;max-width:68%!important;min-width:0!important;
+  margin:0!important;padding:0!important;align-items:center!important;justify-content:center!important;
+  gap:4px!important;text-align:center!important;direction:rtl!important;line-height:1.55!important;
+}
+.journey-tab .tab-copy b{
+  display:block!important;width:100%!important;margin:0!important;padding:0!important;
+  white-space:nowrap!important;overflow:visible!important;overflow-wrap:normal!important;
+  word-break:keep-all!important;font-family:var(--font-ui),Tahoma,sans-serif!important;
+  font-size:clamp(.86rem,1.25vw,.98rem)!important;line-height:1.55!important;letter-spacing:0!important;
+}
+.journey-tab .tab-copy small{
+  display:block!important;width:100%!important;margin:0!important;padding:0!important;
+  white-space:normal!important;overflow-wrap:normal!important;word-break:normal!important;
+  font-family:var(--font-ui),Tahoma,sans-serif!important;font-size:clamp(.62rem,.9vw,.74rem)!important;
+  line-height:1.55!important;font-weight:600!important;text-align:center!important;
+}
+.journey-tab .tab-botanical{z-index:1!important;opacity:.88!important}
+.journey-tab .tab-botanical .vine-flower{display:none!important}
+@media(max-width:760px){
+  .journey-tab .tab-copy{flex-basis:66%!important;width:66%!important;max-width:66%!important}
+  .journey-tab .tab-copy b{font-size:.88rem!important}
+  .journey-tab .tab-copy small{font-size:.66rem!important}
+}
+@media(max-width:380px){
+  .journey-tab{padding:9px 5px!important}
+  .journey-tab .tab-copy{flex-basis:64%!important;width:64%!important;max-width:64%!important}
+  .journey-tab .tab-copy b{font-size:.82rem!important}
+  .journey-tab .tab-copy small{font-size:.61rem!important}
+}
