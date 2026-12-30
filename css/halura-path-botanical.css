@@ -228,3 +228,22 @@
 @media(max-width:600px){
  .journey-tabs .journey-tab .journey-vine{inset:-8px!important;width:calc(100% + 16px)!important;height:calc(100% + 16px)!important}
 }
+
+
+/* Refined botanical L-border: soft natural greens, subtle relief, clear text area. */
+.journey-tabs .journey-tab{position:relative!important;overflow:visible!important;isolation:isolate!important}
+.journey-tabs .journey-tab .journey-vine{
+ position:absolute!important;inset:-8px!important;
+ width:calc(100% + 16px)!important;height:calc(100% + 16px)!important;
+ display:block!important;overflow:visible!important;
+ z-index:3!important;pointer-events:none!important;
+}
+.journey-tabs .journey-tab .tab-copy{position:relative!important;z-index:4!important}
+.journey-tabs .journey-tab[data-path="calm"] .journey-vine,
+.journey-tabs .journey-tab[data-path="rel"] .journey-vine{transform:scaleX(-1)!important}
+.journey-tabs .journey-tab[data-path="self"] .journey-vine,
+.journey-tabs .journey-tab[data-path="work"] .journey-vine{transform:none!important}
+.journey-tabs .journey-tab::before{content:none!important;background:none!important}
+@media(max-width:600px){
+ .journey-tabs .journey-tab .journey-vine{inset:-6px!important;width:calc(100% + 12px)!important;height:calc(100% + 12px)!important}
+}
