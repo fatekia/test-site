@@ -11,3 +11,59 @@
 .journey-tab[data-path="rel"]::before{background-position:0 100%}
 .journey-tab[data-path="work"]::before{background-position:100% 100%}
 @media(max-width:600px){.journey-tab::before{inset:-7px -5px}}
+
+
+/* Refined botanical accents: one quiet side, equal card dimensions, crisp small-scale rendering. */
+.journey-tabs .journey-tab{
+  box-sizing:border-box!important;
+  height:82px!important;
+  min-height:82px!important;
+  width:100%!important;
+  min-width:0!important;
+  padding:10px 12px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  overflow:visible!important;
+}
+.journey-tabs .journey-tab .tab-copy{
+  width:100%!important;
+  max-width:100%!important;
+  flex:1 1 100%!important;
+  z-index:2!important;
+  text-align:center!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+.journey-tabs .journey-tab::before{
+  inset:2px auto 2px 0!important;
+  width:34%!important;
+  height:auto!important;
+  background-size:200% 100%!important;
+  background-repeat:no-repeat!important;
+  opacity:.96!important;
+  z-index:1!important;
+  pointer-events:none!important;
+}
+.journey-tabs .journey-tab[data-path="calm"]::before{
+  background-position:left center!important;
+  filter:sepia(.9) saturate(2.2) hue-rotate(55deg) contrast(1.12)!important;
+}
+.journey-tabs .journey-tab[data-path="self"]::before{
+  inset:2px 0 2px auto!important;
+  background-position:right center!important;
+  filter:sepia(.85) saturate(3.2) hue-rotate(220deg) contrast(1.12)!important;
+}
+.journey-tabs .journey-tab[data-path="rel"]::before{
+  background-position:left center!important;
+  filter:sepia(.8) saturate(3.4) hue-rotate(295deg) contrast(1.12)!important;
+}
+.journey-tabs .journey-tab[data-path="work"]::before{
+  inset:2px 0 2px auto!important;
+  background-position:right center!important;
+  filter:sepia(.9) saturate(3.1) hue-rotate(165deg) contrast(1.14)!important;
+}
+@media(max-width:600px){
+  .journey-tabs .journey-tab{height:78px!important;min-height:78px!important;padding:8px 9px!important}
+  .journey-tabs .journey-tab::before{width:31%!important}
+}
