@@ -826,7 +826,7 @@
       else summary="این نخستین تصویر ثبت‌شده از وضعیت این مسیر است. برای شناخت روند تغییرات، بعداً ارزیابی را دوباره انجام بده و نتیجه‌ها را مقایسه کن.";
     }
     const nextStep=report.nextExercise
-      ? '<div class="ht-review-next"><span class="ht-kicker">قدم پیشنهادی بعدی</span><b>'+esc(report.nextExercise.title)+'</b><p>این محتوا با یکی از شاخص‌های فعلی ارزیابی این مسیر مرتبط است.</p><button type="button" class="ht-primary-btn" data-ht-action="review-next-step">رفتن به تمرین‌های گنجینه</button></div>'
+      ? '<div class="ht-review-next"><span class="ht-kicker">قدم پیشنهادی بعدی</span><b>'+esc(report.nextExercise.title)+'</b><p>این محتوا با یکی از شاخص‌های فعلی ارزیابی این مسیر مرتبط است.</p><button type="button" class="ht-primary-btn" data-ht-action="review-next-step" data-id="'+report.nextExercise.id+'">دیدن همین پیشنهاد در گنجینه</button></div>'
       : '<div class="ht-review-next"><span class="ht-kicker">قدم پیشنهادی بعدی</span><p>'+(report.assessedCount<4?"ابتدا ارزیابی‌های باقی‌مانده این مسیر را تکمیل کن تا پیشنهادها دقیق‌تر شوند.":"در حال حاضر محتوای منتشرشده‌ای که با شاخص‌های فعلی این مسیر تطبیق داشته باشد پیدا نشد.")+'</p></div>';
     return '<section class="ht-growth-review" data-path="'+esc(state.path)+'"><div class="ht-section-title"><div><span class="ht-kicker">مرور مسیر رشد '+esc(PATHS[state.path].name)+'</span><h3>مرور و جمع‌بندی پیشرفت</h3></div><span class="ht-count">'+fa(report.assessedCount)+' از ۴ بُعد ارزیابی‌شده</span></div>'+
       '<p class="ht-review-intro">این گزارش با داده‌هایی ساخته می‌شود که خودت در هالورا ثبت کرده‌ای؛ بدون تحلیل دائمی یا هوش مصنوعی.</p>'+
@@ -1090,7 +1090,12 @@
         else if (typeof window.startPathAssessment==="function") window.startPathAssessment(state.path);
         return;
       }
-      if (action.dataset.htAction==="review-next-step") { state.tab="library"; render(); return; }
+      if (action.dataset.htAction==="review-next-step") {
+        const targetId=action.dataset.id;
+        state.tab="library"; state.group="all"; render();
+        if(targetId) requestAnimationFrame(()=>document.getElementById("ht-content-"+targetId)?.scrollIntoView({behavior:"smooth",block:"center"}));
+        return;
+      }
       if (action.dataset.htAction==="toggle-detail") {
         const body = action.previousElementSibling;
         const expanded = body?.classList.toggle("is-expanded");
