@@ -182,3 +182,13 @@
   #screen-result .rasta-result-summary>p{font-size:.98rem;line-height:1.95}
   #screen-result .rasta-result-summary>h3{font-size:1.1rem}
 }
+
+
+/* Compact five-feature package summary */
+.rasta-treasure{padding:18px}
+.rasta-treasure h4{margin-bottom:6px;font-size:1.05rem}
+.rasta-treasure-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.rasta-treasure-grid article{padding:11px 12px;border-radius:12px}
+.rasta-treasure-grid article b{font-size:.84rem;line-height:1.6}
+.rasta-treasure-grid article p{margin:4px 0 0;font-size:.76rem;line-height:1.65}
+@media(max-width:600px){.rasta-treasure{padding:14px}.rasta-treasure-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.rasta-treasure-grid article{padding:10px}.rasta-treasure-grid article b{font-size:.79rem}.rasta-treasure-grid article p{font-size:.73rem;line-height:1.6}}
