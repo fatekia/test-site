@@ -208,3 +208,11 @@
  .journey-tab .tab-copy b{font-size:16px!important}
  .journey-tab .tab-copy small{font-size:13px!important}
 }
+
+
+/* v5: slightly lighter artwork; the SVG patterns themselves carry the added detail. */
+.journey-tab .path-card-art{opacity:.25!important}
+.journey-tab[data-path="calm"] .path-card-art{opacity:.25!important}
+.journey-tab[data-path="self"] .path-card-art{opacity:.23!important}
+.journey-tab[data-path="rel"] .path-card-art{opacity:.24!important}
+.journey-tab[data-path="work"] .path-card-art{opacity:.24!important}
