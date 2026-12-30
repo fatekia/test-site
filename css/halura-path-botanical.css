@@ -247,3 +247,11 @@
 @media(max-width:600px){
  .journey-tabs .journey-tab .journey-vine{inset:-6px!important;width:calc(100% + 12px)!important;height:calc(100% + 12px)!important}
 }
+
+
+/* Distribute the L-shaped vines around different outer corners to avoid neighboring overlap. */
+.journey-tabs .journey-tab .journey-vine{transform-origin:center!important}
+.journey-tabs .journey-tab .journey-vine.vine-calm{transform:none!important}
+.journey-tabs .journey-tab .journey-vine.vine-self{transform:scaleX(-1)!important}
+.journey-tabs .journey-tab .journey-vine.vine-rel{transform:scaleY(-1)!important}
+.journey-tabs .journey-tab .journey-vine.vine-work{transform:rotate(180deg)!important}
