@@ -29,7 +29,7 @@
   }
   const state = {
     user:null, isAdmin:false, tab:"library", path:"calm", category:"", group:"all",
-    query:"", categories:[], catalog:[], full:[], notes:[], progress:[], assessmentHistory:[],
+    query:"", categories:[], catalog:[], full:[], notes:[], progress:[], assessmentHistory:[], introProfile:null,
     recommendations:[], categoryLinks:[], resources:[], packages:[], entitlements:[], paymentRecords:[], assessmentScores:{calm:{},self:{},rel:{},work:{}},
     rastaAiConversationId:null, rastaAiMessages:[], rastaAiBusy:false, rastaAiStatus:"",
     busy:false
@@ -337,7 +337,8 @@
         db.from("growth_packages").select("id,slug,title,subtitle,description,path_keys,price_amount,currency,is_active").eq("is_active",true).order("title"),
         db.from("user_entitlements").select("package_id,status,starts_at,expires_at").eq("user_id",user.id),
         db.from("payment_records").select("package_id,status,verified_at,created_at").eq("user_id",user.id).eq("status","paid").not("verified_at","is",null),
-        db.from("assessment_results").select("path_key,test_id,result_data,completed_at").eq("user_id",user.id).order("completed_at",{ascending:false}).limit(100)
+        db.from("assessment_results").select("path_key,test_id,result_data,completed_at").eq("user_id",user.id).order("completed_at",{ascending:false}).limit(100),
+        db.from("user_progress").select("intro_answers,suggested_path,intro_completed_at,intro_version").eq("user_id",user.id).maybeSingle()
       ]),20000,"دریافت اطلاعات گنجینه");
       stage = "بررسی پاسخ‌های پایگاه داده";
       const required = results.slice(0,6);
@@ -355,6 +356,11 @@
       state.entitlements = results[9].error ? [] : (results[9].data || []);
       state.paymentRecords = results[10].error ? [] : (results[10].data || []);
       state.assessmentHistory = results[11].error ? [] : (results[11].data || []);
+      const introRow = results[12].error ? null : results[12].data;
+      state.introProfile = Array.isArray(introRow?.intro_answers) && introRow.intro_answers.length === 6
+        ? { answers: introRow.intro_answers, suggestedPath: introRow.suggested_path || null,
+            completedAt: introRow.intro_completed_at || null, version: introRow.intro_version || 1 }
+        : null;
 
       stage = "آماده‌سازی محتوای گنجینه";
       const ids = state.full.map(item => item.id);
@@ -687,6 +693,14 @@
     });
     return output;
   }
+  const INTRO_OPTION_PATHS = [
+    ["work","work","rel","self"],
+    ["calm","self","rel","work"],
+    ["calm","self","rel","work"],
+    ["calm","self","rel","work"],
+    ["calm","self","rel","work"],
+    ["calm","self","rel","work"]
+  ];
   function recommendedContent(items,pathKey,scores) {
     return items.map(item=>{
       const targets=Array.isArray(item.assessment_targets)&&item.assessment_targets.length?item.assessment_targets:(CONTENT_TARGETS[item.slug]||[]);
@@ -695,7 +709,7 @@
         .sort((a,b)=>b.score-a.score);
       if(!matches.length)return null;
       const best=matches[0];
-      const sectionKey=best.indicator.split("_").slice(0,2).join("_");const sectionLabels={rasta_balance:"تعادل روزمره",rasta_habits:"عادت‌های روزانه",rasta_energy:"انرژی و بازیابی",rasta_care:"مراقبت از خود",self_values:"ارزش‌ها و هویت",self_strengths:"توانایی‌ها و علاقه‌ها",self_thinking:"الگوهای فکر و تصمیم",self_awareness:"شناخت احساس‌ها",rel_listening:"گفت‌وگو و شنیدن",rel_empathy:"همدلی و فهم متقابل",rel_boundaries:"مرزها و احترام متقابل",rel_conflict:"اختلاف و ترمیم رابطه",work_direction:"علاقه و جهت یادگیری",work_learning:"یادگیری و مهارت‌آموزی",work_action:"هدف‌گذاری و اقدام",work_future:"سازگاری با تغییر"};return {...item,_rastaReason:"بر اساس پاسخ‌هایت در بُعد «"+(sectionLabels[sectionKey]||"ارزیابی مسیر")+"»؛ امتیاز نیاز به توجه "+fa(best.score)+" از ۱۰۰",_rastaScore:best.score,_rastaSection:best.indicator};
+      const sectionKey=best.indicator.split("_").slice(0,2).join("_");const sectionLabels={rasta_balance:"تعادل روزمره",rasta_habits:"عادت‌های روزانه",rasta_energy:"انرژی و بازیابی",rasta_care:"مراقبت از خود",self_values:"ارزش‌ها و هویت",self_strengths:"توانایی‌ها و علاقه‌ها",self_thinking:"الگوهای فکر و تصمیم",self_awareness:"شناخت احساس‌ها",rel_listening:"گفت‌وگو و شنیدن",rel_empathy:"همدلی و فهم متقابل",rel_boundaries:"مرزها و احترام متقابل",rel_conflict:"اختلاف و ترمیم رابطه",work_direction:"علاقه و جهت یادگیری",work_learning:"یادگیری و مهارت‌آموزی",work_action:"هدف‌گذاری و اقدام",work_future:"سازگاری با تغییر"};const introPriority=state.introProfile?.answers?.reduce((count,choice,index)=>count+((INTRO_OPTION_PATHS[index]?.[choice]===pathKey)?1:0),0)||0;return {...item,_rastaReason:"بر اساس پاسخ‌هایت در بُعد «"+(sectionLabels[sectionKey]||"ارزیابی مسیر")+"»؛ امتیاز نیاز به توجه "+fa(best.score)+" از ۱۰۰"+(introPriority>=2?"؛ این مسیر در شناخت اولیه‌ات هم جزو اولویت‌ها بوده است.":"") ,_rastaScore:best.score,_rastaSection:best.indicator,_introPriority:introPriority};
     }).filter(Boolean).sort((a,b)=>b._rastaScore-a._rastaScore);
   }
 
