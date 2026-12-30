@@ -134,3 +134,27 @@
   .journey-tabs{grid-auto-rows:104px!important}
   .journey-tab{height:104px!important;min-height:104px!important;max-height:104px!important}
 }
+
+
+/* v3: use inline SVG artwork rather than CSS data-URI backgrounds for reliable rendering. */
+.journey-tab::before{display:none!important;background-image:none!important;content:none!important}
+.journey-tab .path-card-art{
+  position:absolute!important;
+  top:50%!important;
+  width:43%!important;
+  height:94%!important;
+  max-height:104px!important;
+  object-fit:contain!important;
+  transform:translateY(-50%)!important;
+  z-index:1!important;
+  display:block!important;
+  pointer-events:none!important;
+  overflow:visible!important;
+}
+.journey-tab[data-path="calm"] .path-card-art,
+.journey-tab[data-path="rel"] .path-card-art{right:1%!important;left:auto!important}
+.journey-tab[data-path="self"] .path-card-art,
+.journey-tab[data-path="work"] .path-card-art{left:1%!important;right:auto!important}
+.journey-tab .tab-copy{z-index:2!important;position:relative!important}
+@media(max-width:760px){.journey-tab .path-card-art{width:43%!important;height:92%!important}}
+@media(max-width:380px){.journey-tab .path-card-art{width:40%!important;height:90%!important}}
