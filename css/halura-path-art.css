@@ -1,0 +1,80 @@
+/* Halura path-card artwork: quiet, flowing line illustrations with a distinct motif per path. */
+.journey-tabs{align-items:stretch!important}
+.journey-tab{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  min-height:112px!important;
+  height:112px!important;
+  border-radius:19px!important;
+  border:1px solid rgba(112,126,101,.18)!important;
+  border-top-width:2px!important;
+  box-shadow:0 7px 20px rgba(58,66,51,.075),inset 0 1px 0 rgba(255,255,255,.82)!important;
+}
+.journey-tab::before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  top:50%;
+  width:47%;
+  height:112%;
+  transform:translateY(-50%);
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:contain;
+  opacity:.72;
+  pointer-events:none;
+  transition:transform .35s ease,opacity .35s ease;
+}
+.journey-tab::after{
+  content:"";
+  position:absolute;
+  z-index:0;
+  inset:0;
+  pointer-events:none;
+  opacity:.55;
+}
+.journey-tab .tab-copy{position:relative!important;z-index:2!important}
+.journey-tab[data-path="calm"]::before{
+  right:-2%;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 130' fill='none'%3E%3Cpath d='M25 121C42 99 53 78 70 48C78 34 88 23 105 13' stroke='%23758C69' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M61 65C38 66 23 53 22 33C43 32 59 43 61 65Z' fill='%239CB38B' fill-opacity='.38' stroke='%23758C69' stroke-width='1.7'/%3E%3Cpath d='M77 43C78 20 94 7 115 8C114 29 101 43 77 43Z' fill='%23B8C6A7' fill-opacity='.48' stroke='%23758C69' stroke-width='1.7'/%3E%3Cpath d='M46 91C26 89 14 77 15 61C34 62 46 72 46 91Z' fill='%23C7D1B8' fill-opacity='.5' stroke='%23869A78' stroke-width='1.5'/%3E%3Cpath d='M70 48C68 35 65 26 57 19' stroke='%23758C69' stroke-width='1.2' stroke-linecap='round' opacity='.7'/%3E%3C/svg%3E");
+}
+.journey-tab[data-path="self"]::before{
+  left:-2%;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 130' fill='none'%3E%3Cpath d='M-5 35C25 8 61 8 91 35S151 62 164 30' stroke='%238B70A4' stroke-width='2' stroke-linecap='round' opacity='.82'/%3E%3Cpath d='M-8 55C25 28 59 28 91 55S151 82 164 50' stroke='%23A58ABD' stroke-width='2.1' stroke-linecap='round' opacity='.78'/%3E%3Cpath d='M-8 76C25 49 59 49 91 76S151 103 164 71' stroke='%23BDA9CF' stroke-width='2.1' stroke-linecap='round' opacity='.8'/%3E%3Cpath d='M-8 97C25 70 59 70 91 97S151 124 164 92' stroke='%238B70A4' stroke-width='1.5' stroke-linecap='round' opacity='.48'/%3E%3Ccircle cx='106' cy='18' r='4' fill='%23C9B9D9'/%3E%3C/svg%3E");
+}
+.journey-tab[data-path="rel"]::before{
+  right:-2%;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 130' fill='none'%3E%3Cpath d='M20 66C20 29 57 12 82 35C107 58 89 98 57 96C33 94 26 68 42 51C57 35 81 44 82 63' stroke='%23BD7D91' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M52 93C63 119 99 122 119 99C140 75 123 40 95 39C72 38 59 60 69 77C77 91 96 91 103 79' stroke='%23D5A1B0' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M18 105C37 113 49 113 63 107M91 18C108 12 124 17 135 30' stroke='%23C98FA0' stroke-width='1.5' stroke-linecap='round' opacity='.65'/%3E%3Ccircle cx='20' cy='66' r='3' fill='%23D8AAB7'/%3E%3Ccircle cx='119' cy='99' r='3' fill='%23D8AAB7'/%3E%3C/svg%3E");
+}
+.journey-tab[data-path="work"]::before{
+  left:-2%;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 130' fill='none'%3E%3Cpath d='M5 105H145' stroke='%23648BA4' stroke-width='1.8' stroke-linecap='round' opacity='.65'/%3E%3Cpath d='M18 105A57 57 0 0 1 132 105' stroke='%23648BA4' stroke-width='2.1' stroke-linecap='round' opacity='.78'/%3E%3Cpath d='M35 105A40 40 0 0 1 115 105' stroke='%238EACC0' stroke-width='2.1' stroke-linecap='round' opacity='.86'/%3E%3Cpath d='M75 10V25M35 24L43 36M115 24L107 36M15 61L29 66M135 61L121 66' stroke='%238EACC0' stroke-width='1.8' stroke-linecap='round' opacity='.7'/%3E%3Ccircle cx='75' cy='76' r='8' fill='%23B7CBD9' fill-opacity='.62'/%3E%3C/svg%3E");
+}
+.journey-tab[data-path="calm"]{border-top-color:#8b9b70!important;background-color:#f3f6ed!important}
+.journey-tab[data-path="self"]{border-top-color:#9279ad!important;background-color:#f5f0f8!important}
+.journey-tab[data-path="rel"]{border-top-color:#c17e91!important;background-color:#faf0f3!important}
+.journey-tab[data-path="work"]{border-top-color:#6f96ad!important;background-color:#eff5f8!important}
+.journey-tab[data-path="calm"]::after{background:radial-gradient(ellipse at 92% 50%,rgba(151,171,119,.15),transparent 65%)}
+.journey-tab[data-path="self"]::after{background:radial-gradient(ellipse at 8% 50%,rgba(160,132,187,.15),transparent 65%)}
+.journey-tab[data-path="rel"]::after{background:radial-gradient(ellipse at 92% 50%,rgba(202,132,153,.14),transparent 65%)}
+.journey-tab[data-path="work"]::after{background:radial-gradient(ellipse at 8% 50%,rgba(116,157,181,.15),transparent 65%)}
+.journey-tab[data-path="calm"] .tab-copy{transform:translateX(-5%)}
+.journey-tab[data-path="self"] .tab-copy{transform:translateX(5%)}
+.journey-tab[data-path="rel"] .tab-copy{transform:translateX(-5%)}
+.journey-tab[data-path="work"] .tab-copy{transform:translateX(5%)}
+.journey-tab:hover::before{opacity:.9;transform:translateY(-50%) scale(1.045)}
+.journey-tab.active{box-shadow:0 9px 24px rgba(58,66,51,.13),inset 0 1px 0 rgba(255,255,255,.9)!important}
+@media(max-width:760px){
+ .journey-tabs{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:112px!important;align-items:stretch!important}
+ .journey-tab{height:112px!important;min-height:112px!important;padding:12px 8px!important}
+ .journey-tab::before{width:49%;height:108%}
+ .journey-tab .tab-copy{max-width:76%!important;width:76%!important;flex-basis:76%!important}
+}
+@media(max-width:380px){
+ .journey-tabs{grid-auto-rows:106px!important}
+ .journey-tab{height:106px!important;min-height:106px!important}
+ .journey-tab::before{width:47%;height:100%}
+ .journey-tab .tab-copy{max-width:80%!important;width:80%!important;flex-basis:80%!important}
+}
+@media(prefers-reduced-motion:reduce){.journey-tab::before{transition:none!important}}
