@@ -770,7 +770,7 @@
   function growthReviewForPath(pathKey) {
     const labels=REVIEW_DIMENSIONS[pathKey]||{};
     const grouped={};
-    (state.assessmentHistory||[]).filter(row=>row.path_key===pathKey && row.test_id && row.result_data && Number.isFinite(Number(row.result_data.pct)))
+    (state.assessmentHistory||[]).filter(row=>row.path_key===pathKey && row.test_id && row.result_data && row.result_data.pct!==null && row.result_data.pct!==undefined && Number.isFinite(Number(row.result_data.pct)))
       .forEach(row=>{
         const key=reviewAssessmentKey(row.test_id);
         if(!labels[key])return;
@@ -785,9 +785,9 @@
       const delta=latest&&previous?score-Math.max(0,Math.min(100,Number(previous.result_data.pct)||0)):null;
       let trend="برای مقایسه، ارزیابی بعدی لازم است",trendType="pending";
       if(delta!==null){
-        if(delta<=-5){trend="امتیاز نیاز به توجه کمتر شده";trendType="positive";}
-        else if(delta>=5){trend="امتیاز نیاز به توجه بیشتر شده";trendType="attention";}
-        else{trend="امتیاز تقریباً ثابت مانده";trendType="steady";}
+        if(delta<=-5){trend="امتیاز نیاز به توجه "+fa(Math.abs(delta))+" واحد کمتر شده";trendType="positive";}
+        else if(delta>=5){trend="امتیاز نیاز به توجه "+fa(delta)+" واحد بیشتر شده";trendType="attention";}
+        else{trend="تغییر امتیاز کمتر از ۵ واحد است";trendType="steady";}
       }
       return {key,label,score,delta,trend,trendType,historyCount:history.length};
     });
@@ -796,8 +796,11 @@
     const increased=assessed.filter(item=>item.trendType==="attention").length;
     const completed=state.progress.filter(row=>row.path_key===pathKey&&row.status==="completed"&&row.activity_type!=="assessment");
     const inProgress=state.progress.filter(row=>row.path_key===pathKey&&row.status==="in_progress"&&row.activity_type!=="assessment");
-    const notes=state.notes.filter(note=>!note.path_key||note.path_key===pathKey);
-    const activityDates=completed.map(row=>row.completed_at||row.updated_at).filter(Boolean).map(value=>new Date(value).getTime()).filter(Number.isFinite);
+    const notes=state.notes.filter(note=>note.path_key===pathKey);
+    const activityDates=[
+      ...completed.map(row=>row.completed_at||row.updated_at),
+      ...notes.map(note=>note.updated_at||note.created_at)
+    ].filter(Boolean).map(value=>new Date(value).getTime()).filter(Number.isFinite);
     const lastActivity=activityDates.length?new Date(Math.max(...activityDates)):null;
     const suggested= recommendedContent(
       state.catalog.filter(item=>(item.path_keys||[]).includes(pathKey)&&!["book","audio"].includes(item.content_type)),
@@ -810,7 +813,7 @@
   function renderGrowthReview() {
     const report=growthReviewForPath(state.path);
     const dimensionCards=report.dimensions.map(item=>
-      '<article class="ht-review-dimension"><div class="ht-review-dimension-head"><b>'+esc(item.label)+'</b>'+(item.score===null?'<span class="ht-review-missing">ارزیابی نشده</span>':'<strong>'+fa(item.score)+' از ۱۰۰</strong>')+'</div>'+
+      '<article class="ht-review-dimension"><div class="ht-review-dimension-head"><b>'+esc(item.label)+'</b>'+(item.score===null?'<span class="ht-review-missing">ارزیابی نشده</span>':'<strong>نیاز به توجه: '+fa(item.score)+' از ۱۰۰</strong>')+'</div>'+
       (item.score===null?'<p>برای نمایش وضعیت این بُعد، ارزیابی آن را تکمیل کن.</p>':'<div class="ht-review-meter"><span style="width:'+item.score+'%"></span></div><p class="ht-review-trend '+item.trendType+'">'+esc(item.trend)+'</p>')+
       '</article>'
     ).join("");
@@ -827,7 +830,7 @@
       : '<div class="ht-review-next"><span class="ht-kicker">قدم پیشنهادی بعدی</span><p>'+(report.assessedCount<4?"ابتدا ارزیابی‌های باقی‌مانده این مسیر را تکمیل کن تا پیشنهادها دقیق‌تر شوند.":"در حال حاضر محتوای منتشرشده‌ای که با شاخص‌های فعلی این مسیر تطبیق داشته باشد پیدا نشد.")+'</p></div>';
     return '<section class="ht-growth-review" data-path="'+esc(state.path)+'"><div class="ht-section-title"><div><span class="ht-kicker">مرور مسیر رشد '+esc(PATHS[state.path].name)+'</span><h3>مرور و جمع‌بندی پیشرفت</h3></div><span class="ht-count">'+fa(report.assessedCount)+' از ۴ بُعد ارزیابی‌شده</span></div>'+
       '<p class="ht-review-intro">این گزارش با داده‌هایی ساخته می‌شود که خودت در هالورا ثبت کرده‌ای؛ بدون تحلیل دائمی یا هوش مصنوعی.</p>'+
-      '<div class="ht-review-stats"><div><span>فعالیت‌های تکمیل‌شده</span><b>'+fa(report.completedCount)+'</b></div><div><span>تمرین‌ها</span><b>'+fa(report.exerciseCount)+'</b></div><div><span>منابع آموزشی</span><b>'+fa(report.lessonCount)+'</b></div><div><span>یادداشت‌های شخصی</span><b>'+fa(report.noteCount)+'</b></div></div>'+
+      '<div class="ht-review-stats"><div><span>فعالیت‌های تکمیل‌شده</span><b>'+fa(report.completedCount)+'</b></div><div><span>در حال انجام</span><b>'+fa(report.inProgressCount)+'</b></div><div><span>تمرین‌ها</span><b>'+fa(report.exerciseCount)+'</b></div><div><span>منابع آموزشی</span><b>'+fa(report.lessonCount)+'</b></div><div><span>یادداشت‌های این مسیر</span><b>'+fa(report.noteCount)+'</b></div></div>'+
       '<section class="ht-review-summary"><span class="ht-kicker">جمع‌بندی وضعیت</span><p>'+esc(summary)+'</p>'+(report.lastActivity?'<small>آخرین فعالیت ثبت‌شده: '+dateFa(report.lastActivity.toISOString())+'</small>':'')+'</section>'+
       '<div class="ht-section-title"><div><span class="ht-kicker">نتیجه ارزیابی‌ها</span><h3>وضعیت چهار بُعد این مسیر</h3></div></div><div class="ht-review-dimensions">'+dimensionCards+'</div>'+
       (report.assessedCount<4?'<button type="button" class="ht-review-assessment" data-ht-action="review-assessment">تکمیل ارزیابی‌های این مسیر</button>':'')+
