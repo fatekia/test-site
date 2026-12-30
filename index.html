@@ -355,7 +355,7 @@
         <button class="btn btn-line" id="intro-prev" onclick="introPrev()">قبلی</button>
         <button class="btn btn-primary" id="intro-next" onclick="introNext()">بعدی</button>
       </div>
-      <p class="intro-note">این پرسش‌ها ابزار تشخیص روان‌شناختی نیستند؛ فقط برای پیدا کردن نقطه شروع گفت‌وگو با خودت طراحی شده‌اند.</p>
+      <p class="intro-note" id="intro-note-validation" aria-live="polite">این پرسش‌ها ابزار تشخیص روان‌شناختی نیستند؛ فقط برای پیدا کردن نقطه شروع گفت‌وگو با خودت طراحی شده‌اند.</p>
     </div>
   </div>
 </section>
@@ -371,7 +371,7 @@
         <h3 id="intro-result-path"></h3>
         <p id="intro-result-desc"></p>
       </div>
-      <button class="btn btn-primary" onclick="openSuggestedPath()">شروع ارزیابی اولیه این مسیر <span>←</span></button>
+      <button class="btn btn-primary" onclick="openSuggestedPath()">رفتن به مسیر پیشنهادی <span>←</span></button>
       <div class="intro-alternatives">
         <span>اگر ترجیح می‌دهی، خودت مسیر دیگری را انتخاب کن:</span>
         <div class="intro-path-choices">
@@ -682,7 +682,7 @@ function renderIntro(){
 }
 function introPrev(){if(introIndex>0){introIndex--;renderIntro();}}
 function introNext(){
- if(!introAnswers[introIndex]){alert('برای ادامه یکی از گزینه‌ها را انتخاب کن.');return;}
+ if(introAnswers[introIndex] === null || introAnswers[introIndex] === undefined){const note=$('intro-note-validation');if(note)note.textContent='برای ادامه، یکی از گزینه‌ها را انتخاب کن.';return;}
  if(introIndex<INTRO_QUESTIONS.length-1){introIndex++;renderIntro();return;}
  const scores={calm:0,self:0,rel:0,work:0};introAnswers.forEach((choice,index)=>{const path=INTRO_QUESTIONS[index].o[choice][1];scores[path]++;});
  suggestedPath=Object.keys(scores).sort((a,b)=>scores[b]-scores[a])[0];
@@ -693,14 +693,20 @@ function introNext(){
   rel:'با پرسش‌هایی درباره نیازها، مرزها و الگوهای ارتباطی‌ات شروع کن.',
   work:'با پرسش‌هایی درباره علاقه‌ها، توانمندی‌ها و انتخاب‌های آینده شروع کن.'
  };
- $('intro-result-text').textContent='از پاسخ‌هایت پیداست که در این مقطع، این موضوع می‌تواند نقطه شروع مناسبی برای تأمل و شناخت بیشتر باشد.';
+ $('intro-result-text').textContent='پاسخ‌هایت کمک کردند یک مسیر مناسب برای شروع پیشنهاد کنیم. این پیشنهاد نقطه شروع است، نه نتیجه ارزیابی.';
  $('intro-result-path').textContent=names[suggestedPath];
  $('intro-result-desc').textContent=descriptions[suggestedPath];
  try{localStorage.setItem('halura_intro_answers',JSON.stringify(introAnswers));localStorage.setItem('halura_suggested_path',suggestedPath);}catch(e){}
  go('intro-result');
 }
 function chooseIntroPath(key){if(!PATHS[key])return;suggestedPath=key;try{localStorage.setItem('halura_suggested_path',key);}catch(e){}openSuggestedPath();}
-function openSuggestedPath(){selectPathTab(suggestedPath);if(suggestedPath==="calm"&&window.openRastaHub)window.openRastaHub();else if(window.openHaluraPathHub)window.openHaluraPathHub(suggestedPath);}
+function openSuggestedPath(){
+ selectPathTab(suggestedPath);
+ if(suggestedPath==="calm"&&typeof window.openRastaHub==="function"){window.openRastaHub();return;}
+ if(typeof window.openHaluraPathHub==="function"){window.openHaluraPathHub(suggestedPath);return;}
+ go('home');selectPathTab(suggestedPath);
+ const panel=$('journey-panel');if(panel)panel.scrollIntoView({behavior:'smooth',block:'center'});
+}
 function startPathAssessment(key){if(key==="calm"&&window.openRastaHub)return window.openRastaHub();if(window.openHaluraPathHub)return window.openHaluraPathHub(key);}
 const PATHS = {
   calm:{cat:'psych', kicker:'رستا · تعادل و زندگی', title:'زندگی روزمره‌ات را آگاهانه‌تر و متعادل‌تر پیش ببر', desc:'به ریتم روزمره‌ات نگاه کن؛ از انرژی و استراحت تا عادت‌ها و سبک زندگی. قدم‌های کوچک و واقع‌بینانه‌ای پیدا کن که به تعادل بیشتر کمک می‌کنند.'},
