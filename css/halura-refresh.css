@@ -1313,3 +1313,10 @@ h1,h2.section,.cat-head h2,.logo-txt b,.journey-flow-step b,.flow-number,
   .hero-site-actions{margin-top:17px}
 }
 @media(prefers-reduced-motion:reduce){.nav-about-link{transition:none}}
+
+
+/* Move the About link from the header to the bottom of the home page. */
+.home-about-footer{display:flex;justify-content:center;align-items:center;width:min(100% - 32px,1120px);margin:clamp(34px,6vw,68px) auto 24px;padding:18px 12px 8px;border-top:1px solid rgba(113,137,109,.22)}
+.home-about-footer a{color:var(--kelp,#3f5142);font-size:.9rem;font-weight:750;text-decoration:none;padding:8px 18px;border-radius:999px;transition:color .18s ease,background .18s ease}
+.home-about-footer a:hover{color:var(--wine,#765548);background:rgba(113,137,109,.09)}
+@media(prefers-reduced-motion:reduce){.home-about-footer a{transition:none}}
