@@ -338,7 +338,7 @@
 /* Rule-based personal growth review */
 #screen-treasure .ht-growth-review{display:grid;gap:18px}
 #screen-treasure .ht-review-intro{margin:-7px 0 0;color:var(--muted,#827a69);font-size:.84rem;line-height:1.9}
-#screen-treasure .ht-review-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#screen-treasure .ht-review-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 #screen-treasure .ht-review-stats>div{padding:14px 12px;border:1px solid rgba(126,112,86,.15);border-radius:14px;background:#faf8f2}
 #screen-treasure .ht-review-stats span{display:block;color:var(--muted,#827a69);font-size:.73rem;line-height:1.7}
 #screen-treasure .ht-review-stats b{display:block;margin-top:5px;color:var(--text,#514b3d);font-size:1.35rem}
