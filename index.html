@@ -142,10 +142,86 @@
     <div class="path-inner">
       <div class="journey-intro-copy"><p class="journey-guiding-line">خودت را بشناس، مسیرت را پیدا کن و با قدم‌هایی کوچک، رشد کن.</p><p class="journey-select-prompt">چهار مسیر رشد هالورا</p></div>
       <div class="journey-tabs" role="tablist" aria-label="مسیرهای هالورا">
-        <button class="journey-tab active" role="tab" aria-selected="true" data-path="calm" onclick="selectPathTab('calm')"><span class="tab-symbol" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 37V19M24 27C15 27 11 21 11 14c8 0 13 5 13 13ZM24 23c0-9 5-14 13-14 0 8-5 14-13 14Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 37h-8M24 37h8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="36" cy="34" r="3" fill="#D99A55"/></svg></span><span><b>رستا</b><small>تعادل و زندگی</small></span></button>
-        <button class="journey-tab" role="tab" aria-selected="false" data-path="self" onclick="selectPathTab('self')"><span class="tab-symbol" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M5 24s7-12 19-12 19 12 19 12-7 12-19 12S5 24 5 24Z" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/><circle cx="24" cy="24" r="6" fill="none" stroke="currentColor" stroke-width="2.3"/><circle cx="35" cy="11" r="3" fill="#D99A55"/></svg></span><span><b>ژرفا</b><small>خودشناسی و کشف</small></span></button>
-        <button class="journey-tab" role="tab" aria-selected="false" data-path="rel" onclick="selectPathTab('rel')"><span class="tab-symbol" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 37 10 24C1 15 13 5 22 14l2 2 2-2c9-9 21 1 12 10L24 37Z" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 24h6l3-5 4 10 3-5h4" fill="none" stroke="#D99A55" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>مهرانا</b><small>روابط و ارتباط انسانی</small></span></button>
-        <button class="journey-tab" role="tab" aria-selected="false" data-path="work" onclick="selectPathTab('work')"><span class="tab-symbol" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M7 37 18 24l7 7 8-12 8 18H7Z" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 9v8M27 13h8" stroke="#D99A55" stroke-width="2.3" stroke-linecap="round"/><circle cx="18" cy="24" r="2" fill="#D99A55"/></svg></span><span><b>فردا</b><small>مهارت، توانمندی و آینده</small></span></button>
+        <button class="journey-tab active" role="tab" aria-selected="true" data-path="calm" onclick="selectPathTab('calm')"><svg class="tab-botanical" viewBox="0 0 320 100" preserveAspectRatio="none" aria-hidden="true">
+ <g class="vine-left">
+  <path class="vine-stem" d="M5 103 C24 85 12 70 31 56 S42 28 57 -4"/>
+  <path class="vine-leaf" d="M17 83 C-1 80 -5 65 1 57 C17 60 23 71 17 83Z"/>
+  <path class="vine-leaf" d="M25 67 C39 66 48 54 45 44 C31 45 24 55 25 67Z"/>
+  <path class="vine-leaf" d="M35 42 C19 39 15 26 21 17 C34 22 39 31 35 42Z"/>
+  <g class="vine-flower" transform="translate(55 18)">
+   <ellipse rx="4.3" ry="7" cy="-6"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(72)"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(144)"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(216)"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(288)"/><circle r="3.1"/>
+  </g>
+ </g>
+ <g class="vine-right">
+  <path class="vine-stem" d="M315 103 C296 84 308 69 289 55 S278 27 263 -4"/>
+  <path class="vine-leaf" d="M303 83 C321 79 325 65 319 57 C303 60 297 71 303 83Z"/>
+  <path class="vine-leaf" d="M295 66 C281 65 272 53 275 43 C289 44 296 54 295 66Z"/>
+  <path class="vine-leaf" d="M285 42 C301 39 305 26 299 17 C286 22 281 31 285 42Z"/>
+  <g class="vine-flower" transform="translate(265 20)">
+   <ellipse rx="4.3" ry="7" cy="-6"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(72)"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(144)"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(216)"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(288)"/><circle r="3.1"/>
+  </g>
+ </g>
+</svg><span class="tab-copy"><b>رستا</b><small>تعادل و زندگی</small></span></button>
+        <button class="journey-tab" role="tab" aria-selected="false" data-path="self" onclick="selectPathTab('self')"><svg class="tab-botanical" viewBox="0 0 320 100" preserveAspectRatio="none" aria-hidden="true">
+ <g class="vine-left">
+  <path class="vine-stem" d="M5 103 C24 85 12 70 31 56 S42 28 57 -4"/>
+  <path class="vine-leaf" d="M17 83 C-1 80 -5 65 1 57 C17 60 23 71 17 83Z"/>
+  <path class="vine-leaf" d="M25 67 C39 66 48 54 45 44 C31 45 24 55 25 67Z"/>
+  <path class="vine-leaf" d="M35 42 C19 39 15 26 21 17 C34 22 39 31 35 42Z"/>
+  <g class="vine-flower" transform="translate(55 18)">
+   <ellipse rx="4.3" ry="7" cy="-6"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(72)"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(144)"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(216)"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(288)"/><circle r="3.1"/>
+  </g>
+ </g>
+ <g class="vine-right">
+  <path class="vine-stem" d="M315 103 C296 84 308 69 289 55 S278 27 263 -4"/>
+  <path class="vine-leaf" d="M303 83 C321 79 325 65 319 57 C303 60 297 71 303 83Z"/>
+  <path class="vine-leaf" d="M295 66 C281 65 272 53 275 43 C289 44 296 54 295 66Z"/>
+  <path class="vine-leaf" d="M285 42 C301 39 305 26 299 17 C286 22 281 31 285 42Z"/>
+  <g class="vine-flower" transform="translate(265 20)">
+   <ellipse rx="4.3" ry="7" cy="-6"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(72)"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(144)"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(216)"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(288)"/><circle r="3.1"/>
+  </g>
+ </g>
+</svg><span class="tab-copy"><b>ژرفا</b><small>خودشناسی و کشف</small></span></button>
+        <button class="journey-tab" role="tab" aria-selected="false" data-path="rel" onclick="selectPathTab('rel')"><svg class="tab-botanical" viewBox="0 0 320 100" preserveAspectRatio="none" aria-hidden="true">
+ <g class="vine-left">
+  <path class="vine-stem" d="M5 103 C24 85 12 70 31 56 S42 28 57 -4"/>
+  <path class="vine-leaf" d="M17 83 C-1 80 -5 65 1 57 C17 60 23 71 17 83Z"/>
+  <path class="vine-leaf" d="M25 67 C39 66 48 54 45 44 C31 45 24 55 25 67Z"/>
+  <path class="vine-leaf" d="M35 42 C19 39 15 26 21 17 C34 22 39 31 35 42Z"/>
+  <g class="vine-flower" transform="translate(55 18)">
+   <ellipse rx="4.3" ry="7" cy="-6"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(72)"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(144)"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(216)"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(288)"/><circle r="3.1"/>
+  </g>
+ </g>
+ <g class="vine-right">
+  <path class="vine-stem" d="M315 103 C296 84 308 69 289 55 S278 27 263 -4"/>
+  <path class="vine-leaf" d="M303 83 C321 79 325 65 319 57 C303 60 297 71 303 83Z"/>
+  <path class="vine-leaf" d="M295 66 C281 65 272 53 275 43 C289 44 296 54 295 66Z"/>
+  <path class="vine-leaf" d="M285 42 C301 39 305 26 299 17 C286 22 281 31 285 42Z"/>
+  <g class="vine-flower" transform="translate(265 20)">
+   <ellipse rx="4.3" ry="7" cy="-6"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(72)"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(144)"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(216)"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(288)"/><circle r="3.1"/>
+  </g>
+ </g>
+</svg><span class="tab-copy"><b>مهرانا</b><small>روابط و ارتباط انسانی</small></span></button>
+        <button class="journey-tab" role="tab" aria-selected="false" data-path="work" onclick="selectPathTab('work')"><svg class="tab-botanical" viewBox="0 0 320 100" preserveAspectRatio="none" aria-hidden="true">
+ <g class="vine-left">
+  <path class="vine-stem" d="M5 103 C24 85 12 70 31 56 S42 28 57 -4"/>
+  <path class="vine-leaf" d="M17 83 C-1 80 -5 65 1 57 C17 60 23 71 17 83Z"/>
+  <path class="vine-leaf" d="M25 67 C39 66 48 54 45 44 C31 45 24 55 25 67Z"/>
+  <path class="vine-leaf" d="M35 42 C19 39 15 26 21 17 C34 22 39 31 35 42Z"/>
+  <g class="vine-flower" transform="translate(55 18)">
+   <ellipse rx="4.3" ry="7" cy="-6"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(72)"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(144)"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(216)"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(288)"/><circle r="3.1"/>
+  </g>
+ </g>
+ <g class="vine-right">
+  <path class="vine-stem" d="M315 103 C296 84 308 69 289 55 S278 27 263 -4"/>
+  <path class="vine-leaf" d="M303 83 C321 79 325 65 319 57 C303 60 297 71 303 83Z"/>
+  <path class="vine-leaf" d="M295 66 C281 65 272 53 275 43 C289 44 296 54 295 66Z"/>
+  <path class="vine-leaf" d="M285 42 C301 39 305 26 299 17 C286 22 281 31 285 42Z"/>
+  <g class="vine-flower" transform="translate(265 20)">
+   <ellipse rx="4.3" ry="7" cy="-6"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(72)"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(144)"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(216)"/><ellipse rx="4.3" ry="7" cy="-6" transform="rotate(288)"/><circle r="3.1"/>
+  </g>
+ </g>
+</svg><span class="tab-copy"><b>فردا</b><small>مهارت، توانمندی و آینده</small></span></button>
       </div>
       <div class="journey-panel" id="journey-panel" data-path="calm">
         <div class="journey-panel-copy"><span class="panel-kicker" id="path-kicker">رستا · تعادل و زندگی</span><h3 id="path-panel-title">زندگی روزمره‌ات را آگاهانه‌تر و متعادل‌تر پیش ببر</h3><p id="path-panel-desc">به ریتم روزمره‌ات نگاه کن؛ از انرژی و استراحت تا عادت‌ها و سبک زندگی. قدم‌های کوچک و واقع‌بینانه‌ای پیدا کن که به تعادل بیشتر کمک می‌کنند.</p><button class="journey-cta" id="path-cta" onclick="openPathTests()">ورود به مسیر رستا <span>←</span></button></div>
