@@ -364,3 +364,95 @@
  #screen-treasure .ht-review-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
  #screen-treasure .ht-review-dimensions{grid-template-columns:1fr}
 }
+
+
+/* Refined navigation: lifted tabs, tactile feedback and gentle entrance motion */
+#screen-treasure .ht-tabs{
+  position:relative;
+  gap:10px;
+  margin:-5px 0 18px;
+  padding:5px 2px 9px;
+}
+#screen-treasure .ht-tabs button{
+  position:relative;
+  isolation:isolate;
+  border:1px solid rgba(112,128,96,.22);
+  border-radius:13px;
+  padding:11px 17px;
+  background:linear-gradient(180deg,#fffefa 0%,#f4f2e9 100%);
+  box-shadow:0 3px 8px rgba(62,73,53,.07),0 1px 2px rgba(62,73,53,.05);
+  color:#5b6252;
+  font-weight:650;
+  transform:translateY(0);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease,background .22s ease,color .22s ease;
+}
+#screen-treasure .ht-tabs button:hover{
+  transform:translateY(-3px);
+  border-color:rgba(112,139,99,.48);
+  box-shadow:0 8px 17px rgba(62,73,53,.13),0 2px 5px rgba(62,73,53,.07);
+  background:linear-gradient(180deg,#fff 0%,#f0f3e9 100%);
+}
+#screen-treasure .ht-tabs button:active{
+  transform:translateY(-1px) scale(.985);
+  box-shadow:0 3px 7px rgba(62,73,53,.1);
+}
+#screen-treasure .ht-tabs button.active{
+  border-color:#91a384;
+  background:linear-gradient(145deg,#e9efe4 0%,#dce7d7 100%);
+  color:#405b43;
+  box-shadow:0 5px 13px rgba(75,101,68,.15),inset 0 1px 0 rgba(255,255,255,.8);
+  font-weight:800;
+}
+#screen-treasure .ht-tabs button.active::after{
+  content:"";
+  position:absolute;
+  inset:auto 24% -5px;
+  height:3px;
+  border-radius:99px;
+  background:#819873;
+  opacity:.9;
+}
+#screen-treasure .ht-tabs button:focus-visible,
+#screen-treasure .ht-path-chip:focus-visible{
+  outline:3px solid rgba(125,151,111,.35);
+  outline-offset:3px;
+}
+#screen-treasure .ht-path-chip{
+  box-shadow:0 3px 9px rgba(62,73,53,.045);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease,background .22s ease;
+}
+#screen-treasure .ht-path-chip:hover{
+  transform:translateY(-3px);
+  box-shadow:0 9px 18px rgba(62,73,53,.11);
+  border-color:rgba(112,139,99,.42);
+}
+#screen-treasure .ht-path-chip:active{transform:translateY(-1px) scale(.99)}
+#screen-treasure .ht-path-chip.active{
+  box-shadow:0 5px 13px rgba(75,101,68,.10),inset 0 0 0 1px rgba(120,145,105,.12);
+}
+@keyframes ht-soft-enter{
+  from{opacity:0;transform:translateY(9px)}
+  to{opacity:1;transform:translateY(0)}
+}
+#screen-treasure #treasureContent>.ht-library,
+#screen-treasure #treasureContent>.ht-growth-review,
+#screen-treasure #treasureContent>.ht-notes,
+#screen-treasure #treasureContent>.ht-admin,
+#screen-treasure #treasureContent>section{
+  animation:ht-soft-enter .32s cubic-bezier(.2,.7,.25,1) both;
+}
+@media(hover:none){
+  #screen-treasure .ht-tabs button:hover,
+  #screen-treasure .ht-path-chip:hover{transform:none}
+  #screen-treasure .ht-tabs button:active,
+  #screen-treasure .ht-path-chip:active{transform:scale(.985)}
+}
+@media(prefers-reduced-motion:reduce){
+  #screen-treasure .ht-tabs button,
+  #screen-treasure .ht-path-chip,
+  #screen-treasure #treasureContent>section{transition:none;animation:none}
+}
+@media(max-width:720px){
+  #screen-treasure .ht-tabs{gap:8px;margin-top:-3px;padding-bottom:8px}
+  #screen-treasure .ht-tabs button{padding:10px 13px;font-size:.8rem}
+}
