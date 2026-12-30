@@ -1328,7 +1328,15 @@ h1,h2.section,.cat-head h2,.logo-txt b,.journey-flow-step b,.flow-number,
   line-height:1.55!important;font-weight:600!important;text-align:center!important;
 }
 .journey-tab .tab-botanical{z-index:1!important;opacity:.88!important}
-.journey-tab .tab-botanical .vine-flower{display:none!important}
+.journey-tab .tab-botanical{opacity:.94!important;mix-blend-mode:multiply}
+.journey-tab .tab-botanical .vine-stem{stroke:url(#stemTone);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.journey-tab .tab-botanical .fine-stem{stroke-width:1.35;opacity:.8}
+.journey-tab .tab-botanical .vine-leaf{fill:url(#leafTone);stroke:var(--stem);stroke-width:.7;stroke-linejoin:round;filter:drop-shadow(0 1px 1px rgba(37,54,34,.16))}
+.journey-tab .tab-botanical .leaf-vein{fill:none;stroke:var(--stem);stroke-width:.65;stroke-linecap:round;opacity:.9}
+.journey-tab .tab-botanical .vine-tendril{fill:none;stroke:var(--stem);stroke-width:1.15;stroke-linecap:round}
+.journey-tab .tab-botanical .vine-flower{fill:url(#petalTone);stroke:var(--flower-line);stroke-width:.55}
+.journey-tab .tab-botanical .vine-flower circle{fill:var(--flower-center);stroke:var(--flower-line);stroke-width:.55}
+.journey-tab.active .tab-botanical{opacity:.72!important;mix-blend-mode:screen}
 @media(max-width:760px){
   .journey-tab .tab-copy{flex-basis:66%!important;width:66%!important;max-width:66%!important}
   .journey-tab .tab-copy b{font-size:.88rem!important}
