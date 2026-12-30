@@ -29,7 +29,7 @@
   }
   const state = {
     user:null, isAdmin:false, tab:"library", path:"calm", category:"", group:"all",
-    query:"", categories:[], catalog:[], full:[], notes:[], progress:[],
+    query:"", categories:[], catalog:[], full:[], notes:[], progress:[], assessmentHistory:[],
     recommendations:[], categoryLinks:[], resources:[], packages:[], entitlements:[], paymentRecords:[], assessmentScores:{calm:{},self:{},rel:{},work:{}},
     rastaAiConversationId:null, rastaAiMessages:[], rastaAiBusy:false, rastaAiStatus:"",
     busy:false
@@ -336,7 +336,8 @@
         db.from("growth_content_categories").select("content_id,category_id"),
         db.from("growth_packages").select("id,slug,title,subtitle,description,path_keys,price_amount,currency,is_active").eq("is_active",true).order("title"),
         db.from("user_entitlements").select("package_id,status,starts_at,expires_at").eq("user_id",user.id),
-        db.from("payment_records").select("package_id,status,verified_at,created_at").eq("user_id",user.id).eq("status","paid").not("verified_at","is",null)
+        db.from("payment_records").select("package_id,status,verified_at,created_at").eq("user_id",user.id).eq("status","paid").not("verified_at","is",null),
+        db.from("assessment_results").select("path_key,test_id,result_data,completed_at").eq("user_id",user.id).order("completed_at",{ascending:false}).limit(100)
       ]),20000,"دریافت اطلاعات گنجینه");
       stage = "بررسی پاسخ‌های پایگاه داده";
       const required = results.slice(0,6);
@@ -353,6 +354,7 @@
       state.packages = results[8].error ? [] : (results[8].data || []);
       state.entitlements = results[9].error ? [] : (results[9].data || []);
       state.paymentRecords = results[10].error ? [] : (results[10].data || []);
+      state.assessmentHistory = results[11].error ? [] : (results[11].data || []);
 
       stage = "آماده‌سازی محتوای گنجینه";
       const ids = state.full.map(item => item.id);
@@ -384,6 +386,7 @@
       ["library","تمرین‌ها و برنامه‌ها","library"],
       ["media","کتاب‌ها و پادکست‌ها","book-open"],
       ["companion","همراه هوشمند","message-circle-heart"],
+      ["review","مرور پیشرفت","chart-no-axes-combined"],
       ["notes","دفتر من","notebook-pen"]
     ];
     if (state.isAdmin) tabs.push(["admin","مدیریت محتوا","settings"]);
@@ -432,6 +435,7 @@
 
   function renderTab() {
     if (state.tab==="notes") return renderJournal();
+    if (state.tab==="review") return renderGrowthReview();
     if (state.tab==="media") return renderMediaShelf();
     if (state.tab==="companion") return renderGrowthCompanion();
     if (state.tab==="admin" && state.isAdmin) return renderAdmin();
@@ -753,6 +757,84 @@
       '</article>';
   }
 
+
+  const REVIEW_DIMENSIONS = {
+    calm:{rasta_balance:"تعادل روزمره",rasta_habits:"عادت‌های روزانه",rasta_energy:"انرژی و بازیابی",rasta_care:"مراقبت از خود"},
+    self:{self_values:"ارزش‌ها و هویت",self_strengths:"توانایی‌ها و علاقه‌ها",self_thinking:"الگوهای فکر و تصمیم",self_awareness:"شناخت احساس‌ها"},
+    rel:{rel_listening:"گفت‌وگو و شنیدن",rel_empathy:"همدلی و فهم متقابل",rel_boundaries:"مرزها و احترام متقابل",rel_conflict:"اختلاف و ترمیم رابطه"},
+    work:{work_direction:"علاقه و جهت یادگیری",work_learning:"یادگیری و مهارت‌آموزی",work_action:"هدف‌گذاری و اقدام",work_future:"سازگاری با تغییر"}
+  };
+  function reviewAssessmentKey(testId) {
+    return String(testId||"").replace(/^hl_/,"");
+  }
+  function growthReviewForPath(pathKey) {
+    const labels=REVIEW_DIMENSIONS[pathKey]||{};
+    const grouped={};
+    (state.assessmentHistory||[]).filter(row=>row.path_key===pathKey && row.test_id && row.result_data && Number.isFinite(Number(row.result_data.pct)))
+      .forEach(row=>{
+        const key=reviewAssessmentKey(row.test_id);
+        if(!labels[key])return;
+        if(!grouped[key])grouped[key]=[];
+        grouped[key].push(row);
+      });
+    const dimensions=Object.entries(labels).map(([key,label])=>{
+      const history=(grouped[key]||[]).slice().sort((a,b)=>new Date(a.completed_at||0)-new Date(b.completed_at||0));
+      const latest=history[history.length-1]||null;
+      const previous=history[history.length-2]||null;
+      const score=latest?Math.max(0,Math.min(100,Number(latest.result_data.pct)||0)):null;
+      const delta=latest&&previous?score-Math.max(0,Math.min(100,Number(previous.result_data.pct)||0)):null;
+      let trend="برای مقایسه، ارزیابی بعدی لازم است",trendType="pending";
+      if(delta!==null){
+        if(delta<=-5){trend="امتیاز نیاز به توجه کمتر شده";trendType="positive";}
+        else if(delta>=5){trend="امتیاز نیاز به توجه بیشتر شده";trendType="attention";}
+        else{trend="امتیاز تقریباً ثابت مانده";trendType="steady";}
+      }
+      return {key,label,score,delta,trend,trendType,historyCount:history.length};
+    });
+    const assessed=dimensions.filter(item=>item.score!==null);
+    const improved=assessed.filter(item=>item.trendType==="positive").length;
+    const increased=assessed.filter(item=>item.trendType==="attention").length;
+    const completed=state.progress.filter(row=>row.path_key===pathKey&&row.status==="completed"&&row.activity_type!=="assessment");
+    const inProgress=state.progress.filter(row=>row.path_key===pathKey&&row.status==="in_progress"&&row.activity_type!=="assessment");
+    const notes=state.notes.filter(note=>!note.path_key||note.path_key===pathKey);
+    const activityDates=completed.map(row=>row.completed_at||row.updated_at).filter(Boolean).map(value=>new Date(value).getTime()).filter(Number.isFinite);
+    const lastActivity=activityDates.length?new Date(Math.max(...activityDates)):null;
+    const suggested= recommendedContent(
+      state.catalog.filter(item=>(item.path_keys||[]).includes(pathKey)&&!["book","audio"].includes(item.content_type)),
+      pathKey,
+      state.assessmentScores?.[pathKey]||{}
+    );
+    const nextExercise=suggested.find(item=>["exercise","breathing","movement"].includes(item.content_type))||suggested[0]||null;
+    return {dimensions,assessedCount:assessed.length,improved,increased,completedCount:completed.length,exerciseCount:completed.filter(row=>row.activity_type==="exercise").length,lessonCount:completed.filter(row=>row.activity_type==="lesson").length,inProgressCount:inProgress.length,noteCount:notes.length,lastActivity,nextExercise};
+  }
+  function renderGrowthReview() {
+    const report=growthReviewForPath(state.path);
+    const dimensionCards=report.dimensions.map(item=>
+      '<article class="ht-review-dimension"><div class="ht-review-dimension-head"><b>'+esc(item.label)+'</b>'+(item.score===null?'<span class="ht-review-missing">ارزیابی نشده</span>':'<strong>'+fa(item.score)+' از ۱۰۰</strong>')+'</div>'+
+      (item.score===null?'<p>برای نمایش وضعیت این بُعد، ارزیابی آن را تکمیل کن.</p>':'<div class="ht-review-meter"><span style="width:'+item.score+'%"></span></div><p class="ht-review-trend '+item.trendType+'">'+esc(item.trend)+'</p>')+
+      '</article>'
+    ).join("");
+    let summary="هنوز داده کافی برای جمع‌بندی این مسیر وجود ندارد. با تکمیل ارزیابی‌ها و ثبت فعالیت‌ها، این بخش به‌تدریج تصویر روشن‌تری از روندت نشان می‌دهد.";
+    if(report.assessedCount){
+      if(report.improved&&report.increased)summary="در بعضی بُعدها امتیاز نیاز به توجه کمتر شده و در بعضی دیگر بیشتر شده است. این تفاوت‌ها را جداگانه ببین و قدم بعدی را بر اساس نیاز فعلی انتخاب کن.";
+      else if(report.improved)summary="در مقایسه با ارزیابی قبلی، در بخشی از مسیر امتیاز نیاز به توجه کمتر شده است. این یک نشانه توصیفی از تغییر پاسخ‌هاست؛ ادامه روند را در ارزیابی‌های بعدی بررسی کن.";
+      else if(report.increased)summary="در مقایسه با ارزیابی قبلی، در بخشی از مسیر امتیاز نیاز به توجه بیشتر شده است. بهتر است شرایط و پاسخ‌هایت را دوباره مرور کنی و قدمی متناسب با وضعیت فعلی برداری.";
+      else if(report.dimensions.some(item=>item.historyCount>1))summary="در ابعادی که دوباره ارزیابی شده‌اند، امتیازها تغییر چشمگیری نداشته‌اند. می‌توانی تمرین‌های مرتبط را با ریتمی قابل‌ادامه دنبال کنی.";
+      else summary="این نخستین تصویر ثبت‌شده از وضعیت این مسیر است. برای شناخت روند تغییرات، بعداً ارزیابی را دوباره انجام بده و نتیجه‌ها را مقایسه کن.";
+    }
+    const nextStep=report.nextExercise
+      ? '<div class="ht-review-next"><span class="ht-kicker">قدم پیشنهادی بعدی</span><b>'+esc(report.nextExercise.title)+'</b><p>این محتوا با یکی از شاخص‌های فعلی ارزیابی این مسیر مرتبط است.</p><button type="button" class="ht-primary-btn" data-ht-action="review-next-step">رفتن به تمرین‌های گنجینه</button></div>'
+      : '<div class="ht-review-next"><span class="ht-kicker">قدم پیشنهادی بعدی</span><p>'+(report.assessedCount<4?"ابتدا ارزیابی‌های باقی‌مانده این مسیر را تکمیل کن تا پیشنهادها دقیق‌تر شوند.":"در حال حاضر محتوای منتشرشده‌ای که با شاخص‌های فعلی این مسیر تطبیق داشته باشد پیدا نشد.")+'</p></div>';
+    return '<section class="ht-growth-review" data-path="'+esc(state.path)+'"><div class="ht-section-title"><div><span class="ht-kicker">مرور مسیر رشد '+esc(PATHS[state.path].name)+'</span><h3>مرور و جمع‌بندی پیشرفت</h3></div><span class="ht-count">'+fa(report.assessedCount)+' از ۴ بُعد ارزیابی‌شده</span></div>'+
+      '<p class="ht-review-intro">این گزارش با داده‌هایی ساخته می‌شود که خودت در هالورا ثبت کرده‌ای؛ بدون تحلیل دائمی یا هوش مصنوعی.</p>'+
+      '<div class="ht-review-stats"><div><span>فعالیت‌های تکمیل‌شده</span><b>'+fa(report.completedCount)+'</b></div><div><span>تمرین‌ها</span><b>'+fa(report.exerciseCount)+'</b></div><div><span>منابع آموزشی</span><b>'+fa(report.lessonCount)+'</b></div><div><span>یادداشت‌های شخصی</span><b>'+fa(report.noteCount)+'</b></div></div>'+
+      '<section class="ht-review-summary"><span class="ht-kicker">جمع‌بندی وضعیت</span><p>'+esc(summary)+'</p>'+(report.lastActivity?'<small>آخرین فعالیت ثبت‌شده: '+dateFa(report.lastActivity.toISOString())+'</small>':'')+'</section>'+
+      '<div class="ht-section-title"><div><span class="ht-kicker">نتیجه ارزیابی‌ها</span><h3>وضعیت چهار بُعد این مسیر</h3></div></div><div class="ht-review-dimensions">'+dimensionCards+'</div>'+
+      (report.assessedCount<4?'<button type="button" class="ht-review-assessment" data-ht-action="review-assessment">تکمیل ارزیابی‌های این مسیر</button>':'')+
+      nextStep+
+      '<p class="ht-review-footnote">امتیاز بالاتر یعنی نیاز به توجه بیشتر در پاسخ‌های ارزیابی. تغییر امتیاز به‌تنهایی علت تغییر یا میزان پیشرفت واقعی را مشخص نمی‌کند.</p></section>';
+  }
+
   function renderJournal() {
     return '<div class="ht-journal">' + renderNotes() + renderProgress() + '</div>';
   }
@@ -1000,6 +1082,12 @@
       if (group) { state.group=group.dataset.htGroup || "all"; render(); return; }
       const action = event.target.closest("[data-ht-action]");
       if (!action) return;
+      if (action.dataset.htAction==="review-assessment") {
+        if (state.path==="calm" && typeof window.openRastaHub==="function") window.openRastaHub();
+        else if (typeof window.startPathAssessment==="function") window.startPathAssessment(state.path);
+        return;
+      }
+      if (action.dataset.htAction==="review-next-step") { state.tab="library"; render(); return; }
       if (action.dataset.htAction==="toggle-detail") {
         const body = action.previousElementSibling;
         const expanded = body?.classList.toggle("is-expanded");
