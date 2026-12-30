@@ -145,28 +145,172 @@
       <div class="journey-intro-copy"><p class="journey-guiding-line">خودت را بشناس، مسیرت را پیدا کن و با قدم‌هایی کوچک، رشد کن.</p><p class="journey-select-prompt">چهار مسیر رشد هالورا</p></div>
       <div class="journey-tabs" role="tablist" aria-label="مسیرهای هالورا">
         <button class="journey-tab active" role="tab" aria-selected="true" data-path="calm" onclick="selectPathTab('calm')"><svg class="journey-vine" viewBox="0 0 360 120" preserveAspectRatio="none" aria-hidden="true">
-<path d="M22 104 C10 91 12 70 22 58 C34 43 26 24 43 14 C67 1 101 14 130 12 C174 10 206 5 248 12 C286 18 313 4 334 18 C351 30 339 51 342 67 C346 85 354 98 337 107 C311 120 284 105 251 108 C210 111 175 116 135 108 C96 101 58 120 22 104Z" fill="none" stroke="#527b3d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M48 13 C54 27 66 31 79 27 M116 12 C124 25 137 29 150 23 M201 9 C207 23 219 27 232 21 M286 13 C294 27 308 29 321 22 M340 46 C324 50 320 62 326 74 M338 91 C321 85 310 91 305 105 M245 108 C239 95 226 91 213 98 M147 110 C139 96 126 94 113 101 M24 82 C40 78 46 66 39 53" fill="none" stroke="#648c49" stroke-width="2.1" stroke-linecap="round"/>
-<g fill="#709a50"><path d="M65 27 C48 28 40 19 39 8 C56 7 66 15 65 27Z"/><path d="M137 25 C132 9 141 1 155 2 C158 17 150 25 137 25Z"/><path d="M218 23 C202 23 194 14 194 3 C211 2 221 11 218 23Z"/><path d="M303 27 C302 11 312 4 326 8 C327 22 317 29 303 27Z"/><path d="M326 87 C340 78 351 83 356 95 C343 104 331 99 326 87Z"/><path d="M229 97 C223 111 210 113 199 105 C206 92 218 90 229 97Z"/><path d="M127 100 C114 110 102 106 97 94 C110 86 122 90 127 100Z"/><path d="M39 68 C23 67 17 56 21 45 C37 47 44 57 39 68Z"/></g>
-<g fill="#f3c5cf" stroke="#d88b9d" stroke-width="1"><g transform="translate(85 22)"><ellipse cy="-7" rx="5" ry="8"/><ellipse cx="7" cy="-2" rx="5" ry="8"/><ellipse cy="7" rx="5" ry="8"/><ellipse cx="-7" cy="-2" rx="5" ry="8"/></g><g transform="translate(278 99)"><ellipse cy="-7" rx="5" ry="8" fill="#fff0df"/><ellipse cx="7" cy="-2" rx="5" ry="8" fill="#fff0df"/><ellipse cy="7" rx="5" ry="8" fill="#fff0df"/><ellipse cx="-7" cy="-2" rx="5" ry="8" fill="#fff0df"/></g></g><circle cx="85" cy="22" r="3.3" fill="#e7b64f"/><circle cx="278" cy="99" r="3.3" fill="#e7b64f"/>
+<defs>
+ <linearGradient id="vineStem" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#789b61"/><stop offset=".48" stop-color="#456f43"/><stop offset="1" stop-color="#9ab477"/></linearGradient>
+ <linearGradient id="leafFace" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a8bd83"/><stop offset=".45" stop-color="#6f9257"/><stop offset="1" stop-color="#3e6844"/></linearGradient>
+ <linearGradient id="petalFace" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff5ed"/><stop offset=".55" stop-color="#eab9bd"/><stop offset="1" stop-color="#c98291"/></linearGradient>
+ <filter id="vineSoftShadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="1.5" result="blur"/><feOffset dy="1.2" result="offset"/><feComponentTransfer><feFuncA type="linear" slope=".28"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <g id="vineLeaf">
+  <path d="M0 0 C-8 -10 -7 -23 2 -31 C15 -25 18 -12 0 0Z" fill="url(#leafFace)" stroke="#527747" stroke-width="1"/>
+  <path d="M0 -1 C1 -11 2 -21 2 -29" stroke="#d0d9ad" stroke-opacity=".75" stroke-width=".8" fill="none"/>
+  <path d="M1 -12 L-4 -19 M2 -18 L8 -23" stroke="#d0d9ad" stroke-opacity=".55" stroke-width=".65" fill="none"/>
+ </g>
+ <g id="vineBlossom">
+  <g fill="url(#petalFace)" stroke="#c98d98" stroke-width=".8">
+   <path d="M0 0 C-8 -5 -10 -15 -5 -20 C1 -23 6 -14 0 0Z"/>
+   <path d="M0 0 C5 -9 14 -12 19 -7 C21 0 10 5 0 0Z"/>
+   <path d="M0 0 C9 5 12 14 6 19 C-1 21 -5 10 0 0Z"/>
+   <path d="M0 0 C-5 9 -14 12 -19 6 C-21 -1 -10 -5 0 0Z"/>
+   <path d="M0 0 C-8 -2 -12 -10 -8 -16 C-1 -18 4 -8 0 0Z" opacity=".8"/>
+  </g>
+  <circle r="3.1" fill="#c69a4c"/><circle r="1.2" fill="#f7e1a3"/>
+ </g>
+</defs>
+<g filter="url(#vineSoftShadow)">
+ <!-- A restrained L-shaped vine: one long edge and one short edge only. -->
+ <path d="M13 18 C63 12 111 19 161 16 S263 14 337 18 C345 19 346 28 345 40 C343 61 348 83 341 105" stroke="#345d3c" stroke-opacity=".25" stroke-width="5" fill="none" stroke-linecap="round"/>
+ <path d="M13 17 C63 11 111 18 161 15 S263 13 337 17 C345 18 346 27 345 40 C343 61 348 83 341 105" stroke="url(#vineStem)" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+ <path d="M13 16 C63 10 111 17 161 14 S263 12 337 16" stroke="#c3d0a1" stroke-opacity=".6" stroke-width=".8" fill="none" stroke-linecap="round"/>
+ <use href="#vineLeaf" transform="translate(48 15) rotate(-52) scale(.8)"/>
+ <use href="#vineLeaf" transform="translate(83 17) rotate(48) scale(.72)"/>
+ <use href="#vineLeaf" transform="translate(132 15) rotate(-48) scale(.78)"/>
+ <use href="#vineLeaf" transform="translate(180 14) rotate(45) scale(.68)"/>
+ <use href="#vineLeaf" transform="translate(232 14) rotate(-48) scale(.78)"/>
+ <use href="#vineLeaf" transform="translate(282 15) rotate(48) scale(.72)"/>
+ <use href="#vineLeaf" transform="translate(344 51) rotate(95) scale(.76)"/>
+ <use href="#vineLeaf" transform="translate(343 83) rotate(115) scale(.72)"/>
+ <use href="#vineBlossom" transform="translate(22 17) scale(.72)"/>
+ <use href="#vineBlossom" transform="translate(337 18) scale(.92)"/>
+ <use href="#vineBlossom" transform="translate(343 103) scale(.66)"/>
+ <path d="M302 17 C312 5 322 7 326 12" stroke="#63864e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+ <path d="M320 12 C327 3 337 5 338 11" stroke="#63864e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+</g>
 </svg><span class="tab-copy"><b>رستا</b><small>تعادل و زندگی</small></span></button>
         <button class="journey-tab" role="tab" aria-selected="false" data-path="self" onclick="selectPathTab('self')"><svg class="journey-vine" viewBox="0 0 360 120" preserveAspectRatio="none" aria-hidden="true">
-<path d="M22 104 C10 91 12 70 22 58 C34 43 26 24 43 14 C67 1 101 14 130 12 C174 10 206 5 248 12 C286 18 313 4 334 18 C351 30 339 51 342 67 C346 85 354 98 337 107 C311 120 284 105 251 108 C210 111 175 116 135 108 C96 101 58 120 22 104Z" fill="none" stroke="#527b3d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M48 13 C54 27 66 31 79 27 M116 12 C124 25 137 29 150 23 M201 9 C207 23 219 27 232 21 M286 13 C294 27 308 29 321 22 M340 46 C324 50 320 62 326 74 M338 91 C321 85 310 91 305 105 M245 108 C239 95 226 91 213 98 M147 110 C139 96 126 94 113 101 M24 82 C40 78 46 66 39 53" fill="none" stroke="#648c49" stroke-width="2.1" stroke-linecap="round"/>
-<g fill="#709a50"><path d="M65 27 C48 28 40 19 39 8 C56 7 66 15 65 27Z"/><path d="M137 25 C132 9 141 1 155 2 C158 17 150 25 137 25Z"/><path d="M218 23 C202 23 194 14 194 3 C211 2 221 11 218 23Z"/><path d="M303 27 C302 11 312 4 326 8 C327 22 317 29 303 27Z"/><path d="M326 87 C340 78 351 83 356 95 C343 104 331 99 326 87Z"/><path d="M229 97 C223 111 210 113 199 105 C206 92 218 90 229 97Z"/><path d="M127 100 C114 110 102 106 97 94 C110 86 122 90 127 100Z"/><path d="M39 68 C23 67 17 56 21 45 C37 47 44 57 39 68Z"/></g>
-<g fill="#f3c5cf" stroke="#d88b9d" stroke-width="1"><g transform="translate(85 22)"><ellipse cy="-7" rx="5" ry="8"/><ellipse cx="7" cy="-2" rx="5" ry="8"/><ellipse cy="7" rx="5" ry="8"/><ellipse cx="-7" cy="-2" rx="5" ry="8"/></g><g transform="translate(278 99)"><ellipse cy="-7" rx="5" ry="8" fill="#fff0df"/><ellipse cx="7" cy="-2" rx="5" ry="8" fill="#fff0df"/><ellipse cy="7" rx="5" ry="8" fill="#fff0df"/><ellipse cx="-7" cy="-2" rx="5" ry="8" fill="#fff0df"/></g></g><circle cx="85" cy="22" r="3.3" fill="#e7b64f"/><circle cx="278" cy="99" r="3.3" fill="#e7b64f"/>
+<defs>
+ <linearGradient id="vineStem" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#789b61"/><stop offset=".48" stop-color="#456f43"/><stop offset="1" stop-color="#9ab477"/></linearGradient>
+ <linearGradient id="leafFace" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a8bd83"/><stop offset=".45" stop-color="#6f9257"/><stop offset="1" stop-color="#3e6844"/></linearGradient>
+ <linearGradient id="petalFace" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff5ed"/><stop offset=".55" stop-color="#eab9bd"/><stop offset="1" stop-color="#c98291"/></linearGradient>
+ <filter id="vineSoftShadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="1.5" result="blur"/><feOffset dy="1.2" result="offset"/><feComponentTransfer><feFuncA type="linear" slope=".28"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <g id="vineLeaf">
+  <path d="M0 0 C-8 -10 -7 -23 2 -31 C15 -25 18 -12 0 0Z" fill="url(#leafFace)" stroke="#527747" stroke-width="1"/>
+  <path d="M0 -1 C1 -11 2 -21 2 -29" stroke="#d0d9ad" stroke-opacity=".75" stroke-width=".8" fill="none"/>
+  <path d="M1 -12 L-4 -19 M2 -18 L8 -23" stroke="#d0d9ad" stroke-opacity=".55" stroke-width=".65" fill="none"/>
+ </g>
+ <g id="vineBlossom">
+  <g fill="url(#petalFace)" stroke="#c98d98" stroke-width=".8">
+   <path d="M0 0 C-8 -5 -10 -15 -5 -20 C1 -23 6 -14 0 0Z"/>
+   <path d="M0 0 C5 -9 14 -12 19 -7 C21 0 10 5 0 0Z"/>
+   <path d="M0 0 C9 5 12 14 6 19 C-1 21 -5 10 0 0Z"/>
+   <path d="M0 0 C-5 9 -14 12 -19 6 C-21 -1 -10 -5 0 0Z"/>
+   <path d="M0 0 C-8 -2 -12 -10 -8 -16 C-1 -18 4 -8 0 0Z" opacity=".8"/>
+  </g>
+  <circle r="3.1" fill="#c69a4c"/><circle r="1.2" fill="#f7e1a3"/>
+ </g>
+</defs>
+<g filter="url(#vineSoftShadow)">
+ <!-- A restrained L-shaped vine: one long edge and one short edge only. -->
+ <path d="M13 18 C63 12 111 19 161 16 S263 14 337 18 C345 19 346 28 345 40 C343 61 348 83 341 105" stroke="#345d3c" stroke-opacity=".25" stroke-width="5" fill="none" stroke-linecap="round"/>
+ <path d="M13 17 C63 11 111 18 161 15 S263 13 337 17 C345 18 346 27 345 40 C343 61 348 83 341 105" stroke="url(#vineStem)" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+ <path d="M13 16 C63 10 111 17 161 14 S263 12 337 16" stroke="#c3d0a1" stroke-opacity=".6" stroke-width=".8" fill="none" stroke-linecap="round"/>
+ <use href="#vineLeaf" transform="translate(48 15) rotate(-52) scale(.8)"/>
+ <use href="#vineLeaf" transform="translate(83 17) rotate(48) scale(.72)"/>
+ <use href="#vineLeaf" transform="translate(132 15) rotate(-48) scale(.78)"/>
+ <use href="#vineLeaf" transform="translate(180 14) rotate(45) scale(.68)"/>
+ <use href="#vineLeaf" transform="translate(232 14) rotate(-48) scale(.78)"/>
+ <use href="#vineLeaf" transform="translate(282 15) rotate(48) scale(.72)"/>
+ <use href="#vineLeaf" transform="translate(344 51) rotate(95) scale(.76)"/>
+ <use href="#vineLeaf" transform="translate(343 83) rotate(115) scale(.72)"/>
+ <use href="#vineBlossom" transform="translate(22 17) scale(.72)"/>
+ <use href="#vineBlossom" transform="translate(337 18) scale(.92)"/>
+ <use href="#vineBlossom" transform="translate(343 103) scale(.66)"/>
+ <path d="M302 17 C312 5 322 7 326 12" stroke="#63864e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+ <path d="M320 12 C327 3 337 5 338 11" stroke="#63864e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+</g>
 </svg><span class="tab-copy"><b>ژرفا</b><small>خودشناسی و کشف</small></span></button>
         <button class="journey-tab" role="tab" aria-selected="false" data-path="rel" onclick="selectPathTab('rel')"><svg class="journey-vine" viewBox="0 0 360 120" preserveAspectRatio="none" aria-hidden="true">
-<path d="M22 104 C10 91 12 70 22 58 C34 43 26 24 43 14 C67 1 101 14 130 12 C174 10 206 5 248 12 C286 18 313 4 334 18 C351 30 339 51 342 67 C346 85 354 98 337 107 C311 120 284 105 251 108 C210 111 175 116 135 108 C96 101 58 120 22 104Z" fill="none" stroke="#527b3d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M48 13 C54 27 66 31 79 27 M116 12 C124 25 137 29 150 23 M201 9 C207 23 219 27 232 21 M286 13 C294 27 308 29 321 22 M340 46 C324 50 320 62 326 74 M338 91 C321 85 310 91 305 105 M245 108 C239 95 226 91 213 98 M147 110 C139 96 126 94 113 101 M24 82 C40 78 46 66 39 53" fill="none" stroke="#648c49" stroke-width="2.1" stroke-linecap="round"/>
-<g fill="#709a50"><path d="M65 27 C48 28 40 19 39 8 C56 7 66 15 65 27Z"/><path d="M137 25 C132 9 141 1 155 2 C158 17 150 25 137 25Z"/><path d="M218 23 C202 23 194 14 194 3 C211 2 221 11 218 23Z"/><path d="M303 27 C302 11 312 4 326 8 C327 22 317 29 303 27Z"/><path d="M326 87 C340 78 351 83 356 95 C343 104 331 99 326 87Z"/><path d="M229 97 C223 111 210 113 199 105 C206 92 218 90 229 97Z"/><path d="M127 100 C114 110 102 106 97 94 C110 86 122 90 127 100Z"/><path d="M39 68 C23 67 17 56 21 45 C37 47 44 57 39 68Z"/></g>
-<g fill="#f3c5cf" stroke="#d88b9d" stroke-width="1"><g transform="translate(85 22)"><ellipse cy="-7" rx="5" ry="8"/><ellipse cx="7" cy="-2" rx="5" ry="8"/><ellipse cy="7" rx="5" ry="8"/><ellipse cx="-7" cy="-2" rx="5" ry="8"/></g><g transform="translate(278 99)"><ellipse cy="-7" rx="5" ry="8" fill="#fff0df"/><ellipse cx="7" cy="-2" rx="5" ry="8" fill="#fff0df"/><ellipse cy="7" rx="5" ry="8" fill="#fff0df"/><ellipse cx="-7" cy="-2" rx="5" ry="8" fill="#fff0df"/></g></g><circle cx="85" cy="22" r="3.3" fill="#e7b64f"/><circle cx="278" cy="99" r="3.3" fill="#e7b64f"/>
+<defs>
+ <linearGradient id="vineStem" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#789b61"/><stop offset=".48" stop-color="#456f43"/><stop offset="1" stop-color="#9ab477"/></linearGradient>
+ <linearGradient id="leafFace" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a8bd83"/><stop offset=".45" stop-color="#6f9257"/><stop offset="1" stop-color="#3e6844"/></linearGradient>
+ <linearGradient id="petalFace" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff5ed"/><stop offset=".55" stop-color="#eab9bd"/><stop offset="1" stop-color="#c98291"/></linearGradient>
+ <filter id="vineSoftShadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="1.5" result="blur"/><feOffset dy="1.2" result="offset"/><feComponentTransfer><feFuncA type="linear" slope=".28"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <g id="vineLeaf">
+  <path d="M0 0 C-8 -10 -7 -23 2 -31 C15 -25 18 -12 0 0Z" fill="url(#leafFace)" stroke="#527747" stroke-width="1"/>
+  <path d="M0 -1 C1 -11 2 -21 2 -29" stroke="#d0d9ad" stroke-opacity=".75" stroke-width=".8" fill="none"/>
+  <path d="M1 -12 L-4 -19 M2 -18 L8 -23" stroke="#d0d9ad" stroke-opacity=".55" stroke-width=".65" fill="none"/>
+ </g>
+ <g id="vineBlossom">
+  <g fill="url(#petalFace)" stroke="#c98d98" stroke-width=".8">
+   <path d="M0 0 C-8 -5 -10 -15 -5 -20 C1 -23 6 -14 0 0Z"/>
+   <path d="M0 0 C5 -9 14 -12 19 -7 C21 0 10 5 0 0Z"/>
+   <path d="M0 0 C9 5 12 14 6 19 C-1 21 -5 10 0 0Z"/>
+   <path d="M0 0 C-5 9 -14 12 -19 6 C-21 -1 -10 -5 0 0Z"/>
+   <path d="M0 0 C-8 -2 -12 -10 -8 -16 C-1 -18 4 -8 0 0Z" opacity=".8"/>
+  </g>
+  <circle r="3.1" fill="#c69a4c"/><circle r="1.2" fill="#f7e1a3"/>
+ </g>
+</defs>
+<g filter="url(#vineSoftShadow)">
+ <!-- A restrained L-shaped vine: one long edge and one short edge only. -->
+ <path d="M13 18 C63 12 111 19 161 16 S263 14 337 18 C345 19 346 28 345 40 C343 61 348 83 341 105" stroke="#345d3c" stroke-opacity=".25" stroke-width="5" fill="none" stroke-linecap="round"/>
+ <path d="M13 17 C63 11 111 18 161 15 S263 13 337 17 C345 18 346 27 345 40 C343 61 348 83 341 105" stroke="url(#vineStem)" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+ <path d="M13 16 C63 10 111 17 161 14 S263 12 337 16" stroke="#c3d0a1" stroke-opacity=".6" stroke-width=".8" fill="none" stroke-linecap="round"/>
+ <use href="#vineLeaf" transform="translate(48 15) rotate(-52) scale(.8)"/>
+ <use href="#vineLeaf" transform="translate(83 17) rotate(48) scale(.72)"/>
+ <use href="#vineLeaf" transform="translate(132 15) rotate(-48) scale(.78)"/>
+ <use href="#vineLeaf" transform="translate(180 14) rotate(45) scale(.68)"/>
+ <use href="#vineLeaf" transform="translate(232 14) rotate(-48) scale(.78)"/>
+ <use href="#vineLeaf" transform="translate(282 15) rotate(48) scale(.72)"/>
+ <use href="#vineLeaf" transform="translate(344 51) rotate(95) scale(.76)"/>
+ <use href="#vineLeaf" transform="translate(343 83) rotate(115) scale(.72)"/>
+ <use href="#vineBlossom" transform="translate(22 17) scale(.72)"/>
+ <use href="#vineBlossom" transform="translate(337 18) scale(.92)"/>
+ <use href="#vineBlossom" transform="translate(343 103) scale(.66)"/>
+ <path d="M302 17 C312 5 322 7 326 12" stroke="#63864e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+ <path d="M320 12 C327 3 337 5 338 11" stroke="#63864e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+</g>
 </svg><span class="tab-copy"><b>مهرانا</b><small>روابط و ارتباط انسانی</small></span></button>
         <button class="journey-tab" role="tab" aria-selected="false" data-path="work" onclick="selectPathTab('work')"><svg class="journey-vine" viewBox="0 0 360 120" preserveAspectRatio="none" aria-hidden="true">
-<path d="M22 104 C10 91 12 70 22 58 C34 43 26 24 43 14 C67 1 101 14 130 12 C174 10 206 5 248 12 C286 18 313 4 334 18 C351 30 339 51 342 67 C346 85 354 98 337 107 C311 120 284 105 251 108 C210 111 175 116 135 108 C96 101 58 120 22 104Z" fill="none" stroke="#527b3d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M48 13 C54 27 66 31 79 27 M116 12 C124 25 137 29 150 23 M201 9 C207 23 219 27 232 21 M286 13 C294 27 308 29 321 22 M340 46 C324 50 320 62 326 74 M338 91 C321 85 310 91 305 105 M245 108 C239 95 226 91 213 98 M147 110 C139 96 126 94 113 101 M24 82 C40 78 46 66 39 53" fill="none" stroke="#648c49" stroke-width="2.1" stroke-linecap="round"/>
-<g fill="#709a50"><path d="M65 27 C48 28 40 19 39 8 C56 7 66 15 65 27Z"/><path d="M137 25 C132 9 141 1 155 2 C158 17 150 25 137 25Z"/><path d="M218 23 C202 23 194 14 194 3 C211 2 221 11 218 23Z"/><path d="M303 27 C302 11 312 4 326 8 C327 22 317 29 303 27Z"/><path d="M326 87 C340 78 351 83 356 95 C343 104 331 99 326 87Z"/><path d="M229 97 C223 111 210 113 199 105 C206 92 218 90 229 97Z"/><path d="M127 100 C114 110 102 106 97 94 C110 86 122 90 127 100Z"/><path d="M39 68 C23 67 17 56 21 45 C37 47 44 57 39 68Z"/></g>
-<g fill="#f3c5cf" stroke="#d88b9d" stroke-width="1"><g transform="translate(85 22)"><ellipse cy="-7" rx="5" ry="8"/><ellipse cx="7" cy="-2" rx="5" ry="8"/><ellipse cy="7" rx="5" ry="8"/><ellipse cx="-7" cy="-2" rx="5" ry="8"/></g><g transform="translate(278 99)"><ellipse cy="-7" rx="5" ry="8" fill="#fff0df"/><ellipse cx="7" cy="-2" rx="5" ry="8" fill="#fff0df"/><ellipse cy="7" rx="5" ry="8" fill="#fff0df"/><ellipse cx="-7" cy="-2" rx="5" ry="8" fill="#fff0df"/></g></g><circle cx="85" cy="22" r="3.3" fill="#e7b64f"/><circle cx="278" cy="99" r="3.3" fill="#e7b64f"/>
+<defs>
+ <linearGradient id="vineStem" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#789b61"/><stop offset=".48" stop-color="#456f43"/><stop offset="1" stop-color="#9ab477"/></linearGradient>
+ <linearGradient id="leafFace" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a8bd83"/><stop offset=".45" stop-color="#6f9257"/><stop offset="1" stop-color="#3e6844"/></linearGradient>
+ <linearGradient id="petalFace" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff5ed"/><stop offset=".55" stop-color="#eab9bd"/><stop offset="1" stop-color="#c98291"/></linearGradient>
+ <filter id="vineSoftShadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="1.5" result="blur"/><feOffset dy="1.2" result="offset"/><feComponentTransfer><feFuncA type="linear" slope=".28"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <g id="vineLeaf">
+  <path d="M0 0 C-8 -10 -7 -23 2 -31 C15 -25 18 -12 0 0Z" fill="url(#leafFace)" stroke="#527747" stroke-width="1"/>
+  <path d="M0 -1 C1 -11 2 -21 2 -29" stroke="#d0d9ad" stroke-opacity=".75" stroke-width=".8" fill="none"/>
+  <path d="M1 -12 L-4 -19 M2 -18 L8 -23" stroke="#d0d9ad" stroke-opacity=".55" stroke-width=".65" fill="none"/>
+ </g>
+ <g id="vineBlossom">
+  <g fill="url(#petalFace)" stroke="#c98d98" stroke-width=".8">
+   <path d="M0 0 C-8 -5 -10 -15 -5 -20 C1 -23 6 -14 0 0Z"/>
+   <path d="M0 0 C5 -9 14 -12 19 -7 C21 0 10 5 0 0Z"/>
+   <path d="M0 0 C9 5 12 14 6 19 C-1 21 -5 10 0 0Z"/>
+   <path d="M0 0 C-5 9 -14 12 -19 6 C-21 -1 -10 -5 0 0Z"/>
+   <path d="M0 0 C-8 -2 -12 -10 -8 -16 C-1 -18 4 -8 0 0Z" opacity=".8"/>
+  </g>
+  <circle r="3.1" fill="#c69a4c"/><circle r="1.2" fill="#f7e1a3"/>
+ </g>
+</defs>
+<g filter="url(#vineSoftShadow)">
+ <!-- A restrained L-shaped vine: one long edge and one short edge only. -->
+ <path d="M13 18 C63 12 111 19 161 16 S263 14 337 18 C345 19 346 28 345 40 C343 61 348 83 341 105" stroke="#345d3c" stroke-opacity=".25" stroke-width="5" fill="none" stroke-linecap="round"/>
+ <path d="M13 17 C63 11 111 18 161 15 S263 13 337 17 C345 18 346 27 345 40 C343 61 348 83 341 105" stroke="url(#vineStem)" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+ <path d="M13 16 C63 10 111 17 161 14 S263 12 337 16" stroke="#c3d0a1" stroke-opacity=".6" stroke-width=".8" fill="none" stroke-linecap="round"/>
+ <use href="#vineLeaf" transform="translate(48 15) rotate(-52) scale(.8)"/>
+ <use href="#vineLeaf" transform="translate(83 17) rotate(48) scale(.72)"/>
+ <use href="#vineLeaf" transform="translate(132 15) rotate(-48) scale(.78)"/>
+ <use href="#vineLeaf" transform="translate(180 14) rotate(45) scale(.68)"/>
+ <use href="#vineLeaf" transform="translate(232 14) rotate(-48) scale(.78)"/>
+ <use href="#vineLeaf" transform="translate(282 15) rotate(48) scale(.72)"/>
+ <use href="#vineLeaf" transform="translate(344 51) rotate(95) scale(.76)"/>
+ <use href="#vineLeaf" transform="translate(343 83) rotate(115) scale(.72)"/>
+ <use href="#vineBlossom" transform="translate(22 17) scale(.72)"/>
+ <use href="#vineBlossom" transform="translate(337 18) scale(.92)"/>
+ <use href="#vineBlossom" transform="translate(343 103) scale(.66)"/>
+ <path d="M302 17 C312 5 322 7 326 12" stroke="#63864e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+ <path d="M320 12 C327 3 337 5 338 11" stroke="#63864e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+</g>
 </svg><span class="tab-copy"><b>فردا</b><small>مهارت، توانمندی و آینده</small></span></button>
       </div>
       <div class="journey-panel" id="journey-panel" data-path="calm">
