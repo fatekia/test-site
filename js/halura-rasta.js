@@ -137,8 +137,8 @@
     const targetPathName=pathName;
     const targetPackageName=packageName;
     const targetPackageSlug=packageSlug;
-    const recommendationLabel=tier==="support"?"پیشنهاد هالورا برای شروعی هدفمند":"یک فرصت برای رشد بیشتر";
-    const recommendationTitle=tier==="support"?"از همین‌جا رشد را شروع کن؛ با "+treasureName:"یک قدم جلوتر با "+treasureName;
+    const recommendationLabel="پیشنهاد هالورا به تو";
+    const recommendationTitle="تهیه "+treasureName;
     const recommendationMessage=tier==="support"
       ?"گنجینه هالورا به تو کمک می‌کند با تمرین‌های متناسب، راهنماهای کاربردی و منابع آموزشی، روی بخش‌هایی که نیاز به تقویت دارند کار کنی و مسیر پیشرفتت را قدم‌به‌قدم دنبال کنی."
       :"در گنجینه، مجموعه‌ای از تمرین‌های کاربردی، مطالب آموزشی و منابع رشد در اختیارت قرار می‌گیرد تا بتوانی آموخته‌هایت را وارد زندگی روزمره کنی و پیشرفتت را دنبال کنی.";
@@ -147,12 +147,12 @@
       '<div class="rasta-spectrum-track"><div class="rasta-spectrum-marker" style="left:'+pct+'%"></div></div>'+
       '<div class="rasta-spectrum-labels"><span>۰ · دشواری کمتر</span><span>۵۰ · میانه طیف</span><span>۱۰۰ · دشواری بیشتر</span></div></section>'+
       '<section class="rasta-result-summary"><span class="rasta-eyebrow">نتیجه ارزیابی · '+esc(config.sectionTitle||"")+'</span><h3>'+esc(status)+'</h3><p>'+esc(interpretation)+'</p></section>'+
-      (tips.length?'<section class="rasta-result-next-step"><b>قدم پیشنهادی برای تو</b><ul>'+tips.map(tip=>'<li>'+esc(tip)+'</li>').join("")+'</ul></section>':"")+
+      
       (showPackageRecommendation?'<section class="rasta-recommendation"><span class="rasta-eyebrow">'+esc(recommendationLabel)+'</span><h4>'+esc(recommendationTitle)+'</h4><p>'+esc(recommendationMessage)+'</p></section>'+
       '<section class="rasta-treasure halura-treasure"><span class="rasta-treasure-kicker">امکانات بسته</span><h4>امکانات این بسته</h4>'+
       '<div class="rasta-treasure-grid"><article><b>تمرین‌های شخصی‌سازی‌شده</b><p>تمرین‌های عملی و تأملی بر پایه نتیجه ارزیابی تو.</p></article><article><b>کتاب، مقاله و پادکست</b><p>منابع منتخب و مرتبط با نیازهای هر بُعد.</p></article><article><b>همراه هوشمند رشد</b><p>گفت‌وگو و پاسخ‌گویی برای روشن‌شدن موضوع‌ها و قدم بعدی.</p></article><article><b>یادداشت شخصی و ثبت پیشرفت</b><p>ثبت فکرها و تجربه‌ها و مرور قدم‌هایی که برداشته‌ای.</p></article><article><b>مسیر رشد متناسب با تو</b><p>اولویت‌بندی تمرین‌ها و منابع در مسیر انتخابی تو.</p></article></div>'+
       '<div class="rasta-treasure-price"><div><b>'+esc(targetPackageName)+'</b><small>اشتراک یک‌ماهه · دسترسی به گنجینه مسیر انتخابی</small></div><button type="button" class="rasta-test-buy" data-halura-package-button="'+esc(targetPackageSlug)+'" onclick="window.haluraStartTestPurchase(&quot;'+esc(targetPackageSlug)+'&quot;,&quot;'+esc(targetPathKey)+'&quot;)">خرید گنجینه</button></div>'+
-      '<p class="rasta-test-note">ارزیابی‌ها رایگان‌اند؛ اشتراک فقط برای دسترسی به محتوای گنجینه است.</p></section>':'<section class="rasta-recommendation rasta-strength-note"><span class="rasta-eyebrow">نقطه قوت تو</span><h4>آفرین!</h4><p>این بخش از نقطه‌قوت‌های توست. همین روند خوب را ادامه بده.</p></section>')+
+      '</section>':'<section class="rasta-recommendation rasta-strength-note"><span class="rasta-eyebrow">نقطه قوت تو</span><h4>آفرین!</h4><p>این بخش از نقطه‌قوت‌های توست. همین روند خوب را ادامه بده.</p></section>')+
       '<div class="rasta-result-actions"><button type="button" class="rasta-result-retake" onclick="retake()">ارزیابی دوباره</button></div>';
   };
   function resultHtml(t,r){
