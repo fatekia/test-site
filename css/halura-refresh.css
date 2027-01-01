@@ -1349,3 +1349,40 @@ h1,h2.section,.cat-head h2,.logo-txt b,.journey-flow-step b,.flow-number,
   .journey-tab{height:100px!important;min-height:100px!important}
 }
 @media(prefers-reduced-motion:reduce){.journey-tab{transition:none!important}}
+
+
+/* Halura homepage refinements — 2027-01 */
+.hero-art .halura-hero-mascot{
+  animation:haluraMascotDrift 8.5s ease-in-out infinite alternate;
+}
+@keyframes haluraMascotDrift{
+  0%{transform:translateX(-7px)}
+  100%{transform:translateX(7px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-art .halura-hero-mascot{animation:none}
+}
+.halura-path{
+  min-height:calc(100vh - 72px);
+  padding:44px 20px 56px;
+  background:
+    radial-gradient(ellipse at 12% 18%,rgba(169,185,154,.23),transparent 38%),
+    radial-gradient(ellipse at 88% 58%,rgba(217,177,139,.18),transparent 40%),
+    repeating-linear-gradient(135deg,rgba(130,148,119,.035) 0 1px,transparent 1px 18px),
+    linear-gradient(180deg,#f4f0e4 0%,#eef0e5 48%,#f4eee2 100%);
+}
+.journey-intro-copy .journey-select-prompt{
+  font-size:clamp(1.35rem,3vw,1.85rem)!important;
+  line-height:1.7;font-weight:800!important;color:var(--wine-soft,#765548);
+  margin:10px 0 24px;
+}
+.journey-tab{min-height:100px;padding:16px 18px;gap:14px}
+.journey-tab .tab-copy b,.journey-tab b{font-size:clamp(1.15rem,2.3vw,1.42rem)!important;font-weight:800;line-height:1.5}
+.journey-tab .tab-copy small,.journey-tab small{font-size:.88rem!important;line-height:1.7}
+@media(max-width:700px){
+ .halura-path{padding:34px 14px 44px}
+ .journey-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .journey-tab{min-height:92px;padding:12px 11px;gap:8px}
+ .journey-tab .tab-copy b,.journey-tab b{font-size:1.12rem!important}
+ .journey-tab .tab-copy small,.journey-tab small{font-size:.78rem!important}
+}
