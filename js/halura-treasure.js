@@ -397,7 +397,7 @@
     ];
     if (state.isAdmin) tabs.push(["admin","مدیریت محتوا","settings"]);
     el.innerHTML =
-      '<div class="ht-header"><div><span class="ht-kicker">گنجینه اختصاصی مسیر '+esc(PATHS[state.path].name)+'</span><h2>گنجینه رشد '+esc(PATHS[state.path].name)+'</h2></div><div class="ht-header-mark" aria-hidden="true">✧</div></div>' +
+      '<div class="ht-header"><div class="ht-header-copy"><span class="ht-kicker">گنجینه اختصاصی مسیر '+esc(PATHS[state.path].name)+'</span><h2>گنجینه رشد '+esc(PATHS[state.path].name)+'</h2></div><div class="ht-aura-total"><span class="ht-aura-emblem">' + XP_EMBLEM + '</span><span><b>' + fa((state.progress||[]).filter(row=>row.status==="completed").reduce((sum,row)=>{const weights={daily:10,weekly:20,practical:15,reflection:10};const group=row.progress_data?.xp_group||"daily";return sum+(row.activity_type==="exercise"?(weights[group]||10):0);},0)) + '</b><small>اورای من</small></span></div></div>' +
       '<div class="ht-tabs" role="tablist">' + tabs.map(t =>
         '<button type="button" role="tab" aria-selected="' + (state.tab===t[0]?'true':'false') + '" class="' + (state.tab===t[0]?'active':'') + '" data-ht-tab="' + t[0] + '">' + esc(t[1]) + '</button>'
       ).join("") + '</div>' +
